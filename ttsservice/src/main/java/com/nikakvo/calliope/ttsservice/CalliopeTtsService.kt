@@ -147,9 +147,9 @@ class CalliopeTtsService : TextToSpeechService() {
                 runBlocking {
                     current = coroutineContext[Job]
                     if (stopRequestedAt != 0L) current?.cancel()
-                    renderer.render(plan, speed.coerceIn(0.1f, 6f), pitch.coerceIn(0.25f, 4f)) { ms ->
+                    renderer.render(plan, speed.coerceIn(0.1f, 6f), pitch.coerceIn(0.25f, 4f), onVoiceLoad = { ms ->
                         m.put("voiceLoadMs", ms)
-                    }.collect { a ->
+                    }).collect { a ->
                         if (first < 0 && !a.silence) first = SystemClock.elapsedRealtime() - t0
                         var off = 0
                         while (off < a.pcm.size) {

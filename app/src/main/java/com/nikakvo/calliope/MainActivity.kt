@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -277,9 +278,9 @@ fun TestTab(core: CalliopeCore) {
     var error by remember { mutableStateOf<String?>(null) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             families.forEach { f ->
-                FilterChip(selected = f == family, onClick = { family = f }, label = { Text(Locale(f).displayLanguage) })
+                FilterChip(selected = f == family, onClick = { family = f }, label = { Text(Locale(f).getDisplayLanguage(Locale.ENGLISH)) })
             }
         }
         Text("Main language (the language a reader app would ask for)", style = MaterialTheme.typography.bodySmall)
@@ -311,7 +312,7 @@ fun TestTab(core: CalliopeCore) {
             Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 Column(Modifier.padding(12.dp)) {
                     Text("Measured", fontWeight = FontWeight.SemiBold)
-                    Text("First audio: ${r.firstAudioMs} ms")
+                    Text("First audio: ${r.firstAudioMs} ms" + if (r.voiceLoadMs > 0) " (includes ${r.voiceLoadMs} ms voice load)" else "")
                     Text("Synthesis: ${r.synthMs} ms for ${r.audioMs} ms of audio (RTF ${"%.3f".format(r.rtf)})")
                     Text("Output: ${r.outRate} Hz")
                     Spacer(Modifier.height(6.dp))

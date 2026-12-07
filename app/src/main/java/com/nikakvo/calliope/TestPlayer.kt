@@ -16,7 +16,10 @@ import kotlinx.coroutines.withContext
 /** Measured values of one test run (all real, from this run). */
 data class TestResult(
     val firstAudioMs: Long,
+    /** Time until the whole utterance was synthesized (synthesis runs ahead of playback). */
     val synthMs: Long,
+    /** On-demand load of voices that were not warm (0 = all warm). */
+    val voiceLoadMs: Long,
     val audioMs: Long,
     val outRate: Int,
     val pieces: List<String>,
@@ -34,7 +37,6 @@ class TestPlayer(private val core: CalliopeCore) {
     }
 
     suspend fun play(plan: UtterancePlan, onFirstAudio: (Long) -> Unit): TestResult = withContext(Dispatchers.IO) {
-        val t0 = SystemClock.elapsedRealtime()
         val rate = plan.outRate
         val minBuf = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val track = AudioTrack.Builder()
@@ -47,16 +49,19 @@ class TestPlayer(private val core: CalliopeCore) {
             .build()
         var first = -1L
         var bytes = 0L
-        var synthEnd = 0L
+        val synthEnd = java.util.concurrent.atomic.AtomicLong(0)
+        var loadMs = 0L
         try {
             track.play()
-            renderer.render(plan, 1f, 1f).collect { a ->
+            val t0 = SystemClock.elapsedRealtime()
+            renderer.render(plan, 1f, 1f, onVoiceLoad = { loadMs = it }, onSynthesisDone = {
+                synthEnd.set(SystemClock.elapsedRealtime() - t0)
+            }).collect { a ->
                 if (first < 0 && !a.silence) {
                     first = SystemClock.elapsedRealtime() - t0
                     onFirstAudio(first)
                 }
                 bytes += a.pcm.size
-                synthEnd = SystemClock.elapsedRealtime()
                 track.write(a.pcm, 0, a.pcm.size)
             }
             // Let the last buffer play out
@@ -70,7 +75,8 @@ class TestPlayer(private val core: CalliopeCore) {
         }
         TestResult(
             firstAudioMs = first,
-            synthMs = synthEnd - t0,
+            synthMs = synthEnd.get(),
+            voiceLoadMs = loadMs,
             audioMs = bytes * 1000 / 2 / rate,
             outRate = rate,
             pieces = plan.pieces.map { "${it.voice.key}: ${it.piece.text}" },

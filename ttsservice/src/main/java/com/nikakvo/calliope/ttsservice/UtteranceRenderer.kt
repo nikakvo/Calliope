@@ -48,6 +48,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
 
     fun render(
         plan: UtterancePlan, speed: Float, pitch: Float, onVoiceLoad: (Long) -> Unit = {},
+        onSynthesisDone: () -> Unit = {},
     ): Flow<RenderedAudio> = flow {
         val engine = core.engine()
         // Voices that are not warm load on demand; idle ones are unloaded by LRU
@@ -73,6 +74,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.key != voice.key, sentencePause)
             if (pauseMs > 0) emit(RenderedAudio(Pcm.silence(plan.outRate, (pauseMs / speed).toInt()), i, true))
         }
+        onSynthesisDone()
         if (core.engineConfigPurge()) engine.purge()
     }.buffer(Channel.UNLIMITED).flowOn(Dispatchers.Default)
 
