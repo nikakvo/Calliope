@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope.engine
 
-import android.system.Os
 import org.json.JSONObject
 import java.io.File
 import java.io.InputStream
@@ -139,7 +138,7 @@ class VoiceStore(filesDir: File) {
     /**
      * Installs downloaded files (already verified). The files are moved, not copied.
      * [model] null = config-only update: the split model of the installed version is
-     * hard-linked (no extra space). [asPending] puts the result in the waiting slot.
+     * reused (moved in place, copied for a waiting update). [asPending] puts the result in the waiting slot.
      */
     fun importDownloaded(
         key: String, model: File?, modelMd5: String?, config: File, card: File?, source: VoiceSource, asPending: Boolean,
@@ -158,10 +157,15 @@ class VoiceStore(filesDir: File) {
             } else {
                 val cur = File(root, key)
                 val curMeta = meta(key) ?: throw IllegalStateException("$key is not installed")
+                // In place: move the split model (the old directory is replaced anyway). A waiting
+                // update must leave the installed version intact, so it copies (apps may not
+                // hard-link: SELinux denies "link" on app data files).
                 for (part in listOf("encoder", "decoder")) {
-                    linkOrCopy(File(cur, "$key.$part.onnx"), File(tmp, "$key.$part.onnx"))
+                    val src = File(cur, "$key.$part.onnx")
+                    val dst = File(tmp, "$key.$part.onnx")
+                    if (asPending) src.copyTo(dst, overwrite = true) else moveFile(src, dst)
                 }
-                if (card == null) File(cur, CARD).takeIf { it.isFile }?.let { linkOrCopy(it, File(tmp, CARD)) }
+                if (card == null) File(cur, CARD).takeIf { it.isFile }?.copyTo(File(tmp, CARD), overwrite = true)
                 build(tmp, key, null, null, source, curMeta)
             }
             return if (asPending) {
@@ -172,6 +176,16 @@ class VoiceStore(filesDir: File) {
             } else {
                 commit(tmp, File(root, key), key)
             }
+        } catch (e: Exception) {
+            // A failed in-place config update must not lose the moved model parts
+            if (model == null && !asPending) {
+                val cur = File(root, key)
+                for (part in listOf("encoder", "decoder")) {
+                    val moved = File(tmp, "$key.$part.onnx")
+                    if (moved.isFile && cur.isDirectory) moveFile(moved, File(cur, "$key.$part.onnx"))
+                }
+            }
+            throw e
         } finally {
             tmp.deleteRecursively()
         }
@@ -245,15 +259,6 @@ class VoiceStore(filesDir: File) {
         if (src.renameTo(dest)) return
         src.copyTo(dest, overwrite = true)
         src.delete()
-    }
-
-    private fun linkOrCopy(src: File, dest: File) {
-        dest.delete()
-        try {
-            Os.link(src.path, dest.path)
-        } catch (e: Exception) {
-            src.copyTo(dest, overwrite = true)
-        }
     }
 
     companion object {

@@ -228,10 +228,10 @@ class CalliopeCore private constructor(private val app: Context) {
     }
 
     /** "Keep new": the downloaded update replaces the installed version. */
-    suspend fun keepPending(key: String) = replaceVoice(key) { store.keepPending(key) }
+    suspend fun keepPending(key: String) = replaceVoice(key) { store.keepPending(key) }.also { downloads.forget(key) }
 
     /** "Go back": the downloaded update is deleted, the installed version stays. */
-    suspend fun dropPending(key: String) = replaceVoice(key) { store.dropPending(key) }
+    suspend fun dropPending(key: String) = replaceVoice(key) { store.dropPending(key) }.also { downloads.forget(key) }
 
     /**
      * Loads [v] (an installed voice or a waiting update) for a comparison and
