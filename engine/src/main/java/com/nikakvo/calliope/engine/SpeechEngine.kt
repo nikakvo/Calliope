@@ -1,0 +1,22 @@
+// Calliope - offline text-to-speech engine
+// Copyright (C) 2026 Tears Burn
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.nikakvo.calliope.engine
+
+import kotlinx.coroutines.flow.Flow
+
+/** Mono float PCM from one synthesis call. */
+class PcmChunk(val samples: FloatArray, val sampleRate: Int)
+
+data class SynthOptions(
+    /** Multiplies the voice's own length scale (2.0 = half speed). */
+    val lengthFactor: Float = 1f,
+    val speaker: Int = 0,
+    /** Chunked decoding: first audio early (used for the first piece of an utterance). */
+    val streaming: Boolean = false,
+)
+
+/** A text-to-speech engine. The flow is cold and can be cancelled at any point. */
+interface SpeechEngine {
+    fun synthesize(text: String, voiceKey: String, options: SynthOptions): Flow<PcmChunk>
+}

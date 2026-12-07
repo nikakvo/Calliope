@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.22)
+project(calliope_jni CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Prebuilt by native/build-libpiper.sh
+set(PREBUILT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../jniLibs/${ANDROID_ABI})
+set(PIPER_INCLUDE ${CMAKE_CURRENT_SOURCE_DIR}/../../../../native/out/include)
+if(NOT EXISTS ${PREBUILT_DIR}/libpiper.so OR NOT EXISTS ${PIPER_INCLUDE}/piper.h)
+  message(FATAL_ERROR "libpiper is missing: run native/build-libpiper.sh first")
+endif()
+
+add_library(piper SHARED IMPORTED)
+set_target_properties(piper PROPERTIES IMPORTED_LOCATION ${PREBUILT_DIR}/libpiper.so)
+
+add_library(calliope_jni SHARED calliope_jni.cpp onnx_split.cpp)
+target_include_directories(calliope_jni PRIVATE ${PIPER_INCLUDE})
+target_compile_options(calliope_jni PRIVATE -Wall -Wextra -O2)
+target_link_libraries(calliope_jni piper log)
+target_link_options(calliope_jni PRIVATE "-Wl,-z,max-page-size=16384")

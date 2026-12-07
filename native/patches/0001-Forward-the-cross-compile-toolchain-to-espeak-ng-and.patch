@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tears Burn <57809770+nikakvo@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 17:39:01 +0200
+Subject: [PATCH 1/5] Forward the cross-compile toolchain to espeak-ng and
+ open_jtalk
+
+---
+ libpiper/CMakeLists.txt | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/libpiper/CMakeLists.txt b/libpiper/CMakeLists.txt
+index 6c2865f..5940787 100644
+--- a/libpiper/CMakeLists.txt
++++ b/libpiper/CMakeLists.txt
+@@ -12,6 +12,12 @@ endif()
+ 
+ include(ExternalProject)
+ 
++# Forward cross-compile settings (Android NDK toolchain) to the ExternalProjects
++set(PIPER_XARGS "")
++if(CMAKE_TOOLCHAIN_FILE)
++  list(APPEND PIPER_XARGS -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE} -DANDROID_ABI=${ANDROID_ABI} -DANDROID_PLATFORM=${ANDROID_PLATFORM} -DANDROID_STL=${ANDROID_STL})
++endif()
++
+ # Install location for espeak-ng
+ set(ESPEAKNG_BUILD_DIR ${CMAKE_BINARY_DIR}/espeak_ng)
+ set(ESPEAKNG_INSTALL_DIR ${CMAKE_BINARY_DIR}/espeak_ng-install)
+@@ -84,6 +90,7 @@ ExternalProject_Add(espeak_ng_external
+     PATCH_COMMAND ${CMAKE_COMMAND} -DESPEAKNG_SOURCE_DIR=<SOURCE_DIR> -P ${ESPEAKNG_PATCH_SCRIPT}
+     CMAKE_ARGS
+         -DCMAKE_INSTALL_PREFIX=${ESPEAKNG_INSTALL_DIR}
++        ${PIPER_XARGS}
+         -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
+         -DBUILD_SHARED_LIBS:BOOL=OFF
+         -DCMAKE_POSITION_INDEPENDENT_CODE:BOOL=ON
+@@ -157,6 +164,7 @@ ExternalProject_Add(openjtalk_external
+     SOURCE_SUBDIR src
+     CMAKE_ARGS
+         -DCMAKE_INSTALL_PREFIX=${OPENJTALK_BUILD_DIR}/install
++        ${PIPER_XARGS}
+         -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
+         -DBUILD_SHARED_LIBS:BOOL=OFF
+         -DCMAKE_POSITION_INDEPENDENT_CODE:BOOL=ON

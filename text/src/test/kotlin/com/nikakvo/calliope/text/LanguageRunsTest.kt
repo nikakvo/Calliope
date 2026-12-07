@@ -1,0 +1,77 @@
+// Calliope - offline text-to-speech engine
+// Copyright (C) 2026 Tears Burn
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.nikakvo.calliope.text
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class LanguageRunsTest {
+    private val r = LanguageRuns(minForeignWords = 3)
+
+    @Test fun pureBulgarian() {
+        assertEquals(listOf(Run("Беше тихо.", Script.CYRILLIC)), r.runs("Беше тихо.", Script.CYRILLIC))
+    }
+
+    @Test fun longEnglishRunGetsEnglishVoice() {
+        assertEquals(
+            listOf(
+                Run("Той каза:", Script.CYRILLIC),
+                Run("the quick brown fox", Script.LATIN),
+                Run("и си тръгна.", Script.CYRILLIC),
+            ),
+            r.runs("Той каза: the quick brown fox и си тръгна.", Script.CYRILLIC),
+        )
+    }
+
+    @Test fun shortEnglishRunStaysWithMainVoice() {
+        assertEquals(
+            listOf(Run("Отвори Google Maps и натисни бутона.", Script.CYRILLIC)),
+            r.runs("Отвори Google Maps и натисни бутона.", Script.CYRILLIC),
+        )
+    }
+
+    @Test fun numbersFollowSurroundingRun() {
+        assertEquals(
+            listOf(Run("Глава 12:", Script.CYRILLIC), Run("The Return of the King, 1955.", Script.LATIN)),
+            r.runs("Глава 12: The Return of the King, 1955.", Script.CYRILLIC),
+        )
+        assertEquals(listOf(Run("2026 година.", Script.CYRILLIC)), r.runs("2026 година.", Script.CYRILLIC))
+    }
+
+    @Test fun wholeForeignSentenceUsesForeignVoiceEvenIfShort() {
+        assertEquals(listOf(Run("Wi-Fi", Script.LATIN)), r.runs("Wi-Fi", Script.CYRILLIC))
+        assertEquals(listOf(Run("Hello world.", Script.LATIN)), r.runs("Hello world.", Script.CYRILLIC))
+    }
+
+    @Test fun onlyNumbersUseMainScript() {
+        assertEquals(listOf(Run("1, 2, 3.", Script.CYRILLIC)), r.runs("1, 2, 3.", Script.CYRILLIC))
+    }
+
+    @Test fun englishMainWithBulgarianRun() {
+        assertEquals(
+            listOf(Run("The sign said", Script.LATIN), Run("добре дошли в София", Script.CYRILLIC), Run("in big letters.", Script.LATIN)),
+            r.runs("The sign said добре дошли в София in big letters.", Script.LATIN),
+        )
+    }
+
+    @Test fun settingChangesThreshold() {
+        val r1 = LanguageRuns(minForeignWords = 1)
+        assertEquals(
+            listOf(Run("Отвори", Script.CYRILLIC), Run("Google Maps", Script.LATIN), Run("сега.", Script.CYRILLIC)),
+            r1.runs("Отвори Google Maps сега.", Script.CYRILLIC),
+        )
+    }
+
+    @Test fun planMixedUtterance() {
+        val p = UtterancePlanner().plan("  Той прочете „The Lord of the Rings“. Беше доволен. . ", Script.CYRILLIC)
+        assertEquals(
+            listOf(
+                Piece("Той прочете", Script.CYRILLIC, false),
+                Piece("„The Lord of the Rings“.", Script.LATIN, true),
+                Piece("Беше доволен.", Script.CYRILLIC, true),
+            ),
+            p,
+        )
+    }
+}

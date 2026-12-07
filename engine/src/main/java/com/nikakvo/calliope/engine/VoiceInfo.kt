@@ -1,0 +1,69 @@
+// Calliope - offline text-to-speech engine
+// Copyright (C) 2026 Tears Burn
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.nikakvo.calliope.engine
+
+import org.json.JSONObject
+import java.io.File
+import java.util.Locale
+
+/** Facts about an installed voice, read from its .onnx.json and meta.json. */
+data class VoiceInfo(
+    val key: String,
+    val dir: File,
+    /** e.g. "bg_BG" */
+    val languageCode: String,
+    /** e.g. "bg" */
+    val family: String,
+    val languageName: String,
+    val dataset: String,
+    val quality: String,
+    val sampleRate: Int,
+    val numSpeakers: Int,
+    val modelBytes: Long,
+    val md5: String,
+) {
+    val locale: Locale
+        get() {
+            val parts = languageCode.split('_', '-')
+            return if (parts.size >= 2) Locale(parts[0], parts[1]) else Locale(parts[0])
+        }
+    val configFile get() = File(dir, "$key.onnx.json")
+    /** Path libpiper gets; the split files sit next to it, the full model is not kept. */
+    val modelPath get() = File(dir, "$key.onnx")
+    val encoderFile get() = File(dir, "$key.encoder.onnx")
+    val decoderFile get() = File(dir, "$key.decoder.onnx")
+
+    companion object {
+        /** Parses a Piper voice config. Throws IllegalArgumentException if it is not one. */
+        fun parseConfig(key: String, dir: File, json: String, modelBytes: Long, md5: String): VoiceInfo {
+            val o = try { JSONObject(json) } catch (e: Exception) {
+                throw IllegalArgumentException("not a voice config (invalid JSON)")
+            }
+            val audio = o.optJSONObject("audio") ?: throw IllegalArgumentException("voice config has no audio section")
+            val rate = audio.optInt("sample_rate", 0)
+            if (rate <= 0) throw IllegalArgumentException("voice config has no sample rate")
+            if (o.optJSONObject("phoneme_id_map") == null) throw IllegalArgumentException("voice config has no phoneme map")
+            val lang = o.optJSONObject("language")
+            val espeak = o.optJSONObject("espeak")
+            val code = lang?.optString("code")?.takeIf { it.isNotEmpty() }
+                ?: key.substringBefore('-').takeIf { it.contains('_') }
+                ?: espeak?.optString("voice")?.replace('-', '_')
+                ?: throw IllegalArgumentException("voice config has no language")
+            val family = lang?.optString("family")?.takeIf { it.isNotEmpty() } ?: code.substringBefore('_')
+            return VoiceInfo(
+                key = key,
+                dir = dir,
+                languageCode = code,
+                family = family,
+                languageName = lang?.optString("name_english")?.takeIf { it.isNotEmpty() } ?: Locale(family).displayLanguage,
+                dataset = o.optString("dataset").ifEmpty { key.split('-').getOrElse(1) { key } },
+                quality = audio.optString("quality").ifEmpty { key.split('-').getOrElse(2) { "" } },
+                sampleRate = rate,
+                numSpeakers = o.optInt("num_speakers", 1),
+                modelBytes = modelBytes,
+                md5 = md5,
+            )
+        }
+    }
+}

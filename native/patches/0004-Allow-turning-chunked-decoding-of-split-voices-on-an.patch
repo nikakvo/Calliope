@@ -1,0 +1,71 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tears Burn <57809770+nikakvo@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 17:39:44 +0200
+Subject: [PATCH 4/5] Allow turning chunked decoding of split voices on and off
+
+---
+ libpiper/include/piper.h        | 11 +++++++++++
+ libpiper/include/piper_impl.hpp |  2 ++
+ libpiper/src/piper.cpp          | 10 ++++++++++
+ 3 files changed, 23 insertions(+)
+
+diff --git a/libpiper/include/piper.h b/libpiper/include/piper.h
+index 96138ec..8878902 100644
+--- a/libpiper/include/piper.h
++++ b/libpiper/include/piper.h
+@@ -383,6 +383,17 @@ int piper_synthesize_next(piper_synthesizer *synth, piper_audio_chunk *chunk);
+ EXPORT_SYMBOL
+ char const *piper_version(void);
+ 
++/**
++ * \brief Turn chunked decoding of a split (streaming) voice on or off.
++ *
++ * With a split voice, enabled (the default) decodes each sentence in small
++ * chunks so audio starts early; disabled decodes each sentence in one run.
++ * Takes effect at the next piper_synthesize_next call. No effect on voices
++ * that are not split.
++ */
++EXPORT_SYMBOL
++void piper_set_streaming(piper_synthesizer *synth, int enabled);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/libpiper/include/piper_impl.hpp b/libpiper/include/piper_impl.hpp
+index 629b427..2d91eb3 100644
+--- a/libpiper/include/piper_impl.hpp
++++ b/libpiper/include/piper_impl.hpp
+@@ -131,6 +131,8 @@ struct piper_synthesizer {
+   std::chrono::steady_clock::time_point stream_start_time;
+   double stream_audio_seconds = 0;
+   double stream_seconds_per_frame = 0;
++  // false: a split voice decodes each sentence in one run (no chunking)
++  bool stream_chunks = true;
+   Ort::AllocatorWithDefaultOptions session_allocator;
+   Ort::SessionOptions session_options;
+   Ort::Env session_env;
+diff --git a/libpiper/src/piper.cpp b/libpiper/src/piper.cpp
+index aecaa7a..c74951d 100644
+--- a/libpiper/src/piper.cpp
++++ b/libpiper/src/piper.cpp
+@@ -1009,6 +1009,10 @@ stream_encode_next_sentence(struct piper_synthesizer *synth,
+ // Number of latent frames to decode next, see STREAM_BUFFER_SHARE
+ static auto
+ stream_next_chunk_frames(const struct piper_synthesizer *synth) -> int64_t {
++  if (!synth->stream_chunks) {
++    // Whole sentence in one decoder run (same audio, best throughput)
++    return static_cast<int64_t>(1) << 40;
++  }
+   if (!synth->stream_started || synth->stream_seconds_per_frame <= 0) {
+     return STREAM_FIRST_CHUNK_FRAMES;
+   }
+@@ -1285,3 +1289,9 @@ auto piper_synthesize_next(struct piper_synthesizer *synth,
+ }
+ 
+ auto piper_version(void) -> char const * { return PIPER_VERSION; }
++
++void piper_set_streaming(piper_synthesizer *synth, int enabled) {
++  if (synth != nullptr) {
++    synth->stream_chunks = (enabled != 0);
++  }
++}

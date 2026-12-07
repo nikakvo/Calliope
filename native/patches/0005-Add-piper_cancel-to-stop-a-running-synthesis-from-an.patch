@@ -1,0 +1,100 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tears Burn <57809770+nikakvo@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 18:14:10 +0200
+Subject: [PATCH 5/5] Add piper_cancel to stop a running synthesis from another
+ thread
+
+---
+ libpiper/include/piper.h        | 10 ++++++++++
+ libpiper/include/piper_impl.hpp |  2 ++
+ libpiper/src/piper.cpp          | 15 ++++++++++++---
+ 3 files changed, 24 insertions(+), 3 deletions(-)
+
+diff --git a/libpiper/include/piper.h b/libpiper/include/piper.h
+index 8878902..f377d93 100644
+--- a/libpiper/include/piper.h
++++ b/libpiper/include/piper.h
+@@ -394,6 +394,16 @@ char const *piper_version(void);
+ EXPORT_SYMBOL
+ void piper_set_streaming(piper_synthesizer *synth, int enabled);
+ 
++/**
++ * \brief Stop the synthesis that is running now, as soon as possible.
++ *
++ * Safe to call from another thread. The running piper_synthesize_next call
++ * ends with an error (ONNX Runtime throws); the next piper_synthesize_start
++ * clears the cancel state.
++ */
++EXPORT_SYMBOL
++void piper_cancel(piper_synthesizer *synth);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/libpiper/include/piper_impl.hpp b/libpiper/include/piper_impl.hpp
+index 2d91eb3..533e1b4 100644
+--- a/libpiper/include/piper_impl.hpp
++++ b/libpiper/include/piper_impl.hpp
+@@ -135,6 +135,8 @@ struct piper_synthesizer {
+   bool stream_chunks = true;
+   Ort::AllocatorWithDefaultOptions session_allocator;
+   Ort::SessionOptions session_options;
++  // Shared by every Run of this synthesizer; piper_cancel terminates it
++  Ort::RunOptions run_options;
+   Ort::Env session_env;
+ 
+   // g2pw dict dir - for pinyin (zh-CN) - monophonic fallback only (Phase 1)
+diff --git a/libpiper/src/piper.cpp b/libpiper/src/piper.cpp
+index c74951d..128e169 100644
+--- a/libpiper/src/piper.cpp
++++ b/libpiper/src/piper.cpp
+@@ -536,6 +536,9 @@ auto piper_synthesize_start(struct piper_synthesizer *synth, const char *text,
+     return PIPER_ERR_GENERIC;
+   }
+ 
++  // A cancelled run must not cancel this one
++  synth->run_options.UnsetTerminate();
++
+   // Clear state
+   while (!synth->phoneme_id_queue.empty()) {
+     synth->phoneme_id_queue.pop();
+@@ -961,7 +964,7 @@ stream_encode_next_sentence(struct piper_synthesizer *synth,
+   }
+ 
+   auto output_tensors = synth->encoder_session->Run(
+-      Ort::RunOptions{nullptr}, input_names.data(), input_tensors.data(),
++      synth->run_options, input_names.data(), input_tensors.data(),
+       input_tensors.size(), output_names.data(), output_names.size());
+ 
+   if ((output_tensors.empty()) || (!output_tensors.front().IsTensor())) {
+@@ -1105,7 +1108,7 @@ static auto synthesize_next_streaming(struct piper_synthesizer *synth,
+ 
+   const auto decode_start = std::chrono::steady_clock::now();
+   auto output_tensors = synth->decoder_session->Run(
+-      Ort::RunOptions{nullptr}, input_names.data(), input_tensors.data(),
++      synth->run_options, input_names.data(), input_tensors.data(),
+       input_tensors.size(), output_names.data(), output_names.size());
+   const auto decode_end = std::chrono::steady_clock::now();
+   synth->stream_seconds_per_frame =
+@@ -1226,7 +1229,7 @@ auto piper_synthesize_next(struct piper_synthesizer *synth,
+   }
+ 
+   auto output_tensors = synth->session->Run(
+-      Ort::RunOptions{nullptr}, input_names.data(), input_tensors.data(),
++      synth->run_options, input_names.data(), input_tensors.data(),
+       input_tensors.size(), output_names.data(), output_names.size());
+ 
+   if ((output_tensors.empty()) || (!output_tensors.front().IsTensor())) {
+@@ -1290,6 +1293,12 @@ auto piper_synthesize_next(struct piper_synthesizer *synth,
+ 
+ auto piper_version(void) -> char const * { return PIPER_VERSION; }
+ 
++void piper_cancel(piper_synthesizer *synth) {
++  if (synth != nullptr) {
++    synth->run_options.SetTerminate();
++  }
++}
++
+ void piper_set_streaming(piper_synthesizer *synth, int enabled) {
+   if (synth != nullptr) {
+     synth->stream_chunks = (enabled != 0);

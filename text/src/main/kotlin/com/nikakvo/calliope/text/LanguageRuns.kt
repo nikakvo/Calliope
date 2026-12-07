@@ -1,0 +1,86 @@
+// Calliope - offline text-to-speech engine
+// Copyright (C) 2026 Tears Burn
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.nikakvo.calliope.text
+
+/** Writing system of a run of text (language detection level 1). */
+enum class Script { LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, OTHER, NEUTRAL;
+
+    companion object {
+        fun of(codePoint: Int): Script {
+            if (!Character.isLetter(codePoint)) return NEUTRAL
+            return when (Character.UnicodeScript.of(codePoint)) {
+                Character.UnicodeScript.LATIN -> LATIN
+                Character.UnicodeScript.CYRILLIC -> CYRILLIC
+                Character.UnicodeScript.GREEK -> GREEK
+                Character.UnicodeScript.ARABIC -> ARABIC
+                Character.UnicodeScript.HEBREW -> HEBREW
+                Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA,
+                Character.UnicodeScript.KATAKANA, Character.UnicodeScript.HANGUL -> CJK
+                else -> OTHER
+            }
+        }
+
+        /** Script of a word: the script most of its letters use; NEUTRAL without letters. */
+        fun ofWord(word: String): Script {
+            val counts = IntArray(entries.size)
+            var i = 0
+            while (i < word.length) {
+                val cp = word.codePointAt(i)
+                counts[of(cp).ordinal]++
+                i += Character.charCount(cp)
+            }
+            counts[NEUTRAL.ordinal] = 0
+            val best = counts.indices.maxBy { counts[it] }
+            return if (counts[best] == 0) NEUTRAL else entries[best]
+        }
+    }
+}
+
+/** A piece of one sentence in one script. */
+data class Run(val text: String, val script: Script)
+
+/**
+ * Splits a sentence into runs by script. Words without letters (numbers,
+ * punctuation) follow the surrounding run. Runs in a script other than
+ * [mainScript] with fewer than [minForeignWords] words are read by the main
+ * voice (merged into the main run), unless the whole sentence is foreign.
+ */
+class LanguageRuns(var minForeignWords: Int = 3) {
+
+    fun runs(sentence: String, mainScript: Script): List<Run> {
+        val words = sentence.split(' ').filter { it.isNotEmpty() }
+        if (words.isEmpty()) return emptyList()
+        val scripts = words.map { Script.ofWord(it) }.toMutableList()
+        // Neutral words follow the previous word, at the start the next one
+        for (i in scripts.indices) if (scripts[i] == Script.NEUTRAL && i > 0) scripts[i] = scripts[i - 1]
+        for (i in scripts.indices.reversed()) if (scripts[i] == Script.NEUTRAL && i + 1 < scripts.size) scripts[i] = scripts[i + 1]
+        if (scripts.all { it == Script.NEUTRAL }) return listOf(Run(sentence, mainScript))
+
+        // Group into runs
+        data class G(val script: Script, val words: MutableList<String>)
+        val groups = ArrayList<G>()
+        for ((i, wd) in words.withIndex()) {
+            val sc = scripts[i]
+            if (groups.isNotEmpty() && groups.last().script == sc) groups.last().words.add(wd)
+            else groups.add(G(sc, mutableListOf(wd)))
+        }
+        val allForeign = groups.none { it.script == mainScript }
+        if (!allForeign) {
+            // Short foreign runs are read by the main voice
+            for (gi in groups.indices) {
+                val g = groups[gi]
+                if (g.script != mainScript && g.words.count { w -> w.any { Character.isLetter(it) } } < minForeignWords) {
+                    groups[gi] = G(mainScript, g.words)
+                }
+            }
+        }
+        // Merge neighbours with the same script again
+        val merged = ArrayList<G>()
+        for (g in groups) {
+            if (merged.isNotEmpty() && merged.last().script == g.script) merged.last().words.addAll(g.words)
+            else merged.add(G(g.script, g.words.toMutableList()))
+        }
+        return merged.map { Run(it.words.joinToString(" "), it.script) }
+    }
+}

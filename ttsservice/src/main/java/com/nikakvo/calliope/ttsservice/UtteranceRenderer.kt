@@ -1,0 +1,94 @@
+// Calliope - offline text-to-speech engine
+// Copyright (C) 2026 Tears Burn
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.nikakvo.calliope.ttsservice
+
+import com.nikakvo.calliope.engine.SynthOptions
+import com.nikakvo.calliope.engine.VoiceInfo
+import com.nikakvo.calliope.engine.audio.Pcm
+import com.nikakvo.calliope.engine.audio.Resampler
+import com.nikakvo.calliope.engine.audio.SilenceTrimmer
+import com.nikakvo.calliope.text.LanguageRuns
+import com.nikakvo.calliope.text.Piece
+import com.nikakvo.calliope.text.UtterancePlanner
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+
+class PlannedPiece(val piece: Piece, val voice: VoiceInfo)
+
+class UtterancePlan(val main: VoiceInfo, val pieces: List<PlannedPiece>) {
+    /** One output rate per utterance: the highest rate of the voices used. */
+    val outRate: Int = (pieces.maxOfOrNull { it.voice.sampleRate } ?: main.sampleRate)
+    val voiceKeys get() = pieces.map { it.voice.key }.distinct()
+}
+
+/** 16-bit PCM for the framework; [piece] is the index of the piece it belongs to. */
+class RenderedAudio(val pcm: ByteArray, val piece: Int, val silence: Boolean)
+
+/**
+ * Turns text into audio for one utterance: cleanup, sentence split, language
+ * runs, then per piece synthesis (the first piece streamed), silence trim,
+ * resampling to the utterance rate (also used for pitch) and fixed pauses.
+ * The returned flow synthesizes ahead of the consumer (look-ahead inside the
+ * utterance) and stops at once when it is cancelled.
+ */
+class UtteranceRenderer(private val core: CalliopeCore) {
+
+    fun plan(text: CharSequence, main: VoiceInfo): UtterancePlan {
+        val planner = UtterancePlanner(runs = LanguageRuns(core.settings.minForeignWords))
+        val pieces = planner.plan(text, core.scriptOf(main)).map { p ->
+            PlannedPiece(p, core.voiceForScript(p.script, main))
+        }
+        return UtterancePlan(main, pieces)
+    }
+
+    fun render(
+        plan: UtterancePlan, speed: Float, pitch: Float, onVoiceLoad: (Long) -> Unit = {},
+    ): Flow<RenderedAudio> = flow {
+        val engine = core.engine()
+        // Voices that are not warm load on demand; idle ones are unloaded by LRU
+        val loadMs = core.acquire(plan.voiceKeys)
+        if (loadMs > 0) onVoiceLoad(loadMs)
+        val sentencePause = core.settings.sentencePauseMs
+        for ((i, pp) in plan.pieces.withIndex()) {
+            val voice = pp.voice
+            // Pitch: synthesize slower by `pitch`, then play back faster by the same factor
+            val options = SynthOptions(lengthFactor = pitch / speed, streaming = i == 0)
+            val resampler = Resampler(voice.sampleRate * pitch.toDouble(), plan.outRate.toDouble())
+            val trimmer = SilenceTrimmer(voice.sampleRate)
+            engine.synthesize(pp.piece.text, voice.key, options).collect { chunk ->
+                val kept = trimmer.push(chunk.samples)
+                if (kept.isNotEmpty()) {
+                    val out = resampler.process(kept)
+                    if (out.isNotEmpty()) emit(RenderedAudio(Pcm.toPcm16(out), i, false))
+                }
+            }
+            val tail = resampler.process(trimmer.finish()) + resampler.flush()
+            if (tail.isNotEmpty()) emit(RenderedAudio(Pcm.toPcm16(tail), i, false))
+            val next = plan.pieces.getOrNull(i + 1)
+            val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.key != voice.key, sentencePause)
+            if (pauseMs > 0) emit(RenderedAudio(Pcm.silence(plan.outRate, (pauseMs / speed).toInt()), i, true))
+        }
+        if (core.engineConfigPurge()) engine.purge()
+    }.buffer(Channel.UNLIMITED).flowOn(Dispatchers.Default)
+
+    private fun pauseAfter(p: Piece, voiceSwitch: Boolean, sentencePause: Int): Int {
+        val t = p.text.trimEnd { it in CLOSERS }
+        val last = t.lastOrNull() ?: return 0
+        return when {
+            last in ".!?\u2026" -> sentencePause
+            last in ",;:" -> sentencePause / 2
+            voiceSwitch -> 60
+            p.endsSentence -> 100
+            else -> 40
+        }
+    }
+
+    companion object {
+        private const val CLOSERS = "\"'\u201D\u2019\u201C\u00BB\u203A)]} "
+    }
+}

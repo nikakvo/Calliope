@@ -1,0 +1,96 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tears Burn <57809770+nikakvo@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 17:39:34 +0200
+Subject: [PATCH 2/5] Add thread count and ONNX Runtime session config to the
+ create options
+
+---
+ libpiper/include/piper.h | 19 +++++++++++++++++++
+ libpiper/src/piper.cpp   | 26 +++++++++++++++++++++++++-
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+
+diff --git a/libpiper/include/piper.h b/libpiper/include/piper.h
+index 1465877..96138ec 100644
+--- a/libpiper/include/piper.h
++++ b/libpiper/include/piper.h
+@@ -237,6 +237,21 @@ typedef struct piper_create_options {
+    * This field is ABI-versioned: it is only read when struct_size covers it.
+    */
+   const char *openjtalk_dict_dir;
++
++  /**
++   * Number of ONNX Runtime intra-op threads. 0 or less: library default
++   * (min(cores / 2, 4)). ABI-versioned like the fields above.
++   */
++  int num_threads;
++
++  /**
++   * Extra ONNX Runtime session config entries (SessionOptions::AddConfigEntry),
++   * e.g. "session.intra_op_thread_affinities". Both arrays hold
++   * session_config_count strings. ABI-versioned like the fields above.
++   */
++  const char *const *session_config_keys;
++  const char *const *session_config_values;
++  size_t session_config_count;
+ } piper_create_options;
+ 
+ /**
+@@ -253,6 +268,10 @@ static inline void piper_init_create_options(piper_create_options *opts) {
+     opts->g2pw_model_dir = NULL;
+     opts->data_dir = NULL;
+     opts->openjtalk_dict_dir = NULL;
++    opts->num_threads = 0;
++    opts->session_config_keys = NULL;
++    opts->session_config_values = NULL;
++    opts->session_config_count = 0;
+   }
+ }
+ 
+diff --git a/libpiper/src/piper.cpp b/libpiper/src/piper.cpp
+index 70128f2..a5ed37d 100644
+--- a/libpiper/src/piper.cpp
++++ b/libpiper/src/piper.cpp
+@@ -119,6 +119,21 @@ auto piper_create_with_options(const piper_create_options *options)
+           sizeof(options->openjtalk_dict_dir)) {
+     openjtalk_dict_dir_opt = options->openjtalk_dict_dir;
+   }
++  int num_threads_opt = 0;
++  if (options->struct_size >=
++      offsetof(piper_create_options, num_threads) + sizeof(options->num_threads)) {
++    num_threads_opt = options->num_threads;
++  }
++  const char *const *config_keys_opt = nullptr;
++  const char *const *config_values_opt = nullptr;
++  size_t config_count_opt = 0;
++  if (options->struct_size >=
++      offsetof(piper_create_options, session_config_count) +
++          sizeof(options->session_config_count)) {
++    config_keys_opt = options->session_config_keys;
++    config_values_opt = options->session_config_values;
++    config_count_opt = options->session_config_count;
++  }
+ 
+   // Resolve espeak_data_path via data_dir fallback
+   std::string resolved_espeak_data;
+@@ -400,11 +415,20 @@ auto piper_create_with_options(const piper_create_options *options)
+   synth->session_options.DisableCpuMemArena();
+   synth->session_options.DisableMemPattern();
+   synth->session_options.DisableProfiling();
+-  synth->session_options.SetIntraOpNumThreads(default_intra_op_threads());
++  synth->session_options.SetIntraOpNumThreads(
++      num_threads_opt > 0 ? num_threads_opt : default_intra_op_threads());
+   synth->session_options.SetInterOpNumThreads(1);
+   synth->session_options.SetGraphOptimizationLevel(
+       GraphOptimizationLevel::ORT_ENABLE_BASIC);
+   synth->session_options.SetExecutionMode(ExecutionMode::ORT_SEQUENTIAL);
++  if (config_keys_opt != nullptr && config_values_opt != nullptr) {
++    for (size_t i = 0; i < config_count_opt; i++) {
++      if (config_keys_opt[i] != nullptr && config_values_opt[i] != nullptr) {
++        synth->session_options.AddConfigEntry(config_keys_opt[i],
++                                              config_values_opt[i]);
++      }
++    }
++  }
+ 
+ #if !defined(WIN32)
+   const auto *model_path_ort = model_path;

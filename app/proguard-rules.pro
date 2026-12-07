@@ -1,0 +1,2 @@
+# JNI: native code calls into and is bound to these classes by name
+-keep class com.nikakvo.calliope.engine.PiperNative { *; }

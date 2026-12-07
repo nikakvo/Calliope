@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+.cxx/
+captures/
+# native build outputs (reproduced by native/build-libpiper.sh)
+native/.work/
+native/out/
+engine/src/main/jniLibs/
+engine/src/main/assets/espeak-ng-data.zip
+engine/src/main/assets/espeak-ng-data.version

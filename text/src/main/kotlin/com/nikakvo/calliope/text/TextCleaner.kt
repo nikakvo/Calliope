@@ -1,0 +1,39 @@
+// Calliope - offline text-to-speech engine
+// Copyright (C) 2026 Tears Burn
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.nikakvo.calliope.text
+
+/**
+ * Cleans raw text as client apps send it (book readers, TalkBack) before it is
+ * split and phonemized:
+ * - removes soft hyphens and zero-width characters,
+ * - collapses runs of spaces and tabs (justified text gives double spaces),
+ * - keeps single line breaks as hard sentence breaks,
+ * - drops leading spaces and punctuation (a removed dialogue dash leaves them),
+ * - folds punctuation repeated across spaces (Librera sends "му. .").
+ * Returns an empty string when nothing speakable is left.
+ */
+object TextCleaner {
+    private val invisible = Regex("[\u00AD\u200B\u200C\u200D\u2060\uFEFF]")
+    private val spaces = Regex("[\\t\\x0B\\f\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000 ]+")
+    private val lineBreaks = Regex("\\s*(\\r\\n|\\r|\\n|\\u2028|\\u2029)\\s*")
+    private val repeatedPunct = Regex("([.!?\u2026,;:])(?:\\s+[.!?\u2026,;:])+")
+    private val spaceBeforePunct = Regex(" +([.!?\u2026,;:])")
+
+    fun clean(raw: CharSequence): String {
+        var s = raw.toString()
+        s = invisible.replace(s, "")
+        s = lineBreaks.replace(s, "\n")
+        s = spaces.replace(s, " ")
+        s = repeatedPunct.replace(s) { it.groupValues[1] }
+        s = spaceBeforePunct.replace(s) { it.groupValues[1] }
+        s = s.trim()
+        // Drop leading characters until the first letter or digit
+        var start = 0
+        while (start < s.length && !Character.isLetterOrDigit(s.codePointAt(start))) {
+            start += Character.charCount(s.codePointAt(start))
+        }
+        s = s.substring(start).trimEnd()
+        return if (s.any { Character.isLetterOrDigit(it) }) s else ""
+    }
+}
