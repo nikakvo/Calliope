@@ -70,6 +70,7 @@ fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
     val downloads by core.downloads.states.collectAsState()
     val catalogState by core.catalog.state.collectAsState()
     val loadTimes by core.loadTimes.collectAsState()
+    val storeVersion by core.storeVersion.collectAsState()
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf<String?>(null) }
@@ -80,8 +81,8 @@ fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
     var refresh by remember { mutableIntStateOf(0) }
 
     // Sizes and licenses read from disk (refreshed when the voice list changes)
-    val sizes = remember(voices, pending, refresh) { voices.associate { it.key to core.store.sizeOnDisk(it.key) } }
-    val licenses = remember(voices, pending, refresh) { voices.associate { it.key to ModelCard.licenses(core.store.card(it.key)) } }
+    val sizes = remember(voices, pending, refresh, storeVersion) { voices.associate { it.key to core.store.sizeOnDisk(it.key) } }
+    val licenses = remember(voices, pending, refresh, storeVersion) { voices.associate { it.key to ModelCard.licenses(core.store.card(it.key)) } }
     val total = sizes.values.sum()
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
@@ -138,7 +139,7 @@ fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
             list.forEach { v ->
                 val upd = updates[v.key]
                 val dl = downloads[v.key]
-                val meta = remember(v, refresh) { core.store.meta(v.key) }
+                val meta = remember(v, refresh, storeVersion) { core.store.meta(v.key) }
                 Card(
                     Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     colors = if (v.key in pending) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer) else CardDefaults.cardColors(),

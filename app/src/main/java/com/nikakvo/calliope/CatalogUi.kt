@@ -86,6 +86,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
     val downloads by core.downloads.states.collectAsState()
     val updates by core.catalog.updates.collectAsState()
     val sample by samples.state.collectAsState()
+    val storeVersion by core.storeVersion.collectAsState()
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var query by rememberSaveable { mutableStateOf("") }
@@ -100,7 +101,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
     }
     val catalog = catalogState.catalog
     // catalog key -> installed key (follows renames through aliases)
-    val installedByCatalog = remember(voices, catalog) {
+    val installedByCatalog = remember(voices, catalog, storeVersion) {
         if (catalog == null) emptyMap() else core.catalog.installedRefs().mapNotNull { r ->
             (catalog.resolve(r.catalogKey) ?: catalog.resolve(r.key))?.let { it.key to r.key }
         }.toMap()

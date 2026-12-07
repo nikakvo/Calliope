@@ -44,7 +44,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     val state: StateFlow<CatalogState> = _state
 
     /** Installed voices that differ from the catalog (kind != NONE), by installed key. */
-    val updates: StateFlow<Map<String, VoiceUpdate>> = combine(_state, core.voices) { st, _ ->
+    val updates: StateFlow<Map<String, VoiceUpdate>> = combine(_state, core.storeVersion) { st, _ ->
         val c = st.catalog ?: return@combine emptyMap()
         withContext(Dispatchers.IO) { installedRefs().map { c.diff(it) }.filter { it.kind != UpdateKind.NONE }.associateBy { it.installedKey } }
     }.stateIn(core.scope, SharingStarted.Eagerly, emptyMap())

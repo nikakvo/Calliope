@@ -190,10 +190,15 @@ class CalliopeCore private constructor(private val app: Context) {
 
     /** Re-reads the installed voices (after an install, update or delete) without reloading the engine. */
     fun refreshVoices() {
+        _storeVersion.value++
         _voices.value = store.list()
         _pending.value = store.pendingKeys().toSet()
         engineRef?.let { publishStatus(it, null) }
     }
+
+    private val _storeVersion = MutableStateFlow(0)
+    /** Bumped on every change of installed files (a card refresh leaves the voice list equal). */
+    val storeVersion: StateFlow<Int> = _storeVersion
 
     private val _pending = MutableStateFlow<Set<String>>(emptySet())
     /** Voices with a downloaded update that waits for the user's choice. */
