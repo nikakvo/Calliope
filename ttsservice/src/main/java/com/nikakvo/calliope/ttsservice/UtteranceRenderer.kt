@@ -8,6 +8,8 @@ import com.nikakvo.calliope.engine.VoiceInfo
 import com.nikakvo.calliope.engine.audio.Pcm
 import com.nikakvo.calliope.engine.audio.Resampler
 import com.nikakvo.calliope.engine.audio.SilenceTrimmer
+import com.nikakvo.calliope.engine.audio.TimeStretcher
+import kotlin.math.abs
 import com.nikakvo.calliope.text.LanguageRuns
 import com.nikakvo.calliope.text.Piece
 import com.nikakvo.calliope.text.UtterancePlanner
@@ -41,10 +43,11 @@ class RenderStats {
 /**
  * Turns text into audio for one utterance: cleanup, sentence split, language
  * runs, then per piece synthesis (the first piece streamed), silence trim,
- * resampling to the utterance rate (also used for pitch) and fixed pauses.
+ * resampling to the utterance rate, Sonic for fast speech and pitch, and fixed pauses.
  * The returned flow synthesizes ahead of the consumer (look-ahead inside the
  * utterance) and stops at once when it is cancelled.
  */
+@androidx.media3.common.util.UnstableApi
 class UtteranceRenderer(private val core: CalliopeCore) {
 
     fun plan(text: CharSequence, main: VoiceInfo): UtterancePlan {
@@ -73,10 +76,23 @@ class UtteranceRenderer(private val core: CalliopeCore) {
         val sentencePause = core.settings.sentencePauseMs
         for ((i, pp) in plan.pieces.withIndex()) {
             val voice = pp.voice
-            // Pitch: synthesize slower by `pitch`, then play back faster by the same factor
+            // Slow speech: Piper's own length_scale (most natural). Fast speech: Piper stops
+            // shortening at about 1.9x (one frame per phoneme minimum), so Sonic does the
+            // speed-up, and the pitch change too (keeps the duration exact).
             val speaker = core.settings.speakerFor(voice.key).coerceIn(0, maxOf(0, voice.numSpeakers - 1))
-            val options = SynthOptions(lengthFactor = pitch / speed, speaker = speaker, streaming = i == 0)
-            val resampler = Resampler(voice.sampleRate * pitch.toDouble(), plan.outRate.toDouble())
+            val engineSpeed = minOf(speed, TimeStretcher.NATIVE_MAX_SPEED)
+            val options = SynthOptions(lengthFactor = 1f / engineSpeed, speaker = speaker, streaming = i == 0)
+            val resampler = Resampler(voice.sampleRate.toDouble(), plan.outRate.toDouble())
+            // Piper slows down less than asked: length_scale L gives about 1 + 0.75 (L - 1) times
+            // the duration (measured 1.71-1.75x for L = 2, 3.2x for L = 4); Sonic adds the rest
+            val stretchSpeed = if (speed >= TimeStretcher.NATIVE_MAX_SPEED) speed / engineSpeed else {
+                val l = 1f / engineSpeed
+                (1f + 0.75f * (l - 1f)) / l
+            }
+            val stretcher = if (abs(stretchSpeed - 1f) > 0.01f || abs(pitch - 1f) > 0.01f) {
+                TimeStretcher(plan.outRate, stretchSpeed, pitch)
+            } else null
+            fun out(pcm: ByteArray) = stretcher?.process(pcm) ?: pcm
             val trimmer = SilenceTrimmer(voice.sampleRate)
             engine.synthesize(pp.piece.text, voice.id, options).collect { chunk ->
                 if (stats != null) {
@@ -86,8 +102,11 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                 }
                 val kept = trimmer.push(chunk.samples)
                 if (kept.isNotEmpty()) {
-                    val out = resampler.process(kept)
-                    if (out.isNotEmpty()) emit(RenderedAudio(Pcm.toPcm16(out), i, false))
+                    val res = resampler.process(kept)
+                    if (res.isNotEmpty()) {
+                        val pcm = out(Pcm.toPcm16(res))
+                        if (pcm.isNotEmpty()) emit(RenderedAudio(pcm, i, false))
+                    }
                 }
             }
             val tail = resampler.process(trimmer.finish()) + resampler.flush()
@@ -95,7 +114,8 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                 stats.trimmedLeadMs += trimmer.trimmedLeading * 1000.0 / voice.sampleRate
                 stats.trimmedTrailMs += trimmer.trimmedTrailing * 1000.0 / voice.sampleRate
             }
-            if (tail.isNotEmpty()) emit(RenderedAudio(Pcm.toPcm16(tail), i, false))
+            val tailPcm = (if (tail.isNotEmpty()) out(Pcm.toPcm16(tail)) else ByteArray(0)) + (stretcher?.finish() ?: ByteArray(0))
+            if (tailPcm.isNotEmpty()) emit(RenderedAudio(tailPcm, i, false))
             val next = plan.pieces.getOrNull(i + 1)
             val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.id != voice.id, sentencePause)
             if (pauseMs > 0) emit(RenderedAudio(Pcm.silence(plan.outRate, (pauseMs / speed).toInt()), i, true))

@@ -29,5 +29,7 @@ android {
 dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
+    // Sonic time stretching (fast speech beyond Piper's length_scale range)
+    api(libs.media3.common)
     testImplementation(libs.junit)
 }
