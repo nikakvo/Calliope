@@ -36,6 +36,12 @@ class TestPlayer(private val core: CalliopeCore) {
         return renderer.plan(text, main)
     }
 
+    /** Reads [text] with exactly [v] (installed voice or a waiting update), for old/new comparisons. */
+    suspend fun playVoice(v: com.nikakvo.calliope.engine.VoiceInfo, text: String): TestResult {
+        core.preparePreview(v)
+        return play(renderer.planSingle(text, v)) {}
+    }
+
     suspend fun play(plan: UtterancePlan, onFirstAudio: (Long) -> Unit): TestResult = withContext(Dispatchers.IO) {
         val rate = plan.outRate
         val minBuf = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)

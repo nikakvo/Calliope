@@ -3,43 +3,121 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope.engine
 
+import android.system.Os
 import org.json.JSONObject
 import java.io.File
 import java.io.InputStream
 import java.security.MessageDigest
 
+/** Where an installed voice came from and the checksums of its files (meta.json). */
+data class VoiceMeta(
+    val key: String,
+    val modelBytes: Long,
+    val modelMd5: String,
+    val configBytes: Long,
+    val configMd5: String,
+    /** md5 of MODEL_CARD, empty if the voice has no card (imported from a file). */
+    val cardMd5: String,
+    /** Key in the Piper catalog (differs from [key] after a rename upstream). */
+    val catalogKey: String,
+    /** rhasspy/piper-voices commit the files came from, empty for file imports. */
+    val repoSha: String,
+    val importedAt: Long,
+) {
+    fun toJson(): JSONObject = JSONObject().put("key", key).put("modelBytes", modelBytes).put("md5", modelMd5)
+        .put("configBytes", configBytes).put("configMd5", configMd5).put("cardMd5", cardMd5)
+        .put("catalogKey", catalogKey).put("repoSha", repoSha).put("importedAt", importedAt)
+
+    companion object {
+        fun fromJson(o: JSONObject, key: String) = VoiceMeta(
+            key = key,
+            modelBytes = o.optLong("modelBytes"),
+            modelMd5 = o.optString("md5"),
+            configBytes = o.optLong("configBytes", -1),
+            configMd5 = o.optString("configMd5"),
+            cardMd5 = o.optString("cardMd5"),
+            catalogKey = o.optString("catalogKey").ifEmpty { key },
+            repoSha = o.optString("repoSha"),
+            importedAt = o.optLong("importedAt"),
+        )
+    }
+}
+
+/** Source facts passed in by the downloader (all from the pinned catalog commit). */
+data class VoiceSource(val catalogKey: String, val repoSha: String)
+
 /**
  * Installed voices in <filesDir>/voices/<key>/. On import the .onnx model is
  * split into encoder + decoder (libpiper's streaming layout) and the full
  * model is deleted, so a voice takes about the same space as the download.
+ *
+ * A downloaded update waits in voices/.pending-<key>/ (a complete voice) until
+ * the user keeps it or goes back; the installed version stays in use meanwhile.
  */
 class VoiceStore(filesDir: File) {
     val root = File(filesDir, "voices").apply { mkdirs() }
 
     fun list(): List<VoiceInfo> = (root.listFiles() ?: emptyArray())
-        .filter { it.isDirectory }
+        .filter { it.isDirectory && !it.name.startsWith(".") }
         .mapNotNull { load(it) }
         .sortedWith(compareBy({ it.languageCode }, { it.key }))
 
     fun get(key: String): VoiceInfo? = File(root, key).takeIf { it.isDirectory }?.let { load(it) }
 
-    private fun load(dir: File): VoiceInfo? {
-        val key = dir.name
+    fun dir(key: String) = File(root, key)
+
+    private fun pendingDir(key: String) = File(root, ".pending-$key")
+
+    /** The downloaded update of [key] that waits for the user's choice, if any. */
+    fun pending(key: String): VoiceInfo? = pendingDir(key).takeIf { it.isDirectory }?.let { load(it, key, "$key@new") }
+
+    fun pendingKeys(): List<String> = (root.listFiles() ?: emptyArray())
+        .filter { it.isDirectory && it.name.startsWith(".pending-") }
+        .map { it.name.removePrefix(".pending-") }
+        .filter { pending(it) != null }
+
+    fun meta(key: String): VoiceMeta? = readMeta(File(root, key), key)
+
+    fun pendingMeta(key: String): VoiceMeta? = readMeta(pendingDir(key), key)
+
+    fun card(key: String): String? = File(File(root, key), CARD).takeIf { it.isFile }?.readText()
+
+    fun pendingCard(key: String): String? = File(pendingDir(key), CARD).takeIf { it.isFile }?.readText()
+
+    /** Bytes the voice takes on disk (installed version plus a waiting update). */
+    fun sizeOnDisk(key: String): Long = dirSize(File(root, key)) + dirSize(pendingDir(key))
+
+    private fun dirSize(d: File): Long = d.walkBottomUp().filter { it.isFile }.sumOf { it.length() }
+
+    private fun readMeta(dir: File, key: String): VoiceMeta? {
+        val f = File(dir, META)
+        if (!f.isFile) return null
+        val m = try { VoiceMeta.fromJson(JSONObject(f.readText()), key) } catch (e: Exception) { return null }
+        if (m.configBytes >= 0 && m.configMd5.isNotEmpty()) return m
+        // Voices imported before phase 2 have no config checksum yet: compute it once
+        val cfg = File(dir, "$key.onnx.json")
+        if (!cfg.isFile) return m
+        val full = m.copy(configBytes = cfg.length(), configMd5 = md5Of(cfg))
+        try { f.writeText(full.toJson().toString()) } catch (_: Exception) {}
+        return full
+    }
+
+    private fun load(dir: File, key: String = dir.name, id: String = key): VoiceInfo? {
         val meta = File(dir, META)
         val cfg = File(dir, "$key.onnx.json")
         if (!meta.isFile || !cfg.isFile) return null
         if (!File(dir, "$key.encoder.onnx").isFile || !File(dir, "$key.decoder.onnx").isFile) return null
         return try {
             val m = JSONObject(meta.readText())
-            VoiceInfo.parseConfig(key, dir, cfg.readText(), m.optLong("modelBytes"), m.optString("md5"))
+            VoiceInfo.parseConfig(key, dir, cfg.readText(), m.optLong("modelBytes"), m.optString("md5")).copy(id = id)
         } catch (e: Exception) {
             null
         }
     }
 
     /**
-     * Imports a voice. [key] is the model file name without ".onnx".
-     * Returns the installed voice; throws with a readable message on failure.
+     * Imports a voice from streams (file picker). [key] is the model file name
+     * without ".onnx". Returns the installed voice; throws with a readable message.
      */
     fun import(key: String, model: InputStream, config: InputStream): VoiceInfo {
         require(KEY_RE.matches(key)) { "invalid voice name: $key" }
@@ -49,51 +127,155 @@ class VoiceStore(filesDir: File) {
             // Validate the config before copying 60+ MB
             VoiceInfo.parseConfig(key, tmp, configText, 0, "")
             val modelFile = File(tmp, "$key.onnx")
-            val md = MessageDigest.getInstance("MD5")
-            var bytes = 0L
-            model.use { input ->
-                modelFile.outputStream().use { out ->
-                    val buf = ByteArray(1 shl 16)
-                    while (true) {
-                        val n = input.read(buf)
-                        if (n < 0) break
-                        md.update(buf, 0, n)
-                        out.write(buf, 0, n)
-                        bytes += n
-                    }
-                    out.fd.sync()
-                }
-            }
-            val md5 = md.digest().joinToString("") { "%02x".format(it) }
-            val err = PiperNative.nSplit(
-                modelFile.path, File(tmp, "$key.encoder.onnx").path, File(tmp, "$key.decoder.onnx").path,
-            )
-            if (err != null) throw IllegalArgumentException("not a supported Piper voice: $err")
-            modelFile.delete()
+            model.use { input -> modelFile.outputStream().use { out -> input.copyTo(out, 1 shl 16); out.fd.sync() } }
             File(tmp, "$key.onnx.json").writeText(configText)
-            File(tmp, META).writeText(
-                JSONObject().put("key", key).put("modelBytes", bytes).put("md5", md5)
-                    .put("importedAt", System.currentTimeMillis()).toString(),
-            )
-            val dest = File(root, key)
-            val old = File(root, ".old-$key")
-            old.deleteRecursively()
-            if (dest.exists() && !dest.renameTo(old)) throw IllegalStateException("cannot replace $key")
-            if (!tmp.renameTo(dest)) {
-                old.renameTo(dest)
-                throw IllegalStateException("cannot install $key")
-            }
-            old.deleteRecursively()
-            return load(dest) ?: throw IllegalStateException("installed voice cannot be read")
+            build(tmp, key, modelFile, md5Of(modelFile), null, null)
+            return commit(tmp, File(root, key), key)
         } finally {
             tmp.deleteRecursively()
         }
     }
 
-    fun delete(key: String): Boolean = File(root, key).let { it.isDirectory && it.deleteRecursively() }
+    /**
+     * Installs downloaded files (already verified). The files are moved, not copied.
+     * [model] null = config-only update: the split model of the installed version is
+     * hard-linked (no extra space). [asPending] puts the result in the waiting slot.
+     */
+    fun importDownloaded(
+        key: String, model: File?, modelMd5: String?, config: File, card: File?, source: VoiceSource, asPending: Boolean,
+    ): VoiceInfo {
+        require(KEY_RE.matches(key)) { "invalid voice name: $key" }
+        val tmp = File(root, ".import-$key").apply { deleteRecursively(); mkdirs() }
+        try {
+            val configText = config.readText()
+            VoiceInfo.parseConfig(key, tmp, configText, 0, "")
+            moveFile(config, File(tmp, "$key.onnx.json"))
+            card?.let { moveFile(it, File(tmp, CARD)) }
+            if (model != null) {
+                val modelFile = File(tmp, "$key.onnx")
+                moveFile(model, modelFile)
+                build(tmp, key, modelFile, modelMd5 ?: md5Of(modelFile), source, null)
+            } else {
+                val cur = File(root, key)
+                val curMeta = meta(key) ?: throw IllegalStateException("$key is not installed")
+                for (part in listOf("encoder", "decoder")) {
+                    linkOrCopy(File(cur, "$key.$part.onnx"), File(tmp, "$key.$part.onnx"))
+                }
+                if (card == null) File(cur, CARD).takeIf { it.isFile }?.let { linkOrCopy(it, File(tmp, CARD)) }
+                build(tmp, key, null, null, source, curMeta)
+            }
+            return if (asPending) {
+                val dest = pendingDir(key)
+                dest.deleteRecursively()
+                if (!tmp.renameTo(dest)) throw IllegalStateException("cannot store the update of $key")
+                load(dest, key, "$key@new") ?: throw IllegalStateException("downloaded update cannot be read")
+            } else {
+                commit(tmp, File(root, key), key)
+            }
+        } finally {
+            tmp.deleteRecursively()
+        }
+    }
+
+    /** Writes meta.json into [dir]; splits [modelFile] (then deletes it) when given. */
+    private fun build(dir: File, key: String, modelFile: File?, modelMd5: String?, source: VoiceSource?, keep: VoiceMeta?) {
+        var bytes = keep?.modelBytes ?: 0L
+        if (modelFile != null) {
+            bytes = modelFile.length()
+            val err = PiperNative.nSplit(
+                modelFile.path, File(dir, "$key.encoder.onnx").path, File(dir, "$key.decoder.onnx").path,
+            )
+            if (err != null) throw IllegalArgumentException("not a supported Piper voice: $err")
+            modelFile.delete()
+        }
+        val cfg = File(dir, "$key.onnx.json")
+        val card = File(dir, CARD)
+        val meta = VoiceMeta(
+            key = key,
+            modelBytes = bytes,
+            modelMd5 = modelMd5 ?: keep?.modelMd5 ?: "",
+            configBytes = cfg.length(),
+            configMd5 = md5Of(cfg),
+            cardMd5 = if (card.isFile) md5Of(card) else "",
+            catalogKey = source?.catalogKey ?: keep?.catalogKey ?: key,
+            repoSha = source?.repoSha ?: keep?.repoSha ?: "",
+            importedAt = System.currentTimeMillis(),
+        )
+        File(dir, META).writeText(meta.toJson().toString())
+    }
+
+    /** Replaces [dest] with [src] (both in [root]); the old version is removed afterwards. */
+    private fun commit(src: File, dest: File, key: String): VoiceInfo {
+        val old = File(root, ".old-$key")
+        old.deleteRecursively()
+        if (dest.exists() && !dest.renameTo(old)) throw IllegalStateException("cannot replace $key")
+        if (!src.renameTo(dest)) {
+            old.renameTo(dest)
+            throw IllegalStateException("cannot install $key")
+        }
+        old.deleteRecursively()
+        return load(dest) ?: throw IllegalStateException("installed voice cannot be read")
+    }
+
+    /** "Keep new": the waiting update becomes the installed version. */
+    fun keepPending(key: String): VoiceInfo {
+        val p = pendingDir(key)
+        if (!p.isDirectory) throw IllegalStateException("no update waiting for $key")
+        return commit(p, File(root, key), key)
+    }
+
+    /** "Go back": drops the waiting update. */
+    fun dropPending(key: String): Boolean = pendingDir(key).let { it.exists() && it.deleteRecursively() }
+
+    /** Refreshes only MODEL_CARD of an installed voice (card-only change upstream). */
+    fun replaceCard(key: String, card: File, repoSha: String) {
+        val dir = File(root, key)
+        val m = meta(key) ?: throw IllegalStateException("$key is not installed")
+        moveFile(card, File(dir, CARD))
+        File(dir, META).writeText(m.copy(cardMd5 = md5Of(File(dir, CARD)), repoSha = repoSha).toJson().toString())
+    }
+
+    fun delete(key: String): Boolean {
+        dropPending(key)
+        return File(root, key).let { it.isDirectory && it.deleteRecursively() }
+    }
+
+    private fun moveFile(src: File, dest: File) {
+        dest.delete()
+        if (src.renameTo(dest)) return
+        src.copyTo(dest, overwrite = true)
+        src.delete()
+    }
+
+    private fun linkOrCopy(src: File, dest: File) {
+        dest.delete()
+        try {
+            Os.link(src.path, dest.path)
+        } catch (e: Exception) {
+            src.copyTo(dest, overwrite = true)
+        }
+    }
 
     companion object {
         private const val META = "meta.json"
+        const val CARD = "MODEL_CARD"
         private val KEY_RE = Regex("[A-Za-z0-9_.+-]{1,120}")
+
+        fun md5Of(f: File): String = digestOf(f, "MD5")
+
+        fun sha256Of(f: File): String = digestOf(f, "SHA-256")
+
+        private fun digestOf(f: File, alg: String): String {
+            val md = MessageDigest.getInstance(alg)
+            f.inputStream().use { input ->
+                val buf = ByteArray(1 shl 16)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    md.update(buf, 0, n)
+                }
+            }
+            return md.digest().joinToString("") { "%02x".format(it) }
+        }
     }
 }

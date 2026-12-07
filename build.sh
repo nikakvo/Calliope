@@ -40,7 +40,7 @@ if [ ! -f keystore.properties ]; then
     export ORG_GRADLE_PROJECT_key_password="$KEY_PASSWORD"
 fi
 
-./gradlew --no-daemon -q :text:test :engine:testDebugUnitTest :app:assembleRelease
+./gradlew --no-daemon -q :text:test :engine:testDebugUnitTest :ttsservice:testDebugUnitTest :app:assembleRelease
 
 apk="app/build/outputs/apk/release/app-release.apk"
 [ -f "$apk" ] || { echo "No signed APK at $apk (keystore not configured?)" >&2; exit 1; }

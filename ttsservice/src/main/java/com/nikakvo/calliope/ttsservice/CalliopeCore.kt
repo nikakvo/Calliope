@@ -34,6 +34,12 @@ class CalliopeCore private constructor(private val app: Context) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val metrics = MetricsLog(File(app.filesDir, "metrics"))
 
+    /** Voice catalog and update checks (created on first use, never by the TTS service alone). */
+    val catalog by lazy { com.nikakvo.calliope.ttsservice.catalog.CatalogRepository(app, this) }
+
+    /** Voice downloads (the jobs run in this process). */
+    val downloads by lazy { com.nikakvo.calliope.ttsservice.catalog.DownloadCenter(app, this) }
+
     private val lock = Mutex()
     @Volatile private var engineRef: PiperEngine? = null
     @Volatile private var readyRef = CompletableDeferred<PiperEngine>()
@@ -74,6 +80,7 @@ class CalliopeCore private constructor(private val app: Context) {
             )
             val list = store.list()
             _voices.value = list
+            _pending.value = store.pendingKeys().toSet()
             engineRef = e
             for (v in preloadList()) loadLocked(e, v)
             e.purge()
@@ -110,10 +117,10 @@ class CalliopeCore private constructor(private val app: Context) {
     }
 
     private suspend fun loadLocked(e: PiperEngine, v: VoiceInfo) {
-        if (e.isLoaded(v.key)) return
+        if (e.isLoaded(v.id)) return
         try {
             e.load(v)
-            lastUse[v.key] = SystemClock.elapsedRealtime()
+            lastUse[v.id] = SystemClock.elapsedRealtime()
         } catch (ex: Exception) {
             Log.e(TAG, "load ${v.key} failed", ex)
         }
@@ -177,17 +184,68 @@ class CalliopeCore private constructor(private val app: Context) {
     }
 
     suspend fun importVoice(key: String, model: java.io.InputStream, config: java.io.InputStream): VoiceInfo {
-        val v = store.import(key, model, config)
-        reload()
+        val v = replaceVoice(key) { store.import(key, model, config) }
         return v
     }
 
+    /** Re-reads the installed voices (after an install, update or delete) without reloading the engine. */
+    fun refreshVoices() {
+        _voices.value = store.list()
+        _pending.value = store.pendingKeys().toSet()
+        engineRef?.let { publishStatus(it, null) }
+    }
+
+    private val _pending = MutableStateFlow<Set<String>>(emptySet())
+    /** Voices with a downloaded update that waits for the user's choice. */
+    val pending: StateFlow<Set<String>> = _pending
+
+    /**
+     * Runs [block] (which replaces or removes the files of [key]) while the voice is
+     * unloaded from the engine, so a running synthesis never sees half a voice.
+     * A replaced voice loads again on demand at the next utterance.
+     */
+    suspend fun <T> replaceVoice(key: String, block: () -> T): T {
+        val r = lock.withLock {
+            engineRef?.let { e ->
+                e.unload(key)
+                e.unload("$key@new")
+                lastUse.remove(key)
+            }
+            block()
+        }
+        refreshVoices()
+        return r
+    }
+
     suspend fun deleteVoice(key: String) {
-        lock.withLock { engineRef?.unload(key) }
-        store.delete(key)
-        settings.prefs.all.keys.filter { it.startsWith("voice_") && settings.prefs.getString(it, null) == key }
-            .forEach { settings.prefs.edit().remove(it).apply() }
-        reload()
+        replaceVoice(key) {
+            store.delete(key)
+            settings.prefs.all.keys.filter { it.startsWith("voice_") && settings.prefs.getString(it, null) == key }
+                .forEach { settings.prefs.edit().remove(it).apply() }
+            settings.prefs.edit().remove("speaker_$key").apply()
+        }
+        downloads.forget(key)
+    }
+
+    /** "Keep new": the downloaded update replaces the installed version. */
+    suspend fun keepPending(key: String) = replaceVoice(key) { store.keepPending(key) }
+
+    /** "Go back": the downloaded update is deleted, the installed version stays. */
+    suspend fun dropPending(key: String) = replaceVoice(key) { store.dropPending(key) }
+
+    /**
+     * Loads [v] (an installed voice or a waiting update) for a comparison and
+     * returns it; [releasePreview] unloads waiting updates again.
+     */
+    suspend fun preparePreview(v: VoiceInfo): VoiceInfo {
+        val e = engine()
+        lock.withLock { loadLocked(e, v) }
+        return v
+    }
+
+    suspend fun releasePreview() {
+        val e = engineRef ?: return
+        lock.withLock { e.loaded().keys.filter { it.endsWith("@new") }.forEach { e.unload(it) } }
     }
 
     fun engineConfigPurge(): Boolean = engineRef?.config?.purgeAfterSynthesis == true

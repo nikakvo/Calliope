@@ -19,4 +19,8 @@ dependencies {
     api(project(":text"))
     implementation(libs.androidx.core)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.work.runtime)
+    testImplementation(libs.junit)
+    // Android's org.json is a stub in local unit tests; the real implementation for tests
+    testImplementation(libs.org.json)
 }

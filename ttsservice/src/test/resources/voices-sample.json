@@ -1,0 +1,159 @@
+{
+  "bg_BG-dimitar-medium": {
+    "key": "bg_BG-dimitar-medium",
+    "name": "dimitar",
+    "language": {
+      "code": "bg_BG",
+      "family": "bg",
+      "region": "BG",
+      "name_native": "български",
+      "name_english": "Bulgarian",
+      "country_english": "Bulgaria"
+    },
+    "quality": "medium",
+    "num_speakers": 1,
+    "speaker_id_map": {},
+    "files": {
+      "bg/bg_BG/dimitar/medium/bg_BG-dimitar-medium.onnx": {
+        "size_bytes": 63221984,
+        "md5_digest": "390962e2e64fdba8c6c889a8bcbffee4"
+      },
+      "bg/bg_BG/dimitar/medium/bg_BG-dimitar-medium.onnx.json": {
+        "size_bytes": 6107,
+        "md5_digest": "0baf0ec5f1d2ba0f0103c2274d42bbca"
+      },
+      "bg/bg_BG/dimitar/medium/MODEL_CARD": {
+        "size_bytes": 425,
+        "md5_digest": "24be79e5a74d4539be9d0454e76d4cb3"
+      }
+    },
+    "aliases": []
+  },
+  "de_DE-thorsten-low": {
+    "key": "de_DE-thorsten-low",
+    "name": "thorsten",
+    "language": {
+      "code": "de_DE",
+      "family": "de",
+      "region": "DE",
+      "name_native": "Deutsch",
+      "name_english": "German",
+      "country_english": "Germany"
+    },
+    "quality": "low",
+    "num_speakers": 1,
+    "speaker_id_map": {},
+    "files": {
+      "de/de_DE/thorsten/low/de_DE-thorsten-low.onnx": {
+        "size_bytes": 63104526,
+        "md5_digest": "c06eb96aceb61895fcb09ffc30eef60b"
+      },
+      "de/de_DE/thorsten/low/de_DE-thorsten-low.onnx.json": {
+        "size_bytes": 4159,
+        "md5_digest": "c4a38327b98f25524128def8190e8ca0"
+      },
+      "de/de_DE/thorsten/low/MODEL_CARD": {
+        "size_bytes": 274,
+        "md5_digest": "203f58b93f0372564e745f1e05ea47bb"
+      }
+    },
+    "aliases": [
+      "de-thorsten-low"
+    ]
+  },
+  "es_ES-sharvard-medium": {
+    "key": "es_ES-sharvard-medium",
+    "name": "sharvard",
+    "language": {
+      "code": "es_ES",
+      "family": "es",
+      "region": "ES",
+      "name_native": "Español",
+      "name_english": "Spanish",
+      "country_english": "Spain"
+    },
+    "quality": "medium",
+    "num_speakers": 2,
+    "speaker_id_map": {
+      "M": 0,
+      "F": 1
+    },
+    "files": {
+      "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx": {
+        "size_bytes": 76753841,
+        "md5_digest": "f1c228def498dbfefe3b946369510748"
+      },
+      "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx.json": {
+        "size_bytes": 6160,
+        "md5_digest": "aa08e0069d839544e3384e39cc9f8b98"
+      },
+      "es/es_ES/sharvard/medium/MODEL_CARD": {
+        "size_bytes": 882,
+        "md5_digest": "5cd74e9291699a86c89ce713d4de5cb6"
+      }
+    },
+    "aliases": []
+  },
+  "en_US-lessac-high": {
+    "key": "en_US-lessac-high",
+    "name": "lessac",
+    "language": {
+      "code": "en_US",
+      "family": "en",
+      "region": "US",
+      "name_native": "English",
+      "name_english": "English",
+      "country_english": "United States"
+    },
+    "quality": "high",
+    "num_speakers": 1,
+    "speaker_id_map": {},
+    "files": {
+      "en/en_US/lessac/high/en_US-lessac-high.onnx": {
+        "size_bytes": 113895201,
+        "md5_digest": "99d1f6181a7f5ccbe3f117ba8ce63c93"
+      },
+      "en/en_US/lessac/high/en_US-lessac-high.onnx.json": {
+        "size_bytes": 4883,
+        "md5_digest": "02e8e364c86b5d3b75e81704b0369856"
+      },
+      "en/en_US/lessac/high/MODEL_CARD": {
+        "size_bytes": 347,
+        "md5_digest": "2ff564555f6d6cde3c19dcc8f3815428"
+      }
+    },
+    "aliases": []
+  },
+  "en_US-amy-low": {
+    "key": "en_US-amy-low",
+    "name": "amy",
+    "language": {
+      "code": "en_US",
+      "family": "en",
+      "region": "US",
+      "name_native": "English",
+      "name_english": "English",
+      "country_english": "United States"
+    },
+    "quality": "low",
+    "num_speakers": 1,
+    "speaker_id_map": {},
+    "files": {
+      "en/en_US/amy/low/en_US-amy-low.onnx": {
+        "size_bytes": 63104526,
+        "md5_digest": "3c3f6a6ec605f3a59763256d3b2db012"
+      },
+      "en/en_US/amy/low/en_US-amy-low.onnx.json": {
+        "size_bytes": 4164,
+        "md5_digest": "85a339b51379b13bbbb0784382ca75bc"
+      },
+      "en/en_US/amy/low/MODEL_CARD": {
+        "size_bytes": 273,
+        "md5_digest": "e1cdd84aa7493b8fbe1e6471f6f93cea"
+      }
+    },
+    "aliases": [
+      "en-us-amy-low"
+    ]
+  }
+}

@@ -22,6 +22,10 @@ data class VoiceInfo(
     val numSpeakers: Int,
     val modelBytes: Long,
     val md5: String,
+    /** Engine id: the key, or "<key>@new" for a downloaded update that waits for the user's choice. */
+    val id: String = key,
+    /** Speaker names by id from the config's speaker_id_map (empty for single-speaker voices). */
+    val speakerNames: Map<Int, String> = emptyMap(),
 ) {
     val locale: Locale
         get() {
@@ -50,6 +54,8 @@ data class VoiceInfo(
                 ?: key.substringBefore('-').takeIf { it.contains('_') }
                 ?: espeak?.optString("voice")?.replace('-', '_')
                 ?: throw IllegalArgumentException("voice config has no language")
+            val speakers = HashMap<Int, String>()
+            o.optJSONObject("speaker_id_map")?.let { m -> m.keys().forEach { n -> speakers[m.getInt(n)] = n } }
             val family = lang?.optString("family")?.takeIf { it.isNotEmpty() } ?: code.substringBefore('_')
             return VoiceInfo(
                 key = key,
@@ -63,6 +69,7 @@ data class VoiceInfo(
                 numSpeakers = o.optInt("num_speakers", 1),
                 modelBytes = modelBytes,
                 md5 = md5,
+                speakerNames = speakers,
             )
         }
     }

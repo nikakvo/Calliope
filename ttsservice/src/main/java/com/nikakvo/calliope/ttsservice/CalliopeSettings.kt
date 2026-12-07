@@ -62,6 +62,40 @@ class CalliopeSettings(context: Context) {
         if (key == null) remove("voice_$family") else putString("voice_$family", key)
     }
 
+    // ---- voice catalog and downloads ----------------------------------------
+
+    /** Download voices only on unmetered networks (Wi-Fi). */
+    var wifiOnly: Boolean
+        get() = prefs.getBoolean("wifi_only", true)
+        set(v) = prefs.edit { putBoolean("wifi_only", v) }
+
+    /** Check the voice repo for updates in the background. */
+    var autoCheck: Boolean
+        get() = prefs.getBoolean("auto_check", true)
+        set(v) = prefs.edit { putBoolean("auto_check", v) }
+
+    var checkIntervalHours: Int
+        get() = prefs.getInt("check_interval_h", 24)
+        set(v) = prefs.edit { putInt("check_interval_h", v.coerceIn(6, 24 * 30)) }
+
+    /** Repo commit seen at the last check (a changed commit triggers one voices.json fetch). */
+    var lastSeenSha: String
+        get() = prefs.getString("last_seen_sha", "") ?: ""
+        set(v) = prefs.edit { putString("last_seen_sha", v) }
+
+    var lastCheckAt: Long
+        get() = prefs.getLong("last_check_at", 0)
+        set(v) = prefs.edit { putLong("last_check_at", v) }
+
+    var lastCheckError: String
+        get() = prefs.getString("last_check_error", "") ?: ""
+        set(v) = prefs.edit { putString("last_check_error", v) }
+
+    /** Speaker of a multi-speaker voice (0 = the first). */
+    fun speakerFor(key: String): Int = prefs.getInt("speaker_$key", 0)
+
+    fun setSpeakerFor(key: String, speaker: Int) = prefs.edit { putInt("speaker_$key", speaker) }
+
     fun parsedSessionConfig(): Map<String, String> = sessionConfig.split(';')
         .mapNotNull { e -> e.split('=', limit = 2).takeIf { it.size == 2 && it[0].isNotBlank() } }
         .associate { it[0].trim() to it[1].trim() }

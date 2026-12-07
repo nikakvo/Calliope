@@ -14,23 +14,34 @@ class SampleTextActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val lang = intent?.getStringExtra("language") ?: Locale.getDefault().isO3Language
-        val text = SAMPLES.entries.firstOrNull { (k, _) ->
+        val text = SampleTexts.SAMPLES.entries.firstOrNull { (k, _) ->
             try { Locale(k).isO3Language.equals(lang, true) || k.equals(lang, true) } catch (e: Exception) { false }
-        }?.value ?: SAMPLES.getValue("en")
+        }?.value ?: SampleTexts.SAMPLES.getValue("en")
         setResult(TextToSpeech.LANG_AVAILABLE, Intent().putExtra(TextToSpeech.Engine.EXTRA_SAMPLE_TEXT, text))
         finish()
     }
+}
 
-    companion object {
-        private val SAMPLES = mapOf(
-            "en" to "This is an example of speech synthesis in English with Calliope.",
-            "bg" to "Това е пример за синтез на реч на български език с Калиопа.",
-            "de" to "Dies ist ein Beispiel für Sprachsynthese auf Deutsch.",
-            "ru" to "Это пример синтеза речи на русском языке.",
-            "uk" to "Це приклад синтезу мовлення українською мовою.",
-            "fr" to "Ceci est un exemple de synthèse vocale en français.",
-            "es" to "Este es un ejemplo de síntesis de voz en español.",
-            "it" to "Questo è un esempio di sintesi vocale in italiano.",
-        )
-    }
+/** Short example sentences per language family (system settings sample, voice comparison). */
+object SampleTexts {
+    val SAMPLES = mapOf(
+        "en" to "This is an example of speech synthesis in English with Calliope.",
+        "bg" to "Това е пример за синтез на реч на български език с Калиопа.",
+        "de" to "Dies ist ein Beispiel für Sprachsynthese auf Deutsch.",
+        "ru" to "Это пример синтеза речи на русском языке.",
+        "uk" to "Це приклад синтезу мовлення українською мовою.",
+        "fr" to "Ceci est un exemple de synthèse vocale en français.",
+        "es" to "Este es un ejemplo de síntesis de voz en español.",
+        "it" to "Questo è un esempio di sintesi vocale in italiano.",
+        "pl" to "To jest przykład syntezy mowy w języku polskim.",
+        "cs" to "Toto je ukázka syntézy řeči v češtině.",
+        "nl" to "Dit is een voorbeeld van spraaksynthese in het Nederlands.",
+        "pt" to "Este é um exemplo de síntese de fala em português.",
+        "sr" to "Ово је пример синтезе говора на српском језику.",
+        "el" to "Αυτό είναι ένα παράδειγμα σύνθεσης ομιλίας στα ελληνικά.",
+        "tr" to "Bu, Türkçe konuşma sentezine bir örnektir.",
+    )
+
+    /** Sample for [family]; English when there is none for that language. */
+    fun forFamily(family: String): String = SAMPLES[family] ?: SAMPLES.getValue("en")
 }

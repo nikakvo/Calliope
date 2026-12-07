@@ -49,7 +49,7 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
     fun isLoaded(key: String) = voices.containsKey(key)
 
     suspend fun load(info: VoiceInfo): LoadedVoice = withContext(dispatcher) {
-        voices[info.key]?.let { return@withContext it }
+        voices[info.id]?.let { return@withContext it }
         val keys = ArrayList<String>()
         val values = ArrayList<String>()
         if (config.pinBigCores && config.threads > 1) {
@@ -66,7 +66,7 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
             keys.toTypedArray(), values.toTypedArray(),
         )
         val lv = LoadedVoice(info, h, PiperNative.nDefaults(h), SystemClock.elapsedRealtime() - t0)
-        voices[info.key] = lv
+        voices[info.id] = lv
         if (config.purgeAfterSynthesis) PiperNative.nPurge()
         lv
     }

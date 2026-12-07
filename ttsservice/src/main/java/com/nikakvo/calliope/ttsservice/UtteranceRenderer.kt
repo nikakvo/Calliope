@@ -23,7 +23,7 @@ class PlannedPiece(val piece: Piece, val voice: VoiceInfo)
 class UtterancePlan(val main: VoiceInfo, val pieces: List<PlannedPiece>) {
     /** One output rate per utterance: the highest rate of the voices used. */
     val outRate: Int = (pieces.maxOfOrNull { it.voice.sampleRate } ?: main.sampleRate)
-    val voiceKeys get() = pieces.map { it.voice.key }.distinct()
+    val voiceKeys get() = pieces.map { it.voice.id }.distinct()
 }
 
 /** 16-bit PCM for the framework; [piece] is the index of the piece it belongs to. */
@@ -55,6 +55,12 @@ class UtteranceRenderer(private val core: CalliopeCore) {
         return UtterancePlan(main, pieces)
     }
 
+    /** Plan that reads everything with [voice] (old/new comparison of one voice). */
+    fun planSingle(text: CharSequence, voice: VoiceInfo): UtterancePlan {
+        val planner = UtterancePlanner(runs = LanguageRuns(core.settings.minForeignWords))
+        return UtterancePlan(voice, planner.plan(text, core.scriptOf(voice)).map { PlannedPiece(it, voice) })
+    }
+
     fun render(
         plan: UtterancePlan, speed: Float, pitch: Float, onVoiceLoad: (Long) -> Unit = {},
         onSynthesisDone: () -> Unit = {},
@@ -68,10 +74,11 @@ class UtteranceRenderer(private val core: CalliopeCore) {
         for ((i, pp) in plan.pieces.withIndex()) {
             val voice = pp.voice
             // Pitch: synthesize slower by `pitch`, then play back faster by the same factor
-            val options = SynthOptions(lengthFactor = pitch / speed, streaming = i == 0)
+            val speaker = core.settings.speakerFor(voice.key).coerceIn(0, maxOf(0, voice.numSpeakers - 1))
+            val options = SynthOptions(lengthFactor = pitch / speed, speaker = speaker, streaming = i == 0)
             val resampler = Resampler(voice.sampleRate * pitch.toDouble(), plan.outRate.toDouble())
             val trimmer = SilenceTrimmer(voice.sampleRate)
-            engine.synthesize(pp.piece.text, voice.key, options).collect { chunk ->
+            engine.synthesize(pp.piece.text, voice.id, options).collect { chunk ->
                 if (stats != null) {
                     stats.engineMs += chunk.engineMs
                     stats.synthAudioMs += chunk.samples.size * 1000.0 / chunk.sampleRate
@@ -90,7 +97,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             }
             if (tail.isNotEmpty()) emit(RenderedAudio(Pcm.toPcm16(tail), i, false))
             val next = plan.pieces.getOrNull(i + 1)
-            val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.key != voice.key, sentencePause)
+            val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.id != voice.id, sentencePause)
             if (pauseMs > 0) emit(RenderedAudio(Pcm.silence(plan.outRate, (pauseMs / speed).toInt()), i, true))
         }
         onSynthesisDone()

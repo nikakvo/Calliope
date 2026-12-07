@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope
 
+import android.Manifest
 import android.content.Intent
-import android.net.Uri
+import android.content.pm.PackageManager
+import android.os.Build
+import com.nikakvo.calliope.ttsservice.catalog.UpdateCheckJob
 import android.os.Bundle
-import android.provider.OpenableColumns
 import android.provider.Settings
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -38,7 +39,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -69,7 +69,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nikakvo.calliope.engine.Memory
-import com.nikakvo.calliope.engine.VoiceInfo
 import com.nikakvo.calliope.ttsservice.CalliopeCore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -79,11 +78,30 @@ import kotlinx.coroutines.withContext
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+    private val samples = SamplePlayer()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val core = CalliopeCore.get(this)
-        setContent { CalliopeTheme { CalliopeApp(core) } }
+        UpdateCheckJob.sync(this)
+        val notifPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+        // Download progress is shown in a notification: ask once, before the first download
+        val beforeDownload = {
+            if (Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
+                !core.settings.prefs.getBoolean("asked_notifications", false)
+            ) {
+                core.settings.prefs.edit().putBoolean("asked_notifications", true).apply()
+                notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+        setContent { CalliopeTheme { CalliopeApp(core, samples, beforeDownload) } }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        samples.stop()
     }
 }
 
@@ -97,9 +115,9 @@ fun CalliopeTheme(content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalliopeApp(core: CalliopeCore) {
+fun CalliopeApp(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    val tabs = listOf("Voices", "Test", "Settings")
+    val tabs = listOf("Voices", "Catalog", "Test", "Settings")
     Scaffold(topBar = { TopAppBar(title = { Text("Calliope") }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             StatusBanner(core)
@@ -107,8 +125,9 @@ fun CalliopeApp(core: CalliopeCore) {
                 tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) }) }
             }
             when (tab) {
-                0 -> VoicesTab(core)
-                1 -> TestTab(core)
+                0 -> VoicesTab(core, beforeDownload)
+                1 -> CatalogTab(core, samples, beforeDownload)
+                2 -> TestTab(core)
                 else -> SettingsTab(core)
             }
         }
@@ -163,107 +182,6 @@ fun StatusBanner(core: CalliopeCore) {
         }
         }
     }
-}
-
-// ---- Voices -------------------------------------------------------------------
-
-@Composable
-fun VoicesTab(core: CalliopeCore) {
-    val voices by core.voices.collectAsState()
-    val status by core.status.collectAsState()
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf<String?>(null) }
-    var message by remember { mutableStateOf<String?>(null) }
-    var confirmDelete by remember { mutableStateOf<VoiceInfo?>(null) }
-    var refresh by remember { mutableIntStateOf(0) }
-
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
-        val named = uris.map { it to displayName(ctx, it) }
-        val model = named.firstOrNull { it.second.endsWith(".onnx", true) }
-        val config = named.firstOrNull { it.second.endsWith(".onnx.json", true) }
-        if (model == null || config == null) {
-            message = "Pick both files of a voice: the .onnx model and its .onnx.json config."
-            return@rememberLauncherForActivityResult
-        }
-        val key = model.second.removeSuffix(".onnx").removeSuffix(".ONNX")
-        busy = "Importing $key..."
-        scope.launch {
-            message = try {
-                val v = withContext(Dispatchers.IO) {
-                    core.importVoice(
-                        key,
-                        ctx.contentResolver.openInputStream(model.first)!!,
-                        ctx.contentResolver.openInputStream(config.first)!!,
-                    )
-                }
-                "Installed ${v.key} (${v.languageName}, ${v.sampleRate} Hz)."
-            } catch (e: Exception) {
-                "Import failed: ${e.message}"
-            }
-            busy = null
-        }
-    }
-
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Button(enabled = busy == null, onClick = { picker.launch(arrayOf("*/*")) }) { Text("Import voice") }
-            Spacer(Modifier.width(12.dp))
-            Text("Select the .onnx and .onnx.json files together", style = MaterialTheme.typography.bodySmall)
-        }
-        busy?.let { Text(it, Modifier.padding(vertical = 8.dp)) }
-        message?.let { Text(it, Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.primary) }
-        Spacer(Modifier.height(8.dp))
-        val loadTimes by core.loadTimes.collectAsState()
-        voices.groupBy { it.family }.forEach { (family, list) ->
-            Text(list.first().languageName, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
-            val chosen = core.voiceForLanguage(family)?.key
-            list.forEach { v ->
-                Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                    Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(selected = v.key == chosen, onClick = { core.settings.setVoiceFor(family, v.key); refresh++ })
-                        Column(Modifier.weight(1f)) {
-                            Text(v.key, fontWeight = FontWeight.Medium)
-                            val ms = loadTimes[v.key]
-                            Text(
-                                "${v.quality}, ${v.sampleRate} Hz, ${"%.1f".format(v.modelBytes / 1e6)} MB" +
-                                    (ms?.let { ", loaded in $it ms" } ?: ", not loaded"),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                        TextButton(onClick = { confirmDelete = v }) { Text("Delete") }
-                    }
-                }
-            }
-        }
-        if (voices.isEmpty() && status.ready) {
-            Text("Import a Piper voice (.onnx + .onnx.json) from https://huggingface.co/rhasspy/piper-voices.")
-        }
-        Spacer(Modifier.height(24.dp))
-    }
-
-    confirmDelete?.let { v ->
-        AlertDialog(
-            onDismissRequest = { confirmDelete = null },
-            title = { Text("Delete ${v.key}?") },
-            text = { Text("The voice files are removed from the phone.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmDelete = null
-                    scope.launch { core.deleteVoice(v.key); message = "Deleted ${v.key}." }
-                }) { Text("Delete") }
-            },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Cancel") } },
-        )
-    }
-}
-
-private fun displayName(ctx: android.content.Context, uri: Uri): String {
-    ctx.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
-        if (c.moveToFirst()) return c.getString(0) ?: ""
-    }
-    return uri.lastPathSegment ?: ""
 }
 
 // ---- Test -----------------------------------------------------------------------
@@ -378,8 +296,65 @@ fun SettingsTab(core: CalliopeCore) {
             }
             Switch(checked = metrics, onCheckedChange = { metrics = it; s.metricsLog = it })
         }
+        DownloadSettings(core)
         AboutCard()
     }
+}
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun DownloadSettings(core: CalliopeCore) {
+    val s = core.settings
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val catalogState by core.catalog.state.collectAsState()
+    var wifiOnly by remember { mutableStateOf(s.wifiOnly) }
+    var autoCheck by remember { mutableStateOf(s.autoCheck) }
+    var interval by remember { mutableIntStateOf(s.checkIntervalHours) }
+    var checkMsg by remember { mutableStateOf<String?>(null) }
+    Text("Downloads and updates", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 20.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+        Column(Modifier.weight(1f)) {
+            Text("Download voices only on Wi-Fi")
+            Text("Voices and update checks wait for an unmetered network. The catalog list and samples (small) also load on mobile data when you open them.",
+                style = MaterialTheme.typography.bodySmall)
+        }
+        Switch(checked = wifiOnly, onCheckedChange = {
+            wifiOnly = it; s.wifiOnly = it
+            core.downloads.rescheduleAll(); UpdateCheckJob.sync(ctx)
+        })
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
+        Column(Modifier.weight(1f)) {
+            Text("Check for voice updates automatically")
+            Text("Asks Hugging Face for the repo commit; the voice list is fetched only when it changed.", style = MaterialTheme.typography.bodySmall)
+        }
+        Switch(checked = autoCheck, onCheckedChange = { autoCheck = it; s.autoCheck = it; UpdateCheckJob.sync(ctx) })
+    }
+    if (autoCheck) {
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(12 to "Every 12 hours", 24 to "Daily", 168 to "Weekly").forEach { (h, label) ->
+                FilterChip(selected = interval == h, onClick = { interval = h; s.checkIntervalHours = h; UpdateCheckJob.sync(ctx) }, label = { Text(label) })
+            }
+        }
+    }
+    Text(
+        "Last check: ${ago(catalogState.checkedAt)}" + (catalogState.catalog?.let { " (commit ${it.sha.take(7)})" } ?: "") +
+            (catalogState.error?.let { " - failed: $it" } ?: ""),
+        style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp),
+    )
+    OutlinedButton(enabled = !catalogState.refreshing, onClick = {
+        scope.launch {
+            checkMsg = try {
+                val c = core.catalog.refresh()
+                val n = withContext(Dispatchers.IO) {
+                    core.catalog.installedRefs().count { c.diff(it).kind != com.nikakvo.calliope.ttsservice.catalog.UpdateKind.NONE }
+                }
+                if (n == 0) "All installed voices are up to date." else "$n installed voice(s) differ from the catalog - see the Voices tab."
+            } catch (e: Exception) { "Check failed: ${e.message}" }
+        }
+    }) { Text(if (catalogState.refreshing) "Checking..." else "Check now") }
+    checkMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 }
 
 @Composable
