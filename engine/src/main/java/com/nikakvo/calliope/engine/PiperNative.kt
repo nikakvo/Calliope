@@ -37,5 +37,7 @@ object PiperNative {
 
     @JvmStatic external fun nPinThread(cpus: IntArray): Boolean
 
+    @JvmStatic external fun nCurrentCpu(): Int
+
     @JvmStatic external fun nVersion(): String
 }

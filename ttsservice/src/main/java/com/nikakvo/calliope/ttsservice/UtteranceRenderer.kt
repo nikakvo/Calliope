@@ -29,6 +29,15 @@ class UtterancePlan(val main: VoiceInfo, val pieces: List<PlannedPiece>) {
 /** 16-bit PCM for the framework; [piece] is the index of the piece it belongs to. */
 class RenderedAudio(val pcm: ByteArray, val piece: Int, val silence: Boolean)
 
+/** Measured values of one rendered utterance (filled while rendering). */
+class RenderStats {
+    @Volatile var engineMs = 0.0
+    @Volatile var synthAudioMs = 0.0
+    val cpus: MutableSet<Int> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    @Volatile var trimmedLeadMs = 0.0
+    @Volatile var trimmedTrailMs = 0.0
+}
+
 /**
  * Turns text into audio for one utterance: cleanup, sentence split, language
  * runs, then per piece synthesis (the first piece streamed), silence trim,
@@ -49,6 +58,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
     fun render(
         plan: UtterancePlan, speed: Float, pitch: Float, onVoiceLoad: (Long) -> Unit = {},
         onSynthesisDone: () -> Unit = {},
+        stats: RenderStats? = null,
     ): Flow<RenderedAudio> = flow {
         val engine = core.engine()
         // Voices that are not warm load on demand; idle ones are unloaded by LRU
@@ -62,6 +72,11 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             val resampler = Resampler(voice.sampleRate * pitch.toDouble(), plan.outRate.toDouble())
             val trimmer = SilenceTrimmer(voice.sampleRate)
             engine.synthesize(pp.piece.text, voice.key, options).collect { chunk ->
+                if (stats != null) {
+                    stats.engineMs += chunk.engineMs
+                    stats.synthAudioMs += chunk.samples.size * 1000.0 / chunk.sampleRate
+                    if (chunk.cpu >= 0) stats.cpus.add(chunk.cpu)
+                }
                 val kept = trimmer.push(chunk.samples)
                 if (kept.isNotEmpty()) {
                     val out = resampler.process(kept)
@@ -69,6 +84,10 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                 }
             }
             val tail = resampler.process(trimmer.finish()) + resampler.flush()
+            if (stats != null) {
+                stats.trimmedLeadMs += trimmer.trimmedLeading * 1000.0 / voice.sampleRate
+                stats.trimmedTrailMs += trimmer.trimmedTrailing * 1000.0 / voice.sampleRate
+            }
             if (tail.isNotEmpty()) emit(RenderedAudio(Pcm.toPcm16(tail), i, false))
             val next = plan.pieces.getOrNull(i + 1)
             val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.key != voice.key, sentencePause)

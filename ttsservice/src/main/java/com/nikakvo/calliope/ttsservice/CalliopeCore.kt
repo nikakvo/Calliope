@@ -92,7 +92,7 @@ class CalliopeCore private constructor(private val app: Context) {
 
     /**
      * Preferred voices of the most used languages, up to the warm limit. Without
-     * usage data: the phone's language first, then English, then the rest.
+     * usage data: the phone's language and English.
      */
     fun preloadList(): List<VoiceInfo> {
         val families = installed().map { it.family }.distinct()
@@ -103,7 +103,10 @@ class CalliopeCore private constructor(private val app: Context) {
                 .thenByDescending { it == "en" }
                 .thenBy { it },
         )
-        return ordered.mapNotNull { voiceForLanguage(it) }.take(settings.warmVoices)
+        // Only languages that were used, or the phone's language and English: never
+        // preload a voice nobody asked for (each one costs 100+ MB of RAM)
+        return ordered.filter { settings.familyUse(it) > 0 || it == sys || it == "en" }
+            .mapNotNull { voiceForLanguage(it) }.take(settings.warmVoices)
     }
 
     private suspend fun loadLocked(e: PiperEngine, v: VoiceInfo) {

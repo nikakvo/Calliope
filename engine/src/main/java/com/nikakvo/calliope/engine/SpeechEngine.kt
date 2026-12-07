@@ -6,7 +6,14 @@ package com.nikakvo.calliope.engine
 import kotlinx.coroutines.flow.Flow
 
 /** Mono float PCM from one synthesis call. */
-class PcmChunk(val samples: FloatArray, val sampleRate: Int)
+class PcmChunk(
+    val samples: FloatArray,
+    val sampleRate: Int,
+    /** Time the native synthesis call for this chunk took (ms). */
+    val engineMs: Double = 0.0,
+    /** CPU the engine thread ran on for this chunk. */
+    val cpu: Int = -1,
+)
 
 data class SynthOptions(
     /** Multiplies the voice's own length scale (2.0 = half speed). */

@@ -32,13 +32,21 @@ class CalliopeTtsService : TextToSpeechService() {
     @Volatile private var stopRequestedAt = 0L
     @Volatile private var currentLang = arrayOf("", "", "")
 
+    private var monitor: PlaybackMonitor? = null
+
     override fun onCreate() {
         core = CalliopeCore.get(this)
+        if (core.settings.metricsLog) monitor = PlaybackMonitor(this, core.metrics).also { it.start() }
         renderer = UtteranceRenderer(core)
         wakeLock = (getSystemService(POWER_SERVICE) as PowerManager)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "calliope:synthesis")
             .apply { setReferenceCounted(false) }
         super.onCreate()
+    }
+
+    override fun onDestroy() {
+        monitor?.stop()
+        super.onDestroy()
     }
 
     // ---- languages and voices ---------------------------------------------
@@ -110,7 +118,9 @@ class CalliopeTtsService : TextToSpeechService() {
         val t0 = SystemClock.elapsedRealtime()
         stopRequestedAt = 0L
         wakeLock.acquire(10 * 60 * 1000L)
-        val m = JSONObject().put("event", "utt").put("t0", t0).put("len", request.charSequenceText?.length ?: 0)
+        val stats = RenderStats()
+        val pm = getSystemService(POWER_SERVICE) as PowerManager
+        val m = JSONObject().put("event", "utt").put("t0", t0).put("screenOn", pm.isInteractive).put("len", request.charSequenceText?.length ?: 0)
             .put("lang", "${request.language}-${request.country}").put("rate", request.speechRate)
             .put("pitch", request.pitch).put("uid", request.callerUid)
         try {
@@ -149,7 +159,9 @@ class CalliopeTtsService : TextToSpeechService() {
                     if (stopRequestedAt != 0L) current?.cancel()
                     renderer.render(plan, speed.coerceIn(0.1f, 6f), pitch.coerceIn(0.25f, 4f), onVoiceLoad = { ms ->
                         m.put("voiceLoadMs", ms)
-                    }).collect { a ->
+                    }, onSynthesisDone = {
+                        m.put("synthDoneMs", SystemClock.elapsedRealtime() - t0)
+                    }, stats = stats).collect { a ->
                         if (first < 0 && !a.silence) first = SystemClock.elapsedRealtime() - t0
                         var off = 0
                         while (off < a.pcm.size) {
@@ -168,6 +180,12 @@ class CalliopeTtsService : TextToSpeechService() {
                 current = null
             }
             m.put("cpuset", com.nikakvo.calliope.engine.ProcInfo.cpuset())
+                .put("cpus", stats.cpus.sorted().joinToString(","))
+                .put("engineMs", Math.round(stats.engineMs))
+                .put("synthAudioMs", Math.round(stats.synthAudioMs))
+                .put("rtf", if (stats.synthAudioMs > 0) Math.round(stats.engineMs / stats.synthAudioMs * 1000) / 1000.0 else 0.0)
+                .put("trimLeadMs", Math.round(stats.trimmedLeadMs)).put("trimTrailMs", Math.round(stats.trimmedTrailMs))
+                .put("text", (request.charSequenceText ?: "").toString().take(60))
             m.put("firstMs", first).put("audioMs", bytes * 1000 / 2 / plan.outRate)
             if (stopped) {
                 if (stopRequestedAt != 0L) m.put("stopMs", SystemClock.elapsedRealtime() - stopRequestedAt)

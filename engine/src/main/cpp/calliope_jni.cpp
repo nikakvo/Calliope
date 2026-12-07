@@ -254,6 +254,11 @@ Java_com_nikakvo_calliope_engine_PiperNative_nPinThread(JNIEnv *env, jclass, jin
   return sched_setaffinity(0, sizeof(set), &set) == 0 ? JNI_TRUE : JNI_FALSE;
 }
 
+// CPU the calling thread runs on now
+JNIEXPORT jint JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nCurrentCpu(JNIEnv *, jclass) {
+  return sched_getcpu();
+}
+
 JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nVersion(JNIEnv *env,
                                                                                 jclass) {
   return env->NewStringUTF(piper_version());
