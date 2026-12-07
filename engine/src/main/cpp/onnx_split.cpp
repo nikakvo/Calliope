@@ -505,16 +505,18 @@ std::string split_voice_model(const std::string &model_path,
     return err;
   }
 
-  // Latent = first input of the decoder's conv_pre Conv (same rule as Python)
+  // Latent = first input of the decoder's conv_pre Conv. Newer exports name the
+  // node "/dec/conv_pre/Conv"; older ones (PyTorch 1.11) only number nodes
+  // ("Conv_1234"), so the weight initializer "dec.conv_pre.weight" also counts.
   const Node *conv_pre = nullptr;
   for (const auto &n : g.nodes) {
-    const bool dec_name = n.name.substr(0, 5) == "/dec/";
-    bool dec_weight = false;
-    for (auto in : n.inputs) {
-      dec_weight = dec_weight || in == "dec.conv_pre.weight";
+    if (n.op_type != "Conv" || n.inputs.size() < 2) {
+      continue;
     }
-    if (n.op_type == "Conv" && n.name.find("conv_pre") != std::string_view::npos &&
-        (dec_name || dec_weight) && n.inputs.size() >= 2) {
+    const bool dec_name = n.name.substr(0, 5) == "/dec/" &&
+                          n.name.find("conv_pre") != std::string_view::npos;
+    const bool dec_weight = n.inputs[1] == "dec.conv_pre.weight";
+    if (dec_name || dec_weight) {
       conv_pre = &n;
       break;
     }

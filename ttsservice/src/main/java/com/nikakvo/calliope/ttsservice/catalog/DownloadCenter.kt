@@ -209,9 +209,10 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
             publish(DlPhase.WAITING_NETWORK, doneBytes(t), "network error: ${e.message}; resumes automatically")
             return RunResult.Retry(e.message ?: "network error")
         } catch (e: Exception) {
+            // The downloaded files are verified: keep them, so Retry installs again without
+            // downloading (Discard deletes them)
             Log.e(TAG, "$key install failed", e)
-            dir.deleteRecursively()
-            publish(DlPhase.FAILED, 0, e.message ?: e.toString())
+            publish(DlPhase.FAILED, doneBytes(t), "install failed: ${e.message ?: e}")
             return RunResult.Failed(e.message ?: e.toString())
         }
     }
