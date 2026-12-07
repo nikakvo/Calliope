@@ -339,7 +339,7 @@ fun SettingsTab(core: CalliopeCore) {
     var metrics by remember { mutableStateOf(s.metricsLog) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
-        SettingSlider("Synthesis threads: ${threads.toInt()}", "Reloads the voices. Default 4.", threads, 1f..8f, 6) { threads = it }
+        SettingSlider("Synthesis threads: ${threads.toInt()}", "Reloads the voices. Default 5.", threads, 1f..8f, 6) { threads = it }
         if (threads.toInt() != s.threads) {
             Button(onClick = { s.threads = threads.toInt(); scope.launch { core.reload() } }) { Text("Apply and reload voices") }
         }

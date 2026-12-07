@@ -12,7 +12,7 @@ class CalliopeSettings(context: Context) {
     val prefs: SharedPreferences = context.getSharedPreferences("calliope", Context.MODE_PRIVATE)
 
     var threads: Int
-        get() = prefs.getInt("threads", 4)
+        get() = prefs.getInt("threads", 5)
         set(v) = prefs.edit { putInt("threads", v.coerceIn(1, 8)) }
 
     /** Voices kept loaded (warm). Others load on demand and are unloaded by LRU. */

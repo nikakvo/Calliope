@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
 data class EngineConfig(
-    val threads: Int = 4,
+    val threads: Int = 5,
     val pinBigCores: Boolean = true,
     /** Extra ONNX Runtime session config entries (measurements). */
     val sessionConfig: Map<String, String> = emptyMap(),

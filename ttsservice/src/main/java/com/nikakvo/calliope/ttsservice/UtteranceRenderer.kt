@@ -98,6 +98,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
     }.buffer(Channel.UNLIMITED).flowOn(Dispatchers.Default)
 
     private fun pauseAfter(p: Piece, voiceSwitch: Boolean, sentencePause: Int): Int {
+        if (p.continues && !voiceSwitch) return 0
         val t = p.text.trimEnd { it in CLOSERS }
         val last = t.lastOrNull() ?: return 0
         return when {

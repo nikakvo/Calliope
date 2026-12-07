@@ -63,6 +63,30 @@ class LanguageRunsTest {
         )
     }
 
+    @Test fun longFirstSentenceIsCutAtWordBoundary() {
+        val p = UtterancePlanner().plan(
+            "When the sun finally rose above the peaks the shepherds drove their flocks up to the high meadows. Next.",
+            Script.LATIN,
+        )
+        assertEquals(Piece("When the sun finally rose above the peaks", Script.LATIN, false, true), p[0])
+        assertEquals("the shepherds drove their flocks up to the high meadows.", p[1].text)
+        assertEquals(true, p[1].endsSentence)
+        assertEquals("Next.", p[2].text)
+    }
+
+    @Test fun longFirstSentenceIsCutAtCommaWhenNear() {
+        val p = UtterancePlanner().plan(
+            "When the sun finally rose, the shepherds drove their flocks up to the high meadows where it was wet.",
+            Script.LATIN,
+        )
+        assertEquals(Piece("When the sun finally rose,", Script.LATIN, false, false), p[0])
+    }
+
+    @Test fun shortFirstSentenceIsNotCut() {
+        val p = UtterancePlanner().plan("Hello, this is the English voice speaking today.", Script.LATIN)
+        assertEquals(1, p.size)
+    }
+
     @Test fun planMixedUtterance() {
         val p = UtterancePlanner().plan("  Той прочете „The Lord of the Rings“. Беше доволен. . ", Script.CYRILLIC)
         assertEquals(
