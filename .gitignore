@@ -12,3 +12,7 @@ native/out/
 engine/src/main/jniLibs/
 engine/src/main/assets/espeak-ng-data.zip
 engine/src/main/assets/espeak-ng-data.version
+# release signing (never committed)
+/keystore.properties
+*.jks
+*.keystore

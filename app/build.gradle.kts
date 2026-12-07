@@ -1,7 +1,28 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+// Release signing is read from keystore.properties in the project root (git-ignored, never committed).
+// Keys: storeFile, storePassword, keyAlias, keyPassword
+// Or from Gradle properties (sign_path, store_password, key_alias, key_password), e.g. the
+// ORG_GRADLE_PROJECT_* environment variables set by build.sh, so passwords never touch a file.
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+    mapOf(
+        "storeFile" to "sign_path",
+        "storePassword" to "store_password",
+        "keyAlias" to "key_alias",
+        "keyPassword" to "key_password",
+    ).forEach { (key, gradleProp) ->
+        if (getProperty(key) == null) {
+            providers.gradleProperty(gradleProp).orNull?.let { setProperty(key, it) }
+        }
+    }
+}
+
 android {
     namespace = "com.nikakvo.calliope"
     compileSdk {
@@ -12,17 +33,27 @@ android {
         applicationId = "com.nikakvo.calliope"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         ndk { abiFilters += "arm64-v8a" }
+    }
+    signingConfigs {
+        if (keystoreProps.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
     }
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Local test builds; release signing comes with the first release
-            signingConfig = signingConfigs.getByName("debug")
+            // Without a configured keystore the release APK stays unsigned (build.sh refuses that)
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
     buildFeatures { compose = true }
