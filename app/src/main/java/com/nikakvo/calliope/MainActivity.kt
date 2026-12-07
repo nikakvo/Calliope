@@ -13,6 +13,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -63,6 +65,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nikakvo.calliope.engine.Memory
@@ -134,7 +137,10 @@ fun StatusBanner(core: CalliopeCore) {
             else MaterialTheme.colorScheme.secondaryContainer,
         ),
     ) {
-        Column(Modifier.padding(12.dp)) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Image(painterResource(R.drawable.calliope_art), contentDescription = null, modifier = Modifier.size(48.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
             val headline = when {
                 status.error != null -> "Engine error: ${status.error}"
                 !status.ready -> "Loading voices..."
@@ -154,6 +160,7 @@ fun StatusBanner(core: CalliopeCore) {
                     ctx.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }) { Text("Set as system TTS") }
             }
+        }
         }
     }
 }
@@ -370,6 +377,31 @@ fun SettingsTab(core: CalliopeCore) {
                 Text("Writes first audio and timing of every utterance to the app's files.", style = MaterialTheme.typography.bodySmall)
             }
             Switch(checked = metrics, onCheckedChange = { metrics = it; s.metricsLog = it })
+        }
+        AboutCard()
+    }
+}
+
+@Composable
+private fun AboutCard() {
+    val ctx = LocalContext.current
+    val version = remember {
+        try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName } catch (e: Exception) { null }
+    }
+    Card(Modifier.fillMaxWidth().padding(top = 20.dp)) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Image(painterResource(R.drawable.calliope_art), contentDescription = null, modifier = Modifier.size(88.dp))
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Calliope ${version ?: ""}".trim(), fontWeight = FontWeight.SemiBold)
+                Text("Offline text-to-speech engine for Piper voices.", style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "GPL-3.0-or-later. Built on Piper (libpiper), espeak-ng and ONNX Runtime. " +
+                        "Each voice has its own license (see the voice's model card).",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
         }
     }
 }
