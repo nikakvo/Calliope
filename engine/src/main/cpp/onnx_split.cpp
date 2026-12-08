@@ -318,6 +318,28 @@ std::string latent_value_info(int elem_type, int64_t channels) {
   return vi;
 }
 
+// ValueInfoProto with only a name (ONNX Runtime infers the type)
+std::string named_value_info(std::string_view name) {
+  std::string vi;
+  put_len_field(vi, kValueInfoName, name);
+  return vi;
+}
+
+// The phoneme durations (frames per phoneme id): the output of the single Ceil
+// node of the duration predictor ("/Ceil_output_0", "w_ceil" in PyTorch 1.11
+// exports). Empty when the model has none or more than one.
+std::string_view duration_tensor(const Graph &g) {
+  std::string_view found;
+  int count = 0;
+  for (const auto &n : g.nodes) {
+    if (n.op_type == "Ceil" && !n.outputs.empty()) {
+      found = n.outputs[0];
+      count++;
+    }
+  }
+  return count == 1 ? found : std::string_view{};
+}
+
 // Node with every occurrence of `from` replaced by "z" in inputs/outputs
 std::string renamed_node(const Node &n, std::string_view from) {
   std::string body;
@@ -424,13 +446,48 @@ std::string build_part(const Graph &g, const std::vector<std::string_view> &want
       out.add_owned(std::move(field));
       continue;
     }
+    bool is_output = false;
     for (const auto &o : g.outputs) {
       if (o.first == w) {
         out.add_raw(o.second->begin, o.second->size);
+        is_output = true;
       }
+    }
+    if (!is_output) { // an inner tensor made an output (phoneme durations)
+      std::string field;
+      put_len_field(field, kGraphOutput, named_value_info(w));
+      out.add_owned(std::move(field));
     }
   }
   return {};
+}
+
+// Maps and parses an ONNX model file
+std::string open_model(const std::string &path, MappedFile &mf,
+                       std::vector<Field> &model_fields, const Field *&graph_field) {
+  mf.fd = open(path.c_str(), O_RDONLY | O_CLOEXEC);
+  if (mf.fd < 0) {
+    return "cannot open " + path;
+  }
+  struct stat st {};
+  if (fstat(mf.fd, &st) != 0 || st.st_size <= 0) {
+    return "cannot stat " + path;
+  }
+  mf.size = static_cast<size_t>(st.st_size);
+  mf.data = mmap(nullptr, mf.size, PROT_READ, MAP_PRIVATE, mf.fd, 0);
+  if (mf.data == MAP_FAILED) {
+    return "cannot map " + path;
+  }
+  if (!parse_fields(static_cast<const uint8_t *>(mf.data), mf.size, model_fields)) {
+    return "not an ONNX model (invalid protobuf)";
+  }
+  graph_field = nullptr;
+  for (const auto &f : model_fields) {
+    if (f.number == kModelGraph && f.wire == kLen) {
+      graph_field = &f;
+    }
+  }
+  return graph_field == nullptr ? "ONNX model has no graph" : "";
 }
 
 std::string write_model(const std::string &path, const std::vector<Field> &model_fields,
@@ -472,35 +529,14 @@ std::string split_voice_model(const std::string &model_path,
                               const std::string &encoder_path,
                               const std::string &decoder_path) {
   MappedFile mf;
-  mf.fd = open(model_path.c_str(), O_RDONLY | O_CLOEXEC);
-  if (mf.fd < 0) {
-    return "cannot open " + model_path;
-  }
-  struct stat st {};
-  if (fstat(mf.fd, &st) != 0 || st.st_size <= 0) {
-    return "cannot stat " + model_path;
-  }
-  mf.size = static_cast<size_t>(st.st_size);
-  mf.data = mmap(nullptr, mf.size, PROT_READ, MAP_PRIVATE, mf.fd, 0);
-  if (mf.data == MAP_FAILED) {
-    return "cannot map " + model_path;
-  }
-
   std::vector<Field> model_fields;
-  if (!parse_fields(static_cast<const uint8_t *>(mf.data), mf.size, model_fields)) {
-    return "not an ONNX model (invalid protobuf)";
-  }
   const Field *graph_field = nullptr;
-  for (const auto &f : model_fields) {
-    if (f.number == kModelGraph && f.wire == kLen) {
-      graph_field = &f;
-    }
-  }
-  if (graph_field == nullptr) {
-    return "ONNX model has no graph";
+  auto err = open_model(model_path, mf, model_fields, graph_field);
+  if (!err.empty()) {
+    return err;
   }
   Graph g;
-  auto err = load_graph(*graph_field, g);
+  err = load_graph(*graph_field, g);
   if (!err.empty()) {
     return err;
   }
@@ -549,6 +585,14 @@ std::string split_voice_model(const std::string &model_path,
   for (size_t i = 1; i < g.outputs.size(); i++) {
     enc_want.push_back(g.outputs[i].first);
   }
+  // Catalog voices have one output: add the phoneme durations, libpiper reads a
+  // second encoder output as alignments (word highlight)
+  if (g.outputs.size() == 1) {
+    const auto dur = duration_tensor(g);
+    if (!dur.empty()) {
+      enc_want.push_back(dur);
+    }
+  }
   Pieces enc;
   err = build_part(g, enc_want, enc_stops, latent, latent_vi, false,
                    "calliope_encoder", enc);
@@ -578,6 +622,36 @@ std::string split_voice_model(const std::string &model_path,
     return err;
   }
   return {};
+}
+
+std::string add_alignment_output(const std::string &encoder_path) {
+  MappedFile mf;
+  std::vector<Field> model_fields;
+  const Field *graph_field = nullptr;
+  auto err = open_model(encoder_path, mf, model_fields, graph_field);
+  if (!err.empty()) {
+    return err;
+  }
+  Graph g;
+  err = load_graph(*graph_field, g);
+  if (!err.empty()) {
+    return err;
+  }
+  if (g.outputs.size() >= 2) {
+    return {}; // already has alignments
+  }
+  const auto dur = duration_tensor(g);
+  if (dur.empty()) {
+    return "no single duration (Ceil) tensor";
+  }
+  Pieces graph;
+  for (const auto &f : g.fields) {
+    graph.add_raw(f.begin, f.size);
+  }
+  std::string field;
+  put_len_field(field, kGraphOutput, named_value_info(dur));
+  graph.add_owned(std::move(field));
+  return write_model(encoder_path, model_fields, graph);
 }
 
 } // namespace calliope

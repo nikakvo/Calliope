@@ -33,9 +33,10 @@ android {
         applicationId = "com.nikakvo.calliope"
         minSdk = 29
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.3.0"
-        ndk { abiFilters += "arm64-v8a" }
+        versionCode = 5
+        versionName = "0.3.1"
+        // Release: arm64-v8a only; -Pcalliope.abis=x86_64 for emulator test builds
+        ndk { abiFilters += (providers.gradleProperty("calliope.abis").orNull ?: "arm64-v8a").split(",") }
     }
     signingConfigs {
         if (keystoreProps.getProperty("storeFile") != null) {

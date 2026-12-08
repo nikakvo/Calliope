@@ -20,20 +20,24 @@ object TextCleaner {
     private val repeatedPunct = Regex("([.!?\u2026,;:])(?:\\s+[.!?\u2026,;:])+")
     private val spaceBeforePunct = Regex(" +([.!?\u2026,;:])")
 
-    fun clean(raw: CharSequence): String {
-        var s = raw.toString()
-        s = invisible.replace(s, "")
-        s = lineBreaks.replace(s, "\n")
-        s = spaces.replace(s, " ")
-        s = repeatedPunct.replace(s) { it.groupValues[1] }
-        s = spaceBeforePunct.replace(s) { it.groupValues[1] }
+    fun clean(raw: CharSequence): String = cleanMapped(raw).text
+
+    /** [clean] that keeps the map to the original text (word highlight). */
+    fun cleanMapped(raw: CharSequence): MappedText {
+        var s = MappedText.of(raw.toString())
+        s = invisible.replaceMapped(s, "")
+        s = lineBreaks.replaceMapped(s) { "\n" }
+        s = spaces.replaceMapped(s) { " " }
+        s = repeatedPunct.replaceMapped(s) { it.groupValues[1] }
+        s = spaceBeforePunct.replaceMapped(s) { it.groupValues[1] }
         s = s.trim()
         // Drop leading characters until the first letter or digit
+        val t = s.text
         var start = 0
-        while (start < s.length && !Character.isLetterOrDigit(s.codePointAt(start))) {
-            start += Character.charCount(s.codePointAt(start))
+        while (start < t.length && !Character.isLetterOrDigit(t.codePointAt(start))) {
+            start += Character.charCount(t.codePointAt(start))
         }
-        s = s.substring(start).trimEnd()
-        return if (s.any { Character.isLetterOrDigit(it) }) s else ""
+        s = s.slice(start, t.length).trim()
+        return if (s.text.any { Character.isLetterOrDigit(it) }) s else MappedText.of("")
     }
 }

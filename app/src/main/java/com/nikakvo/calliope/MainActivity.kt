@@ -141,6 +141,16 @@ fun CalliopeApp(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () ->
     val tabs = listOf("Voices", "Catalog", "Test", "Settings")
     val handed by TestInput.pending.collectAsState()
     LaunchedEffect(handed) { if (handed != null) tab = 2 }
+    // First start: the background reading guide, once
+    var guideDone by remember { mutableStateOf(core.settings.prefs.getBoolean("background_guide_done", false)) }
+    if (!guideDone) {
+        Scaffold(topBar = { TopAppBar(title = { Text("Calliope") }) }) { pad ->
+            Column(Modifier.padding(pad)) {
+                BackgroundGuideScreen { core.settings.prefs.edit().putBoolean("background_guide_done", true).apply(); guideDone = true }
+            }
+        }
+        return
+    }
     Scaffold(topBar = { TopAppBar(title = { Text("Calliope") }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             StatusBanner(core)
@@ -223,6 +233,7 @@ fun TestTab(core: CalliopeCore) {
     var job by remember { mutableStateOf<Job?>(null) }
     var live by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<TestResult?>(null) }
+    var spoken by remember { mutableStateOf<IntRange?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
 
     fun pick(f: String) {
@@ -262,6 +273,8 @@ fun TestTab(core: CalliopeCore) {
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(), minLines = 4,
+            // The word being spoken (same word timing as the TTS service's rangeStart)
+            visualTransformation = spokenWordHighlight(spoken, MaterialTheme.colorScheme.primaryContainer),
             placeholder = if (noExample) ({ Text("No example for this language - type your own text") }) else null,
             // The placeholder only shows while the field has focus; the hint must be visible at once
             supportingText = if (noExample && text.isEmpty()) ({ Text("No example for this language - type your own text") }) else null,
@@ -273,7 +286,8 @@ fun TestTab(core: CalliopeCore) {
                 job = scope.launch {
                     try {
                         val plan = player.plan(text, family) ?: throw IllegalStateException("no voice for $family")
-                        result = player.play(plan, onLoadStart = { keys -> live = "Loading voice ${keys.joinToString()}..." }) { ms ->
+                        result = player.play(plan, onLoadStart = { keys -> live = "Loading voice ${keys.joinToString()}..." },
+                            onWord = { spoken = it }) { ms ->
                             live = "First audio after $ms ms, playing..."
                         }
                         live = null
@@ -310,6 +324,16 @@ fun TestTab(core: CalliopeCore) {
         )
     }
 }
+
+/** Background on the word being spoken ([range] in the field's text, null = none). */
+private fun spokenWordHighlight(range: IntRange?, color: androidx.compose.ui.graphics.Color) =
+    androidx.compose.ui.text.input.VisualTransformation { t ->
+        val b = androidx.compose.ui.text.AnnotatedString.Builder(t)
+        if (range != null && range.first >= 0 && range.last < t.length) {
+            b.addStyle(androidx.compose.ui.text.SpanStyle(background = color), range.first, range.last + 1)
+        }
+        androidx.compose.ui.text.input.TransformedText(b.toAnnotatedString(), androidx.compose.ui.text.input.OffsetMapping.Identity)
+    }
 
 /** "Български (Bulgarian)": native name + English name of an installed language. */
 private fun languageLabel(family: String, voices: List<com.nikakvo.calliope.engine.VoiceInfo>): String {
@@ -376,6 +400,12 @@ fun SettingsTab(core: CalliopeCore) {
             }
             Switch(checked = metrics, onCheckedChange = { metrics = it; s.metricsLog = it })
         }
+        BackgroundStatusCard()
+        var bench by remember { mutableStateOf(false) }
+        if (bench) BenchmarkDialog(core) { bench = false }
+        Text("Benchmark", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 20.dp))
+        Text("Measures load time, first audio, speed (RTF), memory and heat for each installed voice.", style = MaterialTheme.typography.bodySmall)
+        OutlinedButton(onClick = { bench = true }) { Text("Open benchmark") }
         DictionarySection(core)
         DownloadSettings(core)
         AboutCard(core)

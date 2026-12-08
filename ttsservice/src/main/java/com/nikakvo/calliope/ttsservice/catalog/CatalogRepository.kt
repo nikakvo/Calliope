@@ -41,6 +41,11 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     private val cacheSha = File(dir, "voices.sha")
     private val cacheDates = File(dir, "model-dates.json")
     private val cardsDir = File(dir, "cards").apply { mkdirs() }
+    /**
+     * Test switch (not in the UI): a voices.json placed here with root replaces the downloaded
+     * list (the repo commit stays real), to test renamed and removed voices on a phone.
+     */
+    private val overrideJson = File(dir, "override-voices.json")
     private val mutex = Mutex()
 
     private val _state = MutableStateFlow(CatalogState(checkedAt = core.settings.lastCheckAt))
@@ -59,7 +64,8 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     private fun loadCache() {
         if (_state.value.catalog != null || !cacheJson.isFile || !cacheSha.isFile) return
         try {
-            val c = Catalog(cacheSha.readText().trim(), CatalogParser.parse(cacheJson.readText()))
+            val json = if (overrideJson.isFile) overrideJson.readText().also { Log.w(TAG, "catalog override in use") } else cacheJson.readText()
+            val c = Catalog(cacheSha.readText().trim(), CatalogParser.parse(json))
             _state.value = _state.value.copy(catalog = c, modelDates = readDates(c.sha))
         } catch (e: Exception) {
             Log.w(TAG, "catalog cache unreadable", e)
@@ -92,6 +98,10 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
                     cacheSha.writeText(sha)
                     c = Catalog(sha, parsed)
                     Log.i(TAG, "catalog $sha: ${parsed.size} voices")
+                }
+                if (overrideJson.isFile) {
+                    c = Catalog(sha, CatalogParser.parse(overrideJson.readText()))
+                    Log.w(TAG, "catalog override in use: ${c.voices.size} voices")
                 }
                 // Model dates: fetched once per repo commit (and again only while unknown)
                 var dates = readDates(sha)

@@ -25,6 +25,12 @@ object PiperNative {
     ): Int
 
     @JvmStatic external fun nNext(handle: Long): FloatArray?
+    /** Phoneme codepoints of the sentence the last [nNext] chunk started (null = none). */
+    @JvmStatic external fun nLastPhonemes(handle: Long): IntArray?
+    /** Samples per phoneme of [nLastPhonemes], same length (null = none). */
+    @JvmStatic external fun nLastAlignments(handle: Long): IntArray?
+    /** Adds the phoneme durations output to an older split encoder; null on success. */
+    @JvmStatic external fun nAddAlignment(encoder: String): String?
 
     @JvmStatic external fun nCancel(handle: Long)
 

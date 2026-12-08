@@ -9,7 +9,8 @@ android {
     ndkVersion = "30.0.16248370"
     defaultConfig {
         minSdk = 29
-        ndk { abiFilters += "arm64-v8a" }
+        // Release: arm64-v8a only; -Pcalliope.abis=x86_64 for emulator test builds
+        ndk { abiFilters += (providers.gradleProperty("calliope.abis").orNull ?: "arm64-v8a").split(",") }
         externalNativeBuild {
             cmake {
                 arguments += listOf("-DANDROID_STL=c++_shared")

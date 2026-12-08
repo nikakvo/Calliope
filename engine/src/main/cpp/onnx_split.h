@@ -21,4 +21,9 @@ std::string split_voice_model(const std::string &model_path,
                               const std::string &encoder_path,
                               const std::string &decoder_path);
 
+// Adds the phoneme durations (the single Ceil tensor) as a second output of an
+// encoder split by an older version, so libpiper reports alignments. Does
+// nothing when the encoder already has two outputs. Empty string on success.
+std::string add_alignment_output(const std::string &encoder_path);
+
 } // namespace calliope

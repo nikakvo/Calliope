@@ -191,6 +191,21 @@ fun VoicesTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> U
                                     "${v.quality}, ${v.sampleRate} Hz, ${mb(sizes[v.key] ?: 0)} on disk" + (ms?.let { ", loaded in $it ms" } ?: ""),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
+                                // Measured speed on this phone (real use); warns when too slow for smooth reading
+                                val sp = remember(v.key, loadTimes, loadedIds) { core.speeds.get(v.key) }
+                                if (sp != null) {
+                                    val parts = listOfNotNull(
+                                        sp.rtf?.let { "RTF ${"%.2f".format(it)}" },
+                                        sp.firstChunkMs?.let { "first audio chunk ${it.toInt()} ms" },
+                                    )
+                                    Text(
+                                        (if (sp.slow) "Too slow for smooth reading on this phone: " else "Measured here: ") + parts.joinToString(", ") +
+                                            maxOf(sp.rtfCount, sp.firstCount).let { n -> if (n == 1) " (1 measurement)" else " (median of $n measurements)" } +
+                                            if (sp.slow) ". A smaller voice (medium or low) reads without gaps." else "",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = if (sp.slow) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                                 val lic = licenses[v.key].orEmpty()
                                 Text(
                                     if (lic.isNotEmpty()) "License: ${lic.joinToString("; ")}" else "License: no model card (imported from a file)",

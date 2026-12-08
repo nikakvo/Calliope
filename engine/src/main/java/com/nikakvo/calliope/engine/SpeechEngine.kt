@@ -15,6 +15,12 @@ class PcmChunk(
     val cpu: Int = -1,
     /** Phonemization and setup time before the first chunk (ms); only set on the first chunk. */
     val startMs: Double = 0.0,
+    /**
+     * Set on the chunk that starts a sentence of the text: its phoneme codepoints and
+     * the samples of each (same length), see [com.nikakvo.calliope.text.PhonemeWords].
+     */
+    val phonemes: IntArray? = null,
+    val alignments: IntArray? = null,
 )
 
 data class SynthOptions(

@@ -128,6 +128,7 @@ class CalliopeTtsService : TextToSpeechService() {
         val m = JSONObject().put("event", "utt").put("t0", t0).put("screenOn", pm.isInteractive).put("len", request.charSequenceText?.length ?: 0)
             .put("lang", "${request.language}-${request.country}").put("rate", request.speechRate)
             .put("pitch", request.pitch).put("uid", request.callerUid)
+            .put("thermal", core.thermal.status).put("headroom", core.thermal.headroom().let { if (it.isNaN()) JSONObject.NULL else Math.round(it * 1000) / 1000.0 })
         try {
             try {
                 runBlocking { withTimeout(20_000) { core.engine() } }
@@ -160,6 +161,7 @@ class CalliopeTtsService : TextToSpeechService() {
             var bytes = 0L
             var first = -1L
             var stopped = false
+            var wordCount = 0
             try {
                 runBlocking {
                     current = coroutineContext[Job]
@@ -170,6 +172,11 @@ class CalliopeTtsService : TextToSpeechService() {
                         m.put("synthDoneMs", SystemClock.elapsedRealtime() - t0)
                     }, stats = stats).collect { a ->
                         if (first < 0 && !a.silence) first = SystemClock.elapsedRealtime() - t0
+                        // Word highlight: positions in frames of this utterance, offsets in the request text
+                        for (w in a.words) {
+                            callback.rangeStart(w.frame.toInt(), w.start, w.end)
+                            wordCount++
+                        }
                         var off = 0
                         while (off < a.pcm.size) {
                             val n = minOf(maxBuf, a.pcm.size - off)
@@ -196,7 +203,7 @@ class CalliopeTtsService : TextToSpeechService() {
                 .put("text", (request.charSequenceText ?: "").toString().take(60))
                 .put("purgeMs", Math.round(stats.purgeMs * 10) / 10.0)
                 .put("spoken", plan.pieces.joinToString(" | ") { "${it.voice.family}:${it.piece.text}" }.take(160))
-            m.put("firstMs", first).put("audioMs", bytes * 1000 / 2 / plan.outRate)
+            m.put("firstMs", first).put("audioMs", bytes * 1000 / 2 / plan.outRate).put("words", wordCount)
             if (stopped) {
                 if (stopRequestedAt != 0L) m.put("stopMs", SystemClock.elapsedRealtime() - stopRequestedAt)
                 m.put("stopped", true)
@@ -208,7 +215,7 @@ class CalliopeTtsService : TextToSpeechService() {
             m.put("error", e.toString())
             callback.error(TextToSpeech.ERROR_SYNTHESIS)
         } finally {
-            m.put("endMs", SystemClock.elapsedRealtime() - t0)
+            m.put("endMs", SystemClock.elapsedRealtime() - t0).put("thermalEnd", core.thermal.status)
             wakeLock.release()
             if (core.settings.metricsLog) core.metrics.write(m)
         }

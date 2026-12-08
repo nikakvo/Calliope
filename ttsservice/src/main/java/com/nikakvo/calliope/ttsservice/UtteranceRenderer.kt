@@ -10,8 +10,11 @@ import com.nikakvo.calliope.engine.audio.Resampler
 import com.nikakvo.calliope.engine.audio.SilenceTrimmer
 import com.nikakvo.calliope.engine.audio.TimeStretcher
 import kotlin.math.abs
+import com.nikakvo.calliope.text.MarkClock
 import com.nikakvo.calliope.text.Piece
+import com.nikakvo.calliope.text.PieceWordTimer
 import com.nikakvo.calliope.text.UtterancePlanner
+import com.nikakvo.calliope.text.toSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -35,8 +38,14 @@ class UtterancePlan(
     val voiceKeys get() = pieces.map { it.voice.id }.distinct()
 }
 
-/** 16-bit PCM for the framework; [piece] is the index of the piece it belongs to. */
-class RenderedAudio(val pcm: ByteArray, val piece: Int, val silence: Boolean)
+/** A spoken word: from [frame] of the utterance audio, original text [start] until [end]. */
+class WordRange(val frame: Long, val start: Int, val end: Int)
+
+/**
+ * 16-bit PCM for the framework; [piece] is the index of the piece it belongs to. [words]
+ * start in this audio or later: report them (rangeStart) before passing on the audio.
+ */
+class RenderedAudio(val pcm: ByteArray, val piece: Int, val silence: Boolean, val words: List<WordRange> = emptyList())
 
 /** Measured values of one rendered utterance (filled while rendering). */
 class RenderStats {
@@ -68,7 +77,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
     fun plan(text: CharSequence, main: VoiceInfo): UtterancePlan {
         val t0 = System.nanoTime()
         val stats = com.nikakvo.calliope.text.DetectionStats()
-        val pieces = UtterancePlanner().plan(text, core.languageContext(main), stats, core.rewriter()).map { p ->
+        val pieces = UtterancePlanner().planMapped(text, core.languageContext(main), stats, core.rewriter()).map { p ->
             PlannedPiece(p, core.voiceForPiece(p.family, p.script, main))
         }
         return UtterancePlan(main, pieces, stats, (System.nanoTime() - t0) / 1e6)
@@ -77,7 +86,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
     /** Plan that reads everything with [voice] (old/new comparison of one voice, voice Sample). */
     fun planSingle(text: CharSequence, voice: VoiceInfo): UtterancePlan {
         val t0 = System.nanoTime()
-        val pieces = UtterancePlanner().plan(text, core.languageContext(voice, detect = false), null, core.rewriter())
+        val pieces = UtterancePlanner().planMapped(text, core.languageContext(voice, detect = false), null, core.rewriter())
             .map { PlannedPiece(it.copy(family = voice.family), voice) }
         return UtterancePlan(voice, pieces, null, (System.nanoTime() - t0) / 1e6)
     }
@@ -96,7 +105,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
         stats?.loadMs = loadMs
         if (loadMs > 0) onVoiceLoad(loadMs)
         try {
-            renderPieces(plan, speed, pitch, stats)
+            renderPieces(plan, speed, pitch, stats, warm = loadMs == 0L)
             onSynthesisDone()
         } finally {
             core.release(keys)
@@ -108,10 +117,19 @@ class UtteranceRenderer(private val core: CalliopeCore) {
     }.buffer(Channel.UNLIMITED).flowOn(Dispatchers.Default)
 
     private suspend fun kotlinx.coroutines.flow.FlowCollector<RenderedAudio>.renderPieces(
-        plan: UtterancePlan, speed: Float, pitch: Float, stats: RenderStats?,
+        plan: UtterancePlan, speed: Float, pitch: Float, stats: RenderStats?, warm: Boolean,
     ) {
         val engine = core.engine()
         val sentencePause = core.settings.sentencePauseMs
+        // Frames emitted so far (word positions are frames of the whole utterance)
+        var frames = 0L
+        // Words found but not yet handed out with audio
+        var words = ArrayList<WordRange>()
+        suspend fun send(pcm: ByteArray, piece: Int, silence: Boolean) {
+            val w = if (words.isEmpty()) emptyList<WordRange>() else words.also { words = ArrayList() }
+            emit(RenderedAudio(pcm, piece, silence, w))
+            frames += pcm.size / 2
+        }
         for ((i, pp) in plan.pieces.withIndex()) {
             val voice = pp.voice
             // Slow speech: Piper's own length_scale (most natural). Fast speech: Piper stops
@@ -132,7 +150,16 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             } else null
             fun out(pcm: ByteArray) = stretcher?.process(pcm) ?: pcm
             val trimmer = SilenceTrimmer(voice.sampleRate)
+            val source = pp.piece.source
+            val timer = source?.let { PieceWordTimer(pp.piece.text) }
+            val pieceStart = frames
+            var pieceSamples = 0L
+            var pieceEngineMs = 0.0
+            var firstChunk: Double? = null
             engine.synthesize(pp.piece.text, voice.id, options).collect { chunk ->
+                pieceEngineMs += chunk.engineMs
+                // Warm first chunk of the utterance (phonemization included)
+                if (i == 0 && warm && firstChunk == null) firstChunk = chunk.engineMs
                 if (stats != null) {
                     if (i == 0 && stats.phonemizeMs < 0) {
                         stats.phonemizeMs = chunk.startMs
@@ -143,14 +170,26 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                     if (chunk.cpu >= 0) stats.cpus.add(chunk.cpu)
                 }
                 val kept = trimmer.push(chunk.samples)
+                // A chunk that starts a sentence carries its phoneme timing
+                if (timer != null && source != null && chunk.phonemes != null && chunk.alignments != null) {
+                    val speedNow = if (stretcher != null) stretchSpeed else 1f
+                    for (m in timer.nextSentence(chunk.phonemes!!, chunk.alignments!!).toSource(source)) {
+                        val f = MarkClock.frame(pieceSamples + m.sample, trimmer.trimmedLeading, voice.sampleRate, plan.outRate, speedNow, pieceStart)
+                        words.add(WordRange(f, m.start, m.end))
+                    }
+                }
+                pieceSamples += chunk.samples.size
                 if (kept.isNotEmpty()) {
                     val res = resampler.process(kept)
                     if (res.isNotEmpty()) {
                         val pcm = out(Pcm.toPcm16(res))
-                        if (pcm.isNotEmpty()) emit(RenderedAudio(pcm, i, false))
+                        if (pcm.isNotEmpty()) send(pcm, i, false)
                     }
                 }
             }
+            // Speed of this voice on this phone (pieces of at least 0.3 s of audio)
+            val pieceAudioMs = pieceSamples * 1000.0 / voice.sampleRate
+            core.speeds.record(voice.key, if (pieceAudioMs >= 300) pieceEngineMs / pieceAudioMs else null, firstChunk)
             // Return this piece's synthesis buffers before the next piece (lower peak memory)
             if (core.engineConfigPurge()) {
                 val t = System.nanoTime(); engine.purge(); stats?.let { it.purgeMs += (System.nanoTime() - t) / 1e6 }
@@ -161,10 +200,10 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                 stats.trimmedTrailMs += trimmer.trimmedTrailing * 1000.0 / voice.sampleRate
             }
             val tailPcm = (if (tail.isNotEmpty()) out(Pcm.toPcm16(tail)) else ByteArray(0)) + (stretcher?.finish() ?: ByteArray(0))
-            if (tailPcm.isNotEmpty()) emit(RenderedAudio(tailPcm, i, false))
+            if (tailPcm.isNotEmpty()) send(tailPcm, i, false)
             val next = plan.pieces.getOrNull(i + 1)
             val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.id != voice.id, sentencePause)
-            if (pauseMs > 0) emit(RenderedAudio(Pcm.silence(plan.outRate, (pauseMs / speed).toInt()), i, true))
+            if (pauseMs > 0) send(Pcm.silence(plan.outRate, (pauseMs / speed).toInt()), i, true)
         }
     }
 

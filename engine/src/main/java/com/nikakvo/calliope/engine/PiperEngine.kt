@@ -60,6 +60,7 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
             values += List(config.threads - 1) { range }.joinToString(";")
         }
         for ((k, v) in config.sessionConfig) { keys += k; values += v }
+        addAlignmentOnce(info)
         val t0 = SystemClock.elapsedRealtime()
         val h = PiperNative.nCreate(
             info.modelPath.path, info.configFile.path, espeakData.path, config.threads,
@@ -69,6 +70,19 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
         voices[info.id] = lv
         if (config.purgeAfterSynthesis) PiperNative.nPurge()
         lv
+    }
+
+    /**
+     * Voices split before 0.3.1 have no phoneme durations output (needed for the word
+     * highlight): add it once, before the voice is loaded. A marker file keeps it from
+     * running again, also when the model has no usable duration tensor.
+     */
+    private fun addAlignmentOnce(info: VoiceInfo) {
+        val marker = File(info.dir, ALIGN_MARKER)
+        if (marker.exists() || !info.encoderFile.isFile) return
+        val err = PiperNative.nAddAlignment(info.encoderFile.path)
+        try { marker.writeText(err ?: "ok") } catch (_: Exception) {}
+        if (err != null) android.util.Log.w("Calliope", "word timing not available for ${info.key}: $err")
     }
 
     suspend fun unload(key: String) = withContext(dispatcher) {
@@ -114,8 +128,10 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
                 val a = PiperNative.nNext(v.handle) ?: break
                 val now = System.nanoTime()
                 val cpu = PiperNative.nCurrentCpu()
-                if (a.isNotEmpty()) {
-                    emit(PcmChunk(a, v.info.sampleRate, (now - startNs) / 1e6, cpu, firstStart))
+                val al = PiperNative.nLastAlignments(v.handle)
+                val ph = if (al != null) PiperNative.nLastPhonemes(v.handle) else null
+                if (a.isNotEmpty() || al != null) {
+                    emit(PcmChunk(a, v.info.sampleRate, (now - startNs) / 1e6, cpu, firstStart, ph, al))
                     firstStart = 0.0
                 }
                 startNs = System.nanoTime()
@@ -124,4 +140,9 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
             running = null
         }
     }.flowOn(dispatcher)
+
+    companion object {
+        /** Marker file in a voice directory: the encoder has the phoneme durations output. */
+        const val ALIGN_MARKER = ".alignments"
+    }
 }

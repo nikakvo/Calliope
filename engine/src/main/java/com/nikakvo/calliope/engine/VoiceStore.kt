@@ -208,6 +208,8 @@ class VoiceStore(filesDir: File) {
             )
             if (err != null) throw IllegalArgumentException("not a supported Piper voice: $err")
             modelFile.delete()
+            // The split adds the phoneme durations output itself
+            try { File(dir, PiperEngine.ALIGN_MARKER).writeText("ok") } catch (_: Exception) {}
         }
         val cfg = File(dir, "$key.onnx.json")
         val card = File(dir, CARD)

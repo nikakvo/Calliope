@@ -15,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Measured values of one test run (all real, from this run). */
@@ -80,10 +81,15 @@ class TestPlayer(private val core: CalliopeCore) {
     suspend fun playVoice(
         v: com.nikakvo.calliope.engine.VoiceInfo, text: String,
         onLoadStart: (List<String>) -> Unit = {}, onFirstAudio: (Long) -> Unit = {},
-    ): TestResult = play(renderer.planSingle(text, v), onLoadStart, onFirstAudio)
+    ): TestResult = play(renderer.planSingle(text, v), onLoadStart, onFirstAudio = onFirstAudio)
 
+    /**
+     * [onWord] gets the original text range of each word when playback reaches it
+     * (the same word timing the TTS service reports with rangeStart), and null at the end.
+     */
     suspend fun play(
-        plan: UtterancePlan, onLoadStart: (List<String>) -> Unit = {}, onFirstAudio: (Long) -> Unit,
+        plan: UtterancePlan, onLoadStart: (List<String>) -> Unit = {},
+        onWord: ((IntRange?) -> Unit)? = null, onFirstAudio: (Long) -> Unit,
     ): TestResult = withContext(Dispatchers.IO) {
         val rate = plan.outRate
         val minBuf = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -101,6 +107,21 @@ class TestPlayer(private val core: CalliopeCore) {
         var loadMs = 0L
         val stats = com.nikakvo.calliope.ttsservice.RenderStats()
         var completed = false
+        val pending = java.util.concurrent.ConcurrentLinkedQueue<com.nikakvo.calliope.ttsservice.WordRange>()
+        // Fires each word when the playback position reaches its frame
+        val wordJob = if (onWord == null) null else launch {
+            while (true) {
+                val head = track.playbackHeadPosition.toLong() and 0xFFFFFFFFL
+                var last: com.nikakvo.calliope.ttsservice.WordRange? = null
+                while (true) {
+                    val w = pending.peek() ?: break
+                    if (w.frame > head) break
+                    last = pending.poll()
+                }
+                last?.let { onWord(it.start until it.end) }
+                delay(25)
+            }
+        }
         try {
             active = track
             track.play()
@@ -113,6 +134,7 @@ class TestPlayer(private val core: CalliopeCore) {
                     first = SystemClock.elapsedRealtime() - t0
                     onFirstAudio(first)
                 }
+                if (onWord != null) pending.addAll(a.words)
                 bytes += a.pcm.size
                 writeAll(track, a.pcm)
             }
@@ -123,6 +145,8 @@ class TestPlayer(private val core: CalliopeCore) {
             }
             completed = true
         } finally {
+            wordJob?.cancel()
+            onWord?.invoke(null)
             active = null
             if (!completed) {
                 // stop() on a streaming track plays out what is buffered: pause + flush first

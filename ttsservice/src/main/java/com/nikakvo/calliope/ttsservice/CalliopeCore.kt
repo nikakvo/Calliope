@@ -40,11 +40,20 @@ class CalliopeCore private constructor(private val app: Context) {
     /** The user's pronunciation dictionary. */
     val dictionary = DictionaryStore(File(app.filesDir, "dictionary.json"))
 
-    /** Text of a piece -> what is spoken: normalization, then the user dictionary of its language. */
-    fun rewriter(): (String, String) -> String {
+    /**
+     * Text of a piece -> what is spoken: normalization, then the user dictionary of its
+     * language. Keeps the map to the original text (word highlight).
+     */
+    fun rewriter(): (com.nikakvo.calliope.text.MappedText, String) -> com.nikakvo.calliope.text.MappedText {
         val dict = dictionary.compiled
         return { text, family -> dict.apply(com.nikakvo.calliope.text.Normalizer.normalize(text, family), family) }
     }
+
+    /** Thermal status (system listener) and headroom. */
+    val thermal by lazy { ThermalMonitor(app) }
+
+    /** Measured RTF and first chunk of every voice from real use. */
+    val speeds = VoiceSpeedStore(File(app.filesDir, "voice_speed.json"))
 
     /** fastText language identification (loaded in the background at start). */
     val languageId = LanguageId(app)
@@ -203,6 +212,16 @@ class CalliopeCore private constructor(private val app: Context) {
             evictLocked(e, setOf(key))
         }
         return null
+    }
+
+    /** Frees [key] now when it is not kept and not in use (the benchmark's own loads). */
+    suspend fun unloadIfIdle(key: String) {
+        val e = engineRef ?: return
+        lock.withLock {
+            if (key in _kept.value || key in inUseKeys()) return@withLock
+            e.unload(key); lastUse.remove(key)
+            publishStatus(e, null)
+        }
     }
 
     /** Unload on a voice card: frees the voice now (after a running sentence) and stops keeping it. */

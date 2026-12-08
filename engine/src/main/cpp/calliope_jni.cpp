@@ -33,7 +33,19 @@ struct Handle {
   int sample_rate = 0;
   bool done = true;
   std::atomic<bool> cancelled{false};
+  // Phonemes (one codepoint per phoneme id, separators removed) and their
+  // sample counts, from the last chunk that started a sentence; empty otherwise
+  std::vector<jint> phonemes;
+  std::vector<jint> alignments;
 };
+
+jintArray to_jint_array(JNIEnv *env, const std::vector<jint> &v) {
+  jintArray a = env->NewIntArray(static_cast<jsize>(v.size()));
+  if (a != nullptr && !v.empty()) {
+    env->SetIntArrayRegion(a, 0, static_cast<jsize>(v.size()), v.data());
+  }
+  return a;
+}
 
 std::string jstr(JNIEnv *env, jstring s) {
   if (s == nullptr) {
@@ -188,11 +200,41 @@ Java_com_nikakvo_calliope_engine_PiperNative_nNext(JNIEnv *env, jclass, jlong p)
   }
   h->sample_rate = ch.sample_rate;
   h->done = ch.is_last || r == PIPER_DONE;
+  // Phonemes come as [p, p, 0, q, q, 0, ...]: every nonzero codepoint stands
+  // for one phoneme id and so for one alignment (see piper.h)
+  h->phonemes.clear();
+  h->alignments.clear();
+  if (ch.phonemes != nullptr && ch.alignments != nullptr && ch.num_alignments > 0) {
+    for (size_t i = 0; i < ch.num_phonemes; i++) {
+      if (ch.phonemes[i] != 0) {
+        h->phonemes.push_back(static_cast<jint>(ch.phonemes[i]));
+      }
+    }
+    if (h->phonemes.size() == ch.num_alignments) {
+      h->alignments.assign(ch.alignments, ch.alignments + ch.num_alignments);
+    } else {
+      h->phonemes.clear(); // ids and alignments do not line up: no word timing
+    }
+  }
   jfloatArray a = env->NewFloatArray(static_cast<jsize>(ch.num_samples));
   if (a != nullptr && ch.num_samples > 0) {
     env->SetFloatArrayRegion(a, 0, static_cast<jsize>(ch.num_samples), ch.samples);
   }
   return a;
+}
+
+// Phoneme codepoints of the sentence the last nNext chunk started, or null
+JNIEXPORT jintArray JNICALL
+Java_com_nikakvo_calliope_engine_PiperNative_nLastPhonemes(JNIEnv *env, jclass, jlong p) {
+  auto *h = reinterpret_cast<Handle *>(p);
+  return h->alignments.empty() ? nullptr : to_jint_array(env, h->phonemes);
+}
+
+// Sample count of every phoneme of nLastPhonemes (same length), or null
+JNIEXPORT jintArray JNICALL
+Java_com_nikakvo_calliope_engine_PiperNative_nLastAlignments(JNIEnv *env, jclass, jlong p) {
+  auto *h = reinterpret_cast<Handle *>(p);
+  return h->alignments.empty() ? nullptr : to_jint_array(env, h->alignments);
 }
 
 // Stops the running synthesis of this voice (any thread)
@@ -222,6 +264,20 @@ JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nSplit(
     err = std::string("split failed: ") + e.what();
   } catch (...) {
     err = "split failed";
+  }
+  return err.empty() ? nullptr : env->NewStringUTF(err.c_str());
+}
+
+// Adds the phoneme durations output to an encoder split by an older version
+JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nAddAlignment(
+    JNIEnv *env, jclass, jstring enc) {
+  std::string err;
+  try {
+    err = calliope::add_alignment_output(jstr(env, enc));
+  } catch (const std::exception &e) {
+    err = std::string("alignment output failed: ") + e.what();
+  } catch (...) {
+    err = "alignment output failed";
   }
   return err.empty() ? nullptr : env->NewStringUTF(err.c_str());
 }

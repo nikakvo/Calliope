@@ -27,10 +27,13 @@ class UserDictionary(entries: List<DictEntry>) {
         }
     }
 
-    fun apply(text: String, language: String): String {
+    fun apply(text: String, language: String): String = apply(MappedText.of(text), language).text
+
+    /** [apply] that keeps the map to the original text (word highlight). */
+    fun apply(text: MappedText, language: String): MappedText {
         val re = byLanguage[language] ?: return text
         val map = lookup.getValue(language)
-        return re.replace(text) { m ->
+        return re.replaceMapped(text) { m ->
             (map["=" + m.value] ?: map[m.value.lowercase()]?.takeIf { !it.matchCase })?.say ?: m.value
         }
     }

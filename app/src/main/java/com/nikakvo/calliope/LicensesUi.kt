@@ -62,7 +62,16 @@ private val components = listOf(
 @Composable
 fun LicensesDialog(core: CalliopeCore, onDone: () -> Unit) {
     val voices by core.voices.collectAsState()
-    var showMit by remember { mutableStateOf(false) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // Which full license text is open (null = none); GPL and Apache texts come from assets
+    var open by remember { mutableStateOf<String?>(null) }
+    val fullText = remember(open) {
+        when (open) {
+            null -> null
+            "MIT" -> MIT_TEXT
+            else -> try { ctx.assets.open("licenses/$open.txt").bufferedReader().use { it.readText() } } catch (e: Exception) { "Cannot read the license text: ${e.message}" }
+        }
+    }
     AlertDialog(
         onDismissRequest = onDone,
         title = { Text("Licenses") },
@@ -76,8 +85,15 @@ fun LicensesDialog(core: CalliopeCore, onDone: () -> Unit) {
                     Text(c.source, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(10.dp))
                 }
-                TextButton(onClick = { showMit = !showMit }) { Text(if (showMit) "Hide the MIT license text" else "Show the MIT license text") }
-                if (showMit) Text(MIT_TEXT, style = MaterialTheme.typography.bodySmall)
+                Text("Full license texts", fontWeight = FontWeight.SemiBold)
+                listOf(
+                    "GPL-3.0" to "GPL-3.0 (Calliope, Piper, espeak-ng)",
+                    "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX)",
+                    "MIT" to "MIT (ONNX Runtime, fastText)",
+                ).forEach { (id, label) ->
+                    TextButton(onClick = { open = if (open == id) null else id }) { Text(if (open == id) "Hide $label" else "Show $label") }
+                    if (open == id) fullText?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
                 HorizontalDivider(Modifier.padding(vertical = 10.dp))
                 Text("Installed voices", fontWeight = FontWeight.SemiBold)
                 Text("From each voice's model card (rhasspy/piper-voices).", style = MaterialTheme.typography.bodySmall)

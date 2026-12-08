@@ -20,7 +20,8 @@ ORT_SHA256=8e8dbb412ed4939675a157702f0c1e3621b436a645af7f7244536ac20bfad628
 WHEEL_NAME=piper_tts-1.9.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
 WHEEL_URL=https://files.pythonhosted.org/packages/b0/f4/29ce80959f1eea5092316f9752cb954672b71d984df2c94b8fc26a0be685/$WHEEL_NAME
 WHEEL_SHA256=4be8082097089185fcdc69b7b818413a0294522119d21e90dad511f6b7ab5dc9
-ANDROID_ABI=arm64-v8a
+# Release ABI; ANDROID_ABI=x86_64 builds the emulator test libraries
+ANDROID_ABI=${ANDROID_ABI:-arm64-v8a}
 ANDROID_PLATFORM=android-29
 
 HERE=$(cd "$(dirname "$0")" && pwd)

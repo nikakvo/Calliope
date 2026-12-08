@@ -9,7 +9,10 @@ package com.nikakvo.calliope.text
  * money, decimals, units, ordinals, Roman numerals, phone numbers and abbreviations.
  */
 object Normalizer {
-    fun normalize(text: String, family: String): String = when (family) {
+    fun normalize(text: String, family: String): String = normalize(MappedText.of(text), family).text
+
+    /** [normalize] that keeps the map to the original text (word highlight). */
+    fun normalize(text: MappedText, family: String): MappedText = when (family) {
         "bg" -> BgNormalizer.apply(text)
         "en" -> EnNormalizer.apply(text)
         else -> text
@@ -31,7 +34,7 @@ object Normalizer {
     }
 
     /** True when nothing but closing quotes / brackets and spaces follow [end] in [s]. */
-    internal fun atEnd(s: String, end: Int): Boolean = s.substring(end).all { it.isWhitespace() || it in "\"'\u201D\u201C\u00BB)]" }
+    internal fun atEnd(s: CharSequence, end: Int): Boolean = (end until s.length).all { s[it].isWhitespace() || s[it] in "\"'\u201D\u201C\u00BB)]" }
 
     internal fun digitsOf(s: String) = s.filter { it.isDigit() }
 }
@@ -88,62 +91,64 @@ object BgNormalizer {
     /** Librera splits "07.12.2026" after the month: "Днес е 07.12." -> "седми декември". */
     private val dayMonthAtEnd = Regex("$NB(\\d{1,2})\\.(\\d{1,2})\\.\\s*$")
 
-    fun apply(input: String): String {
+    fun apply(input: String): String = apply(MappedText.of(input)).text
+
+    fun apply(input: MappedText): MappedText {
         var s = input
         s = numbers(s)
         for ((re, words) in abbreviations) {
-            s = re.replace(s) { m ->
+            s = re.replaceMapped(s) { m ->
                 val w = if (m.value.first().isUpperCase()) words.replaceFirstChar { it.uppercase() } else words
                 w + if (Normalizer.atEnd(s, m.range.last + 1) && m.value.endsWith(".")) "." else ""
             }
         }
-        s = village.replace(s, "село ")
+        s = village.replaceMapped(s, "село ")
         return s
     }
 
-    private fun numbers(input: String): String {
+    private fun numbers(input: MappedText): MappedText {
         var s = input
-        s = phone.replace(s) { m ->
+        s = phone.replaceMapped(s) { m ->
             if (Normalizer.digitsOf(m.value).length < 8) m.value
             else (if (m.value.startsWith("+")) "плюс " else "") + m.value.removePrefix("+").split(Regex("[ \\-/]")).filter { it.isNotEmpty() }
                 .joinToString(", ") { g -> g.map { BgNumbers.digit(it) }.joinToString(" ") }
         }
-        s = date.replace(s) { m ->
+        s = date.replaceMapped(s) { m ->
             val d = m.groupValues[1].toInt(); val mo = m.groupValues[2].toInt(); val y = m.groupValues[3].toLong()
             if (d !in 1..31 || mo !in 1..12) m.value
             else "${BgNumbers.ordinal(d.toLong(), Gender.M)} ${months[mo - 1]} ${BgNumbers.ordinal(y, Gender.F)} година" +
                 if (m.groupValues[4].isNotEmpty() && Normalizer.atEnd(s, m.range.last + 1)) "." else ""
         }
-        s = dayMonthAtEnd.replace(s) { m ->
+        s = dayMonthAtEnd.replaceMapped(s) { m ->
             val d = m.groupValues[1].toInt(); val mo = m.groupValues[2].toInt()
             if (d !in 1..31 || mo !in 1..12) m.value else "${BgNumbers.ordinal(d.toLong(), Gender.M)} ${months[mo - 1]}"
         }
-        s = timeColon.replace(s) { m ->
+        s = timeColon.replaceMapped(s) { m ->
             val h = m.groupValues[1].toInt(); val min = m.groupValues[2].toInt()
             val hours = if (m.groupValues[3].isNotBlank()) " " + (if (h == 1) "час" else "часа") else ""
             (if (min == 0) "$h" else "$h и ${if (min < 10) "нула $min" else "$min"}") + hours +
                 if (m.groupValues[3].endsWith(".") && Normalizer.atEnd(s, m.range.last + 1)) "." else ""
         }
-        s = timeDot.replace(s) { m ->
+        s = timeDot.replaceMapped(s) { m ->
             val h = m.groupValues[1].toInt(); val min = m.groupValues[2].toInt()
             (if (min == 0) "$h" else "$h и ${if (min < 10) "нула $min" else "$min"}") + (if (h == 1) " час" else " часа") +
                 if (m.value.endsWith(".") && Normalizer.atEnd(s, m.range.last + 1)) "." else ""
         }
-        s = yearRange.replace(s) { m ->
+        s = yearRange.replaceMapped(s) { m ->
             "${BgNumbers.ordinal(m.groupValues[1].toLong(), Gender.F)} – ${BgNumbers.ordinal(m.groupValues[2].toLong(), Gender.F)} година" +
                 if (Normalizer.atEnd(s, m.range.last + 1)) "." else ""
         }
-        s = year.replace(s) { m -> "${BgNumbers.ordinal(m.groupValues[1].toLong(), Gender.F)} година" + if (Normalizer.atEnd(s, m.range.last + 1)) "." else "" }
-        s = decade.replace(s) { m -> BgNumbers.cardinal(m.groupValues[1].toLong()) + "те" }
-        s = century.replace(s) { m ->
+        s = year.replaceMapped(s) { m -> "${BgNumbers.ordinal(m.groupValues[1].toLong(), Gender.F)} година" + if (Normalizer.atEnd(s, m.range.last + 1)) "." else "" }
+        s = decade.replaceMapped(s) { m -> BgNumbers.cardinal(m.groupValues[1].toLong()) + "те" }
+        s = century.replaceMapped(s) { m ->
             val v = m.groupValues[1].toIntOrNull() ?: Normalizer.roman(m.groupValues[1])
             if (v == null) m.value else "${BgNumbers.ordinal(v.toLong(), Gender.M)} век" + if (Normalizer.atEnd(s, m.range.last + 1)) "." else ""
         }
-        s = romanCentury.replace(s) { m -> Normalizer.roman(m.groupValues[1])?.let { "${BgNumbers.ordinal(it.toLong(), Gender.M)} ${m.groupValues[2]}" } ?: m.value }
-        s = romanFem.replace(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${BgNumbers.ordinal(it.toLong(), Gender.F)}" } ?: m.value }
-        s = romanMasc.replace(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${BgNumbers.ordinal(it.toLong(), Gender.M)}" } ?: m.value }
-        s = romanName.replace(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${BgNumbers.ordinal(it.toLong(), Gender.M)}" } ?: m.value }
-        s = ordinal.replace(s) { m ->
+        s = romanCentury.replaceMapped(s) { m -> Normalizer.roman(m.groupValues[1])?.let { "${BgNumbers.ordinal(it.toLong(), Gender.M)} ${m.groupValues[2]}" } ?: m.value }
+        s = romanFem.replaceMapped(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${BgNumbers.ordinal(it.toLong(), Gender.F)}" } ?: m.value }
+        s = romanMasc.replaceMapped(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${BgNumbers.ordinal(it.toLong(), Gender.M)}" } ?: m.value }
+        s = romanName.replaceMapped(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${BgNumbers.ordinal(it.toLong(), Gender.M)}" } ?: m.value }
+        s = ordinal.replaceMapped(s) { m ->
             val n = m.groupValues[1].toLong()
             when (val suf = m.groupValues[2]) {
                 "вият", "рият", "тият", "мият", "ият" -> BgNumbers.ordinalDefinite(n, Gender.M, full = true)
@@ -155,22 +160,22 @@ object BgNormalizer {
                 else -> if (suf.endsWith("о")) BgNumbers.ordinal(n, Gender.N) else m.value
             }
         }
-        s = money.replace(s) { m -> money(num(m.groupValues[1]), m.groupValues[2], m.groupValues[3]) + if (m.groupValues[3].endsWith(".") && Normalizer.atEnd(s, m.range.last + 1)) "." else "" }
-        s = moneyBefore.replace(s) { m -> money(m.groupValues[2].toLong(), m.groupValues[3], m.groupValues[1]) }
-        s = percent.replace(s) { m -> "${m.groupValues[1]} " + if (m.groupValues[1] == "1") "процент" else "процента" }
-        s = unit.replace(s) { m ->
+        s = money.replaceMapped(s) { m -> money(num(m.groupValues[1]), m.groupValues[2], m.groupValues[3]) + if (m.groupValues[3].endsWith(".") && Normalizer.atEnd(s, m.range.last + 1)) "." else "" }
+        s = moneyBefore.replaceMapped(s) { m -> money(m.groupValues[2].toLong(), m.groupValues[3], m.groupValues[1]) }
+        s = percent.replaceMapped(s) { m -> "${m.groupValues[1]} " + if (m.groupValues[1] == "1") "процент" else "процента" }
+        s = unit.replaceMapped(s) { m ->
             val (one, many) = units.getValue(m.groupValues[2])
             "${m.groupValues[1]} " + (if (m.groupValues[1] == "1") one else many) + if (m.groupValues[3].isNotEmpty() && Normalizer.atEnd(s, m.range.last + 1)) "." else ""
         }
-        s = fraction.replace(s) { m ->
+        s = fraction.replaceMapped(s) { m ->
             when (m.value) { "1/2" -> "половина"; "1/3" -> "една трета"; "2/3" -> "две трети"; "1/4" -> "една четвърт"; else -> "три четвърти" }
         }
-        s = range.replace(s) { m -> "${m.groupValues[1]} до ${m.groupValues[2]}" }
-        s = decimal.replace(s) { m ->
+        s = range.replaceMapped(s) { m -> "${m.groupValues[1]} до ${m.groupValues[2]}" }
+        s = decimal.replaceMapped(s) { m ->
             val frac = m.groupValues[2]
             "${m.groupValues[1]} цяло и " + if (frac.startsWith("0")) frac.map { BgNumbers.digit(it) }.joinToString(" ") else frac
         }
-        s = negative.replace(s) { m -> "минус ${m.groupValues[1]}" }
+        s = negative.replaceMapped(s) { m -> "минус ${m.groupValues[1]}" }
         return s
     }
 
@@ -252,17 +257,19 @@ object EnNormalizer {
         Regex("(?<![\\p{L}])approx\\.") to "approximately",
     )
 
-    fun apply(input: String): String {
+    fun apply(input: String): String = apply(MappedText.of(input)).text
+
+    fun apply(input: MappedText): MappedText {
         var s = input
-        s = phone.replace(s) { m ->
+        s = phone.replaceMapped(s) { m ->
             listOf(m.groupValues[1].trim(' ', '-', '.'), m.groupValues[2], m.groupValues[3], m.groupValues[4]).filter { it.isNotEmpty() }
                 .joinToString(", ") { g -> (if (g.startsWith("+")) "plus " else "") + g.removePrefix("+").map { ones[it - '0'] }.joinToString(" ") }
         }
-        s = date.replace(s) { m ->
+        s = date.replaceMapped(s) { m ->
             val a = m.groupValues[1].toInt(); val b = m.groupValues[2].toInt()
             if (a !in 1..31 || b !in 1..31) m.value else "${words(a)} ${words(b)}, ${year(m.groupValues[3].toInt())}"
         }
-        s = money.replace(s) { m ->
+        s = money.replaceMapped(s) { m ->
             val n = m.groupValues[2].replace(",", "").toLong()
             val c = m.groupValues[3].takeIf { it.isNotEmpty() }?.toInt() ?: 0
             val (one, many, cOne, cMany) = when (m.groupValues[1]) {
@@ -272,23 +279,23 @@ object EnNormalizer {
             }
             "$n ${if (n == 1L) one else many}" + if (c > 0) " and $c ${if (c == 1) cOne else cMany}" else ""
         }
-        s = decade.replace(s) { m ->
+        s = decade.replaceMapped(s) { m ->
             val y = year((m.groupValues[1] + m.groupValues[2] + "0").toInt())
             if (y.endsWith("y")) y.dropLast(1) + "ies" else y + "s"
         }
-        s = shortDecade.replace(s) { m -> tensW[m.groupValues[1].toInt()].dropLast(1) + "ies" }
-        s = yearCtx.replace(s) { m -> m.groupValues[1] + year(m.groupValues[2].toInt()) }
-        s = romanCtx.replace(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${words(it)}" } ?: m.value }
-        s = romanName.replace(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} the ${ordinalWord(it)}" } ?: m.value }
-        s = unit.replace(s) { m ->
+        s = shortDecade.replaceMapped(s) { m -> tensW[m.groupValues[1].toInt()].dropLast(1) + "ies" }
+        s = yearCtx.replaceMapped(s) { m -> m.groupValues[1] + year(m.groupValues[2].toInt()) }
+        s = romanCtx.replaceMapped(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} ${words(it)}" } ?: m.value }
+        s = romanName.replaceMapped(s) { m -> Normalizer.roman(m.groupValues[2])?.let { "${m.groupValues[1]} the ${ordinalWord(it)}" } ?: m.value }
+        s = unit.replaceMapped(s) { m ->
             val (one, many) = units.getValue(m.groupValues[2])
             "${m.groupValues[1]} " + if (m.groupValues[1] == "1") one else many
         }
-        s = fraction.replace(s) { m ->
+        s = fraction.replaceMapped(s) { m ->
             when (m.value) { "1/2" -> "one half"; "1/3" -> "one third"; "2/3" -> "two thirds"; "1/4" -> "one quarter"; else -> "three quarters" }
         }
-        s = range.replace(s) { m -> "${m.groupValues[1]} to ${m.groupValues[2]}" }
-        for ((re, w) in abbreviations) s = re.replace(s) { m -> w + if (Normalizer.atEnd(s, m.range.last + 1)) "." else "" }
+        s = range.replaceMapped(s) { m -> "${m.groupValues[1]} to ${m.groupValues[2]}" }
+        for ((re, w) in abbreviations) s = re.replaceMapped(s) { m -> w + if (Normalizer.atEnd(s, m.range.last + 1)) "." else "" }
         return s
     }
 }
