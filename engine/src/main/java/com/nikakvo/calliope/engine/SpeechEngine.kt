@@ -13,6 +13,8 @@ class PcmChunk(
     val engineMs: Double = 0.0,
     /** CPU the engine thread ran on for this chunk. */
     val cpu: Int = -1,
+    /** Phonemization and setup time before the first chunk (ms); only set on the first chunk. */
+    val startMs: Double = 0.0,
 )
 
 data class SynthOptions(

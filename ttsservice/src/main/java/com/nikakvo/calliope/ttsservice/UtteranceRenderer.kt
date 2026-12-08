@@ -14,6 +14,8 @@ import com.nikakvo.calliope.text.LanguageRuns
 import com.nikakvo.calliope.text.Piece
 import com.nikakvo.calliope.text.UtterancePlanner
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
@@ -38,6 +40,12 @@ class RenderStats {
     val cpus: MutableSet<Int> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     @Volatile var trimmedLeadMs = 0.0
     @Volatile var trimmedTrailMs = 0.0
+    /** On-demand voice load before the first piece (ms, 0 = all voices were loaded). */
+    @Volatile var loadMs = 0L
+    /** Phonemization and setup of the first piece (ms, -1 = not reached). */
+    @Volatile var phonemizeMs = -1.0
+    /** Inference time of the first audio chunk, without phonemization (ms, -1 = not reached). */
+    @Volatile var firstChunkMs = -1.0
 }
 
 /**
@@ -68,11 +76,29 @@ class UtteranceRenderer(private val core: CalliopeCore) {
         plan: UtterancePlan, speed: Float, pitch: Float, onVoiceLoad: (Long) -> Unit = {},
         onSynthesisDone: () -> Unit = {},
         stats: RenderStats? = null,
+        onVoiceLoadStart: (List<String>) -> Unit = {},
     ): Flow<RenderedAudio> = flow {
         val engine = core.engine()
-        // Voices that are not warm load on demand; idle ones are unloaded by LRU
-        val loadMs = core.acquire(plan.voiceKeys)
+        // Voices that are not loaded load on demand; idle ones past the warm limit are unloaded
+        val keys = plan.voiceKeys
+        keys.filter { !engine.isLoaded(it) }.takeIf { it.isNotEmpty() }?.let(onVoiceLoadStart)
+        val loadMs = core.acquire(keys)
+        stats?.loadMs = loadMs
         if (loadMs > 0) onVoiceLoad(loadMs)
+        try {
+            renderPieces(plan, speed, pitch, stats)
+            onSynthesisDone()
+        } finally {
+            core.release(keys)
+            // Return the synthesis buffers to the system also after a stop or an error
+            if (core.engineConfigPurge()) withContext(NonCancellable) { engine.purge() }
+        }
+    }.buffer(Channel.UNLIMITED).flowOn(Dispatchers.Default)
+
+    private suspend fun kotlinx.coroutines.flow.FlowCollector<RenderedAudio>.renderPieces(
+        plan: UtterancePlan, speed: Float, pitch: Float, stats: RenderStats?,
+    ) {
+        val engine = core.engine()
         val sentencePause = core.settings.sentencePauseMs
         for ((i, pp) in plan.pieces.withIndex()) {
             val voice = pp.voice
@@ -96,6 +122,10 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             val trimmer = SilenceTrimmer(voice.sampleRate)
             engine.synthesize(pp.piece.text, voice.id, options).collect { chunk ->
                 if (stats != null) {
+                    if (i == 0 && stats.phonemizeMs < 0) {
+                        stats.phonemizeMs = chunk.startMs
+                        stats.firstChunkMs = chunk.engineMs - chunk.startMs
+                    }
                     stats.engineMs += chunk.engineMs
                     stats.synthAudioMs += chunk.samples.size * 1000.0 / chunk.sampleRate
                     if (chunk.cpu >= 0) stats.cpus.add(chunk.cpu)
@@ -109,6 +139,8 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                     }
                 }
             }
+            // Return this piece's synthesis buffers before the next piece (lower peak memory)
+            if (core.engineConfigPurge()) engine.purge()
             val tail = resampler.process(trimmer.finish()) + resampler.flush()
             if (stats != null) {
                 stats.trimmedLeadMs += trimmer.trimmedLeading * 1000.0 / voice.sampleRate
@@ -120,9 +152,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             val pauseMs = pauseAfter(pp.piece, next?.voice != null && next.voice.id != voice.id, sentencePause)
             if (pauseMs > 0) emit(RenderedAudio(Pcm.silence(plan.outRate, (pauseMs / speed).toInt()), i, true))
         }
-        onSynthesisDone()
-        if (core.engineConfigPurge()) engine.purge()
-    }.buffer(Channel.UNLIMITED).flowOn(Dispatchers.Default)
+    }
 
     private fun pauseAfter(p: Piece, voiceSwitch: Boolean, sentencePause: Int): Int {
         if (p.continues && !voiceSwitch) return 0

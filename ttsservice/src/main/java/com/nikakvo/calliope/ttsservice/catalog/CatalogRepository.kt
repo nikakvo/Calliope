@@ -26,6 +26,8 @@ data class CatalogState(
     val error: String? = null,
     /** When the repo was last checked (ms), 0 = never. */
     val checkedAt: Long = 0,
+    /** Commit date of each voice's model at the catalog commit (key -> epoch ms); empty = unknown. */
+    val modelDates: Map<String, Long> = emptyMap(),
 )
 
 /**
@@ -37,6 +39,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     private val dir = File(app.filesDir, "catalog").apply { mkdirs() }
     private val cacheJson = File(dir, "voices.json")
     private val cacheSha = File(dir, "voices.sha")
+    private val cacheDates = File(dir, "model-dates.json")
     private val cardsDir = File(dir, "cards").apply { mkdirs() }
     private val mutex = Mutex()
 
@@ -57,7 +60,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         if (_state.value.catalog != null || !cacheJson.isFile || !cacheSha.isFile) return
         try {
             val c = Catalog(cacheSha.readText().trim(), CatalogParser.parse(cacheJson.readText()))
-            _state.value = _state.value.copy(catalog = c)
+            _state.value = _state.value.copy(catalog = c, modelDates = readDates(c.sha))
         } catch (e: Exception) {
             Log.w(TAG, "catalog cache unreadable", e)
         }
@@ -90,11 +93,14 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
                     c = Catalog(sha, parsed)
                     Log.i(TAG, "catalog $sha: ${parsed.size} voices")
                 }
+                // Model dates: fetched once per repo commit (and again only while unknown)
+                var dates = readDates(sha)
+                if (dates.isEmpty()) dates = fetchDates(c)
                 val now = System.currentTimeMillis()
                 core.settings.lastSeenSha = sha
                 core.settings.lastCheckAt = now
                 core.settings.lastCheckError = ""
-                _state.value = CatalogState(c, refreshing = false, error = null, checkedAt = now)
+                _state.value = CatalogState(c, refreshing = false, error = null, checkedAt = now, modelDates = dates)
                 c
             } catch (e: Exception) {
                 val msg = e.message ?: e.toString()
@@ -103,6 +109,56 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
                 throw e
             }
         }
+    }
+
+    private fun readDates(sha: String): Map<String, Long> = try {
+        val o = org.json.JSONObject(cacheDates.readText())
+        if (o.optString("sha") != sha) emptyMap() else {
+            val d = o.getJSONObject("dates")
+            d.keys().asSequence().associateWith { d.getLong(it) }
+        }
+    } catch (e: Exception) {
+        emptyMap()
+    }
+
+    /** Asks Hugging Face for the model commit dates; empty on any error (no date is ever guessed). */
+    private fun fetchDates(c: Catalog): Map<String, Long> = try {
+        val byPath = c.voices.mapNotNull { v -> v.model?.let { it.path to v.key } }.toMap()
+        val dates = HashMap<String, Long>()
+        for (answer in HfClient.pathsInfo(c.sha, byPath.keys.toList())) dates += ModelDates.parse(answer, byPath)
+        val o = org.json.JSONObject().put("sha", c.sha).put("dates", org.json.JSONObject(dates as Map<*, *>))
+        val tmp = File(dir, "model-dates.json.tmp")
+        tmp.writeText(o.toString())
+        tmp.renameTo(cacheDates)
+        Log.i(TAG, "model dates ${c.sha}: ${dates.size} of ${byPath.size}")
+        dates
+    } catch (e: Exception) {
+        Log.w(TAG, "model dates unavailable", e)
+        emptyMap()
+    }
+
+    /**
+     * Recorded sample (speaker 0) of an installed voice, stored with the voice; downloaded
+     * from the voice's commit (or the catalog commit) when missing. Null if there is none.
+     */
+    suspend fun sampleMp3(key: String): File? = withContext(Dispatchers.IO) {
+        val f = core.store.sampleFile(key)
+        if (f.isFile && f.length() > 0) return@withContext f
+        val meta = core.store.meta(key) ?: return@withContext null
+        val c = _state.value.catalog ?: try { refresh() } catch (e: Exception) { return@withContext null }
+        val cv = c.resolve(meta.catalogKey) ?: c.resolve(key) ?: return@withContext null
+        for (sha in listOf(meta.repoSha, c.sha).filter { it.isNotEmpty() }.distinct()) {
+            try {
+                val data = HfClient.bytes(sha, cv.samplePath(0))
+                f.parentFile?.mkdirs()
+                val tmp = File(f.path + ".tmp")
+                tmp.writeBytes(data)
+                if (tmp.renameTo(f)) return@withContext f
+            } catch (e: Exception) {
+                Log.w(TAG, "sample of $key at $sha", e)
+            }
+        }
+        null
     }
 
     /** MODEL_CARD of a catalog voice at the catalog commit (cached by md5; a few hundred bytes). */

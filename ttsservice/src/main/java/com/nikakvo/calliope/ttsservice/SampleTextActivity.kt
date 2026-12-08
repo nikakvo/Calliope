@@ -14,7 +14,13 @@ class SampleTextActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val lang = intent?.getStringExtra("language") ?: Locale.getDefault().isO3Language
-        val text = SampleTexts.SAMPLES.entries.firstOrNull { (k, _) ->
+        val family = if (lang.length == 3) {
+            Locale.getISOLanguages().firstOrNull { c ->
+                try { Locale(c).isO3Language.equals(lang, true) } catch (e: Exception) { false }
+            } ?: lang
+        } else lang.lowercase()
+        // Piper's test sentence of the language, else the built-in sample, else English
+        val text = TestSentences(this).short(family) ?: SampleTexts.SAMPLES.entries.firstOrNull { (k, _) ->
             try { Locale(k).isO3Language.equals(lang, true) || k.equals(lang, true) } catch (e: Exception) { false }
         }?.value ?: SampleTexts.SAMPLES.getValue("en")
         setResult(TextToSpeech.LANG_AVAILABLE, Intent().putExtra(TextToSpeech.Engine.EXTRA_SAMPLE_TEXT, text))

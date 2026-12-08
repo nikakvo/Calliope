@@ -42,6 +42,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import com.nikakvo.calliope.ttsservice.LoadBadge
+import com.nikakvo.calliope.ttsservice.VoiceCards
+import com.nikakvo.calliope.ttsservice.catalog.CatalogState
+import com.nikakvo.calliope.ttsservice.catalog.ModelDates
+import com.nikakvo.calliope.engine.VoiceMeta
 import com.nikakvo.calliope.engine.VoiceInfo
 import com.nikakvo.calliope.ttsservice.CalliopeCore
 import com.nikakvo.calliope.ttsservice.SampleTexts
@@ -62,7 +69,7 @@ private fun updateLabel(k: UpdateKind): String = when (k) {
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
+fun VoicesTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> Unit) {
     val voices by core.voices.collectAsState()
     val status by core.status.collectAsState()
     val pending by core.pending.collectAsState()
@@ -79,6 +86,14 @@ fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
     var compare by remember { mutableStateOf<String?>(null) }
     var speakerFor by remember { mutableStateOf<VoiceInfo?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
+    val kept by core.kept.collectAsState()
+    val loadedIds by core.loadedIds.collectAsState()
+    val loadingIds by core.loading.collectAsState()
+    var limitMsg by remember { mutableStateOf<Pair<String, String>?>(null) }
+    val sampler = remember { VoiceSampler(core, samples) }
+    var sampleJob by remember { mutableStateOf<Job?>(null) }
+    var sampleKey by remember { mutableStateOf<String?>(null) }
+    var sampleInfo by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
 
     // Sizes and licenses read from disk (refreshed when the voice list changes)
     val sizes = remember(voices, pending, refresh, storeVersion) { voices.associate { it.key to core.store.sizeOnDisk(it.key) } }
@@ -140,19 +155,40 @@ fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
                 val upd = updates[v.key]
                 val dl = downloads[v.key]
                 val meta = remember(v, refresh, storeVersion) { core.store.meta(v.key) }
+                val isChosen = v.key == chosen
+                val isKept = v.key in kept
+                val badge = VoiceCards.badge(isKept, v.id in loadedIds, v.id in loadingIds)
                 Card(
                     Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     colors = if (v.key in pending) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer) else CardDefaults.cardColors(),
                 ) {
-                    Column(Modifier.padding(8.dp)) {
+                    // The whole card selects the voice for its language (one selectable item for TalkBack);
+                    // the buttons below keep their own clicks
+                    Column(
+                        Modifier.selectable(selected = isChosen, role = Role.RadioButton, onClick = {
+                            core.settings.setVoiceFor(family, v.key); refresh++
+                        }).padding(8.dp),
+                    ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(selected = v.key == chosen, onClick = { core.settings.setVoiceFor(family, v.key); refresh++ })
+                            RadioButton(selected = isChosen, onClick = null, modifier = Modifier.padding(horizontal = 8.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(v.key, fontWeight = FontWeight.Medium)
-                                val ms = loadTimes[v.key]
+                                // The badge sits right of the name, or on the next line when the name is long
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    itemVerticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(v.key, fontWeight = FontWeight.Medium)
+                                    LoadBadgeView(badge)
+                                }
                                 Text(
-                                    "${v.quality}, ${v.sampleRate} Hz, ${mb(sizes[v.key] ?: 0)} on disk" +
-                                        (ms?.let { ", loaded in $it ms" } ?: ", not loaded"),
+                                    if (isChosen) "Used for ${v.languageName}" else "Tap to use it for ${v.languageName}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (isChosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                val ms = loadTimes[v.id]
+                                Text(
+                                    "${v.quality}, ${v.sampleRate} Hz, ${mb(sizes[v.key] ?: 0)} on disk" + (ms?.let { ", loaded in $it ms" } ?: ""),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                                 val lic = licenses[v.key].orEmpty()
@@ -160,11 +196,14 @@ fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
                                     if (lic.isNotEmpty()) "License: ${lic.joinToString("; ")}" else "License: no model card (imported from a file)",
                                     style = MaterialTheme.typography.bodySmall,
                                 )
+                                modelDateLine(meta, catalogState)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                                 if (meta != null && meta.catalogKey != v.key) {
                                     Text("Catalog name: ${meta.catalogKey}", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                         }
+                    }
+                    Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
                         if (v.numSpeakers > 1) {
                             val sp = core.settings.speakerFor(v.key)
                             TextButton(onClick = { speakerFor = v }) {
@@ -189,8 +228,35 @@ fun VoicesTab(core: CalliopeCore, beforeDownload: () -> Unit) {
                             }
                             if (dl?.active == true) OutlinedButton(onClick = { core.downloads.cancel(v.key) }) { Text("Cancel") }
                             if (dl != null && !dl.active) TextButton(onClick = { core.downloads.forget(v.key) }) { Text("OK") }
+                            OutlinedButton(onClick = {
+                                limitMsg = null
+                                scope.launch {
+                                    if (isKept) core.unkeepVoice(v.key)
+                                    else core.keepVoice(v.key)?.let { limitMsg = v.key to it }
+                                }
+                            }) { Text(if (isKept) "Unload" else "Load") }
+                            OutlinedButton(onClick = {
+                                if (sampleJob != null && sampleKey == v.key) {
+                                    sampleJob?.cancel(); core.engineIfReady()?.cancelRunning(); samples.stop()
+                                } else {
+                                    sampleJob?.cancel(); core.engineIfReady()?.cancelRunning(); samples.stop()
+                                    sampleKey = v.key
+                                    sampleInfo = sampleInfo + (v.key to "Synthesizing...")
+                                    sampleJob = scope.launch {
+                                        val r = try { sampler.play(v) { live -> sampleInfo = sampleInfo + (v.key to live) } }
+                                            catch (e: kotlinx.coroutines.CancellationException) { "Stopped" }
+                                            catch (e: Exception) { "Cannot play the sample: ${e.message}" }
+                                        sampleInfo = sampleInfo + (v.key to r)
+                                        sampleJob = null
+                                    }
+                                }
+                            }) { Text(if (sampleJob != null && sampleKey == v.key) "Stop" else "Sample") }
                             TextButton(onClick = { confirmDelete = v }) { Text("Delete") }
                         }
+                        limitMsg?.takeIf { it.first == v.key }?.let {
+                            Text(it.second, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        }
+                        sampleInfo[v.key]?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     }
                 }
             }
@@ -247,7 +313,7 @@ fun CompareDialog(core: CalliopeCore, key: String, onDone: () -> Unit) {
             confirmButton = { TextButton(onClick = onDone) { Text("OK") } })
         return
     }
-    val text = SampleTexts.forFamily(old.family)
+    val text = core.sentences.short(old.family) ?: SampleTexts.forFamily(old.family)
     fun play(v: VoiceInfo, label: String) {
         job?.cancel(); core.engineIfReady()?.cancelRunning()
         info = "Playing $label..."
@@ -310,4 +376,25 @@ private fun displayName(ctx: android.content.Context, uri: Uri): String {
         if (c.moveToFirst()) return c.getString(0) ?: ""
     }
     return uri.lastPathSegment ?: ""
+}
+
+/** "Model from <date>" line of an installed voice; null when no real date is known. */
+private fun modelDateLine(meta: VoiceMeta?, st: CatalogState): String? {
+    if (meta == null) return null
+    val cv = st.catalog?.let { it.resolve(meta.catalogKey) ?: it.resolve(meta.key) }
+    val info = ModelDates.installed(meta.modelDate, meta.modelMd5, cv?.model?.md5, cv?.let { st.modelDates[it.key] })
+    return ModelDates.label(info) { day(it) }
+}
+
+@Composable
+private fun LoadBadgeView(b: LoadBadge) {
+    val text = VoiceCards.badgeText(b) ?: return
+    val (bg, fg) = when (b) {
+        LoadBadge.LOADED -> MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
+        LoadBadge.LOADED_ON_DEMAND -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+        else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    androidx.compose.material3.Surface(color = bg, contentColor = fg, shape = MaterialTheme.shapes.small, modifier = Modifier.padding(start = 8.dp)) {
+        Text(text, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
+    }
 }

@@ -57,6 +57,44 @@ object HfClient {
         }
     }
 
+    /**
+     * Last-commit date of each path at commit [sha] (paths-info API with expand=true),
+     * as the raw JSON answers of batches of up to 200 paths.
+     */
+    fun pathsInfo(sha: String, paths: List<String>): List<String> = paths.chunked(200).map { batch ->
+        val c = open("$BASE/api/models/$REPO/paths-info/$sha", "POST")
+        try {
+            c.doOutput = true
+            c.setRequestProperty("Content-Type", "application/json")
+            c.outputStream.use { it.write(ModelDates.request(batch).toByteArray()) }
+            check(c, "model dates")
+            c.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    /** A small binary file of the repo at commit [sha] (a sample mp3); fails above [max] bytes. */
+    fun bytes(sha: String, path: String, max: Int = 4 shl 20): ByteArray {
+        val c = open(fileUrl(sha, path))
+        try {
+            check(c, path.substringAfterLast('/'))
+            val out = java.io.ByteArrayOutputStream()
+            c.inputStream.use { input ->
+                val buf = ByteArray(1 shl 14)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    if (out.size() > max) throw IOException("${path.substringAfterLast('/')} is too big")
+                }
+            }
+            return out.toByteArray()
+        } finally {
+            c.disconnect()
+        }
+    }
+
     /** A small text file of the repo at commit [sha] (voices.json, MODEL_CARD). */
     fun text(sha: String, path: String): String {
         val c = open(fileUrl(sha, path))

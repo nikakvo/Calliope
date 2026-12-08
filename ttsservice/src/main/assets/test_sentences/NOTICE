@@ -1,0 +1,6 @@
+Test sentences: 58 files from https://github.com/rhasspy/piper-samples/tree/48a0bbd5a2c95755de642d00209321be216f0a65/test_sentences
+(the sentences Piper's Hugging Face voice samples are generated from).
+Most are the first sentences of the Wikipedia article about the rainbow in each language,
+text under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), authors: Wikipedia contributors.
+The repository states no license of its own; an older subset of the same files ships in
+https://github.com/rhasspy/piper (etc/test_sentences, MIT license).

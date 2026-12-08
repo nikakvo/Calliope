@@ -22,10 +22,13 @@ data class VoiceMeta(
     /** rhasspy/piper-voices commit the files came from, empty for file imports. */
     val repoSha: String,
     val importedAt: Long,
+    /** Hugging Face commit date of the model file (epoch ms), 0 = unknown. */
+    val modelDate: Long = 0,
 ) {
     fun toJson(): JSONObject = JSONObject().put("key", key).put("modelBytes", modelBytes).put("md5", modelMd5)
         .put("configBytes", configBytes).put("configMd5", configMd5).put("cardMd5", cardMd5)
         .put("catalogKey", catalogKey).put("repoSha", repoSha).put("importedAt", importedAt)
+        .put("modelDate", modelDate)
 
     companion object {
         fun fromJson(o: JSONObject, key: String) = VoiceMeta(
@@ -38,12 +41,13 @@ data class VoiceMeta(
             catalogKey = o.optString("catalogKey").ifEmpty { key },
             repoSha = o.optString("repoSha"),
             importedAt = o.optLong("importedAt"),
+            modelDate = o.optLong("modelDate"),
         )
     }
 }
 
 /** Source facts passed in by the downloader (all from the pinned catalog commit). */
-data class VoiceSource(val catalogKey: String, val repoSha: String)
+data class VoiceSource(val catalogKey: String, val repoSha: String, val modelDate: Long = 0)
 
 /**
  * Installed voices in <filesDir>/voices/<key>/. On import the .onnx model is
@@ -64,6 +68,9 @@ class VoiceStore(filesDir: File) {
     fun get(key: String): VoiceInfo? = File(root, key).takeIf { it.isDirectory }?.let { load(it) }
 
     fun dir(key: String) = File(root, key)
+
+    /** Recorded Hugging Face sample of an installed voice (speaker 0), kept with the voice. */
+    fun sampleFile(key: String) = File(File(File(root, key), "samples"), "speaker_0.mp3")
 
     private fun pendingDir(key: String) = File(root, ".pending-$key")
 
@@ -214,6 +221,8 @@ class VoiceStore(filesDir: File) {
             catalogKey = source?.catalogKey ?: keep?.catalogKey ?: key,
             repoSha = source?.repoSha ?: keep?.repoSha ?: "",
             importedAt = System.currentTimeMillis(),
+            // A new model gets the date of the downloaded model; a config-only update keeps the old one
+            modelDate = if (modelFile != null) source?.modelDate ?: 0 else keep?.modelDate ?: 0,
         )
         File(dir, META).writeText(meta.toJson().toString())
     }

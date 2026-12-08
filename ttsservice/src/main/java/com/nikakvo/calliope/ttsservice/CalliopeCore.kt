@@ -15,7 +15,11 @@ import com.nikakvo.calliope.text.Script
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -33,6 +37,8 @@ class CalliopeCore private constructor(private val app: Context) {
     val store = VoiceStore(app.filesDir)
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val metrics = MetricsLog(File(app.filesDir, "metrics"))
+    /** Piper's per-language test sentences (Test tab, voice Sample, system sample text). */
+    val sentences = TestSentences(app)
 
     /** Voice catalog and update checks (created on first use, never by the TTS service alone). */
     val catalog by lazy { com.nikakvo.calliope.ttsservice.catalog.CatalogRepository(app, this) }
@@ -53,10 +59,6 @@ class CalliopeCore private constructor(private val app: Context) {
 
     private val _status = MutableStateFlow(EngineStatus())
     val status: StateFlow<EngineStatus> = _status
-
-    init {
-        scope.launch { reload() }
-    }
 
     fun engineIfReady(): PiperEngine? = engineRef
 
@@ -82,7 +84,8 @@ class CalliopeCore private constructor(private val app: Context) {
             _voices.value = list
             _pending.value = store.pendingKeys().toSet()
             engineRef = e
-            for (v in preloadList()) loadLocked(e, v)
+            val kept = initKept(list)
+            for (k in kept) list.firstOrNull { it.key == k }?.let { loadLocked(e, it) }
             e.purge()
             readyRef.complete(e)
             publishStatus(e, SystemClock.elapsedRealtime() - started)
@@ -93,9 +96,116 @@ class CalliopeCore private constructor(private val app: Context) {
         }
     }
 
-    // ---- warm voices (LRU) -----------------------------------------------------
+    // ---- warm voices: kept by the user, others on demand (LRU) ------------------
 
     private val lastUse = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private val inUse = HashMap<String, Int>()
+    private val pendingUnload = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    private val idleSignal = Channel<Unit>(Channel.CONFLATED)
+
+    private val _kept = MutableStateFlow<List<String>>(emptyList())
+    /** Voices the user keeps loaded (Load / Unload on the voice cards). */
+    val kept: StateFlow<List<String>> = _kept
+
+    private val _loadedIds = MutableStateFlow<Set<String>>(emptySet())
+    /** Engine ids of the voices loaded now (live). */
+    val loadedIds: StateFlow<Set<String>> = _loadedIds
+
+    private val _loading = MutableStateFlow<Set<String>>(emptySet())
+    /** Engine ids of the voices loading now (live). */
+    val loading: StateFlow<Set<String>> = _loading
+
+    init {
+        // Unloads on-demand voices past the warm limit once they have been idle for IDLE_MS
+        scope.launch {
+            while (true) {
+                val at = synchronized(inUse) {
+                    engineRef?.let { e ->
+                        VoiceCards.nextIdleCheck(e.loaded().keys, _kept.value.toSet(), inUse.keys.toSet(), lastUse, settings.warmVoices, IDLE_MS)
+                    }
+                }
+                if (at == null) idleSignal.receive()
+                else withTimeoutOrNull(maxOf(1L, at - SystemClock.elapsedRealtime() + 20)) { idleSignal.receive() }
+                val e = engineRef ?: continue
+                try { lock.withLock { evictLocked(e, emptySet()) } } catch (ex: Exception) { Log.w(TAG, "idle unload", ex) }
+            }
+        }
+    }
+
+    /**
+     * Kept voices at engine start. The first start of a version with Load / Unload keeps
+     * the voices that were preloaded automatically before, so nothing changes until the
+     * user picks.
+     */
+    private fun initKept(list: List<VoiceInfo>): List<String> {
+        val saved = settings.keptVoices
+        val base = saved ?: preloadList().map { it.key }
+        val k = VoiceCards.trimKept(base.filter { key -> list.any { it.key == key } }, settings.warmVoices)
+        if (k != saved) settings.keptVoices = k
+        _kept.value = k
+        return k
+    }
+
+    private fun inUseKeys(): Set<String> = synchronized(inUse) { inUse.keys.toSet() }
+
+    private fun markInUse(keys: Collection<String>, delta: Int) = synchronized(inUse) {
+        for (k in keys) {
+            val n = (inUse[k] ?: 0) + delta
+            if (n <= 0) inUse.remove(k) else inUse[k] = n
+        }
+    }
+
+    /** Unloads voices past the warm limit that may go now (see [VoiceCards.evictable]). */
+    private suspend fun evictLocked(e: PiperEngine, protect: Set<String>) {
+        val now = SystemClock.elapsedRealtime()
+        val busy = inUseKeys()
+        for (k in pendingUnload.toList()) {
+            if (k in busy || k in protect) continue
+            pendingUnload.remove(k)
+            if (k !in _kept.value) { e.unload(k); lastUse.remove(k) }
+        }
+        val go = VoiceCards.evictable(e.loaded().keys, _kept.value.toSet(), protect, busy, lastUse, now, settings.warmVoices, IDLE_MS)
+        for (k in go) { e.unload(k); lastUse.remove(k) }
+        publishStatus(e, null)
+        idleSignal.trySend(Unit)
+    }
+
+    /**
+     * Load on a voice card: keep [key] loaded (now, at every service start, never
+     * unloaded by the LRU). Returns a message when the warm limit is reached.
+     */
+    suspend fun keepVoice(key: String): String? {
+        val cur = _kept.value
+        if (key in cur) return null
+        val limit = settings.warmVoices
+        if (cur.size >= limit) return VoiceCards.limitMessage(limit)
+        val v = installed().firstOrNull { it.key == key } ?: return "$key is not installed"
+        val next = cur + key
+        settings.keptVoices = next
+        _kept.value = next
+        pendingUnload.remove(key)
+        val e = engine()
+        lock.withLock {
+            loadLocked(e, v)
+            lastUse[key] = SystemClock.elapsedRealtime()
+            evictLocked(e, setOf(key))
+        }
+        return null
+    }
+
+    /** Unload on a voice card: frees the voice now (after a running sentence) and stops keeping it. */
+    suspend fun unkeepVoice(key: String) {
+        val next = _kept.value - key
+        settings.keptVoices = next
+        _kept.value = next
+        val e = engineRef ?: return
+        lock.withLock {
+            if (key in inUseKeys()) pendingUnload += key
+            else { e.unload(key); lastUse.remove(key) }
+            publishStatus(e, null)
+        }
+        idleSignal.trySend(Unit)
+    }
 
     /**
      * Preferred voices of the most used languages, up to the warm limit. Without
@@ -118,47 +228,60 @@ class CalliopeCore private constructor(private val app: Context) {
 
     private suspend fun loadLocked(e: PiperEngine, v: VoiceInfo) {
         if (e.isLoaded(v.id)) return
+        _loading.value = _loading.value + v.id
         try {
             e.load(v)
             lastUse[v.id] = SystemClock.elapsedRealtime()
         } catch (ex: Exception) {
             Log.e(TAG, "load ${v.key} failed", ex)
+        } finally {
+            _loading.value = _loading.value - v.id
+            _loadedIds.value = e.loaded().keys.toSet()
         }
     }
 
     /**
-     * Makes sure [keys] are loaded (loading missing voices on demand) and
-     * unloads the least recently used other voices past the warm limit.
-     * Returns the measured on-demand load time in ms (0 if all were warm).
+     * Makes sure [keys] are loaded (loading missing voices on demand) and marks them
+     * in use until [release]. Voices past the warm limit that are not kept are
+     * unloaded once idle. Returns the measured on-demand load time in ms (0 if all were warm).
      */
     suspend fun acquire(keys: Collection<String>): Long {
         val e = engine()
-        val now = SystemClock.elapsedRealtime()
-        if (keys.all { e.isLoaded(it) }) {
-            keys.forEach { lastUse[it] = now }
-            return 0
-        }
-        return lock.withLock {
-            val t0 = SystemClock.elapsedRealtime()
-            for (k in keys) store.get(k)?.let { loadLocked(e, it) }
-            keys.forEach { lastUse[it] = SystemClock.elapsedRealtime() }
-            val limit = maxOf(settings.warmVoices, keys.size)
-            val extra = e.loaded().keys.filter { it !in keys }
-                .sortedBy { lastUse[it] ?: 0L }
-            var count = e.loaded().size
-            for (k in extra) {
-                if (count <= limit) break
-                e.unload(k)
-                lastUse.remove(k)
-                count--
+        markInUse(keys, 1)
+        try {
+            val now = SystemClock.elapsedRealtime()
+            if (keys.all { e.isLoaded(it) }) {
+                keys.forEach { lastUse[it] = now }
+                return 0
             }
-            publishStatus(e, null)
-            SystemClock.elapsedRealtime() - t0
+            return lock.withLock {
+                val t0 = SystemClock.elapsedRealtime()
+                for (k in keys) (store.get(k) ?: store.pending(k.removeSuffix("@new"))?.takeIf { it.id == k })
+                    ?.let { loadLocked(e, it) }
+                keys.forEach { lastUse[it] = SystemClock.elapsedRealtime() }
+                evictLocked(e, keys.toSet())
+                SystemClock.elapsedRealtime() - t0
+            }
+        } catch (ex: Throwable) {
+            markInUse(keys, -1)
+            throw ex
         }
+    }
+
+    /** Ends the use of voices taken with [acquire]. */
+    fun release(keys: Collection<String>) {
+        markInUse(keys, -1)
+        val now = SystemClock.elapsedRealtime()
+        keys.forEach { if (lastUse.containsKey(it)) lastUse[it] = now }
+        if (pendingUnload.isNotEmpty()) {
+            engineRef?.let { e -> scope.launch { lock.withLock { evictLocked(e, emptySet()) } } }
+        }
+        idleSignal.trySend(Unit)
     }
 
     private fun publishStatus(e: PiperEngine, loadMs: Long?) {
         _loadTimes.value = e.loaded().mapValues { it.value.loadMs }
+        _loadedIds.value = e.loaded().keys.toSet()
         _status.value = EngineStatus(
             ready = true,
             loadMs = loadMs ?: _status.value.loadMs,
@@ -219,6 +342,13 @@ class CalliopeCore private constructor(private val app: Context) {
             block()
         }
         refreshVoices()
+        // A kept voice that was replaced (update) is loaded again at once
+        if (key in _kept.value) {
+            scope.launch {
+                val e = engineRef ?: return@launch
+                installed().firstOrNull { it.key == key }?.let { v -> lock.withLock { loadLocked(e, v); publishStatus(e, null) } }
+            }
+        }
         return r
     }
 
@@ -228,6 +358,9 @@ class CalliopeCore private constructor(private val app: Context) {
             settings.prefs.all.keys.filter { it.startsWith("voice_") && settings.prefs.getString(it, null) == key }
                 .forEach { settings.prefs.edit().remove(it).apply() }
             settings.prefs.edit().remove("speaker_$key").apply()
+            val k = _kept.value - key
+            settings.keptVoices = k
+            _kept.value = k
         }
         downloads.forget(key)
     }
@@ -244,13 +377,16 @@ class CalliopeCore private constructor(private val app: Context) {
      */
     suspend fun preparePreview(v: VoiceInfo): VoiceInfo {
         val e = engine()
-        lock.withLock { loadLocked(e, v) }
+        lock.withLock { loadLocked(e, v); publishStatus(e, null) }
         return v
     }
 
     suspend fun releasePreview() {
         val e = engineRef ?: return
-        lock.withLock { e.loaded().keys.filter { it.endsWith("@new") }.forEach { e.unload(it) } }
+        lock.withLock {
+            e.loaded().keys.filter { it.endsWith("@new") }.forEach { e.unload(it) }
+            publishStatus(e, null)
+        }
     }
 
     fun engineConfigPurge(): Boolean = engineRef?.config?.purgeAfterSynthesis == true
@@ -281,6 +417,8 @@ class CalliopeCore private constructor(private val app: Context) {
 
     fun scriptOf(v: VoiceInfo): Script = Scripts.of(Locale(v.family))
 
+    fun scriptOfFamily(family: String): Script = Scripts.of(Locale(family))
+
     /** Finds an installed voice by an ISO 639-2/3 or 639-1 language code. */
     fun familyForIso3(lang: String): String? {
         if (lang.isEmpty()) return null
@@ -289,8 +427,15 @@ class CalliopeCore private constructor(private val app: Context) {
         }
     }
 
+    // Last in the class: every property above is initialized before the engine starts
+    init {
+        scope.launch { reload() }
+    }
+
     companion object {
         private const val TAG = "Calliope"
+        /** On-demand voices past the warm limit are unloaded after this idle time. */
+        const val IDLE_MS = 30_000L
         @Volatile private var instance: CalliopeCore? = null
         fun get(context: Context): CalliopeCore = instance ?: synchronized(this) {
             instance ?: CalliopeCore(context.applicationContext).also { instance = it }

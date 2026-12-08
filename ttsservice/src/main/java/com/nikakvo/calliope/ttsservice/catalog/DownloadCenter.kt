@@ -243,10 +243,14 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
 
     /** Installs the downloaded files; returns a short description of what happened. */
     private suspend fun installImpl(t: DownloadTask, dir: File): String {
-        val src = VoiceSource(t.catalogKey, t.sha)
         fun file(suffix: String) = t.files.firstOrNull { it.name.endsWith(suffix) }?.let { File(dir, it.name) }
         val model = t.files.firstOrNull { it.path.endsWith(".onnx") }?.let { File(dir, it.name) }
         val modelMd5 = t.files.firstOrNull { it.path.endsWith(".onnx") }?.md5
+        // Date of this exact model: the catalog date, if the catalog lists the same model
+        val cs = core.catalog.state.value
+        val modelDate = cs.catalog?.get(t.catalogKey)?.model?.takeIf { modelMd5 != null && it.md5.equals(modelMd5, true) }
+            ?.let { cs.modelDates[t.catalogKey] } ?: 0L
+        val src = VoiceSource(t.catalogKey, t.sha, modelDate)
         val config = file(".onnx.json")
         val card = t.files.firstOrNull { it.name == VoiceStore.CARD }?.let { File(dir, it.name) }
         val store = core.store
@@ -258,6 +262,12 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
                 } else {
                     store.importDownloaded(t.key, model, modelMd5, config, card, src, asPending = false)
                     core.refreshVoices()
+                }
+                // No example sentence for the language: keep the recorded sample for the voice card's Sample
+                store.get(t.key)?.let { v ->
+                    if (core.sentences.lines(v.family).isEmpty()) {
+                        try { core.catalog.sampleMp3(t.key) } catch (e: Exception) { Log.w(TAG, "sample of ${t.key}", e) }
+                    }
                 }
                 return "installed"
             }

@@ -108,12 +108,16 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
             if (r < 0) throw IllegalStateException("synthesis failed for voice $voiceKey")
             val startCost = System.nanoTime() - s0
             var startNs = System.nanoTime() - startCost
+            var firstStart = startCost / 1e6
             while (true) {
                 currentCoroutineContext().ensureActive()
                 val a = PiperNative.nNext(v.handle) ?: break
                 val now = System.nanoTime()
                 val cpu = PiperNative.nCurrentCpu()
-                if (a.isNotEmpty()) emit(PcmChunk(a, v.info.sampleRate, (now - startNs) / 1e6, cpu))
+                if (a.isNotEmpty()) {
+                    emit(PcmChunk(a, v.info.sampleRate, (now - startNs) / 1e6, cpu, firstStart))
+                    firstStart = 0.0
+                }
                 startNs = System.nanoTime()
             }
         } finally {

@@ -58,6 +58,9 @@ fun mb(bytes: Long): String = String.format(Locale.US, "%.1f MB", bytes / 1_048_
 
 fun ago(ms: Long): String = if (ms <= 0) "never" else DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(ms))
 
+/** A date in the system locale's short format (same style as the "checked" line). */
+fun day(ms: Long): String = DateFormat.getDateInstance(DateFormat.SHORT).format(Date(ms))
+
 /** Short line for a running or finished download (real byte counts only). */
 fun downloadLine(s: DownloadState): String = when (s.phase) {
     DlPhase.QUEUED -> "Queued" + if (s.bytesDone > 0) " - ${mb(s.bytesDone)} of ${mb(s.bytesTotal)} already here" else ""
@@ -145,7 +148,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                 items(lang.voices, key = { it.key }) { v ->
                     val installedKey = installedByCatalog[v.key]
                     CatalogVoiceRow(
-                        core, v, catalog!!.sha, installedKey,
+                        core, v, catalog!!.sha, installedKey, catalogState.modelDates[v.key],
                         update = installedKey?.let { updates[it] }?.kind,
                         download = downloads[installedKey ?: v.key],
                         expanded = expanded == v.key,
@@ -170,7 +173,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
 
 @Composable
 private fun CatalogVoiceRow(
-    core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, update: UpdateKind?, download: DownloadState?,
+    core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, modelDate: Long?, update: UpdateKind?, download: DownloadState?,
     expanded: Boolean, onToggle: () -> Unit, samples: SamplePlayer, sampleId: String?, sampleLoading: Boolean, onDownload: () -> Unit,
 ) {
     var speaker by rememberSaveable(v.key) { mutableIntStateOf(0) }
@@ -194,6 +197,8 @@ private fun CatalogVoiceRow(
                         "${v.languageLabel} - ${v.numSpeakers} speaker${if (v.numSpeakers == 1) "" else "s"} - ${mb(v.totalBytes)}",
                         style = MaterialTheme.typography.bodySmall,
                     )
+                    // Only a real date from Hugging Face; nothing when it is not known
+                    modelDate?.let { Text("Model updated ${day(it)}", style = MaterialTheme.typography.bodySmall) }
                 }
                 Text(
                     when {

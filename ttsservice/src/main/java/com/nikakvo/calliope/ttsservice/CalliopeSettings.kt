@@ -20,6 +20,14 @@ class CalliopeSettings(context: Context) {
         get() = prefs.getInt("warm_voices", 3)
         set(v) = prefs.edit { putInt("warm_voices", v.coerceIn(1, 8)) }
 
+    /**
+     * Voices the user keeps loaded (preloaded at service start, never unloaded by the LRU),
+     * in the order they were picked. Null until the first start of a version that has it.
+     */
+    var keptVoices: List<String>?
+        get() = prefs.getString("kept_voices", null)?.split(',')?.filter { it.isNotBlank() }
+        set(v) = prefs.edit { if (v == null) remove("kept_voices") else putString("kept_voices", v.joinToString(",")) }
+
     /** How often a language family was used by utterances (decides which voices are preloaded). */
     fun familyUse(family: String): Int = prefs.getInt("use_$family", 0)
 

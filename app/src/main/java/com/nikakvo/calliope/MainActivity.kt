@@ -70,6 +70,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nikakvo.calliope.engine.Memory
 import com.nikakvo.calliope.ttsservice.CalliopeCore
+import com.nikakvo.calliope.ttsservice.TestExamples
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -125,7 +126,7 @@ fun CalliopeApp(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () ->
                 tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) }) }
             }
             when (tab) {
-                0 -> VoicesTab(core, beforeDownload)
+                0 -> VoicesTab(core, samples, beforeDownload)
                 1 -> CatalogTab(core, samples, beforeDownload)
                 2 -> TestTab(core)
                 else -> SettingsTab(core)
@@ -186,15 +187,15 @@ fun StatusBanner(core: CalliopeCore) {
 
 // ---- Test -----------------------------------------------------------------------
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun TestTab(core: CalliopeCore) {
     val voices by core.voices.collectAsState()
-    val families = voices.map { it.family }.distinct()
+    // One chip per installed language, nothing hard-coded
+    val families = remember(voices) { voices.map { it.family }.distinct() }
     var family by rememberSaveable { mutableStateOf("") }
-    if (family !in families && families.isNotEmpty()) family = if ("bg" in families) "bg" else families.first()
-    var text by rememberSaveable {
-        mutableStateOf("Днес четем книгата „The Lord of the Rings“ на английски. Тя е интересна, нали? Hello, this is the English voice speaking.")
-    }
+    var text by rememberSaveable { mutableStateOf("") }
+    var noExample by rememberSaveable { mutableStateOf(false) }
     val player = remember { TestPlayer(core) }
     val scope = rememberCoroutineScope()
     var job by remember { mutableStateOf<Job?>(null) }
@@ -202,23 +203,49 @@ fun TestTab(core: CalliopeCore) {
     var result by remember { mutableStateOf<TestResult?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
 
+    fun pick(f: String) {
+        family = f
+        val ex = TestExamples.build(
+            f, families, { core.scriptOfFamily(it) }, { core.sentences.example(it) }, { core.sentences.short(it) },
+            preferred = listOf(Locale.getDefault().language) + families.sortedByDescending { core.settings.familyUse(it) },
+        )
+        text = ex ?: ""
+        noExample = ex == null
+        result = null; error = null; live = null
+    }
+    LaunchedEffect(families) {
+        if (families.isNotEmpty() && family !in families) {
+            val sys = Locale.getDefault().language
+            pick(if (sys in families) sys else families.first())
+        } else if (families.isEmpty()) family = ""
+    }
+
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
+        // One row that scrolls sideways (Tears' choice over wrapping lines)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             families.forEach { f ->
-                FilterChip(selected = f == family, onClick = { family = f }, label = { Text(Locale(f).getDisplayLanguage(Locale.ENGLISH)) })
+                FilterChip(selected = f == family, onClick = { if (job == null) pick(f) }, label = { Text(languageLabel(f, voices)) })
             }
         }
-        Text("Main language (the language a reader app would ask for)", style = MaterialTheme.typography.bodySmall)
+        if (families.isEmpty()) Text("No voices installed. Download one in the Catalog tab.")
+        Text("Main language (the language a reader app would ask for). Tap a language to load its example.", style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(), minLines = 4)
+        OutlinedTextField(
+            value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(), minLines = 4,
+            placeholder = if (noExample) ({ Text("No example for this language - type your own text") }) else null,
+            // The placeholder only shows while the field has focus; the hint must be visible at once
+            supportingText = if (noExample && text.isEmpty()) ({ Text("No example for this language - type your own text") }) else null,
+        )
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(enabled = job == null && family.isNotEmpty(), onClick = {
+            Button(enabled = job == null && family.isNotEmpty() && text.isNotBlank(), onClick = {
                 error = null; result = null; live = "Synthesizing..."
                 job = scope.launch {
                     try {
                         val plan = player.plan(text, family) ?: throw IllegalStateException("no voice for $family")
-                        result = player.play(plan) { ms -> live = "First audio after $ms ms, playing..." }
+                        result = player.play(plan, onLoadStart = { keys -> live = "Loading voice ${keys.joinToString()}..." }) { ms ->
+                            live = "First audio after $ms ms, playing..."
+                        }
                         live = null
                     } catch (e: kotlinx.coroutines.CancellationException) {
                         live = "Stopped"
@@ -237,7 +264,7 @@ fun TestTab(core: CalliopeCore) {
             Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 Column(Modifier.padding(12.dp)) {
                     Text("Measured", fontWeight = FontWeight.SemiBold)
-                    Text("First audio: ${r.firstAudioMs} ms" + if (r.voiceLoadMs > 0) " (includes ${r.voiceLoadMs} ms voice load)" else "")
+                    Text(firstAudioLine(r))
                     Text("Synthesis: ${r.synthMs} ms for ${r.audioMs} ms of audio (RTF ${"%.3f".format(r.rtf)})")
                     Text("Output: ${r.outRate} Hz")
                     Spacer(Modifier.height(6.dp))
@@ -246,7 +273,19 @@ fun TestTab(core: CalliopeCore) {
                 }
             }
         }
+        Text(
+            "Example sentences: Piper test sentences (rhasspy/piper-samples), mostly from Wikipedia, CC BY-SA 4.0.",
+            style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 16.dp),
+        )
     }
+}
+
+/** "Български (Bulgarian)": native name + English name of an installed language. */
+private fun languageLabel(family: String, voices: List<com.nikakvo.calliope.engine.VoiceInfo>): String {
+    val loc = Locale(family)
+    val english = voices.firstOrNull { it.family == family }?.languageName?.takeIf { it.isNotEmpty() } ?: loc.getDisplayLanguage(Locale.ENGLISH)
+    val native = loc.getDisplayLanguage(loc).replaceFirstChar { it.titlecase(loc) }
+    return if (native.isEmpty() || native.equals(english, true) || native == family) english else "$native ($english)"
 }
 
 // ---- Settings -------------------------------------------------------------------
@@ -269,12 +308,13 @@ fun SettingsTab(core: CalliopeCore) {
             Button(onClick = { s.threads = threads.toInt(); scope.launch { core.reload() } }) { Text("Apply and reload voices") }
         }
         SettingSlider(
-            "Warm voices: ${warm.toInt()}",
-            "Voices kept loaded for instant start (each needs 100+ MB of RAM). Others load when needed.",
+            "Warm limit: ${warm.toInt()}",
+            "How many voices can be kept loaded (Load on the voice cards) for instant start; each needs 100+ MB of RAM. " +
+                "Other voices load when an app needs them. Lowering it unloads the voices loaded last.",
             warm, 1f..8f, 6,
         ) { warm = it }
         if (warm.toInt() != s.warmVoices) {
-            Button(onClick = { s.warmVoices = warm.toInt(); scope.launch { core.reload() } }) { Text("Apply warm voices") }
+            Button(onClick = { s.warmVoices = warm.toInt(); scope.launch { core.reload() } }) { Text("Apply warm limit") }
         }
         SettingSlider(
             "Foreign words read by their own voice from: ${shortRun.toInt()} words",

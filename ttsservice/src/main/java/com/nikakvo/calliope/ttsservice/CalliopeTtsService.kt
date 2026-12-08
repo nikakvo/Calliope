@@ -71,7 +71,12 @@ class CalliopeTtsService : TextToSpeechService() {
         if (r >= TextToSpeech.LANG_AVAILABLE) {
             currentLang = arrayOf(lang ?: "", country ?: "", "")
             // Warm up the voice the app is about to use
-            v?.let { core.scope.launch { try { core.acquire(listOf(it.key)) } catch (e: Exception) { } } }
+            v?.let {
+                core.scope.launch {
+                    // Load only: the voice is not in use until an utterance takes it
+                    try { core.acquire(listOf(it.key)); core.release(listOf(it.key)) } catch (e: Exception) { }
+                }
+            }
         }
         return r
     }
@@ -185,6 +190,7 @@ class CalliopeTtsService : TextToSpeechService() {
                 .put("synthAudioMs", Math.round(stats.synthAudioMs))
                 .put("rtf", if (stats.synthAudioMs > 0) Math.round(stats.engineMs / stats.synthAudioMs * 1000) / 1000.0 else 0.0)
                 .put("trimLeadMs", Math.round(stats.trimmedLeadMs)).put("trimTrailMs", Math.round(stats.trimmedTrailMs))
+                .put("phonMs", Math.round(stats.phonemizeMs)).put("firstChunkMs", Math.round(stats.firstChunkMs))
                 .put("text", (request.charSequenceText ?: "").toString().take(60))
             m.put("firstMs", first).put("audioMs", bytes * 1000 / 2 / plan.outRate)
             if (stopped) {
