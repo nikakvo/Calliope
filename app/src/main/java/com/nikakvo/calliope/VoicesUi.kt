@@ -237,9 +237,9 @@ fun VoicesTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> U
                             }) { Text(if (isKept) "Unload" else "Load") }
                             OutlinedButton(onClick = {
                                 if (sampleJob != null && sampleKey == v.key) {
-                                    sampleJob?.cancel(); core.engineIfReady()?.cancelRunning(); samples.stop()
+                                    sampler.stopNow(); sampleJob?.cancel()
                                 } else {
-                                    sampleJob?.cancel(); core.engineIfReady()?.cancelRunning(); samples.stop()
+                                    sampler.stopNow(); sampleJob?.cancel()
                                     sampleKey = v.key
                                     sampleInfo = sampleInfo + (v.key to "Synthesizing...")
                                     sampleJob = scope.launch {
@@ -315,7 +315,7 @@ fun CompareDialog(core: CalliopeCore, key: String, onDone: () -> Unit) {
     }
     val text = core.sentences.short(old.family) ?: SampleTexts.forFamily(old.family)
     fun play(v: VoiceInfo, label: String) {
-        job?.cancel(); core.engineIfReady()?.cancelRunning()
+        player.stopNow(); job?.cancel()
         info = "Playing $label..."
         job = scope.launch {
             info = try {
@@ -326,7 +326,7 @@ fun CompareDialog(core: CalliopeCore, key: String, onDone: () -> Unit) {
         }
     }
     fun finish(keep: Boolean) {
-        job?.cancel(); core.engineIfReady()?.cancelRunning()
+        player.stopNow(); job?.cancel()
         working = true
         scope.launch {
             try {
@@ -339,7 +339,7 @@ fun CompareDialog(core: CalliopeCore, key: String, onDone: () -> Unit) {
     val newLic = ModelCard.licenses(newCard)
     val licenseChanged = ModelCard.licenseChanged(oldCard, newCard)
     AlertDialog(
-        onDismissRequest = { job?.cancel(); scope.launch { core.releasePreview() }; onDone() },
+        onDismissRequest = { player.stopNow(); job?.cancel(); scope.launch { core.releasePreview() }; onDone() },
         title = { Text("Update of $key") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -362,7 +362,7 @@ fun CompareDialog(core: CalliopeCore, key: String, onDone: () -> Unit) {
                     OutlinedButton(enabled = !working, onClick = { play(old, "old") }) { Text("Play old") }
                     OutlinedButton(enabled = !working, onClick = { play(new, "new") }) { Text("Play new") }
                 }
-                if (job != null) TextButton(onClick = { job?.cancel(); core.engineIfReady()?.cancelRunning() }) { Text("Stop") }
+                if (job != null) TextButton(onClick = { player.stopNow(); job?.cancel() }) { Text("Stop") }
                 info?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
         },

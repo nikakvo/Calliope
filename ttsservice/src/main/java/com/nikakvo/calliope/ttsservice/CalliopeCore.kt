@@ -37,6 +37,18 @@ class CalliopeCore private constructor(private val app: Context) {
     val store = VoiceStore(app.filesDir)
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val metrics = MetricsLog(File(app.filesDir, "metrics"))
+    /** The user's pronunciation dictionary. */
+    val dictionary = DictionaryStore(File(app.filesDir, "dictionary.json"))
+
+    /** Text of a piece -> what is spoken: normalization, then the user dictionary of its language. */
+    fun rewriter(): (String, String) -> String {
+        val dict = dictionary.compiled
+        return { text, family -> dict.apply(com.nikakvo.calliope.text.Normalizer.normalize(text, family), family) }
+    }
+
+    /** fastText language identification (loaded in the background at start). */
+    val languageId = LanguageId(app)
+
     /** Piper's per-language test sentences (Test tab, voice Sample, system sample text). */
     val sentences = TestSentences(app)
 
@@ -408,6 +420,32 @@ class CalliopeCore private constructor(private val app: Context) {
         ).first()
     }
 
+    /**
+     * What language detection needs for an utterance with [main] as the main voice: the
+     * installed languages, their scripts, the fallback language per script and the model.
+     */
+    fun languageContext(main: VoiceInfo, detect: Boolean = settings.detectLanguages): com.nikakvo.calliope.text.LanguageContext {
+        val families = installed().map { it.family }.toSet()
+        return com.nikakvo.calliope.text.LanguageContext(
+            main = main.family,
+            installed = families + main.family,
+            scriptOf = { scriptOfFamily(it) },
+            preferredFor = { s ->
+                Scripts.preferredFamily[s]?.takeIf { it in families } ?: families.sorted().firstOrNull { scriptOfFamily(it) == s }
+            },
+            detector = if (detect) languageId else null,
+            detect = detect,
+            minForeignWords = settings.minForeignWords,
+        )
+    }
+
+    /** Voice for a piece of language [family] in an utterance read mainly by [main]. */
+    fun voiceForPiece(family: String?, script: Script, main: VoiceInfo): VoiceInfo {
+        if (family == null) return voiceForScript(script, main)
+        if (family == main.family) return main
+        return voiceForLanguage(family) ?: voiceForScript(script, main)
+    }
+
     /** Voice for runs in [script] when the main voice uses another script. */
     fun voiceForScript(script: Script, main: VoiceInfo): VoiceInfo {
         if (scriptOf(main) == script) return main
@@ -415,9 +453,12 @@ class CalliopeCore private constructor(private val app: Context) {
         return installed().firstOrNull { scriptOf(it) == script } ?: main
     }
 
-    fun scriptOf(v: VoiceInfo): Script = Scripts.of(Locale(v.family))
+    fun scriptOf(v: VoiceInfo): Script = scriptOfFamily(v.family)
 
-    fun scriptOfFamily(family: String): Script = Scripts.of(Locale(family))
+    // ICU script lookups are slow on the phone (they made text planning take milliseconds): cached
+    private val scripts = java.util.concurrent.ConcurrentHashMap<String, Script>()
+
+    fun scriptOfFamily(family: String): Script = scripts.getOrPut(family) { Scripts.of(Locale(family)) }
 
     /** Finds an installed voice by an ISO 639-2/3 or 639-1 language code. */
     fun familyForIso3(lang: String): String? {
@@ -430,6 +471,7 @@ class CalliopeCore private constructor(private val app: Context) {
     // Last in the class: every property above is initialized before the engine starts
     init {
         scope.launch { reload() }
+        scope.launch { if (settings.detectLanguages) languageId.ensureLoaded() }
     }
 
     companion object {

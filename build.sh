@@ -40,6 +40,7 @@ if [ ! -f keystore.properties ]; then
     export ORG_GRADLE_PROJECT_key_password="$KEY_PASSWORD"
 fi
 
+./native/fetch-langid.sh
 ./gradlew --no-daemon -q :text:test :engine:testDebugUnitTest :ttsservice:testDebugUnitTest :app:assembleRelease
 
 apk="app/build/outputs/apk/release/app-release.apk"

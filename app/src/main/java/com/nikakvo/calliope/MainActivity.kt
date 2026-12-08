@@ -78,8 +78,27 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
+/**
+ * Text for the Test tab handed over by an intent (language + text extras), so phone tests
+ * can use any language without the keyboard: am start -n com.nikakvo.calliope/.MainActivity
+ * --es test_lang es --es test_text "...". Only fills the field; nothing is played.
+ */
+object TestInput {
+    val pending = kotlinx.coroutines.flow.MutableStateFlow<Pair<String, String>?>(null)
+
+    fun take(intent: Intent?) {
+        val text = intent?.getStringExtra("test_text") ?: return
+        pending.value = (intent.getStringExtra("test_lang") ?: "") to text
+    }
+}
+
 class MainActivity : ComponentActivity() {
     private val samples = SamplePlayer()
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        TestInput.take(intent)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -97,6 +116,7 @@ class MainActivity : ComponentActivity() {
                 notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
+        TestInput.take(intent)
         setContent { CalliopeTheme { CalliopeApp(core, samples, beforeDownload) } }
     }
 
@@ -119,6 +139,8 @@ fun CalliopeTheme(content: @Composable () -> Unit) {
 fun CalliopeApp(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val tabs = listOf("Voices", "Catalog", "Test", "Settings")
+    val handed by TestInput.pending.collectAsState()
+    LaunchedEffect(handed) { if (handed != null) tab = 2 }
     Scaffold(topBar = { TopAppBar(title = { Text("Calliope") }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             StatusBanner(core)
@@ -213,6 +235,14 @@ fun TestTab(core: CalliopeCore) {
         noExample = ex == null
         result = null; error = null; live = null
     }
+    val handed by TestInput.pending.collectAsState()
+    LaunchedEffect(handed, families) {
+        val h = handed ?: return@LaunchedEffect
+        if (families.isEmpty()) return@LaunchedEffect
+        if (h.first in families) family = h.first
+        text = h.second; noExample = false; result = null; error = null; live = null
+        TestInput.pending.value = null
+    }
     LaunchedEffect(families) {
         if (families.isNotEmpty() && family !in families) {
             val sys = Locale.getDefault().language
@@ -256,7 +286,7 @@ fun TestTab(core: CalliopeCore) {
                     }
                 }
             }) { Text("Play") }
-            OutlinedButton(enabled = job != null, onClick = { job?.cancel(); core.engineIfReady()?.cancelRunning() }) { Text("Stop") }
+            OutlinedButton(enabled = job != null, onClick = { player.stopNow(); job?.cancel() }) { Text("Stop") }
         }
         live?.let { Text(it, Modifier.padding(top = 8.dp)) }
         error?.let { Text(it, Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.error) }
@@ -267,6 +297,7 @@ fun TestTab(core: CalliopeCore) {
                     Text(firstAudioLine(r))
                     Text("Synthesis: ${r.synthMs} ms for ${r.audioMs} ms of audio (RTF ${"%.3f".format(r.rtf)})")
                     Text("Output: ${r.outRate} Hz")
+                    Text("Text analysis: ${"%.1f".format(r.planMs)} ms (language detection: ${r.detectCalls} calls, ${r.detectUs} us)")
                     Spacer(Modifier.height(6.dp))
                     Text("Pieces", fontWeight = FontWeight.SemiBold)
                     r.pieces.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
@@ -301,6 +332,7 @@ fun SettingsTab(core: CalliopeCore) {
     var pitch by remember { mutableFloatStateOf(s.pitchFactor) }
     var pause by remember { mutableFloatStateOf(s.sentencePauseMs.toFloat()) }
     var metrics by remember { mutableStateOf(s.metricsLog) }
+    var detect by remember { mutableStateOf(s.detectLanguages) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
         SettingSlider("Synthesis threads: ${threads.toInt()}", "Reloads the voices. Default 5.", threads, 1f..8f, 6) { threads = it }
@@ -316,7 +348,15 @@ fun SettingsTab(core: CalliopeCore) {
         if (warm.toInt() != s.warmVoices) {
             Button(onClick = { s.warmVoices = warm.toInt(); scope.launch { core.reload() } }) { Text("Apply warm limit") }
         }
-        SettingSlider(
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text("Detect languages inside text")
+                Text("Reads an English quote in a Spanish book, or a Russian phrase in a Bulgarian one, with the voice of its language.",
+                    style = MaterialTheme.typography.bodySmall)
+            }
+            Switch(checked = detect, onCheckedChange = { detect = it; s.detectLanguages = it; if (it) core.scope.launch { core.languageId.ensureLoaded() } })
+        }
+        if (!detect) SettingSlider(
             "Foreign words read by their own voice from: ${shortRun.toInt()} words",
             "Shorter runs in another script are read by the main voice.", shortRun, 1f..10f, 8,
         ) { shortRun = it; s.minForeignWords = it.toInt() }
@@ -336,8 +376,9 @@ fun SettingsTab(core: CalliopeCore) {
             }
             Switch(checked = metrics, onCheckedChange = { metrics = it; s.metricsLog = it })
         }
+        DictionarySection(core)
         DownloadSettings(core)
-        AboutCard()
+        AboutCard(core)
     }
 }
 
@@ -398,8 +439,10 @@ private fun DownloadSettings(core: CalliopeCore) {
 }
 
 @Composable
-private fun AboutCard() {
+private fun AboutCard(core: CalliopeCore) {
     val ctx = LocalContext.current
+    var licenses by remember { mutableStateOf(false) }
+    if (licenses) LicensesDialog(core) { licenses = false }
     val version = remember {
         try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName } catch (e: Exception) { null }
     }
@@ -412,10 +455,11 @@ private fun AboutCard() {
                 Text("Offline text-to-speech engine for Piper voices.", style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "GPL-3.0-or-later. Built on Piper (libpiper), espeak-ng and ONNX Runtime. " +
+                    "GPL-3.0-or-later. Built on Piper (libpiper), espeak-ng, ONNX Runtime and fastText. " +
                         "Each voice has its own license (see the voice's model card).",
                     style = MaterialTheme.typography.bodySmall,
                 )
+                TextButton(onClick = { licenses = true }) { Text("Licenses") }
             }
         }
     }

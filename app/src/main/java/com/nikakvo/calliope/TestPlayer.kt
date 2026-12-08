@@ -10,7 +10,11 @@ import android.os.SystemClock
 import com.nikakvo.calliope.ttsservice.CalliopeCore
 import com.nikakvo.calliope.ttsservice.UtterancePlan
 import com.nikakvo.calliope.ttsservice.UtteranceRenderer
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 /** Measured values of one test run (all real, from this run). */
@@ -27,6 +31,10 @@ data class TestResult(
     val phonemizeMs: Double = -1.0,
     /** Inference of the first audio chunk (ms, -1 = not measured). */
     val firstChunkMs: Double = -1.0,
+    /** Cleaning, splitting, language detection and normalization of the text (ms). */
+    val planMs: Double = 0.0,
+    val detectCalls: Int = 0,
+    val detectUs: Long = 0,
 ) {
     val rtf: Double get() = if (audioMs > 0) synthMs.toDouble() / audioMs else 0.0
 }
@@ -34,6 +42,31 @@ data class TestResult(
 /** Plays an utterance through the same renderer the TTS service uses. */
 class TestPlayer(private val core: CalliopeCore) {
     private val renderer = UtteranceRenderer(core)
+    @Volatile private var active: AudioTrack? = null
+    @Volatile private var stopAt = 0L
+
+    /**
+     * Silences playback at once: synthesis runs far ahead of playback, so cancelling
+     * synthesis alone would let the buffered audio play to the end. Call it together
+     * with cancelling the playing coroutine.
+     */
+    fun stopNow() {
+        stopAt = SystemClock.elapsedRealtime()
+        core.engineIfReady()?.cancelRunning()
+        active?.let { t -> try { t.pause(); t.flush() } catch (_: IllegalStateException) {} }
+    }
+
+    /** Writes all of [pcm] without blocking, so a stop is noticed within ~10 ms. */
+    private suspend fun writeAll(track: AudioTrack, pcm: ByteArray) {
+        var off = 0
+        while (off < pcm.size) {
+            currentCoroutineContext().ensureActive()
+            val n = track.write(pcm, off, pcm.size - off, AudioTrack.WRITE_NON_BLOCKING)
+            if (n < 0) throw IllegalStateException("audio output error $n")
+            off += n
+            if (n == 0) delay(10)
+        }
+    }
 
     fun plan(text: String, family: String): UtterancePlan? {
         val main = core.voiceForLanguage(family) ?: return null
@@ -67,27 +100,38 @@ class TestPlayer(private val core: CalliopeCore) {
         val synthEnd = java.util.concurrent.atomic.AtomicLong(0)
         var loadMs = 0L
         val stats = com.nikakvo.calliope.ttsservice.RenderStats()
+        var completed = false
         try {
+            active = track
             track.play()
             val t0 = SystemClock.elapsedRealtime()
             renderer.render(plan, 1f, 1f, onVoiceLoad = { loadMs = it }, onSynthesisDone = {
                 synthEnd.set(SystemClock.elapsedRealtime() - t0)
             }, stats = stats, onVoiceLoadStart = onLoadStart).collect { a ->
+                currentCoroutineContext().ensureActive()
                 if (first < 0 && !a.silence) {
                     first = SystemClock.elapsedRealtime() - t0
                     onFirstAudio(first)
                 }
                 bytes += a.pcm.size
-                track.write(a.pcm, 0, a.pcm.size)
+                writeAll(track, a.pcm)
             }
             // Let the last buffer play out
             val totalFrames = (bytes / 2).toInt()
             while (track.playbackHeadPosition < totalFrames && track.playState == AudioTrack.PLAYSTATE_PLAYING) {
-                Thread.sleep(20)
+                delay(20)
             }
+            completed = true
         } finally {
+            active = null
+            if (!completed) {
+                // stop() on a streaming track plays out what is buffered: pause + flush first
+                try { track.pause(); track.flush() } catch (_: IllegalStateException) {}
+                if (stopAt > 0) Log.i(TAG, "stop: silent ${SystemClock.elapsedRealtime() - stopAt} ms after Stop")
+            }
             track.stop()
             track.release()
+            stopAt = 0L
         }
         TestResult(
             firstAudioMs = first,
@@ -98,9 +142,14 @@ class TestPlayer(private val core: CalliopeCore) {
             pieces = plan.pieces.map { "${it.voice.key}: ${it.piece.text}" },
             phonemizeMs = stats.phonemizeMs,
             firstChunkMs = stats.firstChunkMs,
+            planMs = plan.planMs,
+            detectCalls = plan.detection?.detectorCalls ?: 0,
+            detectUs = (plan.detection?.detectorNanos ?: 0) / 1000,
         )
     }
 }
+
+private const val TAG = "CalliopeTest"
 
 /** "First audio X ms = load + phonemize + first chunk" (all measured in this run). */
 fun firstAudioLine(r: TestResult): String {
@@ -118,6 +167,9 @@ fun firstAudioLine(r: TestResult): String {
  */
 class VoiceSampler(private val core: CalliopeCore, private val samples: SamplePlayer) {
     private val player = TestPlayer(core)
+
+    /** Silences the engine sample (and the recorded one) at once. */
+    fun stopNow() { player.stopNow(); samples.stop() }
 
     /** Plays the sample; [live] gets progress lines. Returns the measured result line. */
     suspend fun play(v: com.nikakvo.calliope.engine.VoiceInfo, live: (String) -> Unit): String {

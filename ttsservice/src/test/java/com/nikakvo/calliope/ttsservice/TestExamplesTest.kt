@@ -21,15 +21,17 @@ class TestExamplesTest {
         assertEquals("БГ.", build("bg", listOf("bg", "es")))
     }
 
-    @Test fun latinScriptOnlyOwnLanguage() {
-        assertEquals("ES.", build("es", listOf("bg", "en", "es")))
-        assertEquals("DE.", build("de", listOf("de", "en")))
+    @Test fun latinScriptAlsoGetsEnglish() {
+        assertEquals("ES. EN.", build("es", listOf("bg", "en", "es")))
+        assertEquals("DE. EN.", build("de", listOf("de", "en")))
+        assertEquals("DE.", build("de", listOf("de", "es")))
     }
 
     @Test fun englishMixesWithAnotherScript() {
         assertEquals("EN. БГ.", build("en", listOf("en", "es", "bg", "ru")))
         assertEquals("EN. РУ.", build("en", listOf("en", "bg", "ru"), listOf("ru")))
-        assertEquals("EN.", build("en", listOf("en", "es", "de")))
+        assertEquals("EN. DE.", build("en", listOf("en", "es", "de")))
+        assertEquals("EN.", build("en", listOf("en")))
     }
 
     @Test fun noSentence() {

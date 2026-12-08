@@ -10,7 +10,6 @@ import com.nikakvo.calliope.engine.audio.Resampler
 import com.nikakvo.calliope.engine.audio.SilenceTrimmer
 import com.nikakvo.calliope.engine.audio.TimeStretcher
 import kotlin.math.abs
-import com.nikakvo.calliope.text.LanguageRuns
 import com.nikakvo.calliope.text.Piece
 import com.nikakvo.calliope.text.UtterancePlanner
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +23,13 @@ import kotlinx.coroutines.flow.flowOn
 
 class PlannedPiece(val piece: Piece, val voice: VoiceInfo)
 
-class UtterancePlan(val main: VoiceInfo, val pieces: List<PlannedPiece>) {
+class UtterancePlan(
+    val main: VoiceInfo, val pieces: List<PlannedPiece>,
+    /** Language detection work for this utterance (null = not measured). */
+    val detection: com.nikakvo.calliope.text.DetectionStats? = null,
+    /** Time to clean, split, detect and rewrite the text (ms). */
+    val planMs: Double = 0.0,
+) {
     /** One output rate per utterance: the highest rate of the voices used. */
     val outRate: Int = (pieces.maxOfOrNull { it.voice.sampleRate } ?: main.sampleRate)
     val voiceKeys get() = pieces.map { it.voice.id }.distinct()
@@ -46,6 +51,8 @@ class RenderStats {
     @Volatile var phonemizeMs = -1.0
     /** Inference time of the first audio chunk, without phonemization (ms, -1 = not reached). */
     @Volatile var firstChunkMs = -1.0
+    /** Time spent returning synthesis buffers to the system (all purges of the utterance, ms). */
+    @Volatile var purgeMs = 0.0
 }
 
 /**
@@ -59,17 +66,20 @@ class RenderStats {
 class UtteranceRenderer(private val core: CalliopeCore) {
 
     fun plan(text: CharSequence, main: VoiceInfo): UtterancePlan {
-        val planner = UtterancePlanner(runs = LanguageRuns(core.settings.minForeignWords))
-        val pieces = planner.plan(text, core.scriptOf(main)).map { p ->
-            PlannedPiece(p, core.voiceForScript(p.script, main))
+        val t0 = System.nanoTime()
+        val stats = com.nikakvo.calliope.text.DetectionStats()
+        val pieces = UtterancePlanner().plan(text, core.languageContext(main), stats, core.rewriter()).map { p ->
+            PlannedPiece(p, core.voiceForPiece(p.family, p.script, main))
         }
-        return UtterancePlan(main, pieces)
+        return UtterancePlan(main, pieces, stats, (System.nanoTime() - t0) / 1e6)
     }
 
-    /** Plan that reads everything with [voice] (old/new comparison of one voice). */
+    /** Plan that reads everything with [voice] (old/new comparison of one voice, voice Sample). */
     fun planSingle(text: CharSequence, voice: VoiceInfo): UtterancePlan {
-        val planner = UtterancePlanner(runs = LanguageRuns(core.settings.minForeignWords))
-        return UtterancePlan(voice, planner.plan(text, core.scriptOf(voice)).map { PlannedPiece(it, voice) })
+        val t0 = System.nanoTime()
+        val pieces = UtterancePlanner().plan(text, core.languageContext(voice, detect = false), null, core.rewriter())
+            .map { PlannedPiece(it.copy(family = voice.family), voice) }
+        return UtterancePlan(voice, pieces, null, (System.nanoTime() - t0) / 1e6)
     }
 
     fun render(
@@ -91,7 +101,9 @@ class UtteranceRenderer(private val core: CalliopeCore) {
         } finally {
             core.release(keys)
             // Return the synthesis buffers to the system also after a stop or an error
-            if (core.engineConfigPurge()) withContext(NonCancellable) { engine.purge() }
+            if (core.engineConfigPurge()) withContext(NonCancellable) {
+                val t = System.nanoTime(); engine.purge(); stats?.let { it.purgeMs += (System.nanoTime() - t) / 1e6 }
+            }
         }
     }.buffer(Channel.UNLIMITED).flowOn(Dispatchers.Default)
 
@@ -140,7 +152,9 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                 }
             }
             // Return this piece's synthesis buffers before the next piece (lower peak memory)
-            if (core.engineConfigPurge()) engine.purge()
+            if (core.engineConfigPurge()) {
+                val t = System.nanoTime(); engine.purge(); stats?.let { it.purgeMs += (System.nanoTime() - t) / 1e6 }
+            }
             val tail = resampler.process(trimmer.finish()) + resampler.flush()
             if (stats != null) {
                 stats.trimmedLeadMs += trimmer.trimmedLeading * 1000.0 / voice.sampleRate

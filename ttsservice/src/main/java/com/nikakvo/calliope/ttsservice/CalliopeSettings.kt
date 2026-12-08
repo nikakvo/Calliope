@@ -35,6 +35,11 @@ class CalliopeSettings(context: Context) {
         for (f in families) putInt("use_$f", familyUse(f) + 1)
     }
 
+    /** Language detection inside the text (phase 3a); off = voices switch by script only. */
+    var detectLanguages: Boolean
+        get() = prefs.getBoolean("detect_languages", true)
+        set(v) = prefs.edit { putBoolean("detect_languages", v) }
+
     var minForeignWords: Int
         get() = prefs.getInt("min_foreign_words", 3)
         set(v) = prefs.edit { putInt("min_foreign_words", v.coerceIn(1, 20)) }

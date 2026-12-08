@@ -146,7 +146,9 @@ class CalliopeTtsService : TextToSpeechService() {
             val plan = renderer.plan(request.charSequenceText ?: "", main)
             core.settings.countFamilyUse(plan.pieces.map { it.voice.family }.distinct())
             m.put("voice", main.key).put("pieces", plan.pieces.size).put("voices", plan.voiceKeys.joinToString(","))
-                .put("outRate", plan.outRate)
+                .put("outRate", plan.outRate).put("planMs", Math.round(plan.planMs * 100) / 100.0)
+                .put("langs", plan.pieces.map { it.piece.family }.distinct().joinToString(","))
+            plan.detection?.let { d -> m.put("lidCalls", d.detectorCalls).put("lidUs", d.detectorNanos / 1000) }
             if (callback.start(plan.outRate, AudioFormat.ENCODING_PCM_16BIT, 1) != TextToSpeech.SUCCESS) return
             if (plan.pieces.isEmpty()) {
                 callback.done()
@@ -192,6 +194,8 @@ class CalliopeTtsService : TextToSpeechService() {
                 .put("trimLeadMs", Math.round(stats.trimmedLeadMs)).put("trimTrailMs", Math.round(stats.trimmedTrailMs))
                 .put("phonMs", Math.round(stats.phonemizeMs)).put("firstChunkMs", Math.round(stats.firstChunkMs))
                 .put("text", (request.charSequenceText ?: "").toString().take(60))
+                .put("purgeMs", Math.round(stats.purgeMs * 10) / 10.0)
+                .put("spoken", plan.pieces.joinToString(" | ") { "${it.voice.family}:${it.piece.text}" }.take(160))
             m.put("firstMs", first).put("audioMs", bytes * 1000 / 2 / plan.outRate)
             if (stopped) {
                 if (stopRequestedAt != 0L) m.put("stopMs", SystemClock.elapsedRealtime() - stopRequestedAt)

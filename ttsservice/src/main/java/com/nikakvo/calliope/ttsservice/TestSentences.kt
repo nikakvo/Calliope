@@ -41,12 +41,14 @@ object TestExamples {
         preferred: List<String> = emptyList(),
     ): String? {
         val own = example(main) ?: return null
+        // Language detection (phase 3a) also separates English inside Latin-script text, so
+        // every language gets the English sentence, and English the sentence of another language
         if (main == "en") {
-            val others = installed.filter { it != "en" && scriptOf(it) != Script.LATIN && example(it) != null }
+            val others = installed.filter { it != "en" && example(it) != null }
             val other = preferred.firstOrNull { it in others } ?: others.sorted().firstOrNull()
             return if (other != null) "$own ${example(other)}" else own
         }
-        if (scriptOf(main) != Script.LATIN && "en" in installed) {
+        if ("en" in installed) {
             val en = short("en") ?: return own
             return "$own $en"
         }

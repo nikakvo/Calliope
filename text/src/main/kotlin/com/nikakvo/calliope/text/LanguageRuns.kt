@@ -37,8 +37,8 @@ enum class Script { LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, OTHER, NEUTRAL;
     }
 }
 
-/** A piece of one sentence in one script. */
-data class Run(val text: String, val script: Script)
+/** A piece of one sentence in one script; [family] = its language when known. */
+data class Run(val text: String, val script: Script, val family: String? = null)
 
 /**
  * Splits a sentence into runs by script. Words without letters (numbers,
