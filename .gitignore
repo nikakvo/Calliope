@@ -13,7 +13,9 @@ engine/src/main/jniLibs/
 engine/src/main/assets/espeak-ng-data.zip
 engine/src/main/assets/espeak-ng-data.version
 engine/src/main/assets/lid.176.ftz
-# release signing (never committed)
+# release signing and local build settings (never committed)
+/build.local.env
+/dist/
 /keystore.properties
 *.jks
 *.keystore

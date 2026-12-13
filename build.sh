@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Build a signed release APK of Calliope (runs the unit tests first) and copy it to the
-# Windows Download folder as Calliope-<version>-<YYYY-MM-DD-HHMM>.apk (unique name).
+# Build a signed release APK of Calliope (runs the unit tests first) and copy it to OUT_DIR
+# as Calliope-<version>-<YYYY-MM-DD-HHMM>.apk (unique name).
 #
 # Usage: ./build.sh
-# Optional env: KEYSTORE, KEY_ALIAS, KEYSTORE_PASSWORD, KEY_PASSWORD, OUT_DIR
-#
-# Signing: Tears' shared personal release keystore (same as OpenHub and PhoneDrive).
+# Settings (environment, or a git-ignored build.local.env in the project root):
+#   KEYSTORE, KEY_ALIAS    release keystore and key alias
+#   OUT_DIR                where the APK is copied (default: dist)
+#   KEYSTORE_PASSWORD, KEY_PASSWORD
 # Passwords come from a file next to the keystore with the same name and .env
 # (KEYSTORE_PASSWORD=... and KEY_PASSWORD=..., chmod 600), or keystore.properties in the
 # project root (git-ignored), or the script asks for them. They are passed to Gradle as
@@ -14,11 +15,19 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+if [ -f build.local.env ]; then
+    set -a
+    # shellcheck disable=SC1091
+    . ./build.local.env
+    set +a
+fi
 KEYSTORE="${KEYSTORE:-}"
 KEY_ALIAS="${KEY_ALIAS:-}"
 OUT_DIR="${OUT_DIR:-dist}"
 
 if [ ! -f keystore.properties ]; then
+    [ -n "$KEYSTORE" ] && [ -n "$KEY_ALIAS" ] || {
+        echo "Set KEYSTORE and KEY_ALIAS (environment or build.local.env), or create keystore.properties" >&2; exit 1; }
     [ -f "$KEYSTORE" ] || { echo "Keystore not found: $KEYSTORE" >&2; exit 1; }
     SIGNING_ENV="${SIGNING_ENV:-${KEYSTORE%.*}.env}"
     if [ -f "$SIGNING_ENV" ]; then

@@ -1,37 +1,122 @@
+<p align="center">
+  <img src="docs/banner.png" alt="Calliope - offline text-to-speech engine for Android" width="100%">
+</p>
+
 # Calliope
 
-Calliope is an offline text-to-speech engine for Android. It plays Piper voices
-(https://huggingface.co/rhasspy/piper-voices) and works as the system TTS engine, so book readers
-(Librera, Moon+ Reader and others), TalkBack and every other app that uses Android text-to-speech
-can speak with it. It is not a reader app itself.
-
-- Offline speech: everything is synthesized on the phone; the network is used only for the voice
-  catalog, voice downloads and the app update check (see Network).
-- Mixed text: inside one utterance, runs in another script (for example English words in a
-  Bulgarian book) are read by a voice of that language. Language detection inside the text
-  (letters only some languages use, then the fastText lid.176 model on the phone) also finds
-  same-script quotes, such as an English title in a Spanish book. It can be turned off.
-- Numbers, dates, money, units, Roman numerals and common abbreviations are written out before
-  speaking (Bulgarian and English), so the voices do not spell them.
-- Pronunciation dictionary: per language, "word -> how to say it", with JSON import and export.
-- Smooth long reading: the first sentence of every utterance is streamed, the rest is synthesized
-  ahead while audio plays, silence at the edges of every piece is trimmed, and synthesis can be
-  stopped at once.
-- Warm voices: only the most used voices stay loaded; other installed voices load when needed.
+Calliope is an offline text-to-speech engine for Android built on [Piper](https://github.com/OHF-Voice/piper1-gpl)
+voices. It works as the system text-to-speech engine, so book readers (Librera, Moon+ Reader and others),
+TalkBack, navigation apps and every other app that uses Android text-to-speech can speak with it. It is an
+engine, not a reader app: you keep reading in the app you like, and Calliope does the speaking.
 
 Calliope is named after the Greek muse whose name means "beautiful voice".
 
-## Project layout
+<p align="center">
+  <img src="docs/screenshot-voices.png" alt="Voices" width="49%">
+  <img src="docs/screenshot-settings.png" alt="Settings" width="49%">
+</p>
 
-- `engine` - libpiper (OHF-Voice/piper1-gpl) through JNI, voice store and import (the voice model
-  is split into encoder and decoder for streaming), audio processing (silence trim, resampling).
-- `text` - text cleanup, sentence splitting, language runs and detection, number and abbreviation
-  normalization, user dictionary. Plain Kotlin, unit tested.
-- `ttsservice` - the Android `TextToSpeechService`, voice selection, warm voices, settings.
-- `app` - the user interface (Voices, Catalog, Test, Settings, dictionary, benchmark, about).
-- `native` - reproducible libpiper build for Android: `build-libpiper.sh` and the local patches.
+## Features
 
-## Build
+- **System TTS for any app**: book readers, TalkBack, navigation and everything else that uses Android
+  text-to-speech.
+- **Piper voices catalog**: every voice of [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices),
+  with samples. Nothing is downloaded until you pick a voice.
+- **Mixed text**: an English quote inside a Bulgarian or Spanish book is read by an English voice. Runs in
+  another script are found by their letters; same-script quotes by the fastText language model on the phone.
+  It can be turned off.
+- **Smooth long reading**: the first sentence of every utterance is streamed, the rest is synthesized ahead
+  while audio plays, and only the voices you use stay loaded. On a recent phone the first words start in
+  about a tenth of a second, and reading keeps going with the screen off.
+- **Text normalization**: dates, numbers, money, units, Roman numerals and common abbreviations are written
+  out before speaking (Bulgarian and English).
+- **Pronunciation dictionary**: per language, "word -> how to say it", with JSON import and export.
+- **Voice updates**: only changed files are downloaded, and a retrained voice can be compared with the old
+  one before you keep it.
+- **Measured values**: first audio, speed (RTF) and memory of every voice, plus a benchmark.
+- **Background reading guide** that shows the real battery and autostart state of your phone.
+- **Dark and light theme**, and a check for new Calliope releases.
+
+## Using Calliope as the system TTS
+
+1. Install Calliope and open it once. The first screen explains background reading; then the Voices tab
+   suggests a voice for your phone's language.
+2. Download at least one voice (Voices or Catalog tab).
+3. Open Android Settings -> Accessibility -> Text-to-speech output (the place differs between phones;
+   searching Settings for "Text-to-speech" finds it) and choose **Calliope** as the preferred engine.
+4. Android then shows its standard warning for every engine that is not part of the system: "This speech
+   synthesis engine may be able to collect all the text that will be spoken, including personal data like
+   passwords and credit card numbers...". Calliope has to receive the text to speak it, but it never sends
+   text anywhere: speech synthesis, language detection and text processing never use the network.
+5. Start reading aloud in your reader app. The reader sends the language of the book; Calliope picks the
+   voice for that language and switches voices for foreign quotes by itself.
+
+## Voices
+
+- The APK contains no voices. The Catalog tab lists every voice of
+  [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) with search, language filter and
+  samples. Downloads resume after a network loss and every file is checked against the catalog checksum.
+- One voice per language is used for reading; you choose it on the voice card ("Used for ...").
+- Updates: Calliope checks the voice repository (only its commit, a few KB; the list is fetched again only
+  when it changed). A changed config or model card downloads only that small file; a retrained model is
+  downloaded next to the old one, and the update screen lets you play both and choose "Keep new" or "Go back".
+- Import: voice files you already have can be added in the Voices tab - select the `.onnx` model and its
+  `.onnx.json` config together.
+
+## Network
+
+Calliope connects to two services only:
+
+- **Hugging Face** (huggingface.co): the voice catalog, voice samples, voice downloads and the voice update
+  check. Downloads and update checks can be limited to Wi-Fi.
+- **GitHub API** (api.github.com): once a day it asks for the latest release of nikakvo/Calliope (a few KB,
+  also on mobile data; can be turned off in Settings). A newer version is shown as a notification and a card
+  with the release notes and a link to the release page. Calliope never downloads or installs an APK itself.
+
+Nothing else. Speech never leaves your phone.
+
+## Background reading (battery and autostart)
+
+Reader apps send Calliope one sentence after another. With the screen off, an aggressive battery saver can
+pause Calliope between sentences and reading stalls. The guide on the first start and the Background
+reading card in Settings show the real state of your phone:
+
+- **Battery optimization**: "Allow running in the background" opens Android's standard dialog
+  (Not restricted is the goal).
+- **Autostart** (on phones that have it, such as Xiaomi, Huawei, Honor, Oppo, OnePlus, Realme, Vivo and
+  Asus): a button opens the phone's own Autostart screen. Where the state cannot be read, the card says so.
+- "App info" opens the app's battery and restriction settings for phones with extra switches.
+
+Calliope uses the CPU only while it speaks.
+
+## Installing (Android, from 2027)
+
+Download `Calliope-<version>.apk` from the [Releases](https://github.com/nikakvo/Calliope/releases) page and
+open it. Until Google's developer verification reaches your country, Android only asks you to allow
+installs from your browser or file manager ("Install unknown apps").
+
+Google is rolling out developer verification for certified Android devices: in Brazil, Indonesia, Singapore
+and Thailand since 30 September 2026, worldwide from 2027. On a phone where it applies, apps from developers
+who are not registered with Google can only be installed after a one-time setup that Google calls the
+**advanced flow** ([Google's description](https://android-developers.googleblog.com/2026/03/android-developer-verification.html),
+[FAQ](https://developer.android.com/developer-verification/guides/faq)):
+
+1. Turn on Developer options (usually Settings -> About phone -> tap "Build number" seven times; the name
+   differs on some phones).
+2. Start the advanced flow and confirm that nobody is talking you into it (a short check against scam
+   calls).
+3. Restart the phone and unlock it again.
+4. Wait the one-time protective period of one day, then come back and confirm with your fingerprint, face
+   unlock or PIN.
+5. Choose whether installs from unverified developers stay allowed for 7 days or indefinitely.
+6. Open the Calliope APK. Android still shows a warning that the app comes from an unverified developer:
+   tap **Install anyway**.
+
+Developer options can be turned off again afterwards; the setting stays. Updates of such apps need the
+advanced flow to stay enabled. Installing with `adb install Calliope-<version>.apk` from a computer is not
+affected and has no waiting period.
+
+## Building
 
 Needs JDK 21, the Android SDK and NDK r30 (`ANDROID_NDK_HOME`), cmake, ninja, curl, unzip, zip.
 
@@ -41,40 +126,39 @@ Needs JDK 21, the Android SDK and NDK r30 (`ANDROID_NDK_HOME`), cmake, ninja, cu
 ./gradlew :app:assembleRelease
 ```
 
-`./build.sh` runs the unit tests and builds a signed release APK (signing settings are read from the
-environment or a git-ignored `keystore.properties`).
+`./build.sh` runs all unit tests and builds a signed release APK. Signing settings come from the
+environment (`KEYSTORE`, `KEY_ALIAS`, passwords), a git-ignored `build.local.env`, or a git-ignored
+`keystore.properties`; the APK is copied to `OUT_DIR` (default `dist`).
 
-`build-libpiper.sh` clones piper1-gpl at a fixed tag, applies `native/patches/*.patch`, links against
-the prebuilt `libonnxruntime.so` of the official `onnxruntime-android` AAR and takes espeak-ng-data
-from the matching `piper-tts` wheel. The fastText 0.9.2 sources used for language detection are
-vendored in `engine/src/main/cpp/third_party/fasttext`. Run
-`./gradlew :text:test :engine:testDebugUnitTest :ttsservice:testDebugUnitTest` for the unit tests.
+`build-libpiper.sh` clones piper1-gpl at a fixed tag, applies `native/patches/*.patch`, links against the
+prebuilt `libonnxruntime.so` of the official `onnxruntime-android` AAR and takes espeak-ng-data from the
+matching `piper-tts` wheel. The fastText 0.9.2 sources used for language detection are vendored in
+`engine/src/main/cpp/third_party/fasttext`. Unit tests alone:
+`./gradlew :text:test :engine:testDebugUnitTest :ttsservice:testDebugUnitTest`.
 
-## Voices
+Project layout:
 
-The APK ships no voices. On the first start the Voices tab suggests the phone's language; the Catalog
-tab lists every voice of rhasspy/piper-voices (search, samples, download with resume and checksum
-check, updates with an A/B comparison). Nothing is downloaded unless the user asks for it. Voice
-files can also be imported in the Voices tab: select the `.onnx` model and `.onnx.json` config
-together.
+- `engine` - libpiper through JNI, voice store and import (each model is split into encoder and decoder for
+  streaming), audio processing (silence trim, resampling, speed and pitch).
+- `text` - text cleanup, sentence splitting, language runs and detection, normalization, user dictionary.
+  Plain Kotlin, unit tested.
+- `ttsservice` - the Android `TextToSpeechService`, voice selection, warm voices, catalog, downloads,
+  updates, settings.
+- `app` - the user interface (Voices, Catalog, Test, Settings, dictionary, benchmark, about).
+- `native` - reproducible libpiper build for Android: `build-libpiper.sh` and the local patches.
 
-## Network
+## Licenses
 
-Calliope connects to two services only:
+Calliope is licensed under **GPL-3.0-or-later** (see [LICENSE](LICENSE)).
 
-- Hugging Face (huggingface.co): the voice catalog, voice samples and voice downloads, and the
-  periodic voice update check (repo commit only; the list is fetched again only when it changed).
-  Downloads and update checks can be limited to Wi-Fi.
-- GitHub API (api.github.com): once a day it asks for the latest release of nikakvo/Calliope
-  (a few KB, also on mobile data; can be turned off in Settings). A newer version is shown as a
-  notification and a card with the release notes and a link to the release page. Calliope never
-  downloads or installs an APK itself.
+- libpiper ([OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)) and espeak-ng: GPL-3.0
+- ONNX Runtime and the fastText code: MIT
+- fastText language model lid.176 ([fasttext.cc](https://fasttext.cc/docs/en/language-identification.html)):
+  CC BY-SA 3.0, shipped unchanged as a separate asset
+- Sonic (speed and pitch) and AndroidX: Apache-2.0
+- Test sentences (from rhasspy/piper-samples, mostly Wikipedia text): CC BY-SA 4.0
+- Voices: each voice has its own license, shown on its card and in its MODEL_CARD on Hugging Face
 
-Speech synthesis, language detection and text processing never use the network.
+Settings -> About & licenses in the app lists every component with its full license text.
 
-## License
-
-GPL-3.0-or-later (see LICENSE). libpiper and espeak-ng are GPL-3.0; ONNX Runtime and the fastText
-code are MIT. The fastText lid.176 model (https://fasttext.cc) is CC BY-SA 3.0 and ships unchanged
-as a separate asset. The app's Settings -> About -> Licenses lists every component. Each voice has
-its own license in its MODEL_CARD on Hugging Face.
+Developed by [Tears Burn](https://github.com/nikakvo).
