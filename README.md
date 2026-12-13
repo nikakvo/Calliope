@@ -59,7 +59,7 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
 - One voice per language is used for reading; you choose it on the voice card ("Used for ...").
 - Updates: Calliope checks the voice repository (only its commit, a few KB; the list is fetched again only
   when it changed). A changed config or model card downloads only that small file; a retrained model is
-  downloaded next to the old one, and the update screen lets you play both and choose "Keep new" or "Go back".
+  downloaded next to the old one, and the update screen lets you play both and choose "Keep new" or "Keep old".
 - Import: voice files you already have can be added in the Voices tab - select the `.onnx` model and its
   `.onnx.json` config together.
 
@@ -89,32 +89,22 @@ reading card in Settings show the real state of your phone:
 
 Calliope uses the CPU only while it speaks.
 
-## Installing (Android, from 2027)
+## Installing
 
-Download `Calliope-<version>.apk` from the [Releases](https://github.com/nikakvo/Calliope/releases) page and
-open it. Until Google's developer verification reaches your country, Android only asks you to allow
-installs from your browser or file manager ("Install unknown apps").
+Download `Calliope-<version>.apk` from the [Releases](https://github.com/nikakvo/Calliope/releases) page and open it. Android asks you once to allow installs from your browser or file manager ("Install unknown apps").
 
-Google is rolling out developer verification for certified Android devices: in Brazil, Indonesia, Singapore
-and Thailand since 30 September 2026, worldwide from 2027. On a phone where it applies, apps from developers
-who are not registered with Google can only be installed after a one-time setup that Google calls the
-**advanced flow** ([Google's description](https://android-developers.googleblog.com/2026/03/android-developer-verification.html),
-[FAQ](https://developer.android.com/developer-verification/guides/faq)):
+### Android developer verification (from 2027)
 
-1. Turn on Developer options (usually Settings -> About phone -> tap "Build number" seven times; the name
-   differs on some phones).
-2. Start the advanced flow and confirm that nobody is talking you into it (a short check against scam
-   calls).
+Google is adding developer verification to certified Android devices. Since 30 September 2026 it applies only to apps installed from participating app stores in Brazil, Indonesia, Singapore and Thailand; in 2027 Google expands it worldwide to all apps. Calliope's developer is not registered with Google's developer verification, so once it applies on your phone, Calliope can be installed only after a one-time setup that Google calls the **advanced flow** ([Google's description](https://android-developers.googleblog.com/2026/03/android-developer-verification.html), [FAQ](https://developer.android.com/developer-verification/guides/faq)):
+
+1. Turn on Developer options (usually Settings -> About phone -> tap "Build number" seven times; the name differs on some phones).
+2. Start the advanced flow and confirm that nobody is talking you into it (a short check against scam calls).
 3. Restart the phone and unlock it again.
-4. Wait the one-time protective period of one day, then come back and confirm with your fingerprint, face
-   unlock or PIN.
+4. Wait the one-time protective period of one day, then come back and confirm with your fingerprint, face unlock or PIN.
 5. Choose whether installs from unverified developers stay allowed for 7 days or indefinitely.
-6. Open the Calliope APK. Android still shows a warning that the app comes from an unverified developer:
-   tap **Install anyway**.
+6. Open the Calliope APK. Android still shows a warning that the app comes from an unverified developer: tap **Install anyway**.
 
-Developer options can be turned off again afterwards; the setting stays. Updates of such apps need the
-advanced flow to stay enabled. Installing with `adb install Calliope-<version>.apk` from a computer is not
-affected and has no waiting period.
+Developer options can be turned off again afterwards; the setting stays. Updates of such apps need the advanced flow to stay enabled. Installing with `adb install Calliope-<version>.apk` from a computer is not affected and has no waiting period.
 
 ## Building
 

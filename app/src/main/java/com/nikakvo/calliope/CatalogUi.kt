@@ -113,6 +113,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
     val voices by core.voices.collectAsState()
     val downloads by core.downloads.states.collectAsState()
     val updates by core.catalog.updates.collectAsState()
+    val pending by core.pending.collectAsState()
     val sample by samples.state.collectAsState()
     val storeVersion by core.storeVersion.collectAsState()
     val ctx = LocalContext.current
@@ -147,7 +148,10 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
             (catalog.resolve(r.catalogKey) ?: catalog.resolve(r.key))?.let { it.key to r.key }
         }.toMap()
     }
-    val realUpdates = updates.filterValues { it.kind != UpdateKind.NONE && it.kind != UpdateKind.REMOVED }
+    // Skipped versions ("Keep old") and downloaded updates waiting for a choice are not available updates
+    val realUpdates = updates.filterValues {
+        it.kind != UpdateKind.NONE && it.kind != UpdateKind.REMOVED && !it.skipped && it.installedKey !in pending
+    }
     val allLangs = remember(catalog, query, installedByCatalog) { catalog?.languages(installedByCatalog.keys, query) ?: emptyList() }
     val langs = when (filter) {
         CatalogFilter.ALL -> allLangs
@@ -232,6 +236,8 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                         CatalogVoiceRow(
                             core, v, catalog.sha, installedKey, catalogState.modelDates[v.key],
                             update = installedKey?.let { updates[it] }?.kind,
+                            skipped = installedKey?.let { updates[it] }?.skipped == true,
+                            waitsForChoice = installedKey != null && installedKey in pending,
                             download = downloads[installedKey ?: v.key],
                             expanded = expandedVoice == v.key,
                             onToggle = { expandedVoice = if (expandedVoice == v.key) null else v.key },
@@ -287,7 +293,8 @@ private fun LanguageCard(lang: CatalogLanguage, open: Boolean, onToggle: () -> U
 
 @Composable
 private fun CatalogVoiceRow(
-    core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, modelDate: Long?, update: UpdateKind?, download: DownloadState?,
+    core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, modelDate: Long?, update: UpdateKind?,
+    skipped: Boolean, waitsForChoice: Boolean, download: DownloadState?,
     expanded: Boolean, onToggle: () -> Unit, samples: SamplePlayer, sampleId: String?, sampleLoading: Boolean,
     onDownload: () -> Unit, onUpdate: () -> Unit,
 ) {
@@ -301,7 +308,8 @@ private fun CatalogVoiceRow(
             try { card = core.catalog.card(v, sha) } catch (e: Exception) { cardError = e.message ?: "cannot load" }
         }
     }
-    val hasUpdate = installedKey != null && update != null && update != UpdateKind.REMOVED && update != UpdateKind.NONE
+    // A downloaded update waiting for Keep new / Go back is not offered again
+    val hasUpdate = installedKey != null && !waitsForChoice && update != null && update != UpdateKind.REMOVED && update != UpdateKind.NONE
     Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = "Details", onClick = onToggle)) {
@@ -318,6 +326,8 @@ private fun CatalogVoiceRow(
                 )
                 Secondary(parts.joinToString(" - "))
                 when {
+                    waitsForChoice -> Secondary("new version downloaded - compare it in Voices", color = c.info)
+                    hasUpdate && skipped -> Secondary("newer version skipped", color = c.textSecondary)
                     hasUpdate -> Secondary("update available", color = c.info)
                     installedKey != null -> Secondary(if (installedKey != v.key) "installed as $installedKey" else "installed", color = c.green)
                 }
@@ -338,7 +348,7 @@ private fun CatalogVoiceRow(
             }
         }
         if (playing(sampleId, v.key) && sampleLoading) Secondary("Loading the sample...")
-        download?.let { d ->
+        download?.takeUnless { waitsForChoice && it.phase == DlPhase.DONE }?.let { d ->
             DownloadProgress(d, onCancel = if (d.active) ({ core.downloads.cancel(d.key) }) else null)
             if (d.phase == DlPhase.FAILED) LinkText("Discard", { core.downloads.cancel(d.key) }, color = c.delete)
         }

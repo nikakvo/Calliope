@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Calliope" parent="Theme.Calliope.Dark">
+    <!-- Theme setting "System" on a phone in dark mode -->
+    <style name="Theme.Calliope.Splash.DayNight" parent="Theme.Calliope.Dark">
         <item name="android:windowSplashScreenBackground">@color/calliope_bg_dark</item>
     </style>
 </resources>

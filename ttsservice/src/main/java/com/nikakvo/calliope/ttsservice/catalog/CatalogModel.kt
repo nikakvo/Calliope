@@ -109,7 +109,23 @@ data class InstalledVoice(
     val cardMd5: String,
 )
 
-data class VoiceUpdate(val installedKey: String, val catalog: CatalogVoice?, val kind: UpdateKind) {
+/** Identifies one catalog version of a voice (model, config and card checksums). */
+object UpdateSkip {
+    fun sig(modelMd5: String, configMd5: String, cardMd5: String?): String =
+        "${modelMd5.lowercase()}:${configMd5.lowercase()}:${cardMd5.orEmpty().lowercase()}"
+
+    fun sig(c: CatalogVoice): String? {
+        val model = c.model ?: return null
+        val config = c.config ?: return null
+        return sig(model.md5, config.md5, c.card?.md5)
+    }
+}
+
+/**
+ * [skipped]: the user declined exactly this catalog version with "Keep old"; it is shown as
+ * "Newer version skipped" and can still be taken, but is not counted, announced or in "Update all".
+ */
+data class VoiceUpdate(val installedKey: String, val catalog: CatalogVoice?, val kind: UpdateKind, val skipped: Boolean = false) {
     /** Files to download for this update (MODEL_CARD is always refreshed). */
     val files: List<CatalogFile>
         get() {

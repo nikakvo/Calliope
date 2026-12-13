@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope.ttsservice
 
+import com.nikakvo.calliope.ttsservice.catalog.UpdateSkip
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
@@ -392,6 +393,7 @@ class CalliopeCore private constructor(private val app: Context) {
             settings.prefs.all.keys.filter { it.startsWith("voice_") && settings.prefs.getString(it, null) == key }
                 .forEach { settings.prefs.edit().remove(it).apply() }
             settings.prefs.edit().remove("speaker_$key").apply()
+            settings.setSkippedUpdate(key, null)
             val k = _kept.value - key
             settings.keptVoices = k
             _kept.value = k
@@ -400,10 +402,19 @@ class CalliopeCore private constructor(private val app: Context) {
     }
 
     /** "Keep new": the downloaded update replaces the installed version. */
-    suspend fun keepPending(key: String) = replaceVoice(key) { store.keepPending(key) }.also { downloads.forget(key) }
+    suspend fun keepPending(key: String) = replaceVoice(key) {
+        store.keepPending(key)
+        settings.setSkippedUpdate(key, null)
+    }.also { downloads.forget(key) }
 
-    /** "Go back": the downloaded update is deleted, the installed version stays. */
-    suspend fun dropPending(key: String) = replaceVoice(key) { store.dropPending(key) }.also { downloads.forget(key) }
+    /**
+     * "Keep old": the downloaded update is deleted, the installed version stays, and that catalog
+     * version is remembered as skipped (not offered again; a newer version is).
+     */
+    suspend fun keepOld(key: String) = replaceVoice(key) {
+        store.pendingMeta(key)?.let { settings.setSkippedUpdate(key, UpdateSkip.sig(it.modelMd5, it.configMd5, it.cardMd5)) }
+        store.dropPending(key)
+    }.also { downloads.forget(key) }
 
     /**
      * Loads [v] (an installed voice or a waiting update) for a comparison and

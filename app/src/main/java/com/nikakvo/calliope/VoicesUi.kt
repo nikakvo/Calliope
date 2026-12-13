@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.Role
 import com.nikakvo.calliope.ttsservice.LoadBadge
 import com.nikakvo.calliope.ttsservice.VoiceCards
 import com.nikakvo.calliope.ttsservice.catalog.CatalogState
+import com.nikakvo.calliope.ttsservice.catalog.DlPhase
 import com.nikakvo.calliope.ttsservice.catalog.ModelDates
 import com.nikakvo.calliope.engine.VoiceMeta
 import com.nikakvo.calliope.engine.VoiceInfo
@@ -150,11 +151,19 @@ fun VoicesTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> U
             Pill("Import", icon = CIcons.Import, iconTint = c.primary, enabled = busy == null, onClick = { picker.launch(arrayOf("*/*")) })
         }
         Secondary("Import: pick the .onnx and .onnx.json of a voice together.")
-        val realUpdates = updates.values.filter { it.kind == UpdateKind.MODEL || it.kind == UpdateKind.CONFIG || it.kind == UpdateKind.CARD }
-        if (realUpdates.isNotEmpty() && catalogState.catalog != null) {
+        // A downloaded update that waits for Keep new / Go back is not an available download
+        val realUpdates = updates.values.filter {
+            (it.kind == UpdateKind.MODEL || it.kind == UpdateKind.CONFIG || it.kind == UpdateKind.CARD) && it.installedKey !in pending && !it.skipped
+        }
+        val waiting = voices.count { it.key in pending }
+        val headerParts = listOfNotNull(
+            if (realUpdates.isNotEmpty() && catalogState.catalog != null) "${realUpdates.size} update${if (realUpdates.size == 1) "" else "s"} available" else null,
+            if (waiting > 0) "$waiting waiting for your choice" else null,
+        )
+        if (headerParts.isNotEmpty()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("${realUpdates.size} update${if (realUpdates.size == 1) "" else "s"} available", color = c.info, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                Pill("Update all", style = PillStyle.INFO, onClick = {
+                Text(headerParts.joinToString(" - "), color = c.info, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                if (realUpdates.isNotEmpty() && catalogState.catalog != null) Pill("Update all", style = PillStyle.INFO, onClick = {
                     beforeDownload()
                     val sha = catalogState.catalog!!.sha
                     realUpdates.filter { downloads[it.installedKey]?.active != true && it.installedKey !in pending }
@@ -241,9 +250,15 @@ fun VoicesTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> U
                             val s = core.settings.speakerFor(v.key)
                             LinkText("Speaker $s" + (v.speakerNames[s]?.let { " ($it)" } ?: "") + " of ${v.numSpeakers} - change", { speakerFor = v })
                         }
-                        if (upd != null && v.key !in pending) Secondary(updateLabel(upd.kind), color = if (upd.kind == UpdateKind.REMOVED) c.textSecondary else c.info)
-                        if (v.key in pending) Secondary("A new version is downloaded. Compare and choose.", color = c.info)
-                        dl?.let { DownloadProgress(it) }
+                        if (upd != null && v.key !in pending) {
+                            if (upd.skipped) Secondary("Newer version skipped", color = c.textSecondary)
+                            else Secondary(updateLabel(upd.kind), color = if (upd.kind == UpdateKind.REMOVED) c.textSecondary else c.info)
+                        }
+                        val waitsForChoice = v.key in pending
+                        if (waitsForChoice) Secondary("New version downloaded - compare and choose.", color = c.info)
+                        // The finished download says the same as the line above: show only running or failed ones then
+                        val dlShown = dl?.takeUnless { waitsForChoice && it.phase == DlPhase.DONE }
+                        dlShown?.let { DownloadProgress(it) }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
                             modifier = Modifier.fillMaxWidth()) {
                             val sampling = sampleJob != null && sampleKey == v.key
@@ -280,7 +295,7 @@ fun VoicesTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> U
                                 })
                             }
                             if (dl?.active == true) Pill("Cancel", style = PillStyle.DELETE, onClick = { core.downloads.cancel(v.key) })
-                            if (dl != null && !dl.active) Pill("OK", onClick = { core.downloads.forget(v.key) })
+                            if (dlShown != null && !dlShown.active) Pill("OK", onClick = { core.downloads.forget(v.key) })
                             Spacer(Modifier.weight(1f))
                             Pill("Delete", style = PillStyle.DELETE, onClick = { confirmDelete = v })
                         }
@@ -448,12 +463,13 @@ fun CompareScreen(core: CalliopeCore, key: String, onDone: () -> Unit) {
                 job = null
             }
         }
+        // Keep new / Keep old decide; Go back (and the back gesture) only leaves, both versions stay
         fun finish(keep: Boolean) {
             player.stopNow(); job?.cancel()
             working = true
             scope.launch {
                 try {
-                    if (keep) core.keepPending(key) else core.dropPending(key)
+                    if (keep) core.keepPending(key) else core.keepOld(key)
                     core.releasePreview()
                 } finally { onDone() }
             }
@@ -484,7 +500,8 @@ fun CompareScreen(core: CalliopeCore, key: String, onDone: () -> Unit) {
             info?.let { Secondary(it) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Pill("Go back", enabled = !working, onClick = { finish(false) })
+            Pill("Go back", enabled = !working, onClick = { player.stopNow(); job?.cancel(); onDone() })
+            Pill("Keep old", enabled = !working, onClick = { finish(false) })
             GradientButton("Keep new", { finish(true) }, enabled = !working, modifier = Modifier.weight(1f), height = 48.dp)
         }
     }

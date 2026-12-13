@@ -71,6 +71,16 @@ class CatalogTest {
         assertTrue(gone.files.isEmpty())
     }
 
+    @Test fun skippedVersionSignature() {
+        val v = catalog["bg_BG-dimitar-medium"]!!
+        val sig = UpdateSkip.sig(v)!!
+        // The same version from the downloaded files (meta.json checksums) matches, case does not matter
+        assertEquals(sig, UpdateSkip.sig(v.model!!.md5.uppercase(), v.config!!.md5, v.card?.md5))
+        // Any changed file is a different (newer) version
+        assertTrue(sig != UpdateSkip.sig("00", v.config!!.md5, v.card?.md5))
+        assertTrue(sig != UpdateSkip.sig(v.model!!.md5, v.config!!.md5, "00"))
+    }
+
     @Test fun licenseFromModelCard() {
         val a = "# Model card\n\n* License:  CC0\n"
         val b = "# Model card\n\n* License: CC BY 4.0\n"

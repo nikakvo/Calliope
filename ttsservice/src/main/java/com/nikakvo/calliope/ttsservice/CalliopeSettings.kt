@@ -11,6 +11,15 @@ import androidx.core.content.edit
 class CalliopeSettings(context: Context) {
     val prefs: SharedPreferences = context.getSharedPreferences("calliope", Context.MODE_PRIVATE)
 
+    /**
+     * Catalog version of a voice the user declined with "Keep old" (signature from [UpdateSkip.sig]),
+     * null if none. That version is not offered as an update any more; a newer one is.
+     */
+    fun skippedUpdate(key: String): String? = prefs.getString("skipped_update_$key", null)
+
+    fun setSkippedUpdate(key: String, sig: String?) =
+        prefs.edit { if (sig == null) remove("skipped_update_$key") else putString("skipped_update_$key", sig) }
+
     var threads: Int
         get() = prefs.getInt("threads", 5)
         set(v) = prefs.edit { putInt("threads", v.coerceIn(1, 8)) }

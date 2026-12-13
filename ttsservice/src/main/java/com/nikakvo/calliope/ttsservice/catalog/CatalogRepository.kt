@@ -54,7 +54,9 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     /** Installed voices that differ from the catalog (kind != NONE), by installed key. */
     val updates: StateFlow<Map<String, VoiceUpdate>> = combine(_state, core.storeVersion) { st, _ ->
         val c = st.catalog ?: return@combine emptyMap()
-        withContext(Dispatchers.IO) { installedRefs().map { c.diff(it) }.filter { it.kind != UpdateKind.NONE }.associateBy { it.installedKey } }
+        withContext(Dispatchers.IO) {
+            installedRefs().map { markSkipped(c.diff(it)) }.filter { it.kind != UpdateKind.NONE }.associateBy { it.installedKey }
+        }
     }.stateIn(core.scope, SharingStarted.Eagerly, emptyMap())
 
     init {
@@ -70,6 +72,14 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         } catch (e: Exception) {
             Log.w(TAG, "catalog cache unreadable", e)
         }
+    }
+
+    /** Marks an update the user declined with "Keep old" (same catalog version). */
+    private fun markSkipped(u: VoiceUpdate): VoiceUpdate {
+        if (u.kind == UpdateKind.NONE || u.kind == UpdateKind.REMOVED) return u
+        val skipped = core.settings.skippedUpdate(u.installedKey) ?: return u
+        val now = u.catalog?.let { UpdateSkip.sig(it) } ?: return u
+        return if (now == skipped) u.copy(skipped = true) else u
     }
 
     fun installedRefs(): List<InstalledVoice> = core.store.list().mapNotNull { v ->
@@ -189,8 +199,12 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     suspend fun autoCheck(): List<VoiceUpdate> {
         val c = refresh()
         val result = ArrayList<VoiceUpdate>()
+        // A downloaded update waiting for Keep new / Go back is not announced again
+        val waiting = core.store.pendingKeys().toSet()
         for (ref in installedRefs()) {
-            val u = c.diff(ref)
+            if (ref.key in waiting) continue
+            val u = markSkipped(c.diff(ref))
+            if (u.skipped) continue
             when (u.kind) {
                 UpdateKind.NONE, UpdateKind.REMOVED -> {}
                 UpdateKind.CARD -> {

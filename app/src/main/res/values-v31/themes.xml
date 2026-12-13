@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Calliope" parent="Theme.Calliope.Light">
+    <!-- Manifest theme on Android 12+: dark only (see values/themes.xml) -->
+    <style name="Theme.Calliope" parent="Theme.Calliope.Dark">
+        <item name="android:windowSplashScreenBackground">@color/calliope_bg_dark</item>
+    </style>
+
+    <!-- Splash themes for SplashScreen.setSplashScreenTheme() on Android 13+ -->
+    <style name="Theme.Calliope.Splash.Dark" parent="Theme.Calliope.Dark">
+        <item name="android:windowSplashScreenBackground">@color/calliope_bg_dark</item>
+    </style>
+    <style name="Theme.Calliope.Splash.Light" parent="Theme.Calliope.Light">
+        <item name="android:windowSplashScreenBackground">@color/calliope_bg_light</item>
+    </style>
+    <!-- Theme setting "System": light here, dark in values-night-v31, resolved by the system at each start -->
+    <style name="Theme.Calliope.Splash.DayNight" parent="Theme.Calliope.Light">
         <item name="android:windowSplashScreenBackground">@color/calliope_bg_light</item>
     </style>
 </resources>

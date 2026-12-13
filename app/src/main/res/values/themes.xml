@@ -24,13 +24,17 @@
     </style>
 
     <!--
-        Manifest theme (DayNight): light here, dark in values-night.
-        Android 10-11 have no per-app night mode for the start window, so the preview window is
-        disabled there and the first frame is the activity window in the chosen theme.
-        Android 12+ (values-v31) shows the system splash, which follows the app night mode
-        set from the Theme setting (UiModeManager.setApplicationNightMode).
+        Manifest theme: DARK ONLY, because Dark is the default and no app code runs before the very
+        first start window after a new install.
+        Android 10-11: no per-app splash or night mode, so the preview window is disabled and the first
+        frame is the activity window in the chosen theme (MainActivity sets it before its window exists).
+        Android 12 / 12L (API 31-32): the system splash always uses this dark theme. There is no per-app
+        splash theme API on these versions, so a Light (or System on a light phone) user may see a short
+        dark splash before the light app. Accepted platform limit.
+        Android 13+: MainActivity calls SplashScreen.setSplashScreenTheme() with Theme.Calliope.Splash.*
+        from the Theme setting; the system stores it and uses it from the next cold start on.
     -->
-    <style name="Theme.Calliope" parent="Theme.Calliope.Light">
+    <style name="Theme.Calliope" parent="Theme.Calliope.Dark">
         <item name="android:windowDisablePreview">true</item>
     </style>
 </resources>
