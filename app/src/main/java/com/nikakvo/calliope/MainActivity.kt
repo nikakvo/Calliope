@@ -4,6 +4,7 @@
 package com.nikakvo.calliope
 
 import android.Manifest
+import com.nikakvo.calliope.ttsservice.CalliopeSettings
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -123,7 +124,14 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        // Window theme and bar icons from the Theme setting before the window exists (no wrong-colour frame)
+        val mode = CalliopeSettings(this).themeMode
+        AppNightMode.apply(this, mode)
+        val startDark = AppNightMode.isDark(this, mode)
+        setTheme(AppNightMode.windowTheme(startDark))
+        val clear = android.graphics.Color.TRANSPARENT
+        val startStyle = if (startDark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear)
+        enableEdgeToEdge(statusBarStyle = startStyle, navigationBarStyle = startStyle)
         super.onCreate(savedInstanceState)
         val core = CalliopeCore.get(this)
         UpdateCheckJob.sync(this)
@@ -140,7 +148,7 @@ class MainActivity : ComponentActivity() {
         }
         TestInput.take(intent)
         ShowAppUpdate.take(intent)
-        ThemeMode.mode = core.settings.themeMode
+        ThemeMode.mode = mode
         setContent {
             // System bar icons follow the app theme (it can differ from the system setting)
             val dark = isDarkTheme()

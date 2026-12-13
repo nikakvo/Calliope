@@ -87,9 +87,9 @@ class CalliopeSettings(context: Context) {
         get() = prefs.getBoolean("auto_check", true)
         set(v) = prefs.edit { putBoolean("auto_check", v) }
 
-    /** App theme: 0 = follow the system, 1 = dark, 2 = light. */
+    /** App theme: 0 = follow the system, 1 = dark (default), 2 = light. */
     var themeMode: Int
-        get() = prefs.getInt("theme_mode", 0).coerceIn(0, 2)
+        get() = prefs.getInt("theme_mode", 1).coerceIn(0, 2)
         set(v) = prefs.edit { putInt("theme_mode", v.coerceIn(0, 2)) }
 
     /** Check GitHub daily for a newer Calliope (a few KB, also on mobile data). */

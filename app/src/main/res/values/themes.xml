@@ -1,7 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Calliope" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+    <!-- Brand background colours, the same as Theme.kt -->
+    <color name="calliope_bg_dark">#FF0D0B17</color>
+    <color name="calliope_bg_light">#FFF6F4FB</color>
+
+    <!-- Fixed dark and light window themes, picked in MainActivity from the Theme setting -->
+    <style name="Theme.Calliope.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/calliope_bg_dark</item>
+        <item name="android:colorBackground">@color/calliope_bg_dark</item>
+        <item name="android:statusBarColor">@color/calliope_bg_dark</item>
+        <item name="android:navigationBarColor">@color/calliope_bg_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.Calliope.Light" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/calliope_bg_light</item>
+        <item name="android:colorBackground">@color/calliope_bg_light</item>
+        <item name="android:statusBarColor">@color/calliope_bg_light</item>
+        <item name="android:navigationBarColor">@color/calliope_bg_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!--
+        Manifest theme (DayNight): light here, dark in values-night.
+        Android 10-11 have no per-app night mode for the start window, so the preview window is
+        disabled there and the first frame is the activity window in the chosen theme.
+        Android 12+ (values-v31) shows the system splash, which follows the app night mode
+        set from the Theme setting (UiModeManager.setApplicationNightMode).
+    -->
+    <style name="Theme.Calliope" parent="Theme.Calliope.Light">
+        <item name="android:windowDisablePreview">true</item>
     </style>
 </resources>

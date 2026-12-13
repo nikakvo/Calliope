@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Calliope" parent="Theme.Calliope.Light">
+        <item name="android:windowSplashScreenBackground">@color/calliope_bg_light</item>
+    </style>
+</resources>

@@ -131,7 +131,7 @@ fun SettingsTab(core: CalliopeCore, nav: Nav) {
             Text("Theme", color = c.text, fontSize = 16.sp)
             Secondary("System follows the phone's dark mode setting.")
             Segmented(listOf(0 to "System", 1 to "Dark", 2 to "Light"), ThemeMode.mode) {
-                s.themeMode = it; ThemeMode.mode = it
+                s.themeMode = it; ThemeMode.mode = it; AppNightMode.apply(ctx, it)
             }
         }
 
