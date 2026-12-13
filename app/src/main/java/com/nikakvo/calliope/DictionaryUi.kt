@@ -9,17 +9,19 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -42,9 +44,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-/** Settings section: the user's pronunciation dictionary, per language, with JSON import / export. */
+/** Settings -> Pronunciation dictionary: the user's words per language, with JSON import / export. */
 @Composable
-fun DictionarySection(core: CalliopeCore) {
+fun DictionaryScreen(core: CalliopeCore) {
+    val c = C.colors
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val voices by core.voices.collectAsState()
@@ -87,51 +90,72 @@ fun DictionarySection(core: CalliopeCore) {
         }
     }
 
-    Text("Pronunciation dictionary", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 20.dp))
-    Text(
-        "Words a voice says wrong: write how to say them, spelled in the same language. Whole words only. " +
-            "Used everywhere the language's voice reads (apps, Test tab, samples).",
-        style = MaterialTheme.typography.bodySmall,
-    )
-    if (families.isEmpty()) {
-        Text("Install a voice first.", style = MaterialTheme.typography.bodySmall)
-        return
-    }
-    Row(Modifier.horizontalScroll(rememberScrollState()).padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        families.forEach { f ->
-            val n = entries.count { it.language == f }
-            FilterChip(selected = f == lang, onClick = { lang = f }, label = {
-                Text(Locale(f).getDisplayLanguage(Locale.ENGLISH).ifEmpty { f } + if (n > 0) " ($n)" else "")
-            })
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Secondary(
+            "Words a voice says wrong: write how to say them, spelled in the same language. Whole words only. " +
+                "Used everywhere the language's voice reads (apps, Test tab, samples).",
+        )
+        if (families.isEmpty()) {
+            CCard { Text("Install a voice first.", color = c.text, fontSize = 15.sp) }
+            return@Column
         }
-    }
-    entries.filter { it.language == lang }.sortedBy { it.word.lowercase() }.forEach { e ->
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.weight(1f)) {
-                Text("${e.word}  ->  ${e.say}", fontWeight = FontWeight.Medium)
-                if (e.matchCase) Text("Match case", style = MaterialTheme.typography.bodySmall)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            families.forEach { f ->
+                val n = entries.count { it.language == f }
+                CChip(Locale(f).getDisplayLanguage(Locale.ENGLISH).ifEmpty { f } + if (n > 0) " ($n)" else "", selected = f == lang,
+                    onClick = { lang = f }, dot = langColor(f))
             }
-            TextButton(onClick = { play(e.word) }) { Text("Play") }
-            TextButton(onClick = { core.dictionary.remove(e) }) { Text("Delete") }
         }
+        val list = entries.filter { it.language == lang }.sortedBy { it.word.lowercase() }
+        CCard {
+            CardTitle("Words")
+            if (list.isEmpty()) Secondary("No words for this language yet.")
+            list.forEach { e ->
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.weight(1f)) {
+                        Text("${e.word}  ->  ${e.say}", color = c.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                        if (e.matchCase) Secondary("Match case")
+                    }
+                    CircleIconButton(CIcons.Play, "Play ${e.word}", onClick = { play(e.word) }, size = 36.dp)
+                    CircleIconButton(CIcons.Close, "Delete ${e.word}", onClick = { core.dictionary.remove(e) }, size = 36.dp, tint = c.delete)
+                }
+            }
+        }
+        CCard {
+            CardTitle("Add a word")
+            val fieldColors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = c.card, unfocusedContainerColor = c.card,
+                focusedBorderColor = c.primary, unfocusedBorderColor = c.outlineStrong,
+            )
+            OutlinedTextField(value = word, onValueChange = { word = it }, label = { Text("Word") }, singleLine = true,
+                shape = RoundedCornerShape(16.dp), colors = fieldColors, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = say, onValueChange = { say = it }, label = { Text("Say it as") }, singleLine = true,
+                shape = RoundedCornerShape(16.dp), colors = fieldColors, modifier = Modifier.fillMaxWidth())
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(checked = matchCase, onCheckedChange = { matchCase = it })
+                Text("Match case (only this exact spelling)", color = c.text, fontSize = 14.sp)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill("Add", style = PillStyle.TONAL, enabled = word.isNotBlank() && say.isNotBlank(), onClick = {
+                    core.dictionary.put(DictEntry(lang, word.trim(), say.trim(), matchCase))
+                    msg = "Saved: ${word.trim()} -> ${say.trim()}"
+                    word = ""; say = ""; matchCase = false
+                })
+                Pill("Play", icon = CIcons.Play, enabled = say.isNotBlank(), onClick = { play(say) })
+            }
+        }
+        CCard {
+            CardTitle("Import and export")
+            Secondary("A JSON file with all languages.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill("Import", icon = CIcons.Import, onClick = { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) })
+                Pill("Export", enabled = entries.isNotEmpty(), onClick = { exporter.launch("calliope-dictionary.json") })
+            }
+        }
+        msg?.let { Secondary(it) }
+        Spacer(Modifier.height(8.dp))
     }
-    OutlinedTextField(value = word, onValueChange = { word = it }, label = { Text("Word") }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
-    OutlinedTextField(value = say, onValueChange = { say = it }, label = { Text("Say it as") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(checked = matchCase, onCheckedChange = { matchCase = it })
-        Text("Match case (only this exact spelling)")
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(enabled = word.isNotBlank() && say.isNotBlank(), onClick = {
-            core.dictionary.put(DictEntry(lang, word.trim(), say.trim(), matchCase))
-            msg = "Saved: ${word.trim()} -> ${say.trim()}"
-            word = ""; say = ""; matchCase = false
-        }) { Text("Add") }
-        OutlinedButton(enabled = say.isNotBlank(), onClick = { play(say) }) { Text("Play") }
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-        OutlinedButton(onClick = { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) { Text("Import") }
-        OutlinedButton(enabled = entries.isNotEmpty(), onClick = { exporter.launch("calliope-dictionary.json") }) { Text("Export") }
-    }
-    msg?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 }

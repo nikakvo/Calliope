@@ -15,7 +15,11 @@ import java.util.Locale
 object Notifications {
     private const val CH_DOWNLOADS = "downloads"
     private const val CH_UPDATES = "updates"
+    private const val CH_APP = "app_updates"
     const val UPDATES_ID = 2
+    const val APP_UPDATE_ID = 3
+    /** Intent extra: open the app on the app update card (Settings). */
+    const val EXTRA_SHOW_APP_UPDATE = "show_app_update"
 
     fun idFor(key: String): Int = 10_000 + (key.hashCode() and 0x7fffff)
 
@@ -30,6 +34,10 @@ object Notifications {
         nm.createNotificationChannel(
             NotificationChannel(CH_UPDATES, "Voice updates", NotificationManager.IMPORTANCE_DEFAULT)
                 .apply { description = "New versions of installed voices" },
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(CH_APP, "App updates", NotificationManager.IMPORTANCE_DEFAULT)
+                .apply { description = "A new Calliope release on GitHub" },
         )
     }
 
@@ -79,6 +87,27 @@ object Notifications {
     }
 
     fun cancelProgress(ctx: Context, key: String) = nm(ctx).cancel(idFor(key))
+
+    /** "Calliope X is available": tap opens the app (the update card), the action opens the release page. */
+    fun appUpdateAvailable(ctx: Context, r: AppRelease) {
+        ensureChannels(ctx)
+        val open = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)
+            ?.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)?.putExtra(EXTRA_SHOW_APP_UPDATE, true)
+        val openPi = open?.let { PendingIntent.getActivity(ctx, 1, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
+        val page = PendingIntent.getActivity(
+            ctx, 2, Intent(Intent.ACTION_VIEW, android.net.Uri.parse(r.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val n = Notification.Builder(ctx, CH_APP)
+            .setSmallIcon(R.drawable.ic_stat_calliope)
+            .setContentTitle("Calliope ${r.version} is available")
+            .setContentText("Tap to see what is new")
+            .setAutoCancel(true)
+            .setContentIntent(openPi)
+            .addAction(Notification.Action.Builder(null, "Open release page", page).build())
+            .build()
+        try { nm(ctx).notify(APP_UPDATE_ID, n) } catch (_: SecurityException) {}
+    }
 
     fun updatesAvailable(ctx: Context, count: Int, names: List<String>) {
         ensureChannels(ctx)

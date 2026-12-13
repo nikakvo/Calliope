@@ -67,6 +67,9 @@ class CalliopeCore private constructor(private val app: Context) {
     /** Voice downloads (the jobs run in this process). */
     val downloads by lazy { com.nikakvo.calliope.ttsservice.catalog.DownloadCenter(app, this) }
 
+    /** Newer Calliope releases on GitHub (created on first use). */
+    val appUpdates by lazy { com.nikakvo.calliope.ttsservice.catalog.AppUpdates(app, this) }
+
     private val lock = Mutex()
     @Volatile private var engineRef: PiperEngine? = null
     @Volatile private var readyRef = CompletableDeferred<PiperEngine>()

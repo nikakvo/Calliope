@@ -7,54 +7,42 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import com.nikakvo.calliope.ttsservice.catalog.UpdateCheckJob
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Tab
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -64,16 +52,26 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.nikakvo.calliope.engine.Memory
 import com.nikakvo.calliope.ttsservice.CalliopeCore
 import com.nikakvo.calliope.ttsservice.TestExamples
+import com.nikakvo.calliope.ttsservice.catalog.Notifications
+import com.nikakvo.calliope.ttsservice.catalog.UpdateCheckJob
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -84,12 +82,34 @@ import java.util.Locale
  * --es test_lang es --es test_text "...". Only fills the field; nothing is played.
  */
 object TestInput {
-    val pending = kotlinx.coroutines.flow.MutableStateFlow<Pair<String, String>?>(null)
+    val pending = MutableStateFlow<Pair<String, String>?>(null)
 
     fun take(intent: Intent?) {
         val text = intent?.getStringExtra("test_text") ?: return
         pending.value = (intent.getStringExtra("test_lang") ?: "") to text
     }
+}
+
+/** Opening the app from the "new release" notification shows the update card. */
+object ShowAppUpdate {
+    val pending = MutableStateFlow(false)
+    fun take(intent: Intent?) {
+        if (intent?.getBooleanExtra(Notifications.EXTRA_SHOW_APP_UPDATE, false) == true) pending.value = true
+    }
+}
+
+/** Sub-screens over the tabs (each has a top app bar with back). */
+enum class Screen { MAIN, DICTIONARY, BENCHMARK, ABOUT, LICENSES, COMPARE }
+
+/** Where the app is: tab, sub-screen and the language the Catalog should open with. */
+class Nav(tab: Int, screen: Screen) {
+    var tab by mutableIntStateOf(tab)
+    var screen by mutableStateOf(screen)
+    /** Catalog opened from the empty state for one language (family code), or null. */
+    var catalogFocus by mutableStateOf<String?>(null)
+    var compareKey by mutableStateOf<String?>(null)
+
+    fun openCatalog(family: String?) { catalogFocus = family; tab = 1; screen = Screen.MAIN }
 }
 
 class MainActivity : ComponentActivity() {
@@ -98,6 +118,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         TestInput.take(intent)
+        ShowAppUpdate.take(intent)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -117,6 +138,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         TestInput.take(intent)
+        ShowAppUpdate.take(intent)
         setContent { CalliopeTheme { CalliopeApp(core, samples, beforeDownload) } }
     }
 
@@ -127,48 +149,90 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun CalliopeTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
-    val ctx = LocalContext.current
-    val scheme = if (dark) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
-    MaterialTheme(colorScheme = scheme, content = content)
+fun CalliopeApp(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> Unit) {
+    val c = C.colors
+    var savedTab by rememberSaveable { mutableIntStateOf(0) }
+    var savedScreen by rememberSaveable { mutableStateOf(Screen.MAIN.name) }
+    val nav = remember { Nav(savedTab, Screen.valueOf(savedScreen)) }
+    LaunchedEffect(nav.tab, nav.screen) { savedTab = nav.tab; savedScreen = nav.screen.name }
+    val handed by TestInput.pending.collectAsState()
+    LaunchedEffect(handed) { if (handed != null) { nav.tab = 2; nav.screen = Screen.MAIN } }
+    val showUpdate by ShowAppUpdate.pending.collectAsState()
+    LaunchedEffect(showUpdate) { if (showUpdate) { nav.tab = 3; nav.screen = Screen.MAIN; ShowAppUpdate.pending.value = false } }
+
+    Box(Modifier.fillMaxSize().background(c.background).safeDrawingPadding()) {
+        // First start: the background reading guide, once
+        var guideDone by remember { mutableStateOf(core.settings.prefs.getBoolean("background_guide_done", false)) }
+        if (!guideDone) {
+            BackgroundGuideScreen { core.settings.prefs.edit().putBoolean("background_guide_done", true).apply(); guideDone = true }
+            return@Box
+        }
+        if (nav.screen != Screen.MAIN) BackHandler { nav.screen = if (nav.screen == Screen.LICENSES) Screen.ABOUT else Screen.MAIN }
+        when (nav.screen) {
+            Screen.DICTIONARY -> SubScreen("Pronunciation dictionary", { nav.screen = Screen.MAIN }) { DictionaryScreen(core) }
+            Screen.BENCHMARK -> SubScreen("Benchmark", { nav.screen = Screen.MAIN }) { BenchmarkScreen(core) }
+            Screen.ABOUT -> SubScreen("About & licenses", { nav.screen = Screen.MAIN }) { AboutScreen(core, nav) }
+            Screen.LICENSES -> SubScreen("Licenses", { nav.screen = Screen.ABOUT }) { LicensesScreen(core) }
+            Screen.COMPARE -> {
+                val key = nav.compareKey
+                if (key == null) nav.screen = Screen.MAIN
+                else SubScreen("Update of $key", { nav.screen = Screen.MAIN }) { CompareScreen(core, key) { nav.compareKey = null; nav.screen = Screen.MAIN } }
+            }
+            Screen.MAIN -> Column(Modifier.fillMaxSize()) {
+                StatusBanner(core)
+                TabBar(nav.tab) { nav.tab = it }
+                when (nav.tab) {
+                    0 -> VoicesTab(core, samples, beforeDownload, nav)
+                    1 -> CatalogTab(core, samples, beforeDownload, nav)
+                    2 -> TestTab(core, nav)
+                    else -> SettingsTab(core, nav)
+                }
+            }
+        }
+    }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+private class TabSpec(val label: String, val icon: ImageVector, val color: (CalliopeColors) -> Color)
+
+private val tabSpecs = listOf(
+    TabSpec("Voices", CIcons.Voices) { it.tabVoices },
+    TabSpec("Catalog", CIcons.Catalog) { it.tabCatalog },
+    TabSpec("Test", CIcons.Test) { it.tabTest },
+    TabSpec("Settings", CIcons.Settings) { it.tabSettings },
+)
+
+/** Four top tabs: icon always in its colour, selected = bright label + 3 dp indicator. */
 @Composable
-fun CalliopeApp(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> Unit) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
-    val tabs = listOf("Voices", "Catalog", "Test", "Settings")
-    val handed by TestInput.pending.collectAsState()
-    LaunchedEffect(handed) { if (handed != null) tab = 2 }
-    // First start: the background reading guide, once
-    var guideDone by remember { mutableStateOf(core.settings.prefs.getBoolean("background_guide_done", false)) }
-    if (!guideDone) {
-        Scaffold(topBar = { TopAppBar(title = { Text("Calliope") }) }) { pad ->
-            Column(Modifier.padding(pad)) {
-                BackgroundGuideScreen { core.settings.prefs.edit().putBoolean("background_guide_done", true).apply(); guideDone = true }
+fun TabBar(selected: Int, onSelect: (Int) -> Unit) {
+    val c = C.colors
+    Column {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+            tabSpecs.forEachIndexed { i, t ->
+                val col = t.color(c)
+                val sel = i == selected
+                Column(
+                    Modifier.weight(1f)
+                        .clickable(role = Role.Tab) { onSelect(i) }
+                        .semantics { contentDescription = t.label + if (sel) ", selected" else "" },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Spacer(Modifier.height(8.dp))
+                    Icon(t.icon, contentDescription = null, tint = col, modifier = Modifier.size(22.dp))
+                    Spacer(Modifier.height(3.dp))
+                    Text(t.label, color = if (sel) (if (c.dark) Color(0xFFF4F0FF) else c.text) else c.textSecondary,
+                        fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Spacer(Modifier.height(7.dp))
+                    Box(Modifier.fillMaxWidth(0.9f).height(3.dp).background(if (sel) col else Color.Transparent, RoundedCornerShape(2.dp)))
+                }
             }
         }
-        return
-    }
-    Scaffold(topBar = { TopAppBar(title = { Text("Calliope") }) }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            StatusBanner(core)
-            PrimaryTabRow(selectedTabIndex = tab) {
-                tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) }) }
-            }
-            when (tab) {
-                0 -> VoicesTab(core, samples, beforeDownload)
-                1 -> CatalogTab(core, samples, beforeDownload)
-                2 -> TestTab(core)
-                else -> SettingsTab(core)
-            }
-        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(c.divider))
     }
 }
 
 @Composable
 fun StatusBanner(core: CalliopeCore) {
+    val c = C.colors
     val status by core.status.collectAsState()
     val voices by core.voices.collectAsState()
     val ctx = LocalContext.current
@@ -182,47 +246,74 @@ fun StatusBanner(core: CalliopeCore) {
         }
     }
     val isDefault = defaultEngine == ctx.packageName
-    Card(
-        Modifier.fillMaxWidth().padding(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (status.error != null) MaterialTheme.colorScheme.errorContainer
-            else MaterialTheme.colorScheme.secondaryContainer,
-        ),
+    val engineName = remember(defaultEngine) {
+        when (defaultEngine) {
+            null, "" -> "not selected"
+            ctx.packageName -> "Calliope"
+            else -> try {
+                ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(defaultEngine!!, 0)).toString()
+            } catch (e: Exception) { defaultEngine!! }
+        }
+    }
+    val dot = when {
+        status.error != null -> c.red
+        !status.ready || voices.isEmpty() || !isDefault -> c.orange
+        else -> c.green
+    }
+    val headline = when {
+        status.error != null -> "Engine error: ${status.error}"
+        !status.ready -> "Loading voices..."
+        voices.isEmpty() -> "No voices installed yet"
+        else -> "Ready - ${status.loaded} of ${voices.size} voices loaded"
+    }
+    val shape = RoundedCornerShape(24.dp)
+    Row(
+        Modifier
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp)
+            .fillMaxWidth()
+            .shadow(18.dp, shape, ambientColor = c.glow, spotColor = c.glow)
+            .background(c.banner, shape)
+            .border(1.dp, c.bannerOutline, shape)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Image(painterResource(R.drawable.calliope_art), contentDescription = null, modifier = Modifier.size(48.dp))
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            val headline = when {
-                status.error != null -> "Engine error: ${status.error}"
-                !status.ready -> "Loading voices..."
-                voices.isEmpty() -> "No voices installed"
-                else -> "Ready - ${status.loaded} of ${voices.size} voices loaded (warm limit ${status.warmLimit})"
+        AppIcon(58.dp, 16.dp)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text("Calliope", color = c.name, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                Dot(dot, 8.dp, glow = true)
+                Text(headline, color = c.text, fontSize = 13.5.sp, maxLines = 2)
             }
-            Text(headline, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(4.dp))
             Text(
-                "Memory (PSS): ${if (pssMb >= 0) "$pssMb MB" else "unknown"}  |  System TTS: " +
-                    when (defaultEngine) { null -> "unknown"; ctx.packageName -> "Calliope"; else -> defaultEngine!! },
-                style = MaterialTheme.typography.bodySmall,
+                "Memory ${if (pssMb >= 0) "$pssMb MB" else "unknown"} - System TTS: $engineName",
+                color = c.textSecondary, fontSize = 12.sp,
             )
             if (!isDefault) {
-                Spacer(Modifier.height(6.dp))
-                OutlinedButton(onClick = {
-                    ctx.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                }) { Text("Set as system TTS") }
+                Text(
+                    "Set as system TTS", color = c.primary, fontSize = 13.sp, fontWeight = FontWeight.Medium,
+                    modifier = Modifier
+                        .clickable(role = Role.Button) {
+                            ctx.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        .padding(vertical = 6.dp),
+                )
             }
-        }
         }
     }
 }
 
 // ---- Test -----------------------------------------------------------------------
 
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** A run of the test text read by one voice: range in the field's text, language, voice. */
+private data class TextRun(val range: IntRange, val family: String, val voice: String)
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TestTab(core: CalliopeCore) {
+fun TestTab(core: CalliopeCore, nav: Nav) {
+    val c = C.colors
     val voices by core.voices.collectAsState()
+    val status by core.status.collectAsState()
     // One chip per installed language, nothing hard-coded
     val families = remember(voices) { voices.map { it.family }.distinct() }
     var family by rememberSaveable { mutableStateOf("") }
@@ -233,7 +324,11 @@ fun TestTab(core: CalliopeCore) {
     var job by remember { mutableStateOf<Job?>(null) }
     var live by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<TestResult?>(null) }
+    var resultPss by remember { mutableLongStateOf(-1L) }
+    var resultVoices by remember { mutableIntStateOf(0) }
     var spoken by remember { mutableStateOf<IntRange?>(null) }
+    var runs by remember { mutableStateOf<List<TextRun>>(emptyList()) }
+    var runsMain by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
 
     fun pick(f: String) {
@@ -244,14 +339,14 @@ fun TestTab(core: CalliopeCore) {
         )
         text = ex ?: ""
         noExample = ex == null
-        result = null; error = null; live = null
+        result = null; error = null; live = null; runs = emptyList()
     }
     val handed by TestInput.pending.collectAsState()
     LaunchedEffect(handed, families) {
         val h = handed ?: return@LaunchedEffect
         if (families.isEmpty()) return@LaunchedEffect
         if (h.first in families) family = h.first
-        text = h.second; noExample = false; result = null; error = null; live = null
+        text = h.second; noExample = false; result = null; error = null; live = null; runs = emptyList()
         TestInput.pending.value = null
     }
     LaunchedEffect(families) {
@@ -261,247 +356,155 @@ fun TestTab(core: CalliopeCore) {
         } else if (families.isEmpty()) family = ""
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
+    if (families.isEmpty()) {
+        EmptyTab(
+            if (!status.ready) "Loading voices..." else "No voices to test yet",
+            "Download a voice in the Catalog, then type or paste any text here and hear how Calliope reads it.",
+            "Open the Catalog", enabled = status.ready,
+        ) { nav.openCatalog(null) }
+        return
+    }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // One row that scrolls sideways (Tears' choice over wrapping lines)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             families.forEach { f ->
-                FilterChip(selected = f == family, onClick = { if (job == null) pick(f) }, label = { Text(languageLabel(f, voices)) })
+                CChip(languageLabel(f, voices), selected = f == family, onClick = { if (job == null) pick(f) }, dot = langColor(f))
             }
         }
-        if (families.isEmpty()) Text("No voices installed. Download one in the Catalog tab.")
-        Text("Main language (the language a reader app would ask for). Tap a language to load its example.", style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(8.dp))
+        val runColors = runs.associate { it.family to langColor(it.family) }
         OutlinedTextField(
-            value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(), minLines = 4,
-            // The word being spoken (same word timing as the TTS service's rangeStart)
-            visualTransformation = spokenWordHighlight(spoken, MaterialTheme.colorScheme.primaryContainer),
+            value = text, onValueChange = { text = it; runs = emptyList() }, modifier = Modifier.fillMaxWidth(), minLines = 4,
+            shape = RoundedCornerShape(22.dp),
+            textStyle = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, lineHeight = 24.sp, color = c.text),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = c.card, unfocusedContainerColor = c.card,
+                focusedBorderColor = c.tabTest.copy(alpha = 0.6f), unfocusedBorderColor = c.outline, cursorColor = c.tabTest,
+            ),
+            // Runs in the colour of their voice's language, the word being spoken highlighted
+            visualTransformation = testTextStyle(runs, runsMain, runColors, spoken, c.highlight),
             placeholder = if (noExample) ({ Text("No example for this language - type your own text") }) else null,
-            // The placeholder only shows while the field has focus; the hint must be visible at once
             supportingText = if (noExample && text.isEmpty()) ({ Text("No example for this language - type your own text") }) else null,
         )
-        Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(enabled = job == null && family.isNotEmpty() && text.isNotBlank(), onClick = {
-                error = null; result = null; live = "Synthesizing..."
-                job = scope.launch {
-                    try {
-                        val plan = player.plan(text, family) ?: throw IllegalStateException("no voice for $family")
-                        result = player.play(plan, onLoadStart = { keys -> live = "Loading voice ${keys.joinToString()}..." },
-                            onWord = { spoken = it }) { ms ->
-                            live = "First audio after $ms ms, playing..."
-                        }
-                        live = null
-                    } catch (e: kotlinx.coroutines.CancellationException) {
-                        live = "Stopped"
-                    } catch (e: Exception) {
-                        error = e.message ?: e.toString(); live = null
-                    } finally {
-                        job = null
+        if (runs.isNotEmpty()) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                runs.distinctBy { it.voice }.forEach { r ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Dot(langColor(r.family), 8.dp)
+                        Secondary("${r.family} ${r.voice.substringAfter('-').substringBefore('-')}")
                     }
                 }
-            }) { Text("Play") }
-            OutlinedButton(enabled = job != null, onClick = { player.stopNow(); job?.cancel() }) { Text("Stop") }
-        }
-        live?.let { Text(it, Modifier.padding(top = 8.dp)) }
-        error?.let { Text(it, Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.error) }
-        result?.let { r ->
-            Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-                Column(Modifier.padding(12.dp)) {
-                    Text("Measured", fontWeight = FontWeight.SemiBold)
-                    Text(firstAudioLine(r))
-                    Text("Synthesis: ${r.synthMs} ms for ${r.audioMs} ms of audio (RTF ${"%.3f".format(r.rtf)})")
-                    Text("Output: ${r.outRate} Hz")
-                    Text("Text analysis: ${"%.1f".format(r.planMs)} ms (language detection: ${r.detectCalls} calls, ${r.detectUs} us)")
-                    Spacer(Modifier.height(6.dp))
-                    Text("Pieces", fontWeight = FontWeight.SemiBold)
-                    r.pieces.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
-                }
             }
+        } else {
+            Secondary("Main language: the language a reader app would ask for. Tap a language to load its example.")
         }
-        Text(
-            "Example sentences: Piper test sentences (rhasspy/piper-samples), mostly from Wikipedia, CC BY-SA 4.0.",
-            style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 16.dp),
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            CircleIconButton(CIcons.Stop, "Stop", enabled = job != null, size = 52.dp, tint = c.text, onClick = { player.stopNow(); job?.cancel() })
+            GradientButton("Speak", icon = CIcons.Play, modifier = Modifier.weight(1f),
+                enabled = job == null && family.isNotEmpty() && text.isNotBlank(), onClick = {
+                    error = null; result = null; live = "Synthesizing..."
+                    job = scope.launch {
+                        try {
+                            val plan = player.plan(text, family) ?: throw IllegalStateException("no voice for $family")
+                            runsMain = plan.main.family
+                            runs = plan.pieces.mapNotNull { pp ->
+                                val src = pp.piece.source ?: return@mapNotNull null
+                                src.span(0, src.length)?.let { TextRun(it, pp.voice.family, pp.voice.key) }
+                            }
+                            val r = player.play(plan, onLoadStart = { keys -> live = "Loading voice ${keys.joinToString()}..." },
+                                onWord = { spoken = it }) { ms -> live = "First audio after $ms ms, playing..." }
+                            resultPss = withContext(Dispatchers.IO) { Memory.pssKb() } / 1024
+                            resultVoices = plan.voiceKeys.size
+                            result = r
+                            live = null
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            live = "Stopped"
+                        } catch (e: Exception) {
+                            error = e.message ?: e.toString(); live = null
+                        } finally {
+                            job = null
+                        }
+                    }
+                })
+        }
+        live?.let { Secondary(it) }
+        error?.let { Secondary(it, color = c.delete) }
+        result?.let { r -> MeasuredCard(r, resultPss, resultVoices) }
+        Secondary("Example sentences: Piper test sentences (rhasspy/piper-samples), mostly from Wikipedia, CC BY-SA 4.0.")
     }
 }
 
-/** Background on the word being spoken ([range] in the field's text, null = none). */
-private fun spokenWordHighlight(range: IntRange?, color: androidx.compose.ui.graphics.Color) =
-    androidx.compose.ui.text.input.VisualTransformation { t ->
-        val b = androidx.compose.ui.text.AnnotatedString.Builder(t)
-        if (range != null && range.first >= 0 && range.last < t.length) {
-            b.addStyle(androidx.compose.ui.text.SpanStyle(background = color), range.first, range.last + 1)
+@Composable
+private fun MeasuredCard(r: TestResult, pssMb: Long, voicesUsed: Int) {
+    val c = C.colors
+    CCard {
+        CardTitle("Measured", c.tabTest)
+        Row {
+            Metric("First audio", "${r.firstAudioMs} ms", c.info, Modifier.weight(1f))
+            Metric("RTF", "%.2f".format(Locale.US, r.rtf), c.green, Modifier.weight(1f))
+            Metric("Memory", if (pssMb >= 0) "$pssMb MB" else "-", c.primary, Modifier.weight(1f))
         }
-        androidx.compose.ui.text.input.TransformedText(b.toAnnotatedString(), androidx.compose.ui.text.input.OffsetMapping.Identity)
+        Row {
+            Metric("Text analysis", "%.1f ms".format(Locale.US, r.planMs), c.text, Modifier.weight(1f))
+            Metric("Langid calls", "${r.detectCalls}", c.text, Modifier.weight(1f))
+            Metric("Voices used", "$voicesUsed", c.text, Modifier.weight(1f))
+        }
+        Secondary(firstAudioLine(r))
+        Secondary("Synthesis: ${r.synthMs} ms for ${r.audioMs} ms of audio (RTF ${"%.3f".format(Locale.US, r.rtf)}), output ${r.outRate} Hz, " +
+            "language detection ${r.detectUs} us")
+        Text("Pieces", color = c.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        r.pieces.forEach { Secondary(it) }
     }
+}
+
+@Composable
+private fun Metric(label: String, value: String, color: Color, modifier: Modifier) {
+    Column(modifier) {
+        Secondary(label)
+        Text(value, color = color, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+/** Empty state of a tab: icon, title, text and one button. */
+@Composable
+fun EmptyTab(title: String, text: String, button: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Spacer(Modifier.height(24.dp))
+        AppIcon(96.dp, 26.dp, glow = true)
+        Spacer(Modifier.height(4.dp))
+        CenteredTitle(title)
+        Text(text, color = C.colors.textSecondary, fontSize = 15.sp, lineHeight = 22.sp, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(4.dp))
+        GradientButton(button, onClick, enabled = enabled, modifier = Modifier.fillMaxWidth())
+    }
+}
+
+/** Colours each run by its language (the main language keeps the text colour) and highlights the spoken word. */
+private fun testTextStyle(
+    runs: List<TextRun>, main: String, colors: Map<String, Color>, spoken: IntRange?, highlight: Color,
+) = androidx.compose.ui.text.input.VisualTransformation { t ->
+    val b = androidx.compose.ui.text.AnnotatedString.Builder(t)
+    for (r in runs) {
+        if (r.family == main) continue
+        val col = colors[r.family] ?: continue
+        if (r.range.first >= 0 && r.range.last < t.length && r.range.first <= r.range.last) {
+            b.addStyle(androidx.compose.ui.text.SpanStyle(color = col), r.range.first, r.range.last + 1)
+        }
+    }
+    if (spoken != null && spoken.first >= 0 && spoken.last < t.length) {
+        b.addStyle(androidx.compose.ui.text.SpanStyle(background = highlight), spoken.first, spoken.last + 1)
+    }
+    androidx.compose.ui.text.input.TransformedText(b.toAnnotatedString(), androidx.compose.ui.text.input.OffsetMapping.Identity)
+}
 
 /** "Български (Bulgarian)": native name + English name of an installed language. */
-private fun languageLabel(family: String, voices: List<com.nikakvo.calliope.engine.VoiceInfo>): String {
+fun languageLabel(family: String, voices: List<com.nikakvo.calliope.engine.VoiceInfo>): String {
     val loc = Locale(family)
     val english = voices.firstOrNull { it.family == family }?.languageName?.takeIf { it.isNotEmpty() } ?: loc.getDisplayLanguage(Locale.ENGLISH)
     val native = loc.getDisplayLanguage(loc).replaceFirstChar { it.titlecase(loc) }
     return if (native.isEmpty() || native.equals(english, true) || native == family) english else "$native ($english)"
-}
-
-// ---- Settings -------------------------------------------------------------------
-
-@Composable
-fun SettingsTab(core: CalliopeCore) {
-    val s = core.settings
-    val scope = rememberCoroutineScope()
-    var threads by remember { mutableFloatStateOf(s.threads.toFloat()) }
-    var warm by remember { mutableFloatStateOf(s.warmVoices.toFloat()) }
-    var shortRun by remember { mutableFloatStateOf(s.minForeignWords.toFloat()) }
-    var speed by remember { mutableFloatStateOf(s.speedFactor) }
-    var pitch by remember { mutableFloatStateOf(s.pitchFactor) }
-    var pause by remember { mutableFloatStateOf(s.sentencePauseMs.toFloat()) }
-    var metrics by remember { mutableStateOf(s.metricsLog) }
-    var detect by remember { mutableStateOf(s.detectLanguages) }
-
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
-        SettingSlider("Synthesis threads: ${threads.toInt()}", "Reloads the voices. Default 5.", threads, 1f..8f, 6) { threads = it }
-        if (threads.toInt() != s.threads) {
-            Button(onClick = { s.threads = threads.toInt(); scope.launch { core.reload() } }) { Text("Apply and reload voices") }
-        }
-        SettingSlider(
-            "Warm limit: ${warm.toInt()}",
-            "How many voices can be kept loaded (Load on the voice cards) for instant start; each needs 100+ MB of RAM. " +
-                "Other voices load when an app needs them. Lowering it unloads the voices loaded last.",
-            warm, 1f..8f, 6,
-        ) { warm = it }
-        if (warm.toInt() != s.warmVoices) {
-            Button(onClick = { s.warmVoices = warm.toInt(); scope.launch { core.reload() } }) { Text("Apply warm limit") }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text("Detect languages inside text")
-                Text("Reads an English quote in a Spanish book, or a Russian phrase in a Bulgarian one, with the voice of its language.",
-                    style = MaterialTheme.typography.bodySmall)
-            }
-            Switch(checked = detect, onCheckedChange = { detect = it; s.detectLanguages = it; if (it) core.scope.launch { core.languageId.ensureLoaded() } })
-        }
-        if (!detect) SettingSlider(
-            "Foreign words read by their own voice from: ${shortRun.toInt()} words",
-            "Shorter runs in another script are read by the main voice.", shortRun, 1f..10f, 8,
-        ) { shortRun = it; s.minForeignWords = it.toInt() }
-        SettingSlider("Speed: x${"%.2f".format(speed)}", "On top of the speed the app asks for.", speed, 0.5f..2f, 29) {
-            speed = it; s.speedFactor = it
-        }
-        SettingSlider("Pitch: x${"%.2f".format(pitch)}", "On top of the pitch the app asks for.", pitch, 0.5f..2f, 29) {
-            pitch = it; s.pitchFactor = it
-        }
-        SettingSlider("Pause after a sentence: ${pause.toInt()} ms", "At normal speed.", pause, 0f..1000f, 19) {
-            pause = it; s.sentencePauseMs = it.toInt()
-        }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text("Log measurements")
-                Text("Writes first audio and timing of every utterance to the app's files.", style = MaterialTheme.typography.bodySmall)
-            }
-            Switch(checked = metrics, onCheckedChange = { metrics = it; s.metricsLog = it })
-        }
-        BackgroundStatusCard()
-        var bench by remember { mutableStateOf(false) }
-        if (bench) BenchmarkDialog(core) { bench = false }
-        Text("Benchmark", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 20.dp))
-        Text("Measures load time, first audio, speed (RTF), memory and heat for each installed voice.", style = MaterialTheme.typography.bodySmall)
-        OutlinedButton(onClick = { bench = true }) { Text("Open benchmark") }
-        DictionarySection(core)
-        DownloadSettings(core)
-        AboutCard(core)
-    }
-}
-
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-@Composable
-private fun DownloadSettings(core: CalliopeCore) {
-    val s = core.settings
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val catalogState by core.catalog.state.collectAsState()
-    var wifiOnly by remember { mutableStateOf(s.wifiOnly) }
-    var autoCheck by remember { mutableStateOf(s.autoCheck) }
-    var interval by remember { mutableIntStateOf(s.checkIntervalHours) }
-    var checkMsg by remember { mutableStateOf<String?>(null) }
-    Text("Downloads and updates", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 20.dp))
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
-        Column(Modifier.weight(1f)) {
-            Text("Download voices only on Wi-Fi")
-            Text("Voices and update checks wait for an unmetered network. The catalog list and samples (small) also load on mobile data when you open them.",
-                style = MaterialTheme.typography.bodySmall)
-        }
-        Switch(checked = wifiOnly, onCheckedChange = {
-            wifiOnly = it; s.wifiOnly = it
-            core.downloads.rescheduleAll(); UpdateCheckJob.sync(ctx)
-        })
-    }
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
-        Column(Modifier.weight(1f)) {
-            Text("Check for voice updates automatically")
-            Text("Asks Hugging Face for the repo commit; the voice list is fetched only when it changed.", style = MaterialTheme.typography.bodySmall)
-        }
-        Switch(checked = autoCheck, onCheckedChange = { autoCheck = it; s.autoCheck = it; UpdateCheckJob.sync(ctx) })
-    }
-    if (autoCheck) {
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(12 to "Every 12 hours", 24 to "Daily", 168 to "Weekly").forEach { (h, label) ->
-                FilterChip(selected = interval == h, onClick = { interval = h; s.checkIntervalHours = h; UpdateCheckJob.sync(ctx) }, label = { Text(label) })
-            }
-        }
-    }
-    Text(
-        "Last check: ${ago(catalogState.checkedAt)}" + (catalogState.catalog?.let { " (commit ${it.sha.take(7)})" } ?: "") +
-            (catalogState.error?.let { " - failed: $it" } ?: ""),
-        style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp),
-    )
-    OutlinedButton(enabled = !catalogState.refreshing, onClick = {
-        scope.launch {
-            checkMsg = try {
-                val c = core.catalog.refresh()
-                val n = withContext(Dispatchers.IO) {
-                    core.catalog.installedRefs().count { c.diff(it).kind != com.nikakvo.calliope.ttsservice.catalog.UpdateKind.NONE }
-                }
-                if (n == 0) "All installed voices are up to date." else "$n installed voice(s) differ from the catalog - see the Voices tab."
-            } catch (e: Exception) { "Check failed: ${e.message}" }
-        }
-    }) { Text(if (catalogState.refreshing) "Checking..." else "Check now") }
-    checkMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-}
-
-@Composable
-private fun AboutCard(core: CalliopeCore) {
-    val ctx = LocalContext.current
-    var licenses by remember { mutableStateOf(false) }
-    if (licenses) LicensesDialog(core) { licenses = false }
-    val version = remember {
-        try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName } catch (e: Exception) { null }
-    }
-    Card(Modifier.fillMaxWidth().padding(top = 20.dp)) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Image(painterResource(R.drawable.calliope_art), contentDescription = null, modifier = Modifier.size(88.dp))
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text("Calliope ${version ?: ""}".trim(), fontWeight = FontWeight.SemiBold)
-                Text("Offline text-to-speech engine for Piper voices.", style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    "GPL-3.0-or-later. Built on Piper (libpiper), espeak-ng, ONNX Runtime and fastText. " +
-                        "Each voice has its own license (see the voice's model card).",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                TextButton(onClick = { licenses = true }) { Text("Licenses") }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SettingSlider(
-    title: String, hint: String, value: Float, range: ClosedFloatingPointRange<Float>, steps: Int, onChange: (Float) -> Unit,
-) {
-    Column(Modifier.padding(top = 12.dp)) {
-        Text(title)
-        Text(hint, style = MaterialTheme.typography.bodySmall)
-        Slider(value = value, onValueChange = onChange, valueRange = range, steps = steps)
-    }
 }

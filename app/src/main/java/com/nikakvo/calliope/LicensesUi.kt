@@ -3,17 +3,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -60,7 +59,8 @@ private val components = listOf(
 
 /** One screen with every third-party license and the license of each installed voice. */
 @Composable
-fun LicensesDialog(core: CalliopeCore, onDone: () -> Unit) {
+fun LicensesScreen(core: CalliopeCore) {
+    val c = C.colors
     val voices by core.voices.collectAsState()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // Which full license text is open (null = none); GPL and Apache texts come from assets
@@ -72,41 +72,45 @@ fun LicensesDialog(core: CalliopeCore, onDone: () -> Unit) {
             else -> try { ctx.assets.open("licenses/$open.txt").bufferedReader().use { it.readText() } } catch (e: Exception) { "Cannot read the license text: ${e.message}" }
         }
     }
-    AlertDialog(
-        onDismissRequest = onDone,
-        title = { Text("Licenses") },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                components.forEach { c ->
-                    Text(c.name, fontWeight = FontWeight.SemiBold)
-                    Text(c.what, style = MaterialTheme.typography.bodySmall)
-                    Text("License: ${c.license}", style = MaterialTheme.typography.bodySmall)
-                    c.notice?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                    Text(c.source, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(10.dp))
-                }
-                Text("Full license texts", fontWeight = FontWeight.SemiBold)
-                listOf(
-                    "GPL-3.0" to "GPL-3.0 (Calliope, Piper, espeak-ng)",
-                    "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX)",
-                    "MIT" to "MIT (ONNX Runtime, fastText)",
-                ).forEach { (id, label) ->
-                    TextButton(onClick = { open = if (open == id) null else id }) { Text(if (open == id) "Hide $label" else "Show $label") }
-                    if (open == id) fullText?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                }
-                HorizontalDivider(Modifier.padding(vertical = 10.dp))
-                Text("Installed voices", fontWeight = FontWeight.SemiBold)
-                Text("From each voice's model card (rhasspy/piper-voices).", style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(6.dp))
-                if (voices.isEmpty()) Text("No voices installed.", style = MaterialTheme.typography.bodySmall)
-                voices.sortedBy { it.key }.forEach { v ->
-                    val lic = ModelCard.licenses(core.store.card(v.key))
-                    Text(v.key, fontWeight = FontWeight.Medium)
-                    Text(lic.joinToString("; ").ifEmpty { "Not stated in the model card" }, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(6.dp))
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        CCard {
+            CardTitle("Components")
+            components.forEach { comp ->
+                Column {
+                    Text(comp.name, color = c.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Secondary(comp.what)
+                    Secondary("License: ${comp.license}", color = c.primary)
+                    comp.notice?.let { Secondary(it) }
+                    Secondary(comp.source)
                 }
             }
-        },
-        confirmButton = { TextButton(onClick = onDone) { Text("Close") } },
-    )
+        }
+        CCard {
+            CardTitle("Full license texts")
+            listOf(
+                "GPL-3.0" to "GPL-3.0 (Calliope, Piper, espeak-ng)",
+                "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX)",
+                "MIT" to "MIT (ONNX Runtime, fastText)",
+            ).forEach { (id, label) ->
+                Pill(if (open == id) "Hide $label" else "Show $label", onClick = { open = if (open == id) null else id })
+                if (open == id) fullText?.let { Secondary(it) }
+            }
+        }
+        CCard {
+            CardTitle("Installed voices")
+            Secondary("From each voice's model card (rhasspy/piper-voices).")
+            if (voices.isEmpty()) Secondary("No voices installed.")
+            voices.sortedBy { it.key }.forEach { v ->
+                val lic = ModelCard.licenses(core.store.card(v.key))
+                Column {
+                    Text(v.key, color = c.text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Secondary(lic.joinToString("; ").ifEmpty { "Not stated in the model card" })
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+    }
 }

@@ -87,6 +87,11 @@ class CalliopeSettings(context: Context) {
         get() = prefs.getBoolean("auto_check", true)
         set(v) = prefs.edit { putBoolean("auto_check", v) }
 
+    /** Check GitHub daily for a newer Calliope (a few KB, also on mobile data). */
+    var appUpdateCheck: Boolean
+        get() = prefs.getBoolean("app_update_check", true)
+        set(v) = prefs.edit { putBoolean("app_update_check", v) }
+
     var checkIntervalHours: Int
         get() = prefs.getInt("check_interval_h", 24)
         set(v) = prefs.edit { putInt("check_interval_h", v.coerceIn(6, 24 * 30)) }

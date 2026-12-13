@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope
 
+import java.util.Locale
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
@@ -205,6 +206,6 @@ class VoiceSampler(private val core: CalliopeCore, private val samples: SamplePl
             return "Recorded sample from Hugging Face (no example sentence for this language, nothing measured)"
         }
         val r = player.playVoice(v, sentence, onLoadStart = { live("Loading voice...") }) { ms -> live("First audio after $ms ms, playing...") }
-        return firstAudioLine(r) + ", RTF ${"%.3f".format(r.rtf)}"
+        return firstAudioLine(r) + ", RTF ${"%.3f".format(Locale.US, r.rtf)}"
     }
 }

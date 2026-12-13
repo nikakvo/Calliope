@@ -12,6 +12,10 @@ import android.net.Uri
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,12 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -116,67 +115,93 @@ private fun rememberBackgroundState(): Pair<Boolean, BackgroundAccess.Autostart>
 }
 
 private fun autostartLine(a: BackgroundAccess.Autostart) = when (a) {
-    BackgroundAccess.Autostart.ON -> "Autostart: allowed"
-    BackgroundAccess.Autostart.OFF -> "Autostart: not allowed"
-    BackgroundAccess.Autostart.UNKNOWN -> "Autostart: cannot be checked on this phone"
+    BackgroundAccess.Autostart.ON -> "Allowed"
+    BackgroundAccess.Autostart.OFF -> "Not allowed"
+    BackgroundAccess.Autostart.UNKNOWN -> "Cannot be checked on this phone"
     BackgroundAccess.Autostart.NONE -> null
+}
+
+@Composable
+private fun StateLine(label: String, value: String, ok: Boolean?) {
+    val c = C.colors
+    val col = when (ok) { true -> c.green; false -> c.orange; null -> c.textSecondary }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Dot(col, 8.dp)
+        Text(label, color = c.text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+        Text(value, color = col, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
+    }
+}
+
+@Composable
+private fun StateLines(battery: Boolean, autostart: BackgroundAccess.Autostart) {
+    StateLine("Battery optimization", if (battery) "Not restricted" else "Restricted", battery)
+    autostartLine(autostart)?.let { StateLine("Autostart", it, when (autostart) { BackgroundAccess.Autostart.ON -> true; BackgroundAccess.Autostart.OFF -> false; else -> null }) }
 }
 
 @Composable
 private fun BackgroundButtons(battery: Boolean, autostart: BackgroundAccess.Autostart) {
     val ctx = LocalContext.current
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (!battery) Button(onClick = { ctx.startActivity(BackgroundAccess.batteryIntent(ctx).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }) {
-            Text("Allow running in the background")
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (!battery) Pill("Allow running in the background", style = PillStyle.TONAL, onClick = {
+            ctx.startActivity(BackgroundAccess.batteryIntent(ctx).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        })
         if (autostart == BackgroundAccess.Autostart.OFF || autostart == BackgroundAccess.Autostart.UNKNOWN) {
-            OutlinedButton(onClick = {
+            Pill("Open Autostart settings", onClick = {
                 val i = BackgroundAccess.autostartIntent(ctx)
                 try { ctx.startActivity(i ?: BackgroundAccess.appInfoIntent(ctx)) } catch (e: Exception) { ctx.startActivity(BackgroundAccess.appInfoIntent(ctx)) }
-            }) { Text("Open Autostart settings") }
+            })
         }
-        TextButton(onClick = { ctx.startActivity(BackgroundAccess.appInfoIntent(ctx)) }) { Text("App info (battery saver, restrictions)") }
+        LinkText("App info (battery saver, restrictions)", { ctx.startActivity(BackgroundAccess.appInfoIntent(ctx)) })
     }
 }
+
+private fun allOk(battery: Boolean, autostart: BackgroundAccess.Autostart) =
+    battery && autostart != BackgroundAccess.Autostart.OFF && autostart != BackgroundAccess.Autostart.UNKNOWN
 
 /** Shown once, at the first start. */
 @Composable
 fun BackgroundGuideScreen(onDone: () -> Unit) {
+    val c = C.colors
     val (battery, autostart) = rememberBackgroundState()
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-        Text("Reading with the screen off", style = MaterialTheme.typography.headlineSmall)
-        Spacer(Modifier.height(12.dp))
-        Text(
-            "Reader apps send Calliope one sentence after another. When the screen is off, the phone's battery saver can " +
-                "pause or stop Calliope between sentences, and reading stalls. Allowing Calliope to run in the background " +
-                "keeps reading smooth. Calliope uses the CPU only while it speaks.",
-        )
-        Spacer(Modifier.height(16.dp))
-        Text(if (battery) "Battery optimization: Calliope is allowed to run in the background" else "Battery optimization: Calliope is restricted",
-            fontWeight = FontWeight.SemiBold)
-        autostartLine(autostart)?.let { Text(it, fontWeight = FontWeight.SemiBold) }
-        Spacer(Modifier.height(12.dp))
-        BackgroundButtons(battery, autostart)
-        Spacer(Modifier.height(20.dp))
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("Continue") }
-        Text("You can change this later in Settings.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+    SubScreen("Welcome to Calliope", onBack = null) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AppIcon(64.dp, 18.dp, glow = true)
+                Spacer(Modifier.width(16.dp))
+                Text("Reading with the screen off", color = c.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Text(
+                "Reader apps send Calliope one sentence after another. When the screen is off, the phone's battery saver can " +
+                    "pause or stop Calliope between sentences, and reading stalls. Allowing Calliope to run in the background " +
+                    "keeps reading smooth. Calliope uses the CPU only while it speaks.",
+                color = c.textSecondary, fontSize = 15.sp, lineHeight = 22.sp,
+            )
+            val ok = allOk(battery, autostart)
+            CCard(outline = (if (ok) c.green else c.orange).copy(alpha = 0.6f)) {
+                CardTitle("Background reading", if (ok) c.green else c.orange)
+                StateLines(battery, autostart)
+                BackgroundButtons(battery, autostart)
+            }
+            Spacer(Modifier.height(4.dp))
+            GradientButton("Continue", onDone, modifier = Modifier.fillMaxWidth())
+            Secondary("You can change this later in Settings.")
+        }
     }
 }
 
-/** Settings card with the live state (stays, never nags). */
+/** Settings card with the live state (stays, never nags): green outline when all is fine. */
 @Composable
 fun BackgroundStatusCard() {
+    val c = C.colors
     val (battery, autostart) = rememberBackgroundState()
-    Card(Modifier.fillMaxWidth().padding(top = 20.dp)) {
-        Column(Modifier.padding(12.dp)) {
-            Text("Background reading", style = MaterialTheme.typography.titleMedium)
-            Text("Smooth reading with the screen off needs Calliope to be allowed to run in the background.",
-                style = MaterialTheme.typography.bodySmall)
-            Spacer(Modifier.height(6.dp))
-            Text(if (battery) "Battery optimization: not restricted" else "Battery optimization: restricted")
-            autostartLine(autostart)?.let { Text(it) }
-            Spacer(Modifier.height(6.dp))
-            BackgroundButtons(battery, autostart)
-        }
+    val ok = allOk(battery, autostart)
+    CCard(outline = (if (ok) c.green else c.orange).copy(alpha = 0.6f)) {
+        CardTitle("Background reading", if (ok) c.green else c.orange)
+        Secondary("Smooth reading with the screen off needs Calliope to run in the background.")
+        StateLines(battery, autostart)
+        BackgroundButtons(battery, autostart)
     }
 }

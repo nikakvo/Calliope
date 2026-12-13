@@ -4,6 +4,21 @@
 package com.nikakvo.calliope
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.sp
+import com.nikakvo.calliope.ttsservice.catalog.CatalogLanguage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,12 +31,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,16 +61,19 @@ import com.nikakvo.calliope.ttsservice.catalog.Net
 import com.nikakvo.calliope.ttsservice.catalog.NetState
 import com.nikakvo.calliope.ttsservice.catalog.UpdateKind
 import kotlinx.coroutines.launch
-import java.text.DateFormat
+import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 fun mb(bytes: Long): String = String.format(Locale.US, "%.1f MB", bytes / 1_048_576.0)
 
-fun ago(ms: Long): String = if (ms <= 0) "never" else DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(ms))
+/** Date and time in a fixed English format: the UI is English whatever the phone language is. */
+fun dateTime(ms: Long): String = SimpleDateFormat("d MMM yyyy, HH:mm", Locale.ENGLISH).format(Date(ms))
 
-/** A date in the system locale's short format (same style as the "checked" line). */
-fun day(ms: Long): String = DateFormat.getDateInstance(DateFormat.SHORT).format(Date(ms))
+fun ago(ms: Long): String = if (ms <= 0) "never" else dateTime(ms)
+
+/** A date in the same fixed English format as the "checked" line. */
+fun day(ms: Long): String = SimpleDateFormat("d MMM yyyy", Locale.ENGLISH).format(Date(ms))
 
 /** Short line for a running or finished download (real byte counts only). */
 fun downloadLine(s: DownloadState): String = when (s.phase) {
@@ -73,17 +87,28 @@ fun downloadLine(s: DownloadState): String = when (s.phase) {
 }
 
 @Composable
-fun DownloadProgress(s: DownloadState) {
-    Text(downloadLine(s), style = MaterialTheme.typography.bodySmall,
-        color = if (s.phase == DlPhase.FAILED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+fun DownloadProgress(s: DownloadState, onCancel: (() -> Unit)? = null) {
+    val c = C.colors
     if (s.active && s.bytesTotal > 0) {
-        if (s.phase == DlPhase.INSTALLING) LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp))
-        else LinearProgressIndicator(progress = { s.bytesDone.toFloat() / s.bytesTotal }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
+        val track = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp))
+        if (s.phase == DlPhase.INSTALLING) LinearProgressIndicator(track, color = c.tabCatalog, trackColor = c.tonal)
+        else LinearProgressIndicator(progress = { s.bytesDone.toFloat() / s.bytesTotal }, modifier = track,
+            color = c.tabCatalog, trackColor = c.tonal, drawStopIndicator = {})
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Secondary(downloadLine(s), Modifier.weight(1f), color = if (s.phase == DlPhase.FAILED) c.delete else c.textSecondary)
+        if (onCancel != null && s.active) {
+            Text("Cancel", color = c.delete, fontSize = 13.5.sp, fontWeight = FontWeight.Medium,
+                modifier = Modifier.clickable(role = Role.Button, onClick = onCancel).padding(horizontal = 6.dp, vertical = 12.dp))
+        }
     }
 }
 
+private enum class CatalogFilter { ALL, INSTALLED, UPDATES }
+
 @Composable
-fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> Unit) {
+fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> Unit, nav: Nav) {
+    val c = C.colors
     val catalogState by core.catalog.state.collectAsState()
     val voices by core.voices.collectAsState()
     val downloads by core.downloads.states.collectAsState()
@@ -93,8 +118,12 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var query by rememberSaveable { mutableStateOf("") }
-    var expanded by rememberSaveable { mutableStateOf<String?>(null) }
+    var filter by rememberSaveable { mutableStateOf(CatalogFilter.ALL) }
+    var expandedLangs by rememberSaveable { mutableStateOf("") }
+    var expandedVoice by rememberSaveable { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
+    val expanded = expandedLangs.split(',').filter { it.isNotEmpty() }.toSet()
+    fun toggle(f: String) { expandedLangs = (if (f in expanded) expanded - f else expanded + f).joinToString(",") }
 
     LaunchedEffect(Unit) {
         val st = core.catalog.state.value
@@ -103,67 +132,126 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
         }
     }
     val catalog = catalogState.catalog
+    // Opened from the empty state for one language: show it, opened
+    LaunchedEffect(nav.catalogFocus, catalog) {
+        val f = nav.catalogFocus ?: return@LaunchedEffect
+        val lang = catalog?.languages(emptySet())?.firstOrNull { it.family == f } ?: return@LaunchedEffect
+        query = lang.nameEnglish.ifEmpty { f }
+        filter = CatalogFilter.ALL
+        expandedLangs = f
+        nav.catalogFocus = null
+    }
     // catalog key -> installed key (follows renames through aliases)
     val installedByCatalog = remember(voices, catalog, storeVersion) {
         if (catalog == null) emptyMap() else core.catalog.installedRefs().mapNotNull { r ->
             (catalog.resolve(r.catalogKey) ?: catalog.resolve(r.key))?.let { it.key to r.key }
         }.toMap()
     }
-    val langs = remember(catalog, query, installedByCatalog) { catalog?.languages(installedByCatalog.keys, query) ?: emptyList() }
+    val realUpdates = updates.filterValues { it.kind != UpdateKind.NONE && it.kind != UpdateKind.REMOVED }
+    val allLangs = remember(catalog, query, installedByCatalog) { catalog?.languages(installedByCatalog.keys, query) ?: emptyList() }
+    val langs = when (filter) {
+        CatalogFilter.ALL -> allLangs
+        CatalogFilter.INSTALLED -> allLangs.mapNotNull { l -> l.voices.filter { it.key in installedByCatalog }.takeIf { it.isNotEmpty() }?.let { l.copy(voices = it) } }
+        CatalogFilter.UPDATES -> allLangs.mapNotNull { l ->
+            l.voices.filter { v -> installedByCatalog[v.key]?.let { it in realUpdates } == true }.takeIf { it.isNotEmpty() }?.let { l.copy(voices = it) }
+        }
+    }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    if (catalog == null) {
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (catalogState.refreshing || catalogState.error == null) {
+                CCard {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        CircularProgressIndicator(Modifier.size(22.dp), color = c.tabCatalog, strokeWidth = 2.5.dp)
+                        Text("Loading the voice catalog...", color = c.text, fontSize = 15.sp)
+                    }
+                    Secondary("The list of Piper voices comes from Hugging Face (rhasspy/piper-voices).")
+                }
+            } else {
+                CCard(outline = c.orange.copy(alpha = 0.5f)) {
+                    CardTitle("No voice catalog", c.orange)
+                    Text("The list of voices could not be loaded. Check the internet connection and try again.", color = c.text, fontSize = 15.sp)
+                    Secondary("Error: ${catalogState.error}")
+                    Pill("Retry", style = PillStyle.TONAL, onClick = { scope.launch { try { core.catalog.refresh() } catch (_: Exception) {} } })
+                }
+            }
+        }
+        return
+    }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        val nLangs = remember(catalog) { catalog.voices.map { it.family }.distinct().size }
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
-            label = { Text("Search language, country or voice") }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            placeholder = { Text("Search ${catalog.voices.size} voices, $nLangs languages", color = c.textSecondary) },
+            leadingIcon = { Icon(CIcons.Search, contentDescription = null, tint = c.tabCatalog) },
+            trailingIcon = if (query.isNotEmpty()) ({
+                IconButton(onClick = { query = "" }) { Icon(CIcons.Close, contentDescription = "Clear search", tint = c.textSecondary) }
+            }) else null,
+            shape = RoundedCornerShape(50),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = c.card, unfocusedContainerColor = c.card,
+                focusedBorderColor = c.tabCatalog.copy(alpha = 0.6f), unfocusedBorderColor = c.outline, cursorColor = c.tabCatalog,
+            ),
+            modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 48.dp),
         )
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
-            Text(
-                when {
-                    catalogState.refreshing && catalog == null -> "Loading the voice catalog..."
-                    catalog == null -> "Catalog not loaded" + (catalogState.error?.let { ": $it" } ?: "")
-                    else -> "${catalog.voices.size} voices in ${catalog.voices.map { it.family }.distinct().size} languages" +
-                        " - commit ${catalog.sha.take(7)}, checked ${ago(catalogState.checkedAt)}"
-                },
-                style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f),
+        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            CChip("All", filter == CatalogFilter.ALL, { filter = CatalogFilter.ALL })
+            CChip("Installed ${installedByCatalog.size}", filter == CatalogFilter.INSTALLED, { filter = CatalogFilter.INSTALLED })
+            CChip("Updates ${realUpdates.size}", filter == CatalogFilter.UPDATES, { filter = CatalogFilter.UPDATES },
+                dot = if (realUpdates.isNotEmpty()) c.info else null)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+            Secondary(
+                "Catalog commit ${catalog.sha.take(7)} - checked ${ago(catalogState.checkedAt)}" +
+                    (catalogState.error?.let { "\nLast check failed: $it" } ?: ""),
+                Modifier.weight(1f), color = if (catalogState.error != null) c.onWarn else c.textSecondary,
             )
-            TextButton(enabled = !catalogState.refreshing, onClick = {
-                scope.launch { message = try { core.catalog.refresh(); null } catch (e: Exception) { "Check failed: ${e.message}" } }
-            }) { Text(if (catalogState.refreshing) "Checking..." else "Refresh") }
+            LinkText(if (catalogState.refreshing) "Checking..." else "Refresh", {
+                if (!catalogState.refreshing) scope.launch { message = try { core.catalog.refresh(); null } catch (e: Exception) { "Check failed: ${e.message}" } }
+            }, color = c.tabCatalog)
         }
-        if (catalog != null && catalogState.error != null) {
-            Text("Last check failed: ${catalogState.error}", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-        }
-        message?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall) }
-        sample.error?.let { Text("Sample: $it", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        message?.let { Secondary(it, color = c.primary) }
+        sample.error?.let { Secondary("Sample: $it", color = c.delete) }
 
-        LazyColumn(Modifier.fillMaxSize()) {
-            for (lang in langs) {
-                item(key = "h-${lang.family}") {
-                    Text(
-                        listOf(lang.nameNative, lang.nameEnglish).filter { it.isNotEmpty() }.distinct().joinToString(" - ") +
-                            "  (${lang.voices.size})",
-                        style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
-                    )
-                }
-                items(lang.voices, key = { it.key }) { v ->
-                    val installedKey = installedByCatalog[v.key]
-                    CatalogVoiceRow(
-                        core, v, catalog!!.sha, installedKey, catalogState.modelDates[v.key],
-                        update = installedKey?.let { updates[it] }?.kind,
-                        download = downloads[installedKey ?: v.key],
-                        expanded = expanded == v.key,
-                        onToggle = { expanded = if (expanded == v.key) null else v.key },
-                        samples = samples, sampleId = sample.id, sampleLoading = sample.loading,
-                        onDownload = {
-                            beforeDownload()
-                            message = try {
-                                core.downloads.enqueueInstall(v, catalog.sha)
-                                if (core.settings.wifiOnly && Net.state(ctx) != NetState.UNMETERED) "${v.key}: waits for Wi-Fi (Wi-Fi only is on)" else null
-                            } catch (e: Exception) {
-                                "Cannot start the download: ${e.message}"
-                            }
-                        },
-                    )
+        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item { Spacer(Modifier.height(2.dp)) }
+            if (langs.isEmpty()) item {
+                Secondary(when (filter) {
+                    CatalogFilter.INSTALLED -> "No installed voice matches."
+                    CatalogFilter.UPDATES -> "No updates for the installed voices."
+                    else -> "No language or voice matches \"$query\"."
+                })
+            }
+            items(langs, key = { it.family }) { lang ->
+                val open = lang.family in expanded || (query.isNotBlank() && langs.size == 1)
+                LanguageCard(lang, open, onToggle = { toggle(lang.family) }) {
+                    lang.voices.forEach { v ->
+                        HorizontalDivider(color = c.divider)
+                        val installedKey = installedByCatalog[v.key]
+                        CatalogVoiceRow(
+                            core, v, catalog.sha, installedKey, catalogState.modelDates[v.key],
+                            update = installedKey?.let { updates[it] }?.kind,
+                            download = downloads[installedKey ?: v.key],
+                            expanded = expandedVoice == v.key,
+                            onToggle = { expandedVoice = if (expandedVoice == v.key) null else v.key },
+                            samples = samples, sampleId = sample.id, sampleLoading = sample.loading,
+                            onDownload = {
+                                beforeDownload()
+                                message = try {
+                                    core.downloads.enqueueInstall(v, catalog.sha)
+                                    if (core.settings.wifiOnly && Net.state(ctx) != NetState.UNMETERED) "${v.key}: waits for Wi-Fi (Wi-Fi only is on)" else null
+                                } catch (e: Exception) {
+                                    "Cannot start the download: ${e.message}"
+                                }
+                            },
+                            onUpdate = {
+                                val u = installedKey?.let { updates[it] } ?: return@CatalogVoiceRow
+                                beforeDownload()
+                                message = try { core.downloads.enqueueUpdate(u, catalog.sha); null } catch (e: Exception) { "Cannot start: ${e.message}" }
+                            },
+                        )
+                    }
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
@@ -172,10 +260,38 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
 }
 
 @Composable
+private fun LanguageCard(lang: CatalogLanguage, open: Boolean, onToggle: () -> Unit, content: @Composable () -> Unit) {
+    val c = C.colors
+    CCard(padding = androidx.compose.foundation.layout.PaddingValues(0.dp), outline = if (open) c.outlineStrong else null) {
+        Row(
+            Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = if (open) "Collapse" else "Expand", onClick = onToggle)
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CodeBadge(lang.family)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = c.text)) { append(lang.nameEnglish.ifEmpty { lang.family }) }
+                    if (lang.nameNative.isNotEmpty() && lang.nameNative != lang.nameEnglish) {
+                        withStyle(SpanStyle(color = c.textSecondary)) { append(" - ${lang.nameNative}") }
+                    }
+                }, fontSize = 16.sp)
+                Secondary("${lang.voices.size} voice${if (lang.voices.size == 1) "" else "s"}")
+            }
+            Icon(if (open) CIcons.ChevronUp else CIcons.ChevronDown, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(22.dp))
+        }
+        if (open) Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 6.dp)) { content() }
+    }
+}
+
+@Composable
 private fun CatalogVoiceRow(
     core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, modelDate: Long?, update: UpdateKind?, download: DownloadState?,
-    expanded: Boolean, onToggle: () -> Unit, samples: SamplePlayer, sampleId: String?, sampleLoading: Boolean, onDownload: () -> Unit,
+    expanded: Boolean, onToggle: () -> Unit, samples: SamplePlayer, sampleId: String?, sampleLoading: Boolean,
+    onDownload: () -> Unit, onUpdate: () -> Unit,
 ) {
+    val c = C.colors
     var speaker by rememberSaveable(v.key) { mutableIntStateOf(0) }
     var pickSpeaker by remember { mutableStateOf(false) }
     var card by remember(v.key) { mutableStateOf<String?>(null) }
@@ -185,80 +301,70 @@ private fun CatalogVoiceRow(
             try { card = core.catalog.card(v, sha) } catch (e: Exception) { cardError = e.message ?: "cannot load" }
         }
     }
-    Card(
-        Modifier.fillMaxWidth().padding(vertical = 3.dp).clickable { onToggle() },
-        colors = if (installedKey != null) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else CardDefaults.cardColors(),
-    ) {
-        Column(Modifier.padding(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("${v.name}  -  ${v.quality}", fontWeight = FontWeight.Medium)
-                    Text(
-                        "${v.languageLabel} - ${v.numSpeakers} speaker${if (v.numSpeakers == 1) "" else "s"} - ${mb(v.totalBytes)}",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    // Only a real date from Hugging Face; nothing when it is not known
-                    modelDate?.let { Text("Model updated ${day(it)}", style = MaterialTheme.typography.bodySmall) }
-                }
-                Text(
-                    when {
-                        download != null && download.active -> "${download.bytesDone * 100 / maxOf(1, download.bytesTotal)}%"
-                        installedKey != null && update != null && update != UpdateKind.REMOVED -> "Update"
-                        installedKey != null -> "Installed"
-                        else -> ""
-                    },
-                    color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge,
+    val hasUpdate = installedKey != null && update != null && update != UpdateKind.REMOVED && update != UpdateKind.NONE
+    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = "Details", onClick = onToggle)) {
+                Text(buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = c.text)) { append(v.name) }
+                    withStyle(SpanStyle(color = c.textSecondary)) { append(" - ${v.quality}") }
+                }, fontSize = 15.sp)
+                // Only real values: size, speakers, model date from Hugging Face when known
+                val parts = listOfNotNull(
+                    mb(v.totalBytes),
+                    if (v.numSpeakers > 1) "${v.numSpeakers} speakers" else null,
+                    v.countryEnglish.takeIf { it.isNotEmpty() },
+                    modelDate?.let { "model ${day(it)}" },
                 )
-            }
-            if (installedKey != null && installedKey != v.key) {
-                Text("Installed as $installedKey (renamed in the catalog)", style = MaterialTheme.typography.bodySmall)
-            }
-            download?.let { DownloadProgress(it) }
-            if (expanded) {
-                Spacer(Modifier.height(6.dp))
-                val lic = ModelCard.licenses(card)
-                Text(
-                    when {
-                        card != null && lic.isNotEmpty() -> "License: ${lic.joinToString("; ")}"
-                        card != null -> "License: not stated in the model card"
-                        cardError != null -> "License: model card not loaded ($cardError)"
-                        else -> "License: loading the model card..."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Text(v.key, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val id = "${v.key}#$speaker"
-                    if (sampleId == id) {
-                        OutlinedButton(onClick = { samples.stop() }) { Text(if (sampleLoading) "Loading..." else "Stop") }
-                    } else {
-                        OutlinedButton(onClick = { samples.play(id, HfClient.fileUrl(sha, v.samplePath(speaker))) }) { Text("Play sample") }
-                    }
-                    if (v.numSpeakers > 1) {
-                        TextButton(onClick = { pickSpeaker = true }) {
-                            Text("Speaker ${speaker}" + (v.speakers[speaker]?.let { " ($it)" } ?: ""))
-                        }
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    when {
-                        download != null && download.active -> OutlinedButton(onClick = { core.downloads.cancel(download.key) }) { Text("Cancel download") }
-                        download != null && download.phase == DlPhase.FAILED -> {
-                            Button(onClick = { core.downloads.retry(download.key) }) { Text("Retry") }
-                            TextButton(onClick = { core.downloads.cancel(download.key) }) { Text("Discard") }
-                        }
-                        installedKey == null -> Button(onClick = onDownload) { Text("Download ${mb(v.totalBytes)}") }
-                        else -> Text("Installed - manage it in the Voices tab", style = MaterialTheme.typography.bodySmall)
-                    }
+                Secondary(parts.joinToString(" - "))
+                when {
+                    hasUpdate -> Secondary("update available", color = c.info)
+                    installedKey != null -> Secondary(if (installedKey != v.key) "installed as $installedKey" else "installed", color = c.green)
                 }
             }
+            val id = "${v.key}#$speaker"
+            val playing = sampleId == id
+            CircleIconButton(
+                if (playing) CIcons.Stop else CIcons.Play,
+                if (playing) "Stop sample of ${v.name}" else "Play sample of ${v.name}",
+                onClick = { if (playing) samples.stop() else samples.play(id, HfClient.fileUrl(sha, v.samplePath(speaker))) },
+                tint = c.primary,
+            )
+            when {
+                download != null && download.active -> {}
+                download != null && download.phase == DlPhase.FAILED -> Pill("Retry", style = PillStyle.TONAL, onClick = { core.downloads.retry(download.key) })
+                hasUpdate -> Pill("Update", style = PillStyle.INFO, onClick = onUpdate)
+                installedKey == null -> Pill("Download", style = PillStyle.TONAL, onClick = onDownload)
+            }
+        }
+        if (playing(sampleId, v.key) && sampleLoading) Secondary("Loading the sample...")
+        download?.let { d ->
+            DownloadProgress(d, onCancel = if (d.active) ({ core.downloads.cancel(d.key) }) else null)
+            if (d.phase == DlPhase.FAILED) LinkText("Discard", { core.downloads.cancel(d.key) }, color = c.delete)
+        }
+        if (expanded) {
+            val lic = ModelCard.licenses(card)
+            Secondary(
+                when {
+                    card != null && lic.isNotEmpty() -> "License: ${lic.joinToString("; ")}"
+                    card != null -> "License: not stated in the model card"
+                    cardError != null -> "License: model card not loaded ($cardError)"
+                    else -> "License: loading the model card..."
+                },
+            )
+            Secondary("${v.key} - ${v.languageLabel}")
+            if (v.numSpeakers > 1) {
+                LinkText("Sample speaker $speaker" + (v.speakers[speaker]?.let { " ($it)" } ?: "") + " - change", { pickSpeaker = true })
+            }
+            if (installedKey != null) Secondary("Manage it in the Voices tab.")
         }
     }
     if (pickSpeaker) {
         SpeakerDialog(v.numSpeakers, v.speakers, speaker, onDismiss = { pickSpeaker = false }) { speaker = it; pickSpeaker = false }
     }
 }
+
+private fun playing(sampleId: String?, key: String) = sampleId?.startsWith("$key#") == true
 
 @Composable
 fun SpeakerDialog(count: Int, names: Map<Int, String>, selected: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {

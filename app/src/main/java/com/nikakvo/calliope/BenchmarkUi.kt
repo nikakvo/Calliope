@@ -3,18 +3,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope
 
+import java.util.Locale
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -39,7 +41,6 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.text.DateFormat
 import java.util.Date
 
 /** One benchmark result of a voice (all values measured, -1 = not measured). */
@@ -109,48 +110,34 @@ private fun resultLines(r: BenchResult): List<String> {
     }
     return listOf(
         load,
-        "First audio: ${r.firstAudioMs} ms, synthesis ${r.synthMs} ms for ${r.audioMs} ms of audio (RTF ${"%.3f".format(r.rtf)})",
+        "First audio: ${r.firstAudioMs} ms, synthesis ${r.synthMs} ms for ${r.audioMs} ms of audio (RTF ${"%.3f".format(Locale.US, r.rtf)})",
         "Memory (PSS) after: ${r.pssMb} MB, thermal: ${ThermalMonitor.statusName(r.thermal)}" +
-            (if (r.headroom.isNaN()) "" else ", headroom ${"%.2f".format(r.headroom)}"),
-        "Run: ${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(r.at))}",
+            (if (r.headroom.isNaN()) "" else ", headroom ${"%.2f".format(Locale.US, r.headroom)}"),
+        "Run: ${dateTime(r.at)}",
     )
 }
 
+/** Settings -> Benchmark (own screen). */
 @Composable
-fun BenchmarkDialog(core: CalliopeCore, onDone: () -> Unit) {
+fun BenchmarkScreen(core: CalliopeCore) {
+    val c = C.colors
     val voices by core.voices.collectAsState()
     val bench = remember { Benchmark(core) }
     val scope = rememberCoroutineScope()
-    var chosen by remember { mutableStateOf(voices.map { it.key }.toSet()) }
+    var chosen by remember(voices) { mutableStateOf(voices.map { it.key }.toSet()) }
     var running by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     var version by remember { mutableIntStateOf(0) }
-    AlertDialog(
-        onDismissRequest = { if (job == null) onDone() },
-        title = { Text("Benchmark") },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(
-                    "Each chosen voice reads the example sentence of its language (not played). Voices that are not loaded " +
-                        "load first and unload again later as usual.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                running?.let { Text("Running: $it", color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
-                voices.sortedBy { it.key }.forEach { v ->
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
-                        Checkbox(checked = v.key in chosen, enabled = job == null,
-                            onCheckedChange = { chosen = if (it) chosen + v.key else chosen - v.key })
-                        Text(v.key, fontWeight = FontWeight.Medium)
-                    }
-                    val r = remember(version, v.key) { bench.last(v.key) }
-                    if (r == null) Text("No result yet", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 48.dp))
-                    else resultLines(r).forEach { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 48.dp)) }
-                }
-                Spacer(Modifier.height(6.dp))
-            }
-        },
-        confirmButton = {
-            if (job == null) TextButton(enabled = chosen.isNotEmpty(), onClick = {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Secondary(
+            "Each chosen voice reads the example sentence of its language (not played). Voices that are not loaded " +
+                "load first and unload again later as usual.",
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (job == null) Pill("Run", icon = CIcons.Play, style = PillStyle.TONAL, enabled = chosen.isNotEmpty(), onClick = {
                 job = scope.launch {
                     try {
                         for (v in voices.filter { it.key in chosen }.sortedBy { it.key }) {
@@ -162,9 +149,25 @@ fun BenchmarkDialog(core: CalliopeCore, onDone: () -> Unit) {
                         running = null; job = null
                     }
                 }
-            }) { Text("Run") }
-            else TextButton(onClick = { job?.cancel() }) { Text("Stop") }
-        },
-        dismissButton = { TextButton(enabled = job == null, onClick = onDone) { Text("Close") } },
-    )
+            })
+            else Pill("Stop", icon = CIcons.Stop, onClick = { job?.cancel() })
+            running?.let { Secondary("Running: $it", color = c.primary) }
+        }
+        if (voices.isEmpty()) CCard { Text("No voices installed.", color = c.text, fontSize = 15.sp) }
+        voices.sortedBy { it.key }.forEach { v ->
+            CCard(outline = if (running == v.key) langColor(v.family).copy(alpha = 0.6f) else null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = v.key in chosen, enabled = job == null,
+                        onCheckedChange = { chosen = if (it) chosen + v.key else chosen - v.key })
+                    Dot(langColor(v.family), 8.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(v.key, color = c.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                }
+                val r = remember(version, v.key) { bench.last(v.key) }
+                if (r == null) Secondary("No result yet")
+                else resultLines(r).forEach { Secondary(it) }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+    }
 }
