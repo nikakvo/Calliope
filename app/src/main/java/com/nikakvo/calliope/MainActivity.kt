@@ -13,6 +13,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.SystemBarStyle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -139,7 +140,17 @@ class MainActivity : ComponentActivity() {
         }
         TestInput.take(intent)
         ShowAppUpdate.take(intent)
-        setContent { CalliopeTheme { CalliopeApp(core, samples, beforeDownload) } }
+        ThemeMode.mode = core.settings.themeMode
+        setContent {
+            // System bar icons follow the app theme (it can differ from the system setting)
+            val dark = isDarkTheme()
+            LaunchedEffect(dark) {
+                val clear = android.graphics.Color.TRANSPARENT
+                val style = if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+            CalliopeTheme { CalliopeApp(core, samples, beforeDownload) }
+        }
     }
 
     override fun onStop() {

@@ -4,6 +4,9 @@
 package com.nikakvo.calliope
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -164,9 +167,21 @@ fun languageColorIndex(code: String): Int {
 @Composable
 fun langColor(code: String): Color = C.colors.languages[languageColorIndex(code)]
 
+/** Theme chosen in Settings: 0 = follow the system, 1 = dark, 2 = light. Set from the settings at start. */
+object ThemeMode {
+    var mode by mutableIntStateOf(0)
+}
+
+@Composable
+fun isDarkTheme(): Boolean = when (ThemeMode.mode) {
+    1 -> true
+    2 -> false
+    else -> isSystemInDarkTheme()
+}
+
 @Composable
 fun CalliopeTheme(content: @Composable () -> Unit) {
-    val c = if (isSystemInDarkTheme()) DarkColors else LightColors
+    val c = if (isDarkTheme()) DarkColors else LightColors
     val scheme = if (c.dark) darkColorScheme(
         primary = c.primary, onPrimary = Color(0xFF1A0E3D), primaryContainer = c.tonal, onPrimaryContainer = c.onTonal,
         secondary = c.tabCatalog, secondaryContainer = c.tonal, onSecondaryContainer = c.onTonal,

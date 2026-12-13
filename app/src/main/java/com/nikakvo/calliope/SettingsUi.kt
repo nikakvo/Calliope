@@ -126,6 +126,15 @@ fun SettingsTab(core: CalliopeCore, nav: Nav) {
 
         DownloadSettings(core)
 
+        CCard {
+            CardTitle("Appearance")
+            Text("Theme", color = c.text, fontSize = 16.sp)
+            Secondary("System follows the phone's dark mode setting.")
+            Segmented(listOf(0 to "System", 1 to "Dark", 2 to "Light"), ThemeMode.mode) {
+                s.themeMode = it; ThemeMode.mode = it
+            }
+        }
+
         CCard(padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp)) {
             val langs = dictEntries.map { it.language }.distinct().sorted()
             NavRow(
