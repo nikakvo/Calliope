@@ -76,7 +76,7 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         if (word.isEmpty()) return true
         // Initials: "J. R. R. Tolkien", "Ив. Вазов" has 2 letters (abbreviation list)
         if (word.length == 1 && word[0].isLetter() && word[0].isUpperCase()) return false
-        if (word.lowercase() in ABBREVIATIONS) return false
+        if (word.lowercase() in ABBREVIATIONS || TeluguNormalizer.isShort(word)) return false
         if (next.isDigit() && word.lowercase() in NUMBER_ABBREVIATIONS) return false
         // "т.е." / "e.g." style: letters separated by periods
         if (word.contains('.') && word.split('.').all { it.length <= 2 }) return false

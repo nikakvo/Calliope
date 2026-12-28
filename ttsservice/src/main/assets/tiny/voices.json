@@ -644,5 +644,55 @@
     "sha256": "4fda5322faa1f8883c0efda1297a932463c541ba9fd89b1a5e882b94ddcfadb8"
    }
   ]
+ },
+ {
+  "key": "te_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "te",
+  "language": "te_IN",
+  "native": "తెలుగు",
+  "english": "Telugu",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "82414d6639074e28630a02d333ea4aa48d702233",
+  "path": "te/model.onnx",
+  "size": 26612625,
+  "sha256": "48acced0430daded4c4a371d841675f97b41877245584884a66ca88fc10ebed5",
+  "date": "2026-12-28T23:18:23.000Z",
+  "license": "Apache-2.0",
+  "credit": "JaiJaya (telugu-tiny-voca), changed: exported to ONNX; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, book",
+    "gain": 3.4,
+    "sample": "te/samples/book.wav"
+   },
+   {
+    "name": "Woman, news",
+    "gain": 2.2,
+    "sample": "te/samples/news.wav"
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 0.9,
+    "sample": "te/samples/conversation.wav"
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 1.8,
+    "sample": "te/samples/happy.wav"
+   },
+   {
+    "name": "Woman, sad",
+    "gain": -1.5,
+    "sample": "te/samples/sad.wav"
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 0.7,
+    "sample": "te/samples/surprised.wav"
+   }
+  ]
  }
 ]

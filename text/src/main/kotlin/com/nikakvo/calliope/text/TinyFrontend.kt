@@ -25,6 +25,9 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
     /** The sentence without the begin and end tokens; empty when there is nothing to say. */
     internal abstract fun tokens(text: String): Tokens
 
+    /** Longest input in one go; less for a model trained on short sentences only. */
+    internal open val maxTokens: Int get() = MAX_TOKENS
+
     /**
      * The model input for [text]; a very long one comes in parts, cut at a pause or between words.
      * [closing] is added when the text has no mark at its end: without one the last word breaks off.
@@ -35,10 +38,10 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         var from = 0
         while (from < all.size) {
             var to = all.size
-            if (to - from > MAX_TOKENS) {
-                val range = from + MAX_TOKENS downTo from + 1
-                to = range.firstOrNull { it <= from + MAX_TOKENS && it > from + MAX_TOKENS / 2 && all.name(it - 1) in PAUSES }
-                    ?: range.firstOrNull { all.name(it) == SP } ?: (from + MAX_TOKENS)
+            if (to - from > maxTokens) {
+                val range = from + maxTokens downTo from + 1
+                to = range.firstOrNull { it <= from + maxTokens && it > from + maxTokens / 2 && all.name(it - 1) in PAUSES }
+                    ?: range.firstOrNull { all.name(it) == SP } ?: (from + maxTokens)
             }
             if ((from until to).any { all.isSound(it) }) out += all.part(from, to)
             from = to
@@ -90,8 +93,9 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         fun part(from: Int, to: Int): TinyTokens {
             val at = (from until to).filter { names[it] != UNK }
             val n = at.size
+            val end = table.ids[EOS] ?: table.ids.getValue(BOS) // Telugu has one silence for both
             return TinyTokens(
-                LongArray(n + 2) { table.ids.getValue(if (it == 0) BOS else if (it > n) EOS else names[at[it - 1]]).toLong() },
+                LongArray(n + 2) { (if (it > n) end else table.ids.getValue(if (it == 0) BOS else names[at[it - 1]])).toLong() },
                 LongArray(n + 2) { if (it in 1..n) stress[at[it - 1]].toLong() else 0L },
                 IntArray(n + 2) { if (it in 1..n && isSound(at[it - 1])) 'a'.code else ' '.code },
             )
@@ -118,7 +122,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "tr", "ur", "uz", "zh")
+        val IDS = setOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
 
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
         fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
@@ -134,6 +138,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             "pt-br" -> TinyBrazilian(espeak)
             "ru" -> TinyRussian(data)
             "si" -> TinySinhala(espeak)
+            "te" -> TinyTelugu()
             "tr" -> TinyTurkish(espeak)
             "ur" -> TinyUrdu(espeak)
             "uz" -> TinyUzbek()

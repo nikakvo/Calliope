@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "tr", "ur", "uz", "zh")
+    private val ids = listOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -45,11 +45,11 @@ class TinyFrontendTest {
     @Test fun longTextComesInParts() {
         for (id in ids - "fa") { // its sounds come from a model, see persian()
             val f = TinyFrontend.of(id, anySound, assets)!!
-            val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
+            val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en", "te" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
-            for (p in parts) assertTrue(p.ids.size <= 302)
-            if (id != "en" && id != "zh") assertEquals(4, f.encode("a".repeat(1000), '.').size)
+            for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
+            if (id != "en" && id != "zh") assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -107,6 +107,29 @@ class TinyFrontendTest {
         for (s in listOf("$", "[", "\\", "1:2:3", "00:00", "9".repeat(400) + "万", "1/".repeat(100), "#", "¥", "¥0.05", "0年", "\uD840", "𠮷", "\uE001", "ー", "っ", "1-", "-", "III期", "IIII期")) f.encode(s, '.')
     }
 
+    @Test fun telugu() {
+        val n = TeluguNormalizer::normalize
+        assertEquals("పంతొమ్మిది వందల నలభై ఏడు", n("1947"))
+        assertEquals("మొదటి రెండవ ఇరవై ఒకటవ ముప్పయ్యవ", n("1వ 2వ 21వ 30వ"))
+        assertEquals("ఎనిమిది వేల కోట్ల రూపాయలు.", n("రూ.8000 కోట్లు."))
+        assertEquals("ముప్పై కోట్ల రూపాయల బడ్జెట్", n("₹30 కోట్ల బడ్జెట్"))
+        assertEquals("ఒంటి గంట ముప్పై నిమిషాల", n("1:30"))
+        assertEquals("పది కిలోమీటర్లు దూరం", n("10 కి.మీ. దూరం"))
+        assertEquals("పది కిలోమీటర్లు.", n("10 కి. మీ."))
+        assertEquals("ఎస్ డి రిక్", n("ఎస్.డి. రిక్"))
+        assertEquals("ఒకటి నుండి నాలుగు శాతం", n("1–4%"))
+        assertEquals("ఐదు జూన్ రెండు వేల ఇరవై ఆరు", n("05.06.2026"))
+        assertEquals("యు ఎస్ బి", n("USB"))
+        assertEquals("ఒకటి, రెండు", n("1,2"))
+        val f = TinyFrontend.of("te", anySound, assets)!!
+        val t = f.encode("సరే", '.').single()
+        assertEquals("<bos> s a r eː . <bos>", t.ids.joinToString(" ") { f.symbols[it.toInt()] })
+        assertEquals("0 0 1 0 1 0 0", t.stress.joinToString(" "))
+        val s = SentenceSplitter()
+        assertEquals(1, s.split("ఇది 18 కి. మీ. దూరంలో ఎన్. టి. రామారావు ఇంటి దగ్గర ఉంది.").size)
+        assertEquals(2, s.split("అతను వచ్చాడు. ఆమె వెళ్ళింది.").size)
+    }
+
     @Test fun numbersInWords() {
         assertEquals("on beş temmuz iki bin on altı", TurkishNormalizer.normalize("15.07.2016"))
         assertEquals("üç dört kişi 1923te".replace("1923te", "bin dokuz yüz yirmi üçte"), TurkishNormalizer.normalize("3-4 kişi 1923'te"))
@@ -126,13 +149,14 @@ class TinyFrontendTest {
         for (id in ids) {
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id in setOf("ru", "en", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id in setOf("ru", "en", "te", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->
                 models[m to ids.joinToString(" ")]?.split(' ')?.let { a -> FloatArray(a.size) { a[it].toFloat() } } ?: FloatArray(ids.size * 3).also { asked += "[$m]" }
             }
             val f = TinyFrontend.of(id, { v, t -> answers[v to t] ?: "".also { asked += "[$t]" } }, data)!!
+            val end = f.symbols.indexOf("<eos>").coerceAtLeast(1)
             var same = 0
             var better = 0
             // Lines the original reads incompletely, on purpose read better here
@@ -149,6 +173,9 @@ class TinyFrontendTest {
                 // Zeros behind the point, dates and times, which the original reads wrong
                 "fa" -> Regex("[0-9\u06F0-\u06F9][.\u066B/][0\u06F0]|/[0-9\u06F0-\u06F9]+/|[0-9\u06F0-\u06F9]:[0-9\u06F0-\u06F9]").containsMatchIn(text)
                 "hi" -> Regex("^\\d{1,2}[.)]").containsMatchIn(text) || text[0] in '\u0966'..'\u096F' || Regex("[A-Za-z]").containsMatchIn(hindi.normalize(text))
+                // Years, other kinds of numbers and money, short forms, letters of other alphabets, a dash as a pause, signs between words
+                "te" -> Regex("(?<!\\d)1[1-9]\\d\\d(?!\\d)|\\d[.,]\\d|\\d:\\d\\d:|\\d ?వ(?!\\p{M})|\\d ?[-–]\\d| [-–—]+ |—|రూ\\.|[&/+…]|[A-Za-z]|°").containsMatchIn(text) ||
+                    text.split(' ', '.').any { TeluguNormalizer.isShort(it) && "$it." in text }
                 else -> false
             }
             // Numbers of 16 digits and more are read digit by digit here, on purpose
@@ -157,7 +184,7 @@ class TinyFrontendTest {
                 asked = ""
                 val t = f.tokens(r[0])
                 val n = (0 until t.size)
-                val got = if (n.none { t.isSound(it) }) "-" else (listOf(1) + n.map { f.symbols.indexOf(t.name(it)) } + 2).joinToString(" ") + "\t" +
+                val got = if (n.none { t.isSound(it) }) "-" else (listOf(1) + n.map { f.symbols.indexOf(t.name(it)) } + end).joinToString(" ") + "\t" +
                     (listOf(0) + n.map { t.stress(it) } + 0).joinToString(" ")
                 val want = r.drop(1).joinToString("\t")
                 if (got == want) same++ else if (improved(r[0], r[1])) better++ else report.append("$id\t${r[0]}\n  want ${show(f, want)}\n  got  ${show(f, got)}\n  not asked by the original: $asked\n")
