@@ -57,9 +57,9 @@ private const val CMUDICT_TEXT = "Copyright (C) 1993-2015 Carnegie Mellon Univer
 
 private val components = listOf(
     Component("Calliope", "This app", "GPL-3.0-or-later", "https://www.gnu.org/licenses/gpl-3.0.html"),
-    Component("Piper (libpiper) 1.9.0", "Speech synthesis, OHF-Voice/piper1-gpl, with Calliope's patches", "GPL-3.0",
+    Component("Piper (libpiper) 1.9.3", "Speech synthesis, OHF-Voice/piper1-gpl, with Calliope's patches", "GPL-3.0",
         "https://github.com/OHF-Voice/piper1-gpl"),
-    Component("espeak-ng", "Turns text into phonemes (data from piper-tts 1.9.0)", "GPL-3.0-or-later",
+    Component("espeak-ng", "Turns text into phonemes (data from piper-tts 1.9.3)", "GPL-3.0-or-later",
         "https://github.com/espeak-ng/espeak-ng"),
     Component("ONNX Runtime 1.32.0", "Runs the voice models", "MIT", "https://github.com/microsoft/onnxruntime",
         "Copyright (c) Microsoft Corporation"),

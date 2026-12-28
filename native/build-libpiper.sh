@@ -16,12 +16,12 @@
 # Needs: git, cmake, ninja, curl, unzip, zip, sha256sum and ANDROID_NDK_HOME.
 set -euo pipefail
 
-PIPER_TAG=v1.9.0
+PIPER_TAG=v1.9.3
 ORT_VERSION=1.32.0
 ORT_SHA256=8e8dbb412ed4939675a157702f0c1e3621b436a645af7f7244536ac20bfad628
-WHEEL_NAME=piper_tts-1.9.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
-WHEEL_URL=https://files.pythonhosted.org/packages/b0/f4/29ce80959f1eea5092316f9752cb954672b71d984df2c94b8fc26a0be685/$WHEEL_NAME
-WHEEL_SHA256=4be8082097089185fcdc69b7b818413a0294522119d21e90dad511f6b7ab5dc9
+WHEEL_NAME=piper_tts-1.9.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
+WHEEL_URL=https://files.pythonhosted.org/packages/52/a0/4c6cbb48f649325f6085671316030e9cf359f21a8d57956735169aa00bc8/$WHEEL_NAME
+WHEEL_SHA256=f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002
 ESPEAK152_NAME=espeakng_loader-0.2.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 ESPEAK152_URL=https://files.pythonhosted.org/packages/de/1e/25ec5ab07528c0fbb215a61800a38eca05c8a99445515a02d7fa5debcb32/$ESPEAK152_NAME
 ESPEAK152_SHA256=08721baf27d13d461f6be6eed9a65277e70d68234ff484fd8b9897b222cdcb6d
