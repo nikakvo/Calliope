@@ -1,0 +1,43 @@
+{
+ "sha": "721c1751f0b9f0a7ccb0da09d8a34563f67ab211",
+ "cardData": {
+  "license": "mit"
+ },
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "blobId": "b3e13a83c9feb30b98bed1a148efd0f681f94b84",
+   "size": 1659
+  },
+  {
+   "rfilename": "LICENSE",
+   "blobId": "33e0f87730b8047a1fb7fca0e20f1b9d53d5fcd6",
+   "size": 1068
+  },
+  {
+   "rfilename": "README.md",
+   "blobId": "638005b0640f13ac6e761d19585af3c2cb0003e2",
+   "size": 11094
+  },
+  {
+   "rfilename": "bgmstress2-2.1.0-py3-none-any.whl",
+   "blobId": "cbd6420ad295f3ab81ca719b1c333a0fe832be68",
+   "size": 728101,
+   "lfs": {
+    "sha256": "f4638c79ef1d75884e7d74c3398368b56cbcdc4fbdc1fa96cf1dc36fc497d68d",
+    "size": 728101,
+    "pointerSize": 131
+   }
+  },
+  {
+   "rfilename": "stress.onnx",
+   "blobId": "9c53363df000b5d4e0b87f5b16fcb949a3574684",
+   "size": 18571355,
+   "lfs": {
+    "sha256": "d472a92b27ebd86f1b3ec4daa2bb3d9ba9159ea7e439d1e3ee171e03cc0a38a1",
+    "size": 18571355,
+    "pointerSize": 133
+   }
+  }
+ ]
+}

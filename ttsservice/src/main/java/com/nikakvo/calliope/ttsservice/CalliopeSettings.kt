@@ -49,6 +49,11 @@ class CalliopeSettings(context: Context) {
         get() = prefs.getBoolean("detect_languages", true)
         set(v) = prefs.edit { putBoolean("detect_languages", v) }
 
+    /** Glas BG 3 and 3 Fast read the English inside Bulgarian text themselves; off = the English voice does. */
+    var mainReadsEnglish: Boolean
+        get() = prefs.getBoolean("main_reads_english", true)
+        set(v) = prefs.edit { putBoolean("main_reads_english", v) }
+
     var minForeignWords: Int
         get() = prefs.getInt("min_foreign_words", 3)
         set(v) = prefs.edit { putInt("min_foreign_words", v.coerceIn(1, 20)) }

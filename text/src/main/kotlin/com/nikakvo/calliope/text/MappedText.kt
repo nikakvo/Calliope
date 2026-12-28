@@ -47,6 +47,16 @@ class MappedText private constructor(
         return if (a == 0 && b == text.length) this else slice(a, b)
     }
 
+    /** This text, a space and [next]; the space stands for the end of this text. */
+    fun joined(next: MappedText): MappedText {
+        if (isEmpty()) return next
+        val b = Builder()
+        b.appendMapped(this, 0, length)
+        b.append(" ", end[length - 1], end[length - 1])
+        b.appendMapped(next, 0, next.length)
+        return b.build()
+    }
+
     /** Finds [part] (a substring of this text) from [from] on; the slice, or null. */
     fun find(part: String, from: Int): Pair<MappedText, Int>? {
         val i = text.indexOf(part, from)

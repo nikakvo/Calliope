@@ -36,6 +36,8 @@ data class VoiceInfo(
         }
     /** The first audio waits for the whole text: a long first sentence is cut (costs some intonation). */
     val cutLongStart get() = glas == null || glas.kind == GlasKind.FAST
+    /** Languages besides its own that the voice has the sounds for. */
+    val alsoReads: Set<String> get() = if (glas != null && glas.kind != GlasKind.V2) setOf("en") else emptySet()
     val configFile get() = File(dir, "$key.onnx.json")
     /** Path libpiper gets; the split files sit next to it, the full model is not kept. */
     val modelPath get() = File(dir, "$key.onnx")

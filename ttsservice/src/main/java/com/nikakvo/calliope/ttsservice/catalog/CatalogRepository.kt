@@ -5,7 +5,6 @@ package com.nikakvo.calliope.ttsservice.catalog
 
 import android.content.Context
 import android.util.Log
-import com.nikakvo.calliope.engine.GlasKind
 import com.nikakvo.calliope.engine.VoiceStore
 import com.nikakvo.calliope.ttsservice.CalliopeCore
 import kotlinx.coroutines.Dispatchers
@@ -71,7 +70,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         if (_state.value.catalog != null || !cacheJson.isFile || !cacheSha.isFile) return
         try {
             val json = if (overrideJson.isFile) overrideJson.readText().also { Log.w(TAG, "catalog override in use") } else cacheJson.readText()
-            val c = Catalog(cacheSha.readText().trim(), CatalogParser.parse(json) + glasVoices(glasReleases(), emptyMap()))
+            val c = Catalog(cacheSha.readText().trim(), CatalogParser.parse(json) + GlasCatalog.voices(glasReleases()))
             _state.value = _state.value.copy(catalog = c, modelDates = readDates(c.sha) + glasDates(c))
         } catch (e: Exception) {
             Log.w(TAG, "catalog cache unreadable", e)
@@ -92,7 +91,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     }
 
     /** The versions this app was made for, replaced by newer usable ones seen on Hugging Face. */
-    private fun glasReleases(): Map<GlasKind, GlasRelease> {
+    private fun glasReleases(): Map<String, GlasRelease> {
         val out = HashMap(GlasCatalog.parseReleases(app.assets.open("glas/releases.json").bufferedReader().use { it.readText() }))
         for (f in listOf(cacheGlas, overrideGlas)) {
             if (!f.isFile) continue
@@ -106,26 +105,24 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         return out
     }
 
-    private fun glasVoices(r: Map<GlasKind, GlasRelease>, newer: Map<GlasKind, String>) = r.map { (k, v) -> GlasCatalog.voice(k, v, newer[k]) }
-
     private fun glasDates(c: Catalog): Map<String, Long> = c.voices.mapNotNull { v -> v.glas?.date?.takeIf { it > 0 }?.let { v.key to it } }.toMap()
 
     /** Asks the Glas BG repos for newer versions. A repo that does not answer keeps its last known one. */
     private fun refreshGlas(): List<CatalogVoice> {
         val known = HashMap(glasReleases())
-        val newer = HashMap<GlasKind, String>()
+        val newer = HashMap<String, String>()
         if (!overrideGlas.isFile) {
-            for (s in GlasCatalog.specs) try {
+            for (s in GlasCatalog.sources) try {
                 val a = GlasCatalog.parseInfo(s, HfClient.repoInfo(s.repo))
-                val cur = known[s.kind]
+                val cur = known[s.id]
                 val r = a.release
                 if (r == null) {
-                    if (cur == null || GlasCatalog.compareVersions(a.version, cur.version) > 0) newer[s.kind] = a.version
+                    if (cur == null || GlasCatalog.compareVersions(a.version, cur.version) > 0) newer[s.id] = a.version
                     Log.w(TAG, "${s.repo} ${a.version} at ${a.sha} does not fit this version of Calliope")
                 } else if (r.sha != cur?.sha) {
                     val dates = HfClient.pathsInfo(r.sha, r.files.map { it.path }, s.repo)
                         .flatMap { ModelDates.parse(it, r.files.associate { f -> f.path to f.path }).values }
-                    known[s.kind] = r.copy(date = dates.maxOrNull() ?: throw IllegalStateException("no file dates"))
+                    known[s.id] = r.copy(date = dates.maxOrNull() ?: throw IllegalStateException("no file dates"))
                     Log.i(TAG, "${s.repo} ${r.version} at ${r.sha}")
                 }
             } catch (e: Exception) {
@@ -135,7 +132,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
             tmp.writeText(GlasCatalog.toJson(known))
             tmp.renameTo(cacheGlas)
         }
-        return glasVoices(known, newer)
+        return GlasCatalog.voices(known, newer)
     }
 
     /**

@@ -325,7 +325,7 @@ private fun CatalogVoiceRow(
                     modelDate?.let { "model ${day(it)}" },
                 )
                 Secondary(parts.joinToString(" - "))
-                v.glas?.newer?.let { Secondary("version $it needs a newer Calliope", color = c.textSecondary) }
+                v.glas?.newer?.let { Secondary("$it needs a newer Calliope", color = c.textSecondary) }
                 when {
                     waitsForChoice -> Secondary("new version downloaded - compare it in Voices", color = c.info)
                     hasUpdate && skipped -> Secondary("newer version skipped", color = c.textSecondary)

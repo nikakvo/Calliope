@@ -35,7 +35,7 @@ object GlasNative {
 
     @JvmStatic external fun nStressCreate(model: String): Long
 
-    /** Stressed vowel (0-based) of every word. */
+    /** Stressed vowels of every word: bit v = vowel v (0-based). */
     @JvmStatic external fun nStress(
         handle: Long, ids: LongArray, tokenWord: LongArray, words: Int, letters: Int, chars: LongArray,
         vowels: Int, vowelPos: LongArray, vowelMask: BooleanArray, capital: FloatArray,

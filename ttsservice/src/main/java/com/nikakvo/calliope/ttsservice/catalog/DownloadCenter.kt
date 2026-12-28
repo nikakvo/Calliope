@@ -49,7 +49,7 @@ data class DownloadTask(
 
     fun toJson(): JSONObject = JSONObject().put("key", key).put("catalogKey", catalogKey).put("sha", sha)
         .put("kind", kind?.name ?: "INSTALL")
-        .put("files", JSONArray().apply { files.forEach { put(JSONObject().put("path", it.path).put("size", it.size).put("md5", it.md5).put("oid", it.oid).put("saveAs", it.saveAs)) } })
+        .put("files", JSONArray().apply { files.forEach { put(JSONObject().put("path", it.path).put("size", it.size).put("md5", it.md5).put("oid", it.oid).put("saveAs", it.saveAs).put("repo", it.repo).put("sha", it.sha)) } })
         .put("repo", repo).put("glas", glas?.toJson())
 
     companion object {
@@ -60,7 +60,7 @@ data class DownloadTask(
                 catalogKey = o.getString("catalogKey"),
                 sha = o.getString("sha"),
                 kind = o.optString("kind").let { k -> if (k == "INSTALL") null else UpdateKind.valueOf(k) },
-                files = List(a.length()) { i -> a.getJSONObject(i).let { CatalogFile(it.getString("path"), it.getLong("size"), it.getString("md5"), it.optString("oid"), it.optString("saveAs")) } },
+                files = List(a.length()) { i -> a.getJSONObject(i).let { CatalogFile(it.getString("path"), it.getLong("size"), it.getString("md5"), it.optString("oid"), it.optString("saveAs"), it.optString("repo"), it.optString("sha")) } },
                 repo = o.optString("repo").ifEmpty { HfClient.REPO },
                 glas = o.optJSONObject("glas")?.let { GlasEntry.fromJson(it) },
             )
@@ -191,7 +191,7 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
                 // A file that an installed voice has already is copied, not downloaded
                 if (f.oid.isNotEmpty() && !part.isFile) core.store.findFile(f.oid)?.copyTo(part)
                 publish(DlPhase.DOWNLOADING, before + (if (part.isFile) part.length() else 0))
-                HfClient.download(t.repo, t.sha, f.path, part, f.size, isStopped) { have -> publish(DlPhase.DOWNLOADING, before + have) }
+                HfClient.download(f.repo.ifEmpty { t.repo }, f.sha.ifEmpty { t.sha }, f.path, part, f.size, isStopped) { have -> publish(DlPhase.DOWNLOADING, before + have) }
                 publish(DlPhase.VERIFYING, before + f.size)
                 verify(t, f, part)
                 if (!part.renameTo(done)) throw IOException("cannot store ${f.name}")

@@ -52,7 +52,7 @@ private val components = listOf(
     Component("Sonic (AndroidX Media3 1.11.1)", "Speed and pitch changes", "Apache-2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
     Component("AndroidX, Jetpack Compose, Kotlin, kotlinx.coroutines", "App framework libraries", "Apache-2.0",
         "https://www.apache.org/licenses/LICENSE-2.0"),
-    Component("Glas BG (bgmtts2 0.4.9, bgmtts3 0.1.1)", "Bulgarian text rules, word lists and synthesis code for the Glas BG voices, " +
+    Component("Glas BG (bgmtts2 0.4.9, bgmtts3 0.1.1, bgmstress2 2.1.0)", "Bulgarian text rules, word lists and synthesis code for the Glas BG voices, " +
         "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
     Component("Example sentences", "Piper test sentences (rhasspy/piper-samples, commit 48a0bbd), mostly the first sentences of " +
         "Wikipedia's article about the rainbow in each language, by Wikipedia contributors", "CC BY-SA 4.0",

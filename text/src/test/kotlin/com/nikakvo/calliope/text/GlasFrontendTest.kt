@@ -72,7 +72,7 @@ class GlasFrontendTest {
             val a = answers[i.ids.joinToString(" ") + "|" + i.tokenWord.joinToString(" ") + "|" + i.chars.joinToString(" ") + "|" +
                 i.vowelPos.joinToString(" ") + "|" + i.capital.joinToString(" ") { it.toInt().toString() }]
             if (a == null) unknown++
-            a?.split(' ')?.map { it.toInt() }?.toIntArray() ?: IntArray(i.words)
+            a?.split(' ')?.map { 1 shl it.toInt() }?.toIntArray() ?: IntArray(i.words) { 1 }
         }
         val front = GlasFrontend(data, rules) { w -> english[w] ?: null.also { unknownEnglish += w } }
         val lines = rows("ref")

@@ -209,6 +209,21 @@ object EnNormalizer {
         else -> words(n / 1000) + " thousand" + if (n % 1000 != 0) " " + words(n % 1000) else ""
     }
 
+    private val plainNumber = Regex("(?<![\\p{L}\\d.,])(\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.(\\d+))?$NA")
+
+    /** Numbers [apply] leaves to espeak-ng, as words: for English read by a voice of another language. */
+    fun spellNumbers(input: MappedText): MappedText = plainNumber.replaceMapped(input) { m ->
+        val d = m.groupValues[1].replace(",", "")
+        val whole = if (d.length > 9 || d.length > 1 && d[0] == '0') d.map { ones[it - '0'] }.joinToString(" ") else {
+            val n = d.toInt()
+            listOfNotNull(
+                if (n >= 1_000_000) words(n / 1_000_000) + " million" else null,
+                if (n % 1_000_000 != 0 || n == 0) words(n % 1_000_000) else null,
+            ).joinToString(" ")
+        }
+        whole + m.groupValues[2].takeIf { it.isNotEmpty() }?.let { f -> " point " + f.map { ones[it - '0'] }.joinToString(" ") }.orEmpty()
+    }
+
     fun ordinalWord(n: Int): String {
         if (n % 100 in 1..19 || n % 10 == 0) {
             val last = n % 100

@@ -30,6 +30,7 @@ import java.io.File
  *   am start -n com.nikakvo.calliope/.BenchActivity --es name NAME --ei threads 4
  *     [--es voices k1,k2] [--es config "key=value;key=value"] [--ez pin true] [--ez purge true] [--ei runs 5]
  *     [--es say TEXT]: also writes TEXT as files/bench/KEY-SPEAKER.f32 (raw float samples) for every speaker
+ *   --es read TEXT [--es voices k]: only reads TEXT as an app would hear it, to NAME.pcm (16 bit) and the plan to NAME.json
  * Uses its own engine (not the TTS service's) and writes files/bench/NAME.json.
  */
 class BenchActivity : Activity() {
@@ -49,7 +50,8 @@ class BenchActivity : Activity() {
             val res = JSONObject().put("name", name).put("threads", threads).put("pin", pin).put("purge", purge)
                 .put("config", JSONObject(cfg as Map<*, *>)).put("bigCores", JSONArray(CpuInfo.bigCores.toList()))
             try {
-                run(res, threads, pin, purge, runs, cfg, outDir, name)
+                val read = intent.getStringExtra("read")
+                if (read != null) read(res, read, outDir, name) else run(res, threads, pin, purge, runs, cfg, outDir, name)
                 res.put("ok", true)
             } catch (e: Throwable) {
                 res.put("ok", false).put("error", e.toString())
@@ -58,6 +60,19 @@ class BenchActivity : Activity() {
             File(outDir, "$name.json").writeText(res.toString(2))
             runOnUiThread { finish() }
         }
+    }
+
+    private suspend fun read(res: JSONObject, text: String, outDir: File, name: String) {
+        val core = com.nikakvo.calliope.ttsservice.CalliopeCore.get(this)
+        core.engine()
+        val main = intent.getStringExtra("voices")?.let { k -> core.installed().first { it.key == k } } ?: core.voiceForLanguage("bg")!!
+        core.languageId.ensureLoaded()
+        val renderer = com.nikakvo.calliope.ttsservice.UtteranceRenderer(core)
+        val plan = renderer.plan(text, main)
+        res.put("rate", plan.outRate).put("pieces", JSONArray(plan.pieces.map { "${it.voice.key}: ${it.piece.text}" }))
+        val buf = java.io.ByteArrayOutputStream()
+        renderer.render(plan, 1f, 1f).collect { buf.write(it.pcm) }
+        File(outDir, "$name.pcm").writeBytes(buf.toByteArray())
     }
 
     private suspend fun run(

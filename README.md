@@ -23,10 +23,12 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
 - **Piper voices catalog**: every voice of [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices),
   with samples. Nothing is downloaded until you pick a voice.
 - **Glas BG voices for Bulgarian**: three generations by [Mony Dochev](https://huggingface.co/monydochev) with
-  five or six speakers each (women and men), correct word stress and intonation over the whole sentence.
+  five or six speakers each (women and men), word stress by context
+  ([bgmstress2](https://huggingface.co/monydochev/bgmstress2)) and intonation over the whole sentence.
 - **Mixed text**: an English quote inside a Bulgarian or Spanish book is read by an English voice. Runs in
   another script are found by their letters; same-script quotes by the fastText language model on the phone.
-  It can be turned off.
+  It can be turned off. Glas BG 3 and 3 Fast read English inside Bulgarian text with their own voice (a switch in
+  Settings gives it to the English voice instead).
 - **Smooth long reading**: the first sentence of every utterance is streamed, the rest is synthesized ahead
   while audio plays, and only the voices you use stay loaded. On a recent phone the first words start in
   about a tenth of a second, and reading keeps going with the screen off.

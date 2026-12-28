@@ -243,8 +243,8 @@ class VoiceStore(filesDir: File) {
         }
     }
 
-    /** An installed file with this checksum (the Glas BG voices share the word stress model). */
-    fun findFile(oid: String): File? = (root.listFiles() ?: emptyArray()).filter { it.isDirectory && !it.name.startsWith(".") }
+    /** A file with this checksum in an installed voice or a waiting update (the Glas BG voices share the word stress model). */
+    fun findFile(oid: String): File? = (root.listFiles() ?: emptyArray()).filter { it.isDirectory && (!it.name.startsWith(".") || it.name.startsWith(".pending-")) }
         .firstNotNullOfOrNull { d -> meta(d.name)?.files?.entries?.firstOrNull { it.value == oid }?.let { File(d, it.key) }?.takeIf { it.isFile } }
 
     /** Writes meta.json into [dir]; splits [modelFile] (then deletes it) when given. */

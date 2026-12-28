@@ -89,6 +89,7 @@ private:
 class GlasStress {
 public:
   GlasStress(const std::string &path, const Ort::SessionOptions &options);
+  /** Stressed vowels of every word: bit v = vowel v (compounds can have two). */
   std::vector<int32_t> predict(std::vector<int64_t> ids, std::vector<int64_t> token_word, int words,
                                int letters, std::vector<int64_t> chars, int vowels,
                                std::vector<int64_t> vowel_pos, const std::vector<uint8_t> &vowel_mask,
@@ -96,6 +97,7 @@ public:
 
 private:
   Ort::Session session_;
+  bool second_ = false; // bgmstress2: also gives the other stresses of a compound
 };
 
 /** Softens s / sh sounds: where the band above 4.5 kHz dominates it goes down by up to 6 dB. */

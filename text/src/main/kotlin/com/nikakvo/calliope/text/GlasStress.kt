@@ -24,7 +24,7 @@ class StressInput(
     val capital: FloatArray,
 )
 
-/** Returns the stressed vowel (0-based) of every word of the input. */
+/** Returns the stressed vowels of every word of the input: bit v = vowel v (0-based), a compound can have two. */
 fun interface StressModel {
     fun predict(input: StressInput): IntArray
 }
@@ -64,9 +64,9 @@ internal class GlasStress(private val vocab: Map<String, Int>, private val rules
         if (manual.size == words.size) {
             val p = if (model != null && manual.any { it == null }) model.predict(input(plain, words)) else null
             for ((k, w) in words.withIndex()) {
-                val stressed = manual[k] ?: p?.let { intArrayOf(it[k]) } ?: continue
+                val stressed = manual[k] ?: p?.let { r -> (0..30).filter { v -> r[k] shr v and 1 == 1 }.toIntArray() } ?: continue
                 val at = w.folded.indices.filter { isVowel(w.folded[it]) }
-                for (i in stressed) inserts += (w.start + at[i.coerceIn(0, at.size - 1)] + 1) to GRAVE
+                for (i in stressed.map { it.coerceIn(0, at.size - 1) }.distinct()) inserts += (w.start + at[i] + 1) to GRAVE
             }
         }
         inserts += kept(seg)

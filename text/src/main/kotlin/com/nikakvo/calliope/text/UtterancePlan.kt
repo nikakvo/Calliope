@@ -67,12 +67,27 @@ class UtterancePlanner(
                 run.copy(family = if (run.script == ctx.mainScript) ctx.main else (ctx.preferredFor(run.script) ?: ctx.main))
             }
             var rc = 0
+            val sentenceStart = out.size
             r.forEachIndexed { i, run ->
                 val f = run.family ?: ctx.main
                 val rm = sm.find(run.text, rc)?.let { (m, next) -> rc = next; m } ?: sm.rewritten(run.text)
-                val mt = multiSpace.replaceMapped(rewrite(rm, f), " ").trim()
-                if (mt.text.any { Character.isLetterOrDigit(it) }) out.add(Piece(mt.text, run.script, i == r.lastIndex, family = f, source = mt))
-                else if (out.isNotEmpty() && i == r.lastIndex) out[out.lastIndex] = out.last().copy(endsSentence = true)
+                val byMain = f == ctx.main || f in ctx.mainReads
+                // The main voice reads a foreign phrase with the numbers of its language, but a name
+                // ("Android 15") with its own
+                val phrase = f != ctx.main && byMain && run.text.split(' ').count { w -> w.count { Character.isLetter(it) } >= 2 } >= PHRASE_WORDS
+                var rw = rewrite(rm, if (byMain && !phrase) ctx.main else f)
+                if (phrase && f == "en") rw = EnNormalizer.spellNumbers(rw)
+                val mt = multiSpace.replaceMapped(rw, " ").trim()
+                val last = if (out.size > sentenceStart) out.last() else null
+                val lastSource = last?.source
+                if (!mt.text.any { Character.isLetterOrDigit(it) }) {
+                    if (out.isNotEmpty() && i == r.lastIndex) out[out.lastIndex] = out.last().copy(endsSentence = true)
+                } else if (byMain && ctx.mainReads.isNotEmpty() && last?.family == ctx.main && lastSource != null) {
+                    val both = lastSource.joined(mt)
+                    out[out.lastIndex] = last.copy(text = both.text, endsSentence = i == r.lastIndex, source = both)
+                } else {
+                    out.add(Piece(mt.text, if (byMain) ctx.mainScript else run.script, i == r.lastIndex, family = if (byMain) ctx.main else f, source = mt))
+                }
             }
         }
         return if (out.isEmpty() || cutFirst(out[0])) splitFirst(out) else out
@@ -110,6 +125,7 @@ class UtterancePlanner(
         private val wordRe = Regex("[^ ]+")
         private val multiSpace = Regex(" {2,}")
         const val SPLIT_FROM_WORDS = 14
+        private const val PHRASE_WORDS = 3
         const val MIN_HEAD = 4
         const val MAX_HEAD = 12
         const val HEAD_WORDS = 8

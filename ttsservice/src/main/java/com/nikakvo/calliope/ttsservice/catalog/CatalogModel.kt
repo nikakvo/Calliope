@@ -12,6 +12,9 @@ data class CatalogFile(
     val oid: String = "",
     /** Name on the phone when it differs from the one in the repo. */
     val saveAs: String = "",
+    /** Repo and commit when they are not those of the voice (the word stress model of the Glas BG voices). */
+    val repo: String = "",
+    val sha: String = "",
 ) {
     val name: String get() = saveAs.ifEmpty { path.substringAfterLast('/') }
 }

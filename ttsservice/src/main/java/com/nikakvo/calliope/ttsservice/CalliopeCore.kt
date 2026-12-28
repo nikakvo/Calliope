@@ -460,7 +460,8 @@ class CalliopeCore private constructor(private val app: Context) {
      * installed languages, their scripts, the fallback language per script and the model.
      */
     fun languageContext(main: VoiceInfo, detect: Boolean = settings.detectLanguages): com.nikakvo.calliope.text.LanguageContext {
-        val families = installed().map { it.family }.toSet()
+        val reads = if (settings.mainReadsEnglish) main.alsoReads else emptySet()
+        val families = installed().map { it.family }.toSet() + reads
         return com.nikakvo.calliope.text.LanguageContext(
             main = main.family,
             installed = families + main.family,
@@ -471,6 +472,7 @@ class CalliopeCore private constructor(private val app: Context) {
             detector = if (detect) languageId else null,
             detect = detect,
             minForeignWords = settings.minForeignWords,
+            mainReads = reads,
         )
     }
 

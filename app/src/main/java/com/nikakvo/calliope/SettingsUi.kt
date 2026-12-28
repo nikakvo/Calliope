@@ -72,6 +72,8 @@ fun SettingsTab(core: CalliopeCore, nav: Nav) {
     var pause by remember { mutableFloatStateOf(s.sentencePauseMs.toFloat()) }
     var metrics by remember { mutableStateOf(s.metricsLog) }
     var detect by remember { mutableStateOf(s.detectLanguages) }
+    var glasEnglish by remember { mutableStateOf(s.mainReadsEnglish) }
+    val installedVoices by core.voices.collectAsState()
     val dictEntries by core.dictionary.entries.collectAsState()
     val ctx = LocalContext.current
     val version = core.appUpdates.currentVersion
@@ -99,6 +101,12 @@ fun SettingsTab(core: CalliopeCore, nav: Nav) {
                 "Reads an English quote in a Spanish book, or a Russian phrase in a Bulgarian one, with the voice of its language.",
                 detect,
                 { detect = it; s.detectLanguages = it; if (it) core.scope.launch { core.languageId.ensureLoaded() } },
+            )
+            if (installedVoices.any { it.alsoReads.isNotEmpty() }) SwitchRow(
+                "Glas BG reads English itself",
+                "Glas BG 3 and 3 Fast keep their own voice for English inside Bulgarian text. Off: your English voice reads it.",
+                glasEnglish,
+                { glasEnglish = it; s.mainReadsEnglish = it },
             )
             if (!detect) SliderRow(
                 "Foreign words read by their own voice from", "${shortRun.toInt()} words",

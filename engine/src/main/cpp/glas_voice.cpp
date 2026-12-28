@@ -607,6 +607,10 @@ void GlasVoice::start_fast(const GlasSentence &s, double speed) {
 GlasStress::GlasStress(const std::string &path, const Ort::SessionOptions &options)
     : session_(ort_env(), path.c_str(), options) {
   check_names(session_, "stress model", {"ids", "att", "tok_word", "chars", "vpos", "vmask", "cap"}, {"logits"});
+  Ort::AllocatorWithDefaultOptions a;
+  for (size_t i = 0; i < session_.GetOutputCount(); i++) {
+    second_ = second_ || std::string(session_.GetOutputNameAllocated(i, a).get()) == "second";
+  }
 }
 
 std::vector<int32_t> GlasStress::predict(std::vector<int64_t> ids, std::vector<int64_t> token_word, int words,
@@ -628,16 +632,26 @@ std::vector<int32_t> GlasStress::predict(std::vector<int64_t> ids, std::vector<i
   in.push_back(Ort::Value::CreateTensor<bool>(mem, mask.get(), vowel_mask.size(), vs.data(), vs.size()));
   in.push_back(tensor(capital, {words}));
   const char *in_names[] = {"ids", "att", "tok_word", "chars", "vpos", "vmask", "cap"};
-  const char *out_names[] = {"logits"};
-  auto out = session_.Run(Ort::RunOptions{nullptr}, in_names, in.data(), 7, out_names, 1);
-  expect(count(out[0]) == static_cast<size_t>(words) * static_cast<size_t>(vowels), "logits");
-  const float *l = out[0].GetTensorData<float>();
-  std::vector<int32_t> best(static_cast<size_t>(words));
-  for (int w = 0; w < words; w++) {
-    const float *row = l + static_cast<ptrdiff_t>(w) * vowels;
-    best[static_cast<size_t>(w)] = static_cast<int32_t>(std::max_element(row, row + vowels) - row);
+  const char *out_names[] = {"logits", "second"};
+  auto out = session_.Run(Ort::RunOptions{nullptr}, in_names, in.data(), 7, out_names, second_ ? 2 : 1);
+  for (const auto &o : out) {
+    expect(count(o) == static_cast<size_t>(words) * static_cast<size_t>(vowels), "stress");
   }
-  return best;
+  const float *l = out[0].GetTensorData<float>();
+  const float *more = second_ ? out[1].GetTensorData<float>() : nullptr;
+  std::vector<int32_t> stressed(static_cast<size_t>(words));
+  for (int w = 0; w < words; w++) {
+    const auto at = static_cast<ptrdiff_t>(w) * vowels;
+    const auto best = std::max_element(l + at, l + at + vowels) - (l + at);
+    int32_t bits = 1 << std::min<ptrdiff_t>(best, 30);
+    for (int v = 0; more && v < std::min(vowels, 31); v++) {
+      if (vowel_mask[static_cast<size_t>(at + v)] && more[at + v] > 0) { // probability above 0.5
+        bits |= 1 << v;
+      }
+    }
+    stressed[static_cast<size_t>(w)] = bits;
+  }
+  return stressed;
 }
 
 } // namespace calliope

@@ -32,6 +32,8 @@ class LanguageContext(
     val minForeignWords: Int = 3,
     /** Level 2 confidence for Latin runs (tuned on book text, see the phase 3a report). */
     val latinMinConf: Float = LanguageSegmenter.LATIN_MIN_CONF,
+    /** Other languages the main voice reads itself: their runs stay in the sentence of the main voice. */
+    val mainReads: Set<String> = emptySet(),
 ) {
     val mainScript: Script = scriptOf(main)
     private val byScript = HashMap<Script, List<String>>()

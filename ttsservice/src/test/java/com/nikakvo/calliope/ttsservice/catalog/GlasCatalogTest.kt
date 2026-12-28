@@ -16,16 +16,18 @@ class GlasCatalogTest {
     private val shipped = GlasCatalog.parseReleases(File("src/main/assets/glas/releases.json").readText())
 
     /** Real answers of the Hugging Face API at the shipped commits. */
-    private fun info(s: GlasCatalog.Spec) = javaClass.getResource("/${s.repo.substringAfter('/')}-info.json")!!.readText()
+    private fun info(s: GlasCatalog.Source) = javaClass.getResource("/${s.repo.substringAfter('/')}-info.json")!!.readText()
+
+    private fun voice(k: GlasKind, r: Map<String, GlasRelease> = shipped) = GlasCatalog.voices(r).first { it.glas!!.kind == k }
 
     private fun installed(v: CatalogVoice, date: Long = v.glas!!.date) =
         InstalledVoice(v.key, v.key, v.totalBytes, v.glas!!.sig, 0, "", "", date)
 
     @Test fun shippedReleasesMatchTheRepos() {
-        assertEquals(3, shipped.size)
-        for (s in GlasCatalog.specs) {
+        assertEquals(4, shipped.size)
+        for (s in GlasCatalog.sources) {
             val a = GlasCatalog.parseInfo(s, info(s))
-            val r = shipped.getValue(s.kind)
+            val r = shipped.getValue(s.id)
             assertEquals(r, a.release!!.copy(date = r.date))
             assertTrue(r.date > 0)
         }
@@ -51,22 +53,33 @@ class GlasCatalogTest {
     }
 
     @Test fun diff() {
-        val r = shipped.getValue(GlasKind.V3)
-        val v = GlasCatalog.voice(GlasKind.V3, r, null)
+        val r = shipped.getValue("V3")
+        val st = shipped.getValue("STRESS")
+        val v = voice(GlasKind.V3)
         val c = Catalog("abc", listOf(v))
         assertEquals(UpdateKind.NONE, c.diff(installed(v)).kind)
-        val next = GlasCatalog.voice(GlasKind.V3, r.copy(date = r.date + 1, files = r.files.map { if (it.name == "sound.onnx") it.copy(oid = "00") else it }), null)
+        val next = voice(GlasKind.V3, shipped + ("V3" to r.copy(date = st.date + 1, files = r.files.map { if (it.name == "sound.onnx") it.copy(oid = "00") else it })))
         val u = Catalog("abc", listOf(next)).diff(installed(v))
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(5, u.files.size)
         // An older catalog entry is no update, a changed license is one
         assertEquals(UpdateKind.NONE, c.diff(installed(next)).kind)
-        assertEquals(UpdateKind.MODEL, Catalog("abc", listOf(GlasCatalog.voice(GlasKind.V3, r.copy(date = r.date + 1, license = "X"), null))).diff(installed(v)).kind)
+        assertEquals(UpdateKind.MODEL, Catalog("abc", listOf(voice(GlasKind.V3, shipped + ("V3" to r.copy(date = st.date + 1, license = "X"))))).diff(installed(v)).kind)
         assertEquals(UpdateSkip.sig(v), UpdateSkip.sig(v.glas!!.sig, "", ""))
     }
 
+    @Test fun newStressModelUpdatesEveryVoice() {
+        val st = shipped.getValue("STRESS")
+        val next = GlasCatalog.voices(shipped + ("STRESS" to st.copy(sha = "ff", date = st.date + 1, files = st.files.map { it.copy(oid = "00") })))
+        for (v in GlasCatalog.voices(shipped)) assertEquals(UpdateKind.MODEL, Catalog("abc", next).diff(installed(v)).kind)
+        val f = voice(GlasKind.V2).files.first { it.name == "stress.onnx" }
+        assertEquals("monydochev/bgmstress2", f.repo)
+        assertEquals(st.sha, f.sha)
+        assertEquals("word stress 3.0", GlasCatalog.voices(shipped, mapOf("STRESS" to "3.0"))[0].glas!!.newer)
+    }
+
     @Test fun taskKeepsRepoAndNames() {
-        val v = GlasCatalog.voice(GlasKind.V2, shipped.getValue(GlasKind.V2), null)
+        val v = voice(GlasKind.V2)
         val t = DownloadTask(v.key, v.key, v.sha, null, v.files, v.repo, v.glas)
         assertEquals(t, DownloadTask.fromJson(JSONObject(t.toJson().toString())))
         assertEquals(setOf("text.onnx", "prosody.onnx", "sound.onnx", "stress.onnx"), t.files.map { it.name }.toSet())
@@ -76,8 +89,8 @@ class GlasCatalogTest {
     }
 
     @Test fun cardStatesLicenseAndCredits() {
-        for ((k, r) in shipped) assertEquals(listOf(r.license), ModelCard.licenses(GlasCatalog.card(GlasCatalog.voice(k, r, null).glas!!)))
-        assertTrue("Sebastian Bodza" in GlasCatalog.card(GlasCatalog.voice(GlasKind.FAST, shipped.getValue(GlasKind.FAST), null).glas!!))
+        for (v in GlasCatalog.voices(shipped)) assertEquals(listOf(v.glas!!.license), ModelCard.licenses(GlasCatalog.card(v.glas!!)))
+        assertTrue("Sebastian Bodza" in GlasCatalog.card(voice(GlasKind.FAST).glas!!))
     }
 
     @Test fun speakersOfBgmtts3() {

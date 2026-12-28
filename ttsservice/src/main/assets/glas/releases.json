@@ -20,11 +20,6 @@
     "path": "decoder_gen.mix.onnx",
     "size": 8856197,
     "oid": "c38e8deaf56d402db88f66cc9e3b121ff11cc6e5a6dafeefa7dea8db7dfcfb10"
-   },
-   {
-    "path": "stress_small.onnx",
-    "size": 18430612,
-    "oid": "608529df8a9050bb18e2c2ba586b0d5bc7aa095ad91cf0c470b20d3cfef6f5c8"
    }
   ]
  },
@@ -51,11 +46,6 @@
     "oid": "1c91cc599898db507220a416168a0c067735b6e2509c9eee23ee0ca5844c0d38"
    },
    {
-    "path": "stress_small.onnx",
-    "size": 18430612,
-    "oid": "608529df8a9050bb18e2c2ba586b0d5bc7aa095ad91cf0c470b20d3cfef6f5c8"
-   },
-   {
     "path": "voices.json",
     "size": 382,
     "oid": "ee698d32d5b55390d421bf5fe4a57ef40159ac9d"
@@ -78,11 +68,20 @@
     "path": "sound.q8.onnx",
     "size": 19477533,
     "oid": "8d46cbe972de16e656fe47c2040e491312543a26ad1943247d30c669e6361e49"
-   },
+   }
+  ]
+ },
+ "STRESS": {
+  "sha": "721c1751f0b9f0a7ccb0da09d8a34563f67ab211",
+  "version": "2.1.0",
+  "license": "MIT",
+  "date": "2026-12-28T03:49:06.000Z",
+  "sample": "",
+  "files": [
    {
-    "path": "stress_small.onnx",
-    "size": 18430612,
-    "oid": "608529df8a9050bb18e2c2ba586b0d5bc7aa095ad91cf0c470b20d3cfef6f5c8"
+    "path": "stress.onnx",
+    "size": 18571355,
+    "oid": "d472a92b27ebd86f1b3ec4daa2bb3d9ba9159ea7e439d1e3ee171e03cc0a38a1"
    }
   ]
  }
