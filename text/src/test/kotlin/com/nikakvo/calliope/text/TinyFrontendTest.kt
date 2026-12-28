@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -149,7 +149,7 @@ class TinyFrontendTest {
         for (id in ids) {
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id in setOf("ru", "en", "te", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id in setOf("ru", "en", "te", "pt", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->
@@ -173,6 +173,8 @@ class TinyFrontendTest {
                 // Zeros behind the point, dates and times, which the original reads wrong
                 "fa" -> Regex("[0-9\u06F0-\u06F9][.\u066B/][0\u06F0]|/[0-9\u06F0-\u06F9]+/|[0-9\u06F0-\u06F9]:[0-9\u06F0-\u06F9]").containsMatchIn(text)
                 "hi" -> Regex("^\\d{1,2}[.)]").containsMatchIn(text) || text[0] in '\u0966'..'\u096F' || Regex("[A-Za-z]").containsMatchIn(hindi.normalize(text))
+                // More than whole numbers written in words, on purpose
+                "pt" -> PortugueseNormalizer.normalize(text) != plainPortuguese(text)
                 // Years, other kinds of numbers and money, short forms, letters of other alphabets, a dash as a pause, signs between words
                 "te" -> Regex("(?<!\\d)1[1-9]\\d\\d(?!\\d)|\\d[.,]\\d|\\d:\\d\\d:|\\d ?వ(?!\\p{M})|\\d ?[-–]\\d| [-–—]+ |—|రూ\\.|[&/+…]|[A-Za-z]|°").containsMatchIn(text) ||
                     text.split(' ', '.').any { TeluguNormalizer.isShort(it) && "$it." in text }
@@ -194,6 +196,27 @@ class TinyFrontendTest {
         }
         File(ref, "diff.txt").writeText(report.toString())
         assertEquals("see diff.txt", 0, bad)
+    }
+
+    @Test fun portuguese() {
+        fun n(s: String) = PortugueseNormalizer.normalize(s)
+        assertEquals("No século vinte, Dom João e a senhora Dona Maria foram a São Pedro.", n("No séc. XX, D. João e a Sra. D. Maria foram a S. Pedro."))
+        assertEquals("Às catorze e trinta de vinte e cinco de Julho de dois mil e vinte e seis", n("Às 14h30 de 25/07/2026"))
+        assertEquals("Custa dezanove euros e noventa cêntimos, um milhão de euros, duzentas e duas mulheres", n("Custa 19,90 €, 1 000 000 €, 202 mulheres"))
+        assertEquals("menos cinco graus, cento e vinte e três vírgula oitenta e dois quilómetros quadrados, cinco gê", n("-5 °C, 123.82 km², 5G"))
+        assertEquals("Luís catorze e João Paulo segundo, a segunda edição", n("Luís XIV e João Paulo II, a 2.ª edição"))
+        // Only a yes/no question rises
+        val yes = { s: String -> TinyPortuguese.isYesNoQuestion(s) }
+        assertTrue(yes("Viste a chuva?"))
+        assertTrue(!yes("Onde está a chuva?") && !yes("Queres chá ou café?") && !yes("Está a chover."))
+        assertEquals(listOf("No séc. XX, a Sra. Maria veio.", "Depois saiu."), SentenceSplitter().split("No séc. XX, a Sra. Maria veio. Depois saiu."))
+    }
+
+    /** The marks of the original and whole numbers in words, nothing else. */
+    private fun plainPortuguese(text: String): String {
+        val marks = "\u2018'\u2019'\u201C\"\u201D\"\u00AB\"\u00BB\"\u2013\u2014[(])\u00A0 ".chunked(2).associate { it[0] to it[1] }
+        val s = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC).map { marks[it] ?: it }.joinToString("").replace(Regex("\\.{3,}"), "\u2026")
+        return Regex("[0-9]+").replace(s) { PortugueseNormalizer.cardinal(it.value.toLong()) }.replace(Regex("\\s+"), " ").trim()
     }
 
     private fun show(f: TinyFrontend, s: String): String {

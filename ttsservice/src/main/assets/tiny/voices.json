@@ -694,5 +694,35 @@
     "sample": "te/samples/surprised.wav"
    }
   ]
+ },
+ {
+  "key": "pt_PT-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "pt",
+  "language": "pt_PT",
+  "native": "Português",
+  "english": "Portuguese",
+  "country": "Portugal",
+  "repo": "joserui/tiny-voca-pt-pt",
+  "sha": "faba20309ed835125782d9fd72f70de0c0da9a63",
+  "path": "onnx/tiny-voca-pt-pt-2.1.onnx",
+  "size": 41277639,
+  "sha256": "5e535a01cd7690cd7525e408257f6e304b9f0506705ba201f92c4331f584209a",
+  "date": "2026-11-30T17:27:22.000Z",
+  "license": "Apache-2.0",
+  "credit": "José Rui (tiny-voca-pt-pt), trained on synthetic speech",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": -2.8,
+    "sample": "samples/F07-1-jardim.wav"
+   },
+   {
+    "name": "Man",
+    "gain": -1.4,
+    "sample": "samples/M02-1-jardim.wav"
+   }
+  ]
  }
 ]

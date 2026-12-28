@@ -29,7 +29,7 @@ internal object BrazilianNormalizer {
         "septingentésimo octingentésimo noningentésimo").split(' ')
 
     /** Nouns that make a number before them feminine ("duas pessoas"). */
-    private val FEMININE = ("pessoa pessoas hora horas vez vezes semana semanas casa casas criança crianças mulher mulheres coisa coisas " +
+    internal val FEMININE = ("pessoa pessoas hora horas vez vezes semana semanas casa casas criança crianças mulher mulheres coisa coisas " +
         "página páginas palavra palavras cidade cidades empresa empresas opção opções pergunta perguntas resposta " +
         "respostas vaga vagas unidade unidades tonelada toneladas caixa caixas garrafa garrafas xícara xícaras colher " +
         "colheres fatia fatias maçã maçãs laranja laranjas banana bananas noite noites manhã manhãs tarde tardes aula " +

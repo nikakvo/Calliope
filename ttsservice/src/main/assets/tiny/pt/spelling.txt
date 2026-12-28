@@ -1,0 +1,8586 @@
+# Spelling lists for the European Portuguese TinyVoca voice of Calliope, generated: do not edit by hand.
+# Copyright (C) 2006-2009 Jose Joao de Almeida, Rui Vilela, Alberto Simoes, Dep. Informatica, Universidade do Minho
+# Derived in 2026 from their Hunspell dictionaries for European Portuguese (Natura project, version 20251001, licensed
+# under GPL 2, LGPL 2.1 or MPL 1.1; used here under LGPL 2.1 and, as its section 3 allows, distributed under GPL 3), with
+# the tools of pronuncia-pt 0.4.6 by Jose Rui (Apache License 2.0). Source: https://natura.di.uminho.pt
+# silent, other: spelling of today and before 1990; spoken: words whose c or p is said; brazil: Brazilian and
+# Portuguese spelling; trema: words whose u after q or g is said.
+[silent]
+abjeta abjecta
+abjetas abjectas
+abjeto abjecto
+abjetos abjectos
+abjeção abjecção
+abjeções abjecções
+abstracionismo abstraccionismo
+abstracionismos abstraccionismos
+abstracionista abstraccionista
+abstracionistas abstraccionistas
+abstrata abstracta
+abstratamente abstractamente
+abstratas abstractas
+abstratismo abstractismo
+abstratismos abstractismos
+abstrativo abstractivo
+abstrato abstracto
+abstratos abstractos
+abstração abstracção
+abstrações abstracções
+aceção acepção
+aceções acepções
+aciona acciona
+acionada accionada
+acionadas accionadas
+acionado accionado
+acionador accionador
+acionadora accionadora
+acionadoras accionadoras
+acionadores accionadores
+acionados accionados
+acionai accionai
+acionais accionais
+acional accional
+acionam accionam
+acionamento accionamento
+acionamentos accionamentos
+acionamos accionamos
+acionando accionando
+acionar accionar
+acionara accionara
+acionaram accionaram
+acionaras accionaras
+acionardes accionardes
+acionarei accionarei
+acionareis accionareis
+acionarem accionarem
+acionaremos accionaremos
+acionares accionares
+acionaria accionaria
+acionariam accionariam
+acionarias accionarias
+acionarmos accionarmos
+acionará accionará
+acionarás accionarás
+acionarão accionarão
+acionaríamos accionaríamos
+acionaríeis accionaríeis
+acionas accionas
+acionasse accionasse
+acionassem accionassem
+acionasses accionasses
+acionaste accionaste
+acionastes accionastes
+acionava accionava
+acionavam accionavam
+acionavas accionavas
+acione accione
+acionei accionei
+acioneis accioneis
+acionem accionem
+acionemos accionemos
+aciones acciones
+acionista accionista
+acionistas accionistas
+aciono acciono
+acionou accionou
+acioná accioná
+acionámos accionámos
+acionáramos accionáramos
+acionáreis accionáreis
+acionásseis accionásseis
+acionássemos accionássemos
+acionávamos accionávamos
+acionáveis accionáveis
+acionável accionável
+adjetiva adjectiva
+adjetivada adjectivada
+adjetivadas adjectivadas
+adjetivado adjectivado
+adjetivados adjectivados
+adjetivai adjectivai
+adjetivais adjectivais
+adjetival adjectival
+adjetivam adjectivam
+adjetivamos adjectivamos
+adjetivando adjectivando
+adjetivar adjectivar
+adjetivara adjectivara
+adjetivaram adjectivaram
+adjetivaras adjectivaras
+adjetivardes adjectivardes
+adjetivarei adjectivarei
+adjetivareis adjectivareis
+adjetivarem adjectivarem
+adjetivaremos adjectivaremos
+adjetivares adjectivares
+adjetivaria adjectivaria
+adjetivariam adjectivariam
+adjetivarias adjectivarias
+adjetivarmos adjectivarmos
+adjetivará adjectivará
+adjetivarás adjectivarás
+adjetivarão adjectivarão
+adjetivaríamos adjectivaríamos
+adjetivaríeis adjectivaríeis
+adjetivas adjectivas
+adjetivasse adjectivasse
+adjetivassem adjectivassem
+adjetivasses adjectivasses
+adjetivaste adjectivaste
+adjetivastes adjectivastes
+adjetivava adjectivava
+adjetivavam adjectivavam
+adjetivavas adjectivavas
+adjetivação adjectivação
+adjetivações adjectivações
+adjetive adjective
+adjetivei adjectivei
+adjetiveis adjectiveis
+adjetivem adjectivem
+adjetivemos adjectivemos
+adjetives adjectives
+adjetividade adjectividade
+adjetividades adjectividades
+adjetivo adjectivo
+adjetivos adjectivos
+adjetivou adjectivou
+adjetivá adjectivá
+adjetivámos adjectivámos
+adjetiváramos adjectiváramos
+adjetiváreis adjectiváreis
+adjetivásseis adjectivásseis
+adjetivássemos adjectivássemos
+adjetivávamos adjectivávamos
+adjetiváveis adjectiváveis
+adota adopta
+adotada adoptada
+adotadas adoptadas
+adotado adoptado
+adotados adoptados
+adotai adoptai
+adotais adoptais
+adotam adoptam
+adotamos adoptamos
+adotando adoptando
+adotante adoptante
+adotantes adoptantes
+adotar adoptar
+adotara adoptara
+adotaram adoptaram
+adotaras adoptaras
+adotardes adoptardes
+adotarei adoptarei
+adotareis adoptareis
+adotarem adoptarem
+adotaremos adoptaremos
+adotares adoptares
+adotaria adoptaria
+adotariam adoptariam
+adotarias adoptarias
+adotarmos adoptarmos
+adotará adoptará
+adotarás adoptarás
+adotarão adoptarão
+adotaríamos adoptaríamos
+adotaríeis adoptaríeis
+adotas adoptas
+adotasse adoptasse
+adotassem adoptassem
+adotasses adoptasses
+adotaste adoptaste
+adotastes adoptastes
+adotava adoptava
+adotavam adoptavam
+adotavas adoptavas
+adote adopte
+adotei adoptei
+adoteis adopteis
+adotem adoptem
+adotemos adoptemos
+adotes adoptes
+adotiva adoptiva
+adotivas adoptivas
+adotivo adoptivo
+adotivos adoptivos
+adoto adopto
+adotou adoptou
+adotá adoptá
+adotámos adoptámos
+adotáramos adoptáramos
+adotáreis adoptáreis
+adotásseis adoptásseis
+adotássemos adoptássemos
+adotávamos adoptávamos
+adotáveis adoptáveis
+adoção adopção
+adoções adopções
+afeta afecta
+afetada afectada
+afetadamente afectadamente
+afetadas afectadas
+afetado afectado
+afetados afectados
+afetai afectai
+afetais afectais
+afetam afectam
+afetamos afectamos
+afetando afectando
+afetante afectante
+afetantes afectantes
+afetar afectar
+afetara afectara
+afetaram afectaram
+afetaras afectaras
+afetardes afectardes
+afetarei afectarei
+afetareis afectareis
+afetarem afectarem
+afetaremos afectaremos
+afetares afectares
+afetaria afectaria
+afetariam afectariam
+afetarias afectarias
+afetarmos afectarmos
+afetará afectará
+afetarás afectarás
+afetarão afectarão
+afetaríamos afectaríamos
+afetaríeis afectaríeis
+afetas afectas
+afetasse afectasse
+afetassem afectassem
+afetasses afectasses
+afetaste afectaste
+afetastes afectastes
+afetava afectava
+afetavam afectavam
+afetavas afectavas
+afetação afectação
+afetações afectações
+afete afecte
+afetei afectei
+afeteis afecteis
+afetem afectem
+afetemos afectemos
+afetes afectes
+afetiva afectiva
+afetivamente afectivamente
+afetivas afectivas
+afetividade afectividade
+afetividades afectividades
+afetivo afectivo
+afetivos afectivos
+afeto afecto
+afetos afectos
+afetou afectou
+afetuosa afectuosa
+afetuosamente afectuosamente
+afetuosas afectuosas
+afetuosidade afectuosidade
+afetuosidades afectuosidades
+afetuoso afectuoso
+afetá afectá
+afetámos afectámos
+afetáramos afectáramos
+afetáreis afectáreis
+afetásseis afectásseis
+afetássemos afectássemos
+afetávamos afectávamos
+afetáveis afectáveis
+afeção afecção
+afeções afecções
+anorética anoréctica
+anoréticas anorécticas
+anorético anoréctico
+anoréticos anorécticos
+anteato anteacto
+anteprojeto anteprojecto
+anteprojetos anteprojectos
+anticoncecionais anticoncepcionais
+anticoncecional anticoncepcional
+anticoncetivo anticonceptivo
+anticética anticéptica
+anticéticas anticépticas
+anticético anticéptico
+anticéticos anticépticos
+apercetibilidade aperceptibilidade
+apercetibilidades aperceptibilidades
+apercetivo aperceptivo
+apercetível aperceptível
+apodítica apodíctica
+apodíticas apodícticas
+apodítico apodíctico
+arquiteta arquitecta
+arquitetada arquitectada
+arquitetadas arquitectadas
+arquitetado arquitectado
+arquitetados arquitectados
+arquitetai arquitectai
+arquitetais arquitectais
+arquitetam arquitectam
+arquitetamos arquitectamos
+arquitetando arquitectando
+arquitetar arquitectar
+arquitetara arquitectara
+arquitetaram arquitectaram
+arquitetaras arquitectaras
+arquitetardes arquitectardes
+arquitetarei arquitectarei
+arquitetareis arquitectareis
+arquitetarem arquitectarem
+arquitetaremos arquitectaremos
+arquitetares arquitectares
+arquitetaria arquitectaria
+arquitetariam arquitectariam
+arquitetarias arquitectarias
+arquitetarmos arquitectarmos
+arquitetará arquitectará
+arquitetarás arquitectarás
+arquitetarão arquitectarão
+arquitetaríamos arquitectaríamos
+arquitetaríeis arquitectaríeis
+arquitetas arquitectas
+arquitetasse arquitectasse
+arquitetassem arquitectassem
+arquitetasses arquitectasses
+arquitetaste arquitectaste
+arquitetastes arquitectastes
+arquitetava arquitectava
+arquitetavam arquitectavam
+arquitetavas arquitectavas
+arquitetação arquitectação
+arquitetações arquitectações
+arquitete arquitecte
+arquitetei arquitectei
+arquiteteis arquitecteis
+arquitetem arquitectem
+arquitetemos arquitectemos
+arquitetes arquitectes
+arquiteto arquitecto
+arquitetor arquitector
+arquitetos arquitectos
+arquitetou arquitectou
+arquitetura arquitectura
+arquiteturais arquitecturais
+arquitetural arquitectural
+arquiteturas arquitecturas
+arquitetá arquitectá
+arquitetámos arquitectámos
+arquitetáramos arquitectáramos
+arquitetáreis arquitectáreis
+arquitetásseis arquitectásseis
+arquitetássemos arquitectássemos
+arquitetávamos arquitectávamos
+arquitetáveis arquitectáveis
+arquitetónica arquitectónica
+arquitetónicas arquitectónicas
+arquitetónico arquitectónico
+arquitetónicos arquitectónicos
+aspeto aspecto
+aspetos aspectos
+aspetuais aspectuais
+aspetual aspectual
+assintaticamente assintacticamente
+assintático assintáctico
+assintáticos assintácticos
+ativa activa
+ativada activada
+ativadas activadas
+ativado activado
+ativador activador
+ativadora activadora
+ativadoras activadoras
+ativadores activadores
+ativados activados
+ativai activai
+ativais activais
+ativam activam
+ativamente activamente
+ativamos activamos
+ativando activando
+ativante activante
+ativantes activantes
+ativar activar
+ativara activara
+ativaram activaram
+ativaras activaras
+ativardes activardes
+ativarei activarei
+ativareis activareis
+ativarem activarem
+ativaremos activaremos
+ativares activares
+ativaria activaria
+ativariam activariam
+ativarias activarias
+ativarmos activarmos
+ativará activará
+ativarás activarás
+ativarão activarão
+ativaríamos activaríamos
+ativaríeis activaríeis
+ativas activas
+ativasse activasse
+ativassem activassem
+ativasses activasses
+ativaste activaste
+ativastes activastes
+ativava activava
+ativavam activavam
+ativavas activavas
+ativação activação
+ativações activações
+ative active
+ativei activei
+ativeis activeis
+ativem activem
+ativemos activemos
+atives actives
+atividade actividade
+atividades actividades
+ativismo activismo
+ativismos activismos
+ativista activista
+ativistas activistas
+ativo activo
+ativos activos
+ativou activou
+ativá activá
+ativámos activámos
+ativáramos activáramos
+ativáreis activáreis
+ativásseis activásseis
+ativássemos activássemos
+ativávamos activávamos
+ativáveis activáveis
+ator actor
+atores actores
+atos actos
+atrativa atractiva
+atrativas atractivas
+atratividade atractividade
+atratividades atractividades
+atrativo atractivo
+atrativos atractivos
+atração atracção
+atrações atracções
+atriz actriz
+atrizes actrizes
+atua actua
+atuada actuada
+atuadas actuadas
+atuado actuado
+atuador actuador
+atuadora actuadora
+atuadoras actuadoras
+atuadores actuadores
+atuados actuados
+atuai actuai
+atuais actuais
+atual actual
+atualidade actualidade
+atualidades actualidades
+atualismo actualismo
+atualismos actualismos
+atualista actualista
+atualistas actualistas
+atualiza actualiza
+atualizada actualizada
+atualizadas actualizadas
+atualizado actualizado
+atualizador actualizador
+atualizadora actualizadora
+atualizadoras actualizadoras
+atualizadores actualizadores
+atualizados actualizados
+atualizadíssima actualizadíssima
+atualizadíssimas actualizadíssimas
+atualizadíssimo actualizadíssimo
+atualizadíssimos actualizadíssimos
+atualizai actualizai
+atualizais actualizais
+atualizam actualizam
+atualizamos actualizamos
+atualizando actualizando
+atualizar actualizar
+atualizara actualizara
+atualizaram actualizaram
+atualizaras actualizaras
+atualizardes actualizardes
+atualizarei actualizarei
+atualizareis actualizareis
+atualizarem actualizarem
+atualizaremos actualizaremos
+atualizares actualizares
+atualizaria actualizaria
+atualizariam actualizariam
+atualizarias actualizarias
+atualizarmos actualizarmos
+atualizará actualizará
+atualizarás actualizarás
+atualizarão actualizarão
+atualizaríamos actualizaríamos
+atualizaríeis actualizaríeis
+atualizas actualizas
+atualizasse actualizasse
+atualizassem actualizassem
+atualizasses actualizasses
+atualizaste actualizaste
+atualizastes actualizastes
+atualizava actualizava
+atualizavam actualizavam
+atualizavas actualizavas
+atualização actualização
+atualizações actualizações
+atualize actualize
+atualizei actualizei
+atualizeis actualizeis
+atualizem actualizem
+atualizemos actualizemos
+atualizes actualizes
+atualizo actualizo
+atualizou actualizou
+atualizá actualizá
+atualizámos actualizámos
+atualizáramos actualizáramos
+atualizáreis actualizáreis
+atualizásseis actualizásseis
+atualizássemos actualizássemos
+atualizávamos actualizávamos
+atualizáveis actualizáveis
+atualizável actualizável
+atualmente actualmente
+atuam actuam
+atuamos actuamos
+atuando actuando
+atuante actuante
+atuantes actuantes
+atuar actuar
+atuara actuara
+atuaram actuaram
+atuaras actuaras
+atuardes actuardes
+atuarei actuarei
+atuareis actuareis
+atuarem actuarem
+atuaremos actuaremos
+atuares actuares
+atuaria actuaria
+atuariam actuariam
+atuarias actuarias
+atuarmos actuarmos
+atuará actuará
+atuarás actuarás
+atuarão actuarão
+atuaríamos actuaríamos
+atuaríeis actuaríeis
+atuas actuas
+atuasse actuasse
+atuassem actuassem
+atuasses actuasses
+atuaste actuaste
+atuastes actuastes
+atuava actuava
+atuavam actuavam
+atuavas actuavas
+atuação actuação
+atuações actuações
+atue actue
+atuei actuei
+atueis actueis
+atuem actuem
+atuemos actuemos
+atues actues
+atuo actuo
+atuou actuou
+atuámos actuámos
+atuáramos actuáramos
+atuáreis actuáreis
+atuásseis actuásseis
+atuássemos actuássemos
+atuávamos actuávamos
+atuáveis actuáveis
+autocorretivo autocorrectivo
+autocorretivos autocorrectivos
+autocorretor autocorrector
+autocorretores autocorrectores
+autocorreção autocorrecção
+autocorreções autocorrecções
+autodidata autodidacta
+autodidatas autodidactas
+autodidática autodidáctica
+ação acção
+ações acções
+batismais baptismais
+batismal baptismal
+batismo baptismo
+batismos baptismos
+batista baptista
+batistas baptistas
+batiza baptiza
+batizada baptizada
+batizadas baptizadas
+batizado baptizado
+batizados baptizados
+batizai baptizai
+batizais baptizais
+batizam baptizam
+batizamos baptizamos
+batizando baptizando
+batizante baptizante
+batizantes baptizantes
+batizar baptizar
+batizara baptizara
+batizaram baptizaram
+batizaras baptizaras
+batizardes baptizardes
+batizarei baptizarei
+batizareis baptizareis
+batizarem baptizarem
+batizaremos baptizaremos
+batizares baptizares
+batizaria baptizaria
+batizariam baptizariam
+batizarias baptizarias
+batizarmos baptizarmos
+batizará baptizará
+batizarás baptizarás
+batizarão baptizarão
+batizaríamos baptizaríamos
+batizaríeis baptizaríeis
+batizas baptizas
+batizasse baptizasse
+batizassem baptizassem
+batizasses baptizasses
+batizaste baptizaste
+batizastes baptizastes
+batizava baptizava
+batizavam baptizavam
+batizavas baptizavas
+batize baptize
+batizei baptizei
+batizeis baptizeis
+batizem baptizem
+batizemos baptizemos
+batizes baptizes
+batizo baptizo
+batizou baptizou
+batizá baptizá
+batizámos baptizámos
+batizáramos baptizáramos
+batizáreis baptizáreis
+batizásseis baptizásseis
+batizássemos baptizássemos
+batizávamos baptizávamos
+batizáveis baptizáveis
+bidirecionais bidireccionais
+bidirecional bidireccional
+bioeletricidade bioelectricidade
+bioeletricidades bioelectricidades
+birrefração birrefracção
+bisseta bissecta
+bissetada bissectada
+bissetadas bissectadas
+bissetado bissectado
+bissetados bissectados
+bissetai bissectai
+bissetais bissectais
+bissetam bissectam
+bissetamos bissectamos
+bissetando bissectando
+bissetar bissectar
+bissetara bissectara
+bissetaram bissectaram
+bissetaras bissectaras
+bissetardes bissectardes
+bissetarei bissectarei
+bissetareis bissectareis
+bissetarem bissectarem
+bissetaremos bissectaremos
+bissetares bissectares
+bissetaria bissectaria
+bissetariam bissectariam
+bissetarias bissectarias
+bissetarmos bissectarmos
+bissetará bissectará
+bissetarás bissectarás
+bissetarão bissectarão
+bissetaríamos bissectaríamos
+bissetaríeis bissectaríeis
+bissetas bissectas
+bissetasse bissectasse
+bissetassem bissectassem
+bissetasses bissectasses
+bissetaste bissectaste
+bissetastes bissectastes
+bissetava bissectava
+bissetavam bissectavam
+bissetavas bissectavas
+bissete bissecte
+bissetei bissectei
+bisseteis bissecteis
+bissetem bissectem
+bissetemos bissectemos
+bissetes bissectes
+bisseto bissecto
+bissetor bissector
+bissetou bissectou
+bissetriz bissectriz
+bissetrizes bissectrizes
+bissetá bissectá
+bissetámos bissectámos
+bissetáramos bissectáramos
+bissetáreis bissectáreis
+bissetásseis bissectásseis
+bissetássemos bissectássemos
+bissetávamos bissectávamos
+bissetáveis bissectáveis
+caquética caquéctica
+caquéticas caquécticas
+caquético caquéctico
+caquéticos caquécticos
+catos cactos
+ceticismo cepticismo
+ceticismos cepticismos
+cetro ceptro
+cetros ceptros
+coativa coactiva
+coativas coactivas
+coativo coactivo
+coativos coactivos
+coator coactor
+coatores coactores
+coação coacção
+coações coacções
+coleciona colecciona
+colecionada coleccionada
+colecionadas coleccionadas
+colecionado coleccionado
+colecionador coleccionador
+colecionadora coleccionadora
+colecionadoras coleccionadoras
+colecionadores coleccionadores
+colecionados coleccionados
+colecionai coleccionai
+colecionais coleccionais
+colecionam coleccionam
+colecionamos coleccionamos
+colecionando coleccionando
+colecionar coleccionar
+colecionara coleccionara
+colecionaram coleccionaram
+colecionaras coleccionaras
+colecionardes coleccionardes
+colecionarei coleccionarei
+colecionareis coleccionareis
+colecionarem coleccionarem
+colecionaremos coleccionaremos
+colecionares coleccionares
+colecionaria coleccionaria
+colecionariam coleccionariam
+colecionarias coleccionarias
+colecionarmos coleccionarmos
+colecionará coleccionará
+colecionarás coleccionarás
+colecionarão coleccionarão
+colecionaríamos coleccionaríamos
+colecionaríeis coleccionaríeis
+colecionas coleccionas
+colecionasse coleccionasse
+colecionassem coleccionassem
+colecionasses coleccionasses
+colecionaste coleccionaste
+colecionastes coleccionastes
+colecionava coleccionava
+colecionavam coleccionavam
+colecionavas coleccionavas
+colecionação coleccionação
+colecionações coleccionações
+colecione coleccione
+colecionei coleccionei
+colecioneis coleccioneis
+colecionem coleccionem
+colecionemos coleccionemos
+coleciones colecciones
+colecionismo coleccionismo
+colecionismos coleccionismos
+colecionista coleccionista
+colecionistas coleccionistas
+coleciono colecciono
+colecionou coleccionou
+colecioná coleccioná
+colecionámos coleccionámos
+colecionáramos coleccionáramos
+colecionáreis coleccionáreis
+colecionásseis coleccionásseis
+colecionássemos coleccionássemos
+colecionávamos coleccionávamos
+colecionáveis coleccionáveis
+coleta colecta
+coletada colectada
+coletadas colectadas
+coletado colectado
+coletados colectados
+coletai colectai
+coletais colectais
+coletam colectam
+coletamos colectamos
+coletando colectando
+coletar colectar
+coletara colectara
+coletaram colectaram
+coletaras colectaras
+coletardes colectardes
+coletarei colectarei
+coletareis colectareis
+coletarem colectarem
+coletaremos colectaremos
+coletares colectares
+coletaria colectaria
+coletariam colectariam
+coletarias colectarias
+coletarmos colectarmos
+coletará colectará
+coletarás colectarás
+coletarão colectarão
+coletaríamos colectaríamos
+coletaríeis colectaríeis
+coletas colectas
+coletasse colectasse
+coletassem colectassem
+coletasses colectasses
+coletaste colectaste
+coletastes colectastes
+coletava colectava
+coletavam colectavam
+coletavas colectavas
+coletei colectei
+coleteis colecteis
+coletem colectem
+coletemos colectemos
+coletiva colectiva
+coletivamente colectivamente
+coletivas colectivas
+coletividade colectividade
+coletividades colectividades
+coletivismo colectivismo
+coletivismos colectivismos
+coletivista colectivista
+coletivistas colectivistas
+coletivo colectivo
+coletivos colectivos
+coleto colecto
+coletor colector
+coletores colectores
+coletoria colectoria
+coletou colectou
+coletá colectá
+coletámos colectámos
+coletáramos colectáramos
+coletáreis colectáreis
+coletásseis colectásseis
+coletássemos colectássemos
+coletávamos colectávamos
+coletáveis colectáveis
+coletável colectável
+coletânea colectânea
+coletâneas colectâneas
+coletâneo colectâneo
+coleção colecção
+coleções colecções
+concecional concepcional
+concecionário concepcionário
+concetivas conceptivas
+concetivo conceptivo
+conceção concepção
+conceções concepções
+confeciona confecciona
+confecionada confeccionada
+confecionadas confeccionadas
+confecionado confeccionado
+confecionador confeccionador
+confecionadora confeccionadora
+confecionadoras confeccionadoras
+confecionadores confeccionadores
+confecionados confeccionados
+confecionai confeccionai
+confecionais confeccionais
+confecionam confeccionam
+confecionamos confeccionamos
+confecionando confeccionando
+confecionar confeccionar
+confecionara confeccionara
+confecionaram confeccionaram
+confecionaras confeccionaras
+confecionardes confeccionardes
+confecionarei confeccionarei
+confecionareis confeccionareis
+confecionarem confeccionarem
+confecionaremos confeccionaremos
+confecionares confeccionares
+confecionaria confeccionaria
+confecionariam confeccionariam
+confecionarias confeccionarias
+confecionarmos confeccionarmos
+confecionará confeccionará
+confecionarás confeccionarás
+confecionarão confeccionarão
+confecionaríamos confeccionaríamos
+confecionaríeis confeccionaríeis
+confecionas confeccionas
+confecionasse confeccionasse
+confecionassem confeccionassem
+confecionasses confeccionasses
+confecionaste confeccionaste
+confecionastes confeccionastes
+confecionava confeccionava
+confecionavam confeccionavam
+confecionavas confeccionavas
+confecione confeccione
+confecionei confeccionei
+confecioneis confeccioneis
+confecionem confeccionem
+confecionemos confeccionemos
+confeciones confecciones
+confeciono confecciono
+confecionou confeccionou
+confecioná confeccioná
+confecionámos confeccionámos
+confecionáramos confeccionáramos
+confecionáreis confeccionáreis
+confecionásseis confeccionásseis
+confecionássemos confeccionássemos
+confecionávamos confeccionávamos
+confecionáveis confeccionáveis
+confeção confecção
+confeções confecções
+conjetura conjectura
+conjeturada conjecturada
+conjeturadas conjecturadas
+conjeturado conjecturado
+conjeturador conjecturador
+conjeturadora conjecturadora
+conjeturadoras conjecturadoras
+conjeturadores conjecturadores
+conjeturados conjecturados
+conjeturai conjecturai
+conjeturais conjecturais
+conjetural conjectural
+conjeturam conjecturam
+conjeturamos conjecturamos
+conjeturando conjecturando
+conjeturar conjecturar
+conjeturara conjecturara
+conjeturaram conjecturaram
+conjeturaras conjecturaras
+conjeturardes conjecturardes
+conjeturarei conjecturarei
+conjeturareis conjecturareis
+conjeturarem conjecturarem
+conjeturaremos conjecturaremos
+conjeturares conjecturares
+conjeturaria conjecturaria
+conjeturariam conjecturariam
+conjeturarias conjecturarias
+conjeturarmos conjecturarmos
+conjeturará conjecturará
+conjeturarás conjecturarás
+conjeturarão conjecturarão
+conjeturaríamos conjecturaríamos
+conjeturaríeis conjecturaríeis
+conjeturas conjecturas
+conjeturasse conjecturasse
+conjeturassem conjecturassem
+conjeturasses conjecturasses
+conjeturaste conjecturaste
+conjeturastes conjecturastes
+conjeturava conjecturava
+conjeturavam conjecturavam
+conjeturavas conjecturavas
+conjeture conjecture
+conjeturei conjecturei
+conjetureis conjectureis
+conjeturem conjecturem
+conjeturemos conjecturemos
+conjetures conjectures
+conjeturo conjecturo
+conjeturou conjecturou
+conjeturá conjecturá
+conjeturámos conjecturámos
+conjeturáramos conjecturáramos
+conjeturáreis conjecturáreis
+conjeturásseis conjecturásseis
+conjeturássemos conjecturássemos
+conjeturávamos conjecturávamos
+conjeturáveis conjecturáveis
+conjeturável conjecturável
+conspeção conspecção
+contracetivo contraceptivo
+contracetivos contraceptivos
+contraceção contracepção
+contrafação contrafacção
+contrafações contrafacções
+contraprojeto contraprojecto
+contração contracção
+contrações contracções
+convetor convector
+correcional correccional
+correcionalmente correccionalmente
+correta correcta
+corretamente correctamente
+corretas correctas
+corretiva correctiva
+corretivas correctivas
+corretivo correctivo
+corretivos correctivos
+correto correcto
+corretoria correctoria
+corretos correctos
+corretriz correctriz
+corretíssima correctíssima
+corretíssimas correctíssimas
+corretíssimo correctíssimo
+corretíssimos correctíssimos
+corretório correctório
+correção correcção
+correções correcções
+cética céptica
+céticas cépticas
+cético céptico
+céticos cépticos
+dececiona decepciona
+dececionada decepcionada
+dececionadas decepcionadas
+dececionado decepcionado
+dececionados decepcionados
+dececionai decepcionai
+dececionais decepcionais
+dececionam decepcionam
+dececionamos decepcionamos
+dececionando decepcionando
+dececionante decepcionante
+dececionantes decepcionantes
+dececionar decepcionar
+dececionara decepcionara
+dececionaram decepcionaram
+dececionaras decepcionaras
+dececionardes decepcionardes
+dececionarei decepcionarei
+dececionareis decepcionareis
+dececionarem decepcionarem
+dececionaremos decepcionaremos
+dececionares decepcionares
+dececionaria decepcionaria
+dececionariam decepcionariam
+dececionarias decepcionarias
+dececionarmos decepcionarmos
+dececionará decepcionará
+dececionarás decepcionarás
+dececionarão decepcionarão
+dececionaríamos decepcionaríamos
+dececionaríeis decepcionaríeis
+dececionas decepcionas
+dececionasse decepcionasse
+dececionassem decepcionassem
+dececionasses decepcionasses
+dececionaste decepcionaste
+dececionastes decepcionastes
+dececionava decepcionava
+dececionavam decepcionavam
+dececionavas decepcionavas
+dececione decepcione
+dececionei decepcionei
+dececioneis decepcioneis
+dececionem decepcionem
+dececionemos decepcionemos
+dececiones decepciones
+dececiono decepciono
+dececionou decepcionou
+dececioná decepcioná
+dececionámos decepcionámos
+dececionáramos decepcionáramos
+dececionáreis decepcionáreis
+dececionásseis decepcionásseis
+dececionássemos decepcionássemos
+dececionávamos decepcionávamos
+dececionáveis decepcionáveis
+decetivo deceptivo
+deceção decepção
+deceções decepções
+defetibilidade defectibilidade
+defetibilidades defectibilidades
+defetividade defectividade
+defetividades defectividades
+defetivo defectivo
+defetível defectível
+defeção defecção
+dejeta dejecta
+dejetada dejectada
+dejetadas dejectadas
+dejetado dejectado
+dejetados dejectados
+dejetai dejectai
+dejetais dejectais
+dejetam dejectam
+dejetamos dejectamos
+dejetando dejectando
+dejetar dejectar
+dejetara dejectara
+dejetaram dejectaram
+dejetaras dejectaras
+dejetardes dejectardes
+dejetarei dejectarei
+dejetareis dejectareis
+dejetarem dejectarem
+dejetaremos dejectaremos
+dejetares dejectares
+dejetaria dejectaria
+dejetariam dejectariam
+dejetarias dejectarias
+dejetarmos dejectarmos
+dejetará dejectará
+dejetarás dejectarás
+dejetarão dejectarão
+dejetaríamos dejectaríamos
+dejetaríeis dejectaríeis
+dejetas dejectas
+dejetasse dejectasse
+dejetassem dejectassem
+dejetasses dejectasses
+dejetaste dejectaste
+dejetastes dejectastes
+dejetava dejectava
+dejetavam dejectavam
+dejetavas dejectavas
+dejete dejecte
+dejetei dejectei
+dejeteis dejecteis
+dejetem dejectem
+dejetemos dejectemos
+dejetes dejectes
+dejeto dejecto
+dejetos dejectos
+dejetou dejectou
+dejetá dejectá
+dejetámos dejectámos
+dejetáramos dejectáramos
+dejetáreis dejectáreis
+dejetásseis dejectásseis
+dejetássemos dejectássemos
+dejetávamos dejectávamos
+dejetáveis dejectáveis
+dejetório dejectório
+dejeção dejecção
+dejeções dejecções
+desafeta desafecta
+desafetada desafectada
+desafetadamente desafectadamente
+desafetadas desafectadas
+desafetado desafectado
+desafetados desafectados
+desafetai desafectai
+desafetais desafectais
+desafetam desafectam
+desafetamos desafectamos
+desafetando desafectando
+desafetante desafectante
+desafetantes desafectantes
+desafetar desafectar
+desafetara desafectara
+desafetaram desafectaram
+desafetaras desafectaras
+desafetardes desafectardes
+desafetarei desafectarei
+desafetareis desafectareis
+desafetarem desafectarem
+desafetaremos desafectaremos
+desafetares desafectares
+desafetaria desafectaria
+desafetariam desafectariam
+desafetarias desafectarias
+desafetarmos desafectarmos
+desafetará desafectará
+desafetarás desafectarás
+desafetarão desafectarão
+desafetaríamos desafectaríamos
+desafetaríeis desafectaríeis
+desafetas desafectas
+desafetasse desafectasse
+desafetassem desafectassem
+desafetasses desafectasses
+desafetaste desafectaste
+desafetastes desafectastes
+desafetava desafectava
+desafetavam desafectavam
+desafetavas desafectavas
+desafetação desafectação
+desafetações desafectações
+desafete desafecte
+desafetei desafectei
+desafeteis desafecteis
+desafetem desafectem
+desafetemos desafectemos
+desafetes desafectes
+desafeto desafecto
+desafetos desafectos
+desafetou desafectou
+desafetá desafectá
+desafetámos desafectámos
+desafetáramos desafectáramos
+desafetáreis desafectáreis
+desafetásseis desafectásseis
+desafetássemos desafectássemos
+desafetávamos desafectávamos
+desafetáveis desafectáveis
+desativa desactiva
+desativada desactivada
+desativadas desactivadas
+desativado desactivado
+desativador desactivador
+desativadora desactivadora
+desativadoras desactivadoras
+desativadores desactivadores
+desativados desactivados
+desativai desactivai
+desativais desactivais
+desativam desactivam
+desativamos desactivamos
+desativando desactivando
+desativante desactivante
+desativantes desactivantes
+desativar desactivar
+desativara desactivara
+desativaram desactivaram
+desativaras desactivaras
+desativardes desactivardes
+desativarei desactivarei
+desativareis desactivareis
+desativarem desactivarem
+desativaremos desactivaremos
+desativares desactivares
+desativaria desactivaria
+desativariam desactivariam
+desativarias desactivarias
+desativarmos desactivarmos
+desativará desactivará
+desativarás desactivarás
+desativarão desactivarão
+desativaríamos desactivaríamos
+desativaríeis desactivaríeis
+desativas desactivas
+desativasse desactivasse
+desativassem desactivassem
+desativasses desactivasses
+desativaste desactivaste
+desativastes desactivastes
+desativava desactivava
+desativavam desactivavam
+desativavas desactivavas
+desativação desactivação
+desativações desactivações
+desative desactive
+desativei desactivei
+desativeis desactiveis
+desativem desactivem
+desativemos desactivemos
+desatives desactives
+desativo desactivo
+desativou desactivou
+desativá desactivá
+desativámos desactivámos
+desativáramos desactiváramos
+desativáreis desactiváreis
+desativásseis desactivásseis
+desativássemos desactivássemos
+desativávamos desactivávamos
+desativáveis desactiváveis
+desatualizada desactualizada
+desatualizadas desactualizadas
+desatualizado desactualizado
+desatualizados desactualizados
+desatualizadíssima desactualizadíssima
+desatualizadíssimas desactualizadíssimas
+desatualizadíssimo desactualizadíssimo
+desatualizadíssimos desactualizadíssimos
+descontração descontracção
+descontrações descontracções
+desinfeciona desinfecciona
+desinfecionada desinfeccionada
+desinfecionadas desinfeccionadas
+desinfecionado desinfeccionado
+desinfecionados desinfeccionados
+desinfecionai desinfeccionai
+desinfecionais desinfeccionais
+desinfecionam desinfeccionam
+desinfecionamos desinfeccionamos
+desinfecionando desinfeccionando
+desinfecionar desinfeccionar
+desinfecionara desinfeccionara
+desinfecionaram desinfeccionaram
+desinfecionaras desinfeccionaras
+desinfecionardes desinfeccionardes
+desinfecionarei desinfeccionarei
+desinfecionareis desinfeccionareis
+desinfecionarem desinfeccionarem
+desinfecionaremos desinfeccionaremos
+desinfecionares desinfeccionares
+desinfecionaria desinfeccionaria
+desinfecionariam desinfeccionariam
+desinfecionarias desinfeccionarias
+desinfecionarmos desinfeccionarmos
+desinfecionará desinfeccionará
+desinfecionarás desinfeccionarás
+desinfecionarão desinfeccionarão
+desinfecionaríamos desinfeccionaríamos
+desinfecionaríeis desinfeccionaríeis
+desinfecionas desinfeccionas
+desinfecionasse desinfeccionasse
+desinfecionassem desinfeccionassem
+desinfecionasses desinfeccionasses
+desinfecionaste desinfeccionaste
+desinfecionastes desinfeccionastes
+desinfecionava desinfeccionava
+desinfecionavam desinfeccionavam
+desinfecionavas desinfeccionavas
+desinfecione desinfeccione
+desinfecionei desinfeccionei
+desinfecioneis desinfeccioneis
+desinfecionem desinfeccionem
+desinfecionemos desinfeccionemos
+desinfeciones desinfecciones
+desinfeciono desinfecciono
+desinfecionou desinfeccionou
+desinfecioná desinfeccioná
+desinfecionámos desinfeccionámos
+desinfecionáramos desinfeccionáramos
+desinfecionáreis desinfeccionáreis
+desinfecionásseis desinfeccionásseis
+desinfecionássemos desinfeccionássemos
+desinfecionávamos desinfeccionávamos
+desinfecionáveis desinfeccionáveis
+desinfeta desinfecta
+desinfetada desinfectada
+desinfetadas desinfectadas
+desinfetado desinfectado
+desinfetador desinfectador
+desinfetadora desinfectadora
+desinfetadoras desinfectadoras
+desinfetadores desinfectadores
+desinfetados desinfectados
+desinfetai desinfectai
+desinfetais desinfectais
+desinfetam desinfectam
+desinfetamos desinfectamos
+desinfetando desinfectando
+desinfetante desinfectante
+desinfetantes desinfectantes
+desinfetar desinfectar
+desinfetara desinfectara
+desinfetaram desinfectaram
+desinfetaras desinfectaras
+desinfetardes desinfectardes
+desinfetarei desinfectarei
+desinfetareis desinfectareis
+desinfetarem desinfectarem
+desinfetaremos desinfectaremos
+desinfetares desinfectares
+desinfetaria desinfectaria
+desinfetariam desinfectariam
+desinfetarias desinfectarias
+desinfetarmos desinfectarmos
+desinfetará desinfectará
+desinfetarás desinfectarás
+desinfetarão desinfectarão
+desinfetaríamos desinfectaríamos
+desinfetaríeis desinfectaríeis
+desinfetas desinfectas
+desinfetasse desinfectasse
+desinfetassem desinfectassem
+desinfetasses desinfectasses
+desinfetaste desinfectaste
+desinfetastes desinfectastes
+desinfetava desinfectava
+desinfetavam desinfectavam
+desinfetavas desinfectavas
+desinfete desinfecte
+desinfetei desinfectei
+desinfeteis desinfecteis
+desinfetem desinfectem
+desinfetemos desinfectemos
+desinfetes desinfectes
+desinfeto desinfecto
+desinfetou desinfectou
+desinfetá desinfectá
+desinfetámos desinfectámos
+desinfetáramos desinfectáramos
+desinfetáreis desinfectáreis
+desinfetásseis desinfectásseis
+desinfetássemos desinfectássemos
+desinfetávamos desinfectávamos
+desinfetáveis desinfectáveis
+desinfeção desinfecção
+desinfeções desinfecções
+desproteção desprotecção
+desproteções desprotecções
+desseleciona desselecciona
+desselecionada desseleccionada
+desselecionadas desseleccionadas
+desselecionado desseleccionado
+desselecionados desseleccionados
+desselecionai desseleccionai
+desselecionais desseleccionais
+desselecionam desseleccionam
+desselecionamos desseleccionamos
+desselecionando desseleccionando
+desselecionar desseleccionar
+desselecionara desseleccionara
+desselecionaram desseleccionaram
+desselecionaras desseleccionaras
+desselecionardes desseleccionardes
+desselecionarei desseleccionarei
+desselecionareis desseleccionareis
+desselecionarem desseleccionarem
+desselecionaremos desseleccionaremos
+desselecionares desseleccionares
+desselecionaria desseleccionaria
+desselecionariam desseleccionariam
+desselecionarias desseleccionarias
+desselecionarmos desseleccionarmos
+desselecionará desseleccionará
+desselecionarás desseleccionarás
+desselecionarão desseleccionarão
+desselecionaríamos desseleccionaríamos
+desselecionaríeis desseleccionaríeis
+desselecionas desseleccionas
+desselecionasse desseleccionasse
+desselecionassem desseleccionassem
+desselecionasses desseleccionasses
+desselecionaste desseleccionaste
+desselecionastes desseleccionastes
+desselecionava desseleccionava
+desselecionavam desseleccionavam
+desselecionavas desseleccionavas
+desselecione desseleccione
+desselecionei desseleccionei
+desselecioneis desseleccioneis
+desselecionem desseleccionem
+desselecionemos desseleccionemos
+desseleciones desselecciones
+desseleciono desselecciono
+desselecionou desseleccionou
+desselecioná desseleccioná
+desselecionámos desseleccionámos
+desselecionáramos desseleccionáramos
+desselecionáreis desseleccionáreis
+desselecionásseis desseleccionásseis
+desselecionássemos desseleccionássemos
+desselecionávamos desseleccionávamos
+desselecionáveis desseleccionáveis
+deteta detecta
+detetada detectada
+detetadas detectadas
+detetado detectado
+detetados detectados
+detetai detectai
+detetais detectais
+detetam detectam
+detetamos detectamos
+detetando detectando
+detetar detectar
+detetara detectara
+detetaram detectaram
+detetaras detectaras
+detetardes detectardes
+detetarei detectarei
+detetareis detectareis
+detetarem detectarem
+detetaremos detectaremos
+detetares detectares
+detetaria detectaria
+detetariam detectariam
+detetarias detectarias
+detetarmos detectarmos
+detetará detectará
+detetarás detectarás
+detetarão detectarão
+detetaríamos detectaríamos
+detetaríeis detectaríeis
+detetas detectas
+detetasse detectasse
+detetassem detectassem
+detetasses detectasses
+detetaste detectaste
+detetastes detectastes
+detetava detectava
+detetavam detectavam
+detetavas detectavas
+detete detecte
+detetei detectei
+deteteis detecteis
+detetem detectem
+detetemos detectemos
+detetes detectes
+detetiva detectiva
+detetive detective
+detetives detectives
+deteto detecto
+detetor detector
+detetores detectores
+detetou detectou
+detetá detectá
+detetámos detectámos
+detetáramos detectáramos
+detetáreis detectáreis
+detetásseis detectásseis
+detetássemos detectássemos
+detetávamos detectávamos
+detetáveis detectáveis
+detetável detectável
+deteção detecção
+deteções detecções
+detrativo detractivo
+detrator detractor
+detratores detractores
+detração detracção
+dialetal dialectal
+dialeto dialecto
+dialetologia dialectologia
+dialetologias dialectologias
+dialetologista dialectologista
+dialetologistas dialectologistas
+dialetológica dialectológica
+dialetológicas dialectológicas
+dialetológico dialectológico
+dialetológicos dialectológicos
+dialetos dialectos
+dialetóloga dialectóloga
+dialetólogas dialectólogas
+dialetólogo dialectólogo
+dialetólogos dialectólogos
+dialética dialéctica
+dialéticas dialécticas
+dialético dialéctico
+dialéticos dialécticos
+didata didacta
+didatas didactas
+didaticamente didacticamente
+didatismo didactismo
+didatismos didactismos
+didática didáctica
+didáticas didácticas
+didático didáctico
+didáticos didácticos
+dielétrica dieléctrica
+dielétricas dieléctricas
+dielétrico dieléctrico
+difrata difracta
+difratada difractada
+difratadas difractadas
+difratado difractado
+difratados difractados
+difratai difractai
+difratais difractais
+difratam difractam
+difratamos difractamos
+difratando difractando
+difratar difractar
+difratara difractara
+difrataram difractaram
+difrataras difractaras
+difratardes difractardes
+difratarei difractarei
+difratareis difractareis
+difratarem difractarem
+difrataremos difractaremos
+difratares difractares
+difrataria difractaria
+difratariam difractariam
+difratarias difractarias
+difratarmos difractarmos
+difratará difractará
+difratarás difractarás
+difratarão difractarão
+difrataríamos difractaríamos
+difrataríeis difractaríeis
+difratas difractas
+difratasse difractasse
+difratassem difractassem
+difratasses difractasses
+difrataste difractaste
+difratastes difractastes
+difratava difractava
+difratavam difractavam
+difratavas difractavas
+difrate difracte
+difratei difractei
+difrateis difracteis
+difratem difractem
+difratemos difractemos
+difrates difractes
+difrativo difractivo
+difrato difracto
+difratou difractou
+difratá difractá
+difratámos difractámos
+difratáramos difractáramos
+difratáreis difractáreis
+difratásseis difractásseis
+difratássemos difractássemos
+difratávamos difractávamos
+difratáveis difractáveis
+difração difracção
+direciona direcciona
+direcionada direccionada
+direcionadas direccionadas
+direcionado direccionado
+direcionados direccionados
+direcionai direccionai
+direcionais direccionais
+direcional direccional
+direcionam direccionam
+direcionamento direccionamento
+direcionamentos direccionamentos
+direcionamos direccionamos
+direcionando direccionando
+direcionar direccionar
+direcionara direccionara
+direcionaram direccionaram
+direcionaras direccionaras
+direcionardes direccionardes
+direcionarei direccionarei
+direcionareis direccionareis
+direcionarem direccionarem
+direcionaremos direccionaremos
+direcionares direccionares
+direcionaria direccionaria
+direcionariam direccionariam
+direcionarias direccionarias
+direcionarmos direccionarmos
+direcionará direccionará
+direcionarás direccionarás
+direcionarão direccionarão
+direcionaríamos direccionaríamos
+direcionaríeis direccionaríeis
+direcionas direccionas
+direcionasse direccionasse
+direcionassem direccionassem
+direcionasses direccionasses
+direcionaste direccionaste
+direcionastes direccionastes
+direcionava direccionava
+direcionavam direccionavam
+direcionavas direccionavas
+direcione direccione
+direcionei direccionei
+direcioneis direccioneis
+direcionem direccionem
+direcionemos direccionemos
+direciones direcciones
+direciono direcciono
+direcionou direccionou
+direcionámos direccionámos
+direcionáramos direccionáramos
+direcionáreis direccionáreis
+direcionásseis direccionásseis
+direcionássemos direccionássemos
+direcionávamos direccionávamos
+direcionáveis direccionáveis
+direta directa
+diretamente directamente
+diretas directas
+diretiva directiva
+diretivas directivas
+diretivo directivo
+diretivos directivos
+direto directo
+diretor director
+diretora directora
+diretoras directoras
+diretores directores
+diretoria directoria
+diretorial directorial
+diretorias directorias
+diretos directos
+diretriz directriz
+diretrizes directrizes
+diretório directório
+diretórios directórios
+direção direcção
+direções direcções
+distrativo distractivo
+distração distracção
+distrações distracções
+eclética ecléctica
+ecléticas eclécticas
+eclético ecléctico
+ecléticos eclécticos
+editos edictos
+efetiva efectiva
+efetivada efectivada
+efetivadas efectivadas
+efetivado efectivado
+efetivados efectivados
+efetivai efectivai
+efetivais efectivais
+efetivam efectivam
+efetivamente efectivamente
+efetivamos efectivamos
+efetivando efectivando
+efetivar efectivar
+efetivara efectivara
+efetivaram efectivaram
+efetivaras efectivaras
+efetivardes efectivardes
+efetivarei efectivarei
+efetivareis efectivareis
+efetivarem efectivarem
+efetivaremos efectivaremos
+efetivares efectivares
+efetivaria efectivaria
+efetivariam efectivariam
+efetivarias efectivarias
+efetivarmos efectivarmos
+efetivará efectivará
+efetivarás efectivarás
+efetivarão efectivarão
+efetivaríamos efectivaríamos
+efetivaríeis efectivaríeis
+efetivas efectivas
+efetivasse efectivasse
+efetivassem efectivassem
+efetivasses efectivasses
+efetivaste efectivaste
+efetivastes efectivastes
+efetivava efectivava
+efetivavam efectivavam
+efetivavas efectivavas
+efetivação efectivação
+efetivações efectivações
+efetive efective
+efetivei efectivei
+efetiveis efectiveis
+efetivem efectivem
+efetivemos efectivemos
+efetives efectives
+efetividade efectividade
+efetividades efectividades
+efetivo efectivo
+efetivos efectivos
+efetivou efectivou
+efetivá efectivá
+efetivámos efectivámos
+efetiváramos efectiváramos
+efetiváreis efectiváreis
+efetivásseis efectivásseis
+efetivássemos efectivássemos
+efetivávamos efectivávamos
+efetiváveis efectiváveis
+efetua efectua
+efetuada efectuada
+efetuadas efectuadas
+efetuado efectuado
+efetuador efectuador
+efetuadora efectuadora
+efetuadoras efectuadoras
+efetuadores efectuadores
+efetuados efectuados
+efetuai efectuai
+efetuais efectuais
+efetuam efectuam
+efetuamos efectuamos
+efetuando efectuando
+efetuar efectuar
+efetuara efectuara
+efetuaram efectuaram
+efetuaras efectuaras
+efetuardes efectuardes
+efetuarei efectuarei
+efetuareis efectuareis
+efetuarem efectuarem
+efetuaremos efectuaremos
+efetuares efectuares
+efetuaria efectuaria
+efetuariam efectuariam
+efetuarias efectuarias
+efetuarmos efectuarmos
+efetuará efectuará
+efetuarás efectuarás
+efetuarão efectuarão
+efetuaríamos efectuaríamos
+efetuaríeis efectuaríeis
+efetuas efectuas
+efetuasse efectuasse
+efetuassem efectuassem
+efetuasses efectuasses
+efetuaste efectuaste
+efetuastes efectuastes
+efetuava efectuava
+efetuavam efectuavam
+efetuavas efectuavas
+efetuação efectuação
+efetuações efectuações
+efetue efectue
+efetuei efectuei
+efetueis efectueis
+efetuem efectuem
+efetuemos efectuemos
+efetues efectues
+efetuo efectuo
+efetuou efectuou
+efetuá efectuá
+efetuámos efectuámos
+efetuáramos efectuáramos
+efetuáreis efectuáreis
+efetuásseis efectuásseis
+efetuássemos efectuássemos
+efetuávamos efectuávamos
+efetuáveis efectuáveis
+efetível efectível
+egito egipto
+ejeta ejecta
+ejetada ejectada
+ejetadas ejectadas
+ejetado ejectado
+ejetados ejectados
+ejetai ejectai
+ejetais ejectais
+ejetam ejectam
+ejetamos ejectamos
+ejetando ejectando
+ejetar ejectar
+ejetara ejectara
+ejetaram ejectaram
+ejetaras ejectaras
+ejetardes ejectardes
+ejetarei ejectarei
+ejetareis ejectareis
+ejetarem ejectarem
+ejetaremos ejectaremos
+ejetares ejectares
+ejetaria ejectaria
+ejetariam ejectariam
+ejetarias ejectarias
+ejetarmos ejectarmos
+ejetará ejectará
+ejetarás ejectarás
+ejetarão ejectarão
+ejetaríamos ejectaríamos
+ejetaríeis ejectaríeis
+ejetas ejectas
+ejetasse ejectasse
+ejetassem ejectassem
+ejetasses ejectasses
+ejetaste ejectaste
+ejetastes ejectastes
+ejetava ejectava
+ejetavam ejectavam
+ejetavas ejectavas
+ejete ejecte
+ejetei ejectei
+ejeteis ejecteis
+ejetem ejectem
+ejetemos ejectemos
+ejetes ejectes
+ejeto ejecto
+ejetor ejector
+ejetou ejectou
+ejetá ejectá
+ejetámos ejectámos
+ejetáramos ejectáramos
+ejetáreis ejectáreis
+ejetásseis ejectásseis
+ejetássemos ejectássemos
+ejetávamos ejectávamos
+ejetáveis ejectáveis
+ejetável ejectável
+ejeção ejecção
+eletiva electiva
+eletivas electivas
+eletividade electividade
+eletividades electividades
+eletivo electivo
+eletivos electivos
+eletrencefalograma electrencefalograma
+eletricamente electricamente
+eletricidade electricidade
+eletricidades electricidades
+eletricismo electricismo
+eletricismos electricismos
+eletricista electricista
+eletricistas electricistas
+eletrifica electrifica
+eletrificada electrificada
+eletrificadas electrificadas
+eletrificado electrificado
+eletrificados electrificados
+eletrificai electrificai
+eletrificais electrificais
+eletrificam electrificam
+eletrificamos electrificamos
+eletrificando electrificando
+eletrificar electrificar
+eletrificara electrificara
+eletrificaram electrificaram
+eletrificaras electrificaras
+eletrificardes electrificardes
+eletrificarei electrificarei
+eletrificareis electrificareis
+eletrificarem electrificarem
+eletrificaremos electrificaremos
+eletrificares electrificares
+eletrificaria electrificaria
+eletrificariam electrificariam
+eletrificarias electrificarias
+eletrificarmos electrificarmos
+eletrificará electrificará
+eletrificarás electrificarás
+eletrificarão electrificarão
+eletrificaríamos electrificaríamos
+eletrificaríeis electrificaríeis
+eletrificas electrificas
+eletrificasse electrificasse
+eletrificassem electrificassem
+eletrificasses electrificasses
+eletrificaste electrificaste
+eletrificastes electrificastes
+eletrificava electrificava
+eletrificavam electrificavam
+eletrificavas electrificavas
+eletrificação electrificação
+eletrificações electrificações
+eletrifico electrifico
+eletrificou electrificou
+eletrificá electrificá
+eletrificámos electrificámos
+eletrificáramos electrificáramos
+eletrificáreis electrificáreis
+eletrificásseis electrificásseis
+eletrificássemos electrificássemos
+eletrificávamos electrificávamos
+eletrificáveis electrificáveis
+eletrifique electrifique
+eletrifiquei electrifiquei
+eletrifiqueis electrifiqueis
+eletrifiquem electrifiquem
+eletrifiquemos electrifiquemos
+eletrifiques electrifiques
+eletriza electriza
+eletrizada electrizada
+eletrizadas electrizadas
+eletrizado electrizado
+eletrizador electrizador
+eletrizadora electrizadora
+eletrizadoras electrizadoras
+eletrizadores electrizadores
+eletrizados electrizados
+eletrizai electrizai
+eletrizais electrizais
+eletrizam electrizam
+eletrizamos electrizamos
+eletrizando electrizando
+eletrizante electrizante
+eletrizantes electrizantes
+eletrizar electrizar
+eletrizara electrizara
+eletrizaram electrizaram
+eletrizaras electrizaras
+eletrizardes electrizardes
+eletrizarei electrizarei
+eletrizareis electrizareis
+eletrizarem electrizarem
+eletrizaremos electrizaremos
+eletrizares electrizares
+eletrizaria electrizaria
+eletrizariam electrizariam
+eletrizarias electrizarias
+eletrizarmos electrizarmos
+eletrizará electrizará
+eletrizarás electrizarás
+eletrizarão electrizarão
+eletrizaríamos electrizaríamos
+eletrizaríeis electrizaríeis
+eletrizas electrizas
+eletrizasse electrizasse
+eletrizassem electrizassem
+eletrizasses electrizasses
+eletrizaste electrizaste
+eletrizastes electrizastes
+eletrizava electrizava
+eletrizavam electrizavam
+eletrizavas electrizavas
+eletrização electrização
+eletrizações electrizações
+eletrize electrize
+eletrizei electrizei
+eletrizeis electrizeis
+eletrizem electrizem
+eletrizemos electrizemos
+eletrizes electrizes
+eletrizo electrizo
+eletrizou electrizou
+eletrizá electrizá
+eletrizámos electrizámos
+eletrizáramos electrizáramos
+eletrizáreis electrizáreis
+eletrizásseis electrizásseis
+eletrizássemos electrizássemos
+eletrizávamos electrizávamos
+eletrizáveis electrizáveis
+eletrizável electrizável
+eletrocardiograma electrocardiograma
+eletrochoque electrochoque
+eletrocinética electrocinética
+eletrocussão electrocussão
+eletrocuta electrocuta
+eletrocutada electrocutada
+eletrocutadas electrocutadas
+eletrocutado electrocutado
+eletrocutados electrocutados
+eletrocutai electrocutai
+eletrocutais electrocutais
+eletrocutam electrocutam
+eletrocutamos electrocutamos
+eletrocutando electrocutando
+eletrocutar electrocutar
+eletrocutara electrocutara
+eletrocutaram electrocutaram
+eletrocutaras electrocutaras
+eletrocutardes electrocutardes
+eletrocutarei electrocutarei
+eletrocutareis electrocutareis
+eletrocutarem electrocutarem
+eletrocutaremos electrocutaremos
+eletrocutares electrocutares
+eletrocutaria electrocutaria
+eletrocutariam electrocutariam
+eletrocutarias electrocutarias
+eletrocutarmos electrocutarmos
+eletrocutará electrocutará
+eletrocutarás electrocutarás
+eletrocutarão electrocutarão
+eletrocutaríamos electrocutaríamos
+eletrocutaríeis electrocutaríeis
+eletrocutas electrocutas
+eletrocutasse electrocutasse
+eletrocutassem electrocutassem
+eletrocutasses electrocutasses
+eletrocutaste electrocutaste
+eletrocutastes electrocutastes
+eletrocutava electrocutava
+eletrocutavam electrocutavam
+eletrocutavas electrocutavas
+eletrocute electrocute
+eletrocutei electrocutei
+eletrocuteis electrocuteis
+eletrocutem electrocutem
+eletrocutemos electrocutemos
+eletrocutes electrocutes
+eletrocuto electrocuto
+eletrocutor electrocutor
+eletrocutou electrocutou
+eletrocutá electrocutá
+eletrocutámos electrocutámos
+eletrocutáramos electrocutáramos
+eletrocutáreis electrocutáreis
+eletrocutásseis electrocutásseis
+eletrocutássemos electrocutássemos
+eletrocutávamos electrocutávamos
+eletrocutáveis electrocutáveis
+eletrodinamismo electrodinamismo
+eletrodinamismos electrodinamismos
+eletrodinâmica electrodinâmica
+eletrodinâmicas electrodinâmicas
+eletrodinâmico electrodinâmico
+eletrodoméstico electrodoméstico
+eletrodomésticos electrodomésticos
+eletroencefalograma electroencefalograma
+eletrolisa electrolisa
+eletrolisada electrolisada
+eletrolisadas electrolisadas
+eletrolisado electrolisado
+eletrolisados electrolisados
+eletrolisai electrolisai
+eletrolisais electrolisais
+eletrolisam electrolisam
+eletrolisamos electrolisamos
+eletrolisando electrolisando
+eletrolisar electrolisar
+eletrolisara electrolisara
+eletrolisaram electrolisaram
+eletrolisaras electrolisaras
+eletrolisardes electrolisardes
+eletrolisarei electrolisarei
+eletrolisareis electrolisareis
+eletrolisarem electrolisarem
+eletrolisaremos electrolisaremos
+eletrolisares electrolisares
+eletrolisaria electrolisaria
+eletrolisariam electrolisariam
+eletrolisarias electrolisarias
+eletrolisarmos electrolisarmos
+eletrolisará electrolisará
+eletrolisarás electrolisarás
+eletrolisarão electrolisarão
+eletrolisaríamos electrolisaríamos
+eletrolisaríeis electrolisaríeis
+eletrolisas electrolisas
+eletrolisasse electrolisasse
+eletrolisassem electrolisassem
+eletrolisasses electrolisasses
+eletrolisaste electrolisaste
+eletrolisastes electrolisastes
+eletrolisava electrolisava
+eletrolisavam electrolisavam
+eletrolisavas electrolisavas
+eletrolisação electrolisação
+eletrolisações electrolisações
+eletrolise electrolise
+eletrolisei electrolisei
+eletroliseis electroliseis
+eletrolisem electrolisem
+eletrolisemos electrolisemos
+eletrolises electrolises
+eletroliso electroliso
+eletrolisou electrolisou
+eletrolisá electrolisá
+eletrolisámos electrolisámos
+eletrolisáramos electrolisáramos
+eletrolisáreis electrolisáreis
+eletrolisásseis electrolisásseis
+eletrolisássemos electrolisássemos
+eletrolisávamos electrolisávamos
+eletrolisáveis electrolisáveis
+eletroluminescência electroluminescência
+eletroluminescências electroluminescências
+eletrolítica electrolítica
+eletrolíticas electrolíticas
+eletrolítico electrolítico
+eletromagnete electromagnete
+eletromagnetismo electromagnetismo
+eletromagnetismos electromagnetismos
+eletromagnética electromagnética
+eletromagnéticas electromagnéticas
+eletromagnético electromagnético
+eletromagnéticos electromagnéticos
+eletromecânica electromecânica
+eletromecânicas electromecânicas
+eletromecânico electromecânico
+eletromecânicos electromecânicos
+eletromotriz electromotriz
+eletromóvel electromóvel
+eletronegatividade electronegatividade
+eletronegatividades electronegatividades
+eletronegativo electronegativo
+eletronegativos electronegativos
+eletronicamente electronicamente
+eletropositivo electropositivo
+eletropositivos electropositivos
+eletroquímica electroquímica
+eletroquímicas electroquímicas
+eletroquímico electroquímico
+eletroscópio electroscópio
+eletrostática electrostática
+eletrostáticas electrostáticas
+eletrostático electrostático
+eletrostáticos electrostáticos
+eletrotecnia electrotecnia
+eletroterapia electroterapia
+eletrotécnica electrotécnica
+eletrotécnicas electrotécnicas
+eletrotécnico electrotécnico
+eletrotécnicos electrotécnicos
+eletrotérmico electrotérmico
+eletrovalência electrovalência
+eletrovalências electrovalências
+eletroíman electroíman
+eletrão electrão
+eletrólise electrólise
+eletrólito electrólito
+eletrólitos electrólitos
+eletrónica electrónica
+eletrónicas electrónicas
+eletrónico electrónico
+eletrónicos electrónicos
+eletrões electrões
+elétrica eléctrica
+elétricas eléctricas
+elétrico eléctrico
+elétricos eléctricos
+elétrodo eléctrodo
+elétrodos eléctrodos
+elétron eléctron
+entreato entreacto
+epilética epiléptica
+epiléticas epilépticas
+epilético epiléptico
+epiléticos epilépticos
+ereta erecta
+eretas erectas
+ereto erecto
+eretor erector
+eretores erectores
+eretos erectos
+ereção erecção
+eréteis erécteis
+erétil eréctil
+espetacular espectacular
+espetaculares espectaculares
+espetacularidade espectacularidade
+espetacularidades espectacularidades
+espetacularmente espectacularmente
+espetaculosidade espectaculosidade
+espetaculosidades espectaculosidades
+espetaculoso espectaculoso
+espetador espectador
+espetadora espectadora
+espetadoras espectadoras
+espetadores espectadores
+espetáculo espectáculo
+espetáculos espectáculos
+estupefação estupefacção
+exata exacta
+exatamente exactamente
+exatas exactas
+exatibilidade exactibilidade
+exatibilidades exactibilidades
+exatidão exactidão
+exato exacto
+exatos exactos
+excecionais excepcionais
+excecional excepcional
+excecionalidade excepcionalidade
+excecionalidades excepcionalidades
+excecionalmente excepcionalmente
+excetivo exceptivo
+exceto excepto
+excetua exceptua
+excetuada exceptuada
+excetuadas exceptuadas
+excetuado exceptuado
+excetuados exceptuados
+excetuai exceptuai
+excetuais exceptuais
+excetuam exceptuam
+excetuamos exceptuamos
+excetuando exceptuando
+excetuar exceptuar
+excetuara exceptuara
+excetuaram exceptuaram
+excetuaras exceptuaras
+excetuardes exceptuardes
+excetuarei exceptuarei
+excetuareis exceptuareis
+excetuarem exceptuarem
+excetuaremos exceptuaremos
+excetuares exceptuares
+excetuaria exceptuaria
+excetuariam exceptuariam
+excetuarias exceptuarias
+excetuarmos exceptuarmos
+excetuará exceptuará
+excetuarás exceptuarás
+excetuarão exceptuarão
+excetuaríamos exceptuaríamos
+excetuaríeis exceptuaríeis
+excetuas exceptuas
+excetuasse exceptuasse
+excetuassem exceptuassem
+excetuasses exceptuasses
+excetuaste exceptuaste
+excetuastes exceptuastes
+excetuava exceptuava
+excetuavam exceptuavam
+excetuavas exceptuavas
+excetue exceptue
+excetuei exceptuei
+excetueis exceptueis
+excetuem exceptuem
+excetuemos exceptuemos
+excetues exceptues
+excetuo exceptuo
+excetuou exceptuou
+excetuá exceptuá
+excetuámos exceptuámos
+excetuáramos exceptuáramos
+excetuáreis exceptuáreis
+excetuásseis exceptuásseis
+excetuássemos exceptuássemos
+excetuávamos exceptuávamos
+excetuáveis exceptuáveis
+exceção excepção
+exceções excepções
+expetora expectora
+expetorada expectorada
+expetoradas expectoradas
+expetorado expectorado
+expetorados expectorados
+expetorai expectorai
+expetorais expectorais
+expetoram expectoram
+expetoramos expectoramos
+expetorando expectorando
+expetorante expectorante
+expetorantes expectorantes
+expetorar expectorar
+expetorara expectorara
+expetoraram expectoraram
+expetoraras expectoraras
+expetorardes expectorardes
+expetorarei expectorarei
+expetorareis expectorareis
+expetorarem expectorarem
+expetoraremos expectoraremos
+expetorares expectorares
+expetoraria expectoraria
+expetorariam expectorariam
+expetorarias expectorarias
+expetorarmos expectorarmos
+expetorará expectorará
+expetorarás expectorarás
+expetorarão expectorarão
+expetoraríamos expectoraríamos
+expetoraríeis expectoraríeis
+expetoras expectoras
+expetorasse expectorasse
+expetorassem expectorassem
+expetorasses expectorasses
+expetoraste expectoraste
+expetorastes expectorastes
+expetorava expectorava
+expetoravam expectoravam
+expetoravas expectoravas
+expetoração expectoração
+expetorações expectorações
+expetore expectore
+expetorei expectorei
+expetoreis expectoreis
+expetorem expectorem
+expetoremos expectoremos
+expetores expectores
+expetoro expectoro
+expetorou expectorou
+expetorá expectorá
+expetorámos expectorámos
+expetoráramos expectoráramos
+expetoráreis expectoráreis
+expetorásseis expectorásseis
+expetorássemos expectorássemos
+expetorávamos expectorávamos
+expetoráveis expectoráveis
+extrativa extractiva
+extrativas extractivas
+extrativo extractivo
+extrativos extractivos
+extrato extracto
+extrator extractor
+extratores extractores
+extratos extractos
+extração extracção
+extrações extracções
+extrospetivo extrospectivo
+extrospeção extrospecção
+fator factor
+fatores factores
+fatoriais factoriais
+fatorial factorial
+fatoriza factoriza
+fatorizada factorizada
+fatorizadas factorizadas
+fatorizado factorizado
+fatorizados factorizados
+fatorizai factorizai
+fatorizais factorizais
+fatorizam factorizam
+fatorizamos factorizamos
+fatorizando factorizando
+fatorizar factorizar
+fatorizara factorizara
+fatorizaram factorizaram
+fatorizaras factorizaras
+fatorizardes factorizardes
+fatorizarei factorizarei
+fatorizareis factorizareis
+fatorizarem factorizarem
+fatorizaremos factorizaremos
+fatorizares factorizares
+fatorizaria factorizaria
+fatorizariam factorizariam
+fatorizarias factorizarias
+fatorizarmos factorizarmos
+fatorizará factorizará
+fatorizarás factorizarás
+fatorizarão factorizarão
+fatorizaríamos factorizaríamos
+fatorizaríeis factorizaríeis
+fatorizas factorizas
+fatorizasse factorizasse
+fatorizassem factorizassem
+fatorizasses factorizasses
+fatorizaste factorizaste
+fatorizastes factorizastes
+fatorizava factorizava
+fatorizavam factorizavam
+fatorizavas factorizavas
+fatorize factorize
+fatorizei factorizei
+fatorizeis factorizeis
+fatorizem factorizem
+fatorizemos factorizemos
+fatorizes factorizes
+fatorizo factorizo
+fatorizou factorizou
+fatorizá factorizá
+fatorizámos factorizámos
+fatorizáramos factorizáramos
+fatorizáreis factorizáreis
+fatorizásseis factorizásseis
+fatorizássemos factorizássemos
+fatorizávamos factorizávamos
+fatorizáveis factorizáveis
+fatura factura
+faturada facturada
+faturadas facturadas
+faturado facturado
+faturados facturados
+faturai facturai
+faturais facturais
+faturam facturam
+faturamos facturamos
+faturando facturando
+faturar facturar
+faturara facturara
+faturaram facturaram
+faturaras facturaras
+faturardes facturardes
+faturarei facturarei
+faturareis facturareis
+faturarem facturarem
+faturaremos facturaremos
+faturares facturares
+faturaria facturaria
+faturariam facturariam
+faturarias facturarias
+faturarmos facturarmos
+faturará facturará
+faturarás facturarás
+faturarão facturarão
+faturaríamos facturaríamos
+faturaríeis facturaríeis
+faturas facturas
+faturasse facturasse
+faturassem facturassem
+faturasses facturasses
+faturaste facturaste
+faturastes facturastes
+faturava facturava
+faturavam facturavam
+faturavas facturavas
+faturação facturação
+faturações facturações
+fature facture
+faturei facturei
+fatureis factureis
+faturem facturem
+faturemos facturemos
+fatures factures
+faturo facturo
+faturou facturou
+faturá facturá
+faturámos facturámos
+faturáramos facturáramos
+faturáreis facturáreis
+faturásseis facturásseis
+faturássemos facturássemos
+faturávamos facturávamos
+faturáveis facturáveis
+fação facção
+fações facções
+flete flecte
+fletem flectem
+fletes flectes
+fleti flecti
+fletia flectia
+fletiam flectiam
+fletias flectias
+fletida flectida
+fletidas flectidas
+fletido flectido
+fletidos flectidos
+fletimos flectimos
+fletindo flectindo
+fletir flectir
+fletira flectira
+fletiram flectiram
+fletiras flectiras
+fletirdes flectirdes
+fletirei flectirei
+fletireis flectireis
+fletirem flectirem
+fletiremos flectiremos
+fletires flectires
+fletiria flectiria
+fletiriam flectiriam
+fletirias flectirias
+fletirmos flectirmos
+fletirá flectirá
+fletirás flectirás
+fletirão flectirão
+fletiríamos flectiríamos
+fletiríeis flectiríeis
+fletis flectis
+fletisse flectisse
+fletissem flectissem
+fletisses flectisses
+fletiste flectiste
+fletistes flectistes
+fletiu flectiu
+fletíamos flectíamos
+fletíeis flectíeis
+fletíramos flectíramos
+fletíreis flectíreis
+fletísseis flectísseis
+fletíssemos flectíssemos
+flita flicta
+flitais flictais
+flitam flictam
+flitamos flictamos
+flitas flictas
+flito flicto
+fotoeletrão fotoelectrão
+fotoelétrica fotoeléctrica
+fotoelétricas fotoeléctricas
+fotoelétrico fotoeléctrico
+fotoelétricos fotoeléctricos
+fraciona fracciona
+fracionada fraccionada
+fracionadas fraccionadas
+fracionado fraccionado
+fracionados fraccionados
+fracionai fraccionai
+fracionais fraccionais
+fracionam fraccionam
+fracionamento fraccionamento
+fracionamentos fraccionamentos
+fracionamos fraccionamos
+fracionando fraccionando
+fracionar fraccionar
+fracionara fraccionara
+fracionaram fraccionaram
+fracionaras fraccionaras
+fracionardes fraccionardes
+fracionarei fraccionarei
+fracionareis fraccionareis
+fracionarem fraccionarem
+fracionaremos fraccionaremos
+fracionares fraccionares
+fracionaria fraccionaria
+fracionariam fraccionariam
+fracionarias fraccionarias
+fracionarmos fraccionarmos
+fracionará fraccionará
+fracionarás fraccionarás
+fracionarão fraccionarão
+fracionaríamos fraccionaríamos
+fracionaríeis fraccionaríeis
+fracionas fraccionas
+fracionasse fraccionasse
+fracionassem fraccionassem
+fracionasses fraccionasses
+fracionaste fraccionaste
+fracionastes fraccionastes
+fracionava fraccionava
+fracionavam fraccionavam
+fracionavas fraccionavas
+fracione fraccione
+fracionei fraccionei
+fracioneis fraccioneis
+fracionem fraccionem
+fracionemos fraccionemos
+fraciones fracciones
+fraciono fracciono
+fracionou fraccionou
+fracioná fraccioná
+fracionámos fraccionámos
+fracionáramos fraccionáramos
+fracionáreis fraccionáreis
+fracionário fraccionário
+fracionásseis fraccionásseis
+fracionássemos fraccionássemos
+fracionávamos fraccionávamos
+fracionáveis fraccionáveis
+fratura fractura
+fraturada fracturada
+fraturadas fracturadas
+fraturado fracturado
+fraturados fracturados
+fraturai fracturai
+fraturais fracturais
+fraturam fracturam
+fraturamos fracturamos
+fraturando fracturando
+fraturar fracturar
+fraturara fracturara
+fraturaram fracturaram
+fraturaras fracturaras
+fraturardes fracturardes
+fraturarei fracturarei
+fraturareis fracturareis
+fraturarem fracturarem
+fraturaremos fracturaremos
+fraturares fracturares
+fraturaria fracturaria
+fraturariam fracturariam
+fraturarias fracturarias
+fraturarmos fracturarmos
+fraturará fracturará
+fraturarás fracturarás
+fraturarão fracturarão
+fraturaríamos fracturaríamos
+fraturaríeis fracturaríeis
+fraturas fracturas
+fraturasse fracturasse
+fraturassem fracturassem
+fraturasses fracturasses
+fraturaste fracturaste
+fraturastes fracturastes
+fraturava fracturava
+fraturavam fracturavam
+fraturavas fracturavas
+frature fracture
+fraturei fracturei
+fratureis fractureis
+fraturem fracturem
+fraturemos fracturemos
+fratures fractures
+fraturo fracturo
+fraturou fracturou
+fraturá fracturá
+fraturámos fracturámos
+fraturáramos fracturáramos
+fraturáreis fracturáreis
+fraturásseis fracturásseis
+fraturássemos fracturássemos
+fraturávamos fracturávamos
+fraturáveis fracturáveis
+fração fracção
+frações fracções
+hidroelétrica hidroeléctrica
+hidroelétricas hidroeléctricas
+hidroelétrico hidroeléctrico
+hidroelétricos hidroeléctricos
+hiperproteção hiperprotecção
+hiperproteções hiperprotecções
+impercetibilidade imperceptibilidade
+impercetibilidades imperceptibilidades
+impercetivelmente imperceptivelmente
+impercetíveis imperceptíveis
+impercetível imperceptível
+inativa inactiva
+inativamente inactivamente
+inativas inactivas
+inatividade inactividade
+inatividades inactividades
+inativo inactivo
+inativos inactivos
+inatual inactual
+inação inacção
+inações inacções
+incorreta incorrecta
+incorretamente incorrectamente
+incorretas incorrectas
+incorreto incorrecto
+incorretos incorrectos
+incorretíssima incorrectíssima
+incorretíssimas incorrectíssimas
+incorretíssimo incorrectíssimo
+incorretíssimos incorrectíssimos
+incorreção incorrecção
+incorreções incorrecções
+indefetibilidade indefectibilidade
+indefetibilidades indefectibilidades
+indefetivelmente indefectivelmente
+indefetíveis indefectíveis
+indefetível indefectível
+indireta indirecta
+indiretamente indirectamente
+indiretas indirectas
+indireto indirecto
+indiretos indirectos
+indireção indirecção
+indireções indirecções
+inexata inexacta
+inexatamente inexactamente
+inexatas inexactas
+inexatidão inexactidão
+inexatidões inexactidões
+inexato inexacto
+inexatos inexactos
+infetada infectada
+infetadas infectadas
+infetado infectado
+infetados infectados
+infetai infectai
+infetais infectais
+infetam infectam
+infetamos infectamos
+infetando infectando
+infetante infectante
+infetantes infectantes
+infetar infectar
+infetara infectara
+infetaram infectaram
+infetaras infectaras
+infetardes infectardes
+infetarei infectarei
+infetareis infectareis
+infetarem infectarem
+infetaremos infectaremos
+infetares infectares
+infetaria infectaria
+infetariam infectariam
+infetarias infectarias
+infetarmos infectarmos
+infetará infectará
+infetarás infectarás
+infetarão infectarão
+infetaríamos infectaríamos
+infetaríeis infectaríeis
+infetasse infectasse
+infetassem infectassem
+infetasses infectasses
+infetaste infectaste
+infetastes infectastes
+infetava infectava
+infetavam infectavam
+infetavas infectavas
+infete infecte
+infetei infectei
+infeteis infecteis
+infetem infectem
+infetemos infectemos
+infetes infectes
+infetou infectou
+infetá infectá
+infetámos infectámos
+infetáramos infectáramos
+infetáreis infectáreis
+infetásseis infectásseis
+infetássemos infectássemos
+infetávamos infectávamos
+infetáveis infectáveis
+infeção infecção
+infeções infecções
+inflete inflecte
+infletem inflectem
+infletes inflectes
+infleti inflecti
+infletia inflectia
+infletiam inflectiam
+infletias inflectias
+infletida inflectida
+infletidas inflectidas
+infletido inflectido
+infletidos inflectidos
+infletimos inflectimos
+infletindo inflectindo
+infletir inflectir
+infletira inflectira
+infletiram inflectiram
+infletiras inflectiras
+infletirdes inflectirdes
+infletirei inflectirei
+infletireis inflectireis
+infletirem inflectirem
+infletiremos inflectiremos
+infletires inflectires
+infletiria inflectiria
+infletiriam inflectiriam
+infletirias inflectirias
+infletirmos inflectirmos
+infletirá inflectirá
+infletirás inflectirás
+infletirão inflectirão
+infletiríamos inflectiríamos
+infletiríeis inflectiríeis
+infletis inflectis
+infletisse inflectisse
+infletissem inflectissem
+infletisses inflectisses
+infletiste inflectiste
+infletistes inflectistes
+infletiu inflectiu
+infletíamos inflectíamos
+infletíeis inflectíeis
+infletíramos inflectíramos
+infletíreis inflectíreis
+infletísseis inflectísseis
+infletíssemos inflectíssemos
+inflita inflicta
+inflitais inflictais
+inflitam inflictam
+inflitamos inflictamos
+inflitas inflictas
+inflito inflicto
+infrator infractor
+infratores infractores
+infração infracção
+infrações infracções
+injeta injecta
+injetada injectada
+injetadas injectadas
+injetado injectado
+injetados injectados
+injetai injectai
+injetais injectais
+injetam injectam
+injetamos injectamos
+injetando injectando
+injetar injectar
+injetara injectara
+injetaram injectaram
+injetaras injectaras
+injetardes injectardes
+injetarei injectarei
+injetareis injectareis
+injetarem injectarem
+injetaremos injectaremos
+injetares injectares
+injetaria injectaria
+injetariam injectariam
+injetarias injectarias
+injetarmos injectarmos
+injetará injectará
+injetarás injectarás
+injetarão injectarão
+injetaríamos injectaríamos
+injetaríeis injectaríeis
+injetas injectas
+injetasse injectasse
+injetassem injectassem
+injetasses injectasses
+injetaste injectaste
+injetastes injectastes
+injetava injectava
+injetavam injectavam
+injetavas injectavas
+injete injecte
+injetei injectei
+injeteis injecteis
+injetem injectem
+injetemos injectemos
+injetes injectes
+injetiva injectiva
+injetivamente injectivamente
+injetivas injectivas
+injetividade injectividade
+injetividades injectividades
+injetivo injectivo
+injetivos injectivos
+injeto injecto
+injetor injector
+injetores injectores
+injetou injectou
+injetá injectá
+injetámos injectámos
+injetáramos injectáramos
+injetáreis injectáreis
+injetásseis injectásseis
+injetássemos injectássemos
+injetávamos injectávamos
+injetáveis injectáveis
+injeção injecção
+injeções injecções
+inseticida insecticida
+inseticidas insecticidas
+inseto insecto
+insetos insectos
+inspeciona inspecciona
+inspecionada inspeccionada
+inspecionadas inspeccionadas
+inspecionado inspeccionado
+inspecionador inspeccionador
+inspecionadora inspeccionadora
+inspecionadoras inspeccionadoras
+inspecionadores inspeccionadores
+inspecionados inspeccionados
+inspecionai inspeccionai
+inspecionais inspeccionais
+inspecionam inspeccionam
+inspecionamos inspeccionamos
+inspecionando inspeccionando
+inspecionar inspeccionar
+inspecionara inspeccionara
+inspecionaram inspeccionaram
+inspecionaras inspeccionaras
+inspecionardes inspeccionardes
+inspecionarei inspeccionarei
+inspecionareis inspeccionareis
+inspecionarem inspeccionarem
+inspecionaremos inspeccionaremos
+inspecionares inspeccionares
+inspecionaria inspeccionaria
+inspecionariam inspeccionariam
+inspecionarias inspeccionarias
+inspecionarmos inspeccionarmos
+inspecionará inspeccionará
+inspecionarás inspeccionarás
+inspecionarão inspeccionarão
+inspecionaríamos inspeccionaríamos
+inspecionaríeis inspeccionaríeis
+inspecionas inspeccionas
+inspecionasse inspeccionasse
+inspecionassem inspeccionassem
+inspecionasses inspeccionasses
+inspecionaste inspeccionaste
+inspecionastes inspeccionastes
+inspecionava inspeccionava
+inspecionavam inspeccionavam
+inspecionavas inspeccionavas
+inspecione inspeccione
+inspecionei inspeccionei
+inspecioneis inspeccioneis
+inspecionem inspeccionem
+inspecionemos inspeccionemos
+inspeciones inspecciones
+inspeciono inspecciono
+inspecionou inspeccionou
+inspecioná inspeccioná
+inspecionámos inspeccionámos
+inspecionáramos inspeccionáramos
+inspecionáreis inspeccionáreis
+inspecionásseis inspeccionásseis
+inspecionássemos inspeccionássemos
+inspecionávamos inspeccionávamos
+inspecionáveis inspeccionáveis
+inspeta inspecta
+inspetada inspectada
+inspetadas inspectadas
+inspetado inspectado
+inspetados inspectados
+inspetai inspectai
+inspetais inspectais
+inspetam inspectam
+inspetamos inspectamos
+inspetando inspectando
+inspetar inspectar
+inspetara inspectara
+inspetaram inspectaram
+inspetaras inspectaras
+inspetardes inspectardes
+inspetarei inspectarei
+inspetareis inspectareis
+inspetarem inspectarem
+inspetaremos inspectaremos
+inspetares inspectares
+inspetaria inspectaria
+inspetariam inspectariam
+inspetarias inspectarias
+inspetarmos inspectarmos
+inspetará inspectará
+inspetarás inspectarás
+inspetarão inspectarão
+inspetaríamos inspectaríamos
+inspetaríeis inspectaríeis
+inspetas inspectas
+inspetasse inspectasse
+inspetassem inspectassem
+inspetasses inspectasses
+inspetaste inspectaste
+inspetastes inspectastes
+inspetava inspectava
+inspetavam inspectavam
+inspetavas inspectavas
+inspete inspecte
+inspetei inspectei
+inspeteis inspecteis
+inspetem inspectem
+inspetemos inspectemos
+inspetes inspectes
+inspeto inspecto
+inspetor inspector
+inspetora inspectora
+inspetoras inspectoras
+inspetores inspectores
+inspetoria inspectoria
+inspetou inspectou
+inspetá inspectá
+inspetámos inspectámos
+inspetáramos inspectáramos
+inspetáreis inspectáreis
+inspetásseis inspectásseis
+inspetássemos inspectássemos
+inspetávamos inspectávamos
+inspetáveis inspectáveis
+inspeção inspecção
+inspeções inspecções
+insurreciona insurrecciona
+insurrecionada insurreccionada
+insurrecionadas insurreccionadas
+insurrecionado insurreccionado
+insurrecionados insurreccionados
+insurrecionai insurreccionai
+insurrecionais insurreccionais
+insurrecional insurreccional
+insurrecionam insurreccionam
+insurrecionamos insurreccionamos
+insurrecionando insurreccionando
+insurrecionar insurreccionar
+insurrecionara insurreccionara
+insurrecionaram insurreccionaram
+insurrecionaras insurreccionaras
+insurrecionardes insurreccionardes
+insurrecionarei insurreccionarei
+insurrecionareis insurreccionareis
+insurrecionarem insurreccionarem
+insurrecionaremos insurreccionaremos
+insurrecionares insurreccionares
+insurrecionaria insurreccionaria
+insurrecionariam insurreccionariam
+insurrecionarias insurreccionarias
+insurrecionarmos insurreccionarmos
+insurrecionará insurreccionará
+insurrecionarás insurreccionarás
+insurrecionarão insurreccionarão
+insurrecionaríamos insurreccionaríamos
+insurrecionaríeis insurreccionaríeis
+insurrecionas insurreccionas
+insurrecionasse insurreccionasse
+insurrecionassem insurreccionassem
+insurrecionasses insurreccionasses
+insurrecionaste insurreccionaste
+insurrecionastes insurreccionastes
+insurrecionava insurreccionava
+insurrecionavam insurreccionavam
+insurrecionavas insurreccionavas
+insurrecione insurreccione
+insurrecionei insurreccionei
+insurrecioneis insurreccioneis
+insurrecionem insurreccionem
+insurrecionemos insurreccionemos
+insurreciones insurrecciones
+insurreciono insurrecciono
+insurrecionou insurreccionou
+insurrecioná insurreccioná
+insurrecionámos insurreccionámos
+insurrecionáramos insurreccionáramos
+insurrecionáreis insurreccionáreis
+insurrecionásseis insurreccionásseis
+insurrecionássemos insurreccionássemos
+insurrecionávamos insurreccionávamos
+insurrecionáveis insurreccionáveis
+insurreto insurrecto
+insurretos insurrectos
+insuscetivelmente insusceptivelmente
+insuscetível insusceptível
+interativa interactiva
+interativamente interactivamente
+interativas interactivas
+interatividade interactividade
+interatividades interactividades
+interativo interactivo
+interativos interactivos
+interatua interactua
+interatuada interactuada
+interatuadas interactuadas
+interatuado interactuado
+interatuados interactuados
+interatuai interactuai
+interatuais interactuais
+interatuam interactuam
+interatuamos interactuamos
+interatuando interactuando
+interatuante interactuante
+interatuantes interactuantes
+interatuar interactuar
+interatuara interactuara
+interatuaram interactuaram
+interatuaras interactuaras
+interatuardes interactuardes
+interatuarei interactuarei
+interatuareis interactuareis
+interatuarem interactuarem
+interatuaremos interactuaremos
+interatuares interactuares
+interatuaria interactuaria
+interatuariam interactuariam
+interatuarias interactuarias
+interatuarmos interactuarmos
+interatuará interactuará
+interatuarás interactuarás
+interatuarão interactuarão
+interatuaríamos interactuaríamos
+interatuaríeis interactuaríeis
+interatuas interactuas
+interatuasse interactuasse
+interatuassem interactuassem
+interatuasses interactuasses
+interatuaste interactuaste
+interatuastes interactuastes
+interatuava interactuava
+interatuavam interactuavam
+interatuavas interactuavas
+interatue interactue
+interatuei interactuei
+interatueis interactueis
+interatuem interactuem
+interatuemos interactuemos
+interatues interactues
+interatuo interactuo
+interatuou interactuou
+interatuá interactuá
+interatuámos interactuámos
+interatuáramos interactuáramos
+interatuáreis interactuáreis
+interatuásseis interactuásseis
+interatuássemos interactuássemos
+interatuávamos interactuávamos
+interatuáveis interactuáveis
+interação interacção
+interações interacções
+interceta intercepta
+intercetada interceptada
+intercetadas interceptadas
+intercetado interceptado
+intercetados interceptados
+intercetai interceptai
+intercetais interceptais
+intercetam interceptam
+intercetamos interceptamos
+intercetando interceptando
+intercetar interceptar
+intercetara interceptara
+intercetaram interceptaram
+intercetaras interceptaras
+intercetardes interceptardes
+intercetarei interceptarei
+intercetareis interceptareis
+intercetarem interceptarem
+intercetaremos interceptaremos
+intercetares interceptares
+intercetaria interceptaria
+intercetariam interceptariam
+intercetarias interceptarias
+intercetarmos interceptarmos
+intercetará interceptará
+intercetarás interceptarás
+intercetarão interceptarão
+intercetaríamos interceptaríamos
+intercetaríeis interceptaríeis
+intercetas interceptas
+intercetasse interceptasse
+intercetassem interceptassem
+intercetasses interceptasses
+intercetaste interceptaste
+intercetastes interceptastes
+intercetava interceptava
+intercetavam interceptavam
+intercetavas interceptavas
+intercetação interceptação
+intercetações interceptações
+intercete intercepte
+intercetei interceptei
+interceteis intercepteis
+intercetem interceptem
+intercetemos interceptemos
+intercetes interceptes
+interceto intercepto
+intercetor interceptor
+intercetores interceptores
+intercetou interceptou
+intercetá interceptá
+intercetámos interceptámos
+intercetáramos interceptáramos
+intercetáreis interceptáreis
+intercetásseis interceptásseis
+intercetássemos interceptássemos
+intercetávamos interceptávamos
+intercetáveis interceptáveis
+interceção intercepção
+interjecional interjeccional
+interjetivo interjectivo
+intersubjetiva intersubjectiva
+intersubjetivas intersubjectivas
+intersubjetividade intersubjectividade
+intersubjetividades intersubjectividades
+intersubjetivo intersubjectivo
+intersubjetivos intersubjectivos
+introspetiva introspectiva
+introspetivas introspectivas
+introspetivo introspectivo
+introspetivos introspectivos
+introspeção introspecção
+invetiva invectiva
+invetivada invectivada
+invetivadas invectivadas
+invetivado invectivado
+invetivador invectivador
+invetivadora invectivadora
+invetivadoras invectivadoras
+invetivadores invectivadores
+invetivados invectivados
+invetivai invectivai
+invetivais invectivais
+invetivam invectivam
+invetivamos invectivamos
+invetivando invectivando
+invetivar invectivar
+invetivara invectivara
+invetivaram invectivaram
+invetivaras invectivaras
+invetivardes invectivardes
+invetivarei invectivarei
+invetivareis invectivareis
+invetivarem invectivarem
+invetivaremos invectivaremos
+invetivares invectivares
+invetivaria invectivaria
+invetivariam invectivariam
+invetivarias invectivarias
+invetivarmos invectivarmos
+invetivará invectivará
+invetivarás invectivarás
+invetivarão invectivarão
+invetivaríamos invectivaríamos
+invetivaríeis invectivaríeis
+invetivas invectivas
+invetivasse invectivasse
+invetivassem invectivassem
+invetivasses invectivasses
+invetivaste invectivaste
+invetivastes invectivastes
+invetivava invectivava
+invetivavam invectivavam
+invetivavas invectivavas
+invetive invective
+invetivei invectivei
+invetiveis invectiveis
+invetivem invectivem
+invetivemos invectivemos
+invetives invectives
+invetivo invectivo
+invetivou invectivou
+invetivá invectivá
+invetivámos invectivámos
+invetiváramos invectiváramos
+invetiváreis invectiváreis
+invetivásseis invectivásseis
+invetivássemos invectivássemos
+invetivávamos invectivávamos
+invetiváveis invectiváveis
+irrefletida irreflectida
+irrefletidamente irreflectidamente
+irrefletidas irreflectidas
+irrefletido irreflectido
+irrefletidos irreflectidos
+irretroatividade irretroactividade
+irretroatividades irretroactividades
+jato jacto
+jatos jactos
+leciona lecciona
+lecionada leccionada
+lecionadas leccionadas
+lecionado leccionado
+lecionador leccionador
+lecionadora leccionadora
+lecionadoras leccionadoras
+lecionadores leccionadores
+lecionados leccionados
+lecionai leccionai
+lecionais leccionais
+lecionam leccionam
+lecionamos leccionamos
+lecionando leccionando
+lecionar leccionar
+lecionara leccionara
+lecionaram leccionaram
+lecionaras leccionaras
+lecionardes leccionardes
+lecionarei leccionarei
+lecionareis leccionareis
+lecionarem leccionarem
+lecionaremos leccionaremos
+lecionares leccionares
+lecionaria leccionaria
+lecionariam leccionariam
+lecionarias leccionarias
+lecionarmos leccionarmos
+lecionará leccionará
+lecionarás leccionarás
+lecionarão leccionarão
+lecionaríamos leccionaríamos
+lecionaríeis leccionaríeis
+lecionas leccionas
+lecionasse leccionasse
+lecionassem leccionassem
+lecionasses leccionasses
+lecionaste leccionaste
+lecionastes leccionastes
+lecionava leccionava
+lecionavam leccionavam
+lecionavas leccionavas
+lecionação leccionação
+lecionações leccionações
+lecione leccione
+lecionei leccionei
+lecioneis leccioneis
+lecionem leccionem
+lecionemos leccionemos
+leciones lecciones
+lecionista leccionista
+lecionistas leccionistas
+leciono lecciono
+lecionou leccionou
+lecioná leccioná
+lecionámos leccionámos
+lecionáramos leccionáramos
+lecionáreis leccionáreis
+lecionásseis leccionásseis
+lecionássemos leccionássemos
+lecionávamos leccionávamos
+lecionáveis leccionáveis
+letiva lectiva
+letivas lectivas
+letivo lectivo
+letivos lectivos
+manufator manufactor
+manufatura manufactura
+manufaturada manufacturada
+manufaturadas manufacturadas
+manufaturado manufacturado
+manufaturados manufacturados
+manufaturai manufacturai
+manufaturais manufacturais
+manufaturam manufacturam
+manufaturamos manufacturamos
+manufaturando manufacturando
+manufaturar manufacturar
+manufaturara manufacturara
+manufaturaram manufacturaram
+manufaturaras manufacturaras
+manufaturardes manufacturardes
+manufaturarei manufacturarei
+manufaturareis manufacturareis
+manufaturarem manufacturarem
+manufaturaremos manufacturaremos
+manufaturares manufacturares
+manufaturaria manufacturaria
+manufaturariam manufacturariam
+manufaturarias manufacturarias
+manufaturarmos manufacturarmos
+manufaturará manufacturará
+manufaturarás manufacturarás
+manufaturarão manufacturarão
+manufaturaríamos manufacturaríamos
+manufaturaríeis manufacturaríeis
+manufaturas manufacturas
+manufaturasse manufacturasse
+manufaturassem manufacturassem
+manufaturasses manufacturasses
+manufaturaste manufacturaste
+manufaturastes manufacturastes
+manufaturava manufacturava
+manufaturavam manufacturavam
+manufaturavas manufacturavas
+manufature manufacture
+manufaturei manufacturei
+manufatureiro manufactureiro
+manufatureis manufactureis
+manufaturem manufacturem
+manufaturemos manufacturemos
+manufatures manufactures
+manufaturo manufacturo
+manufaturou manufacturou
+manufaturá manufacturá
+manufaturámos manufacturámos
+manufaturáramos manufacturáramos
+manufaturáreis manufacturáreis
+manufaturásseis manufacturásseis
+manufaturássemos manufacturássemos
+manufaturávamos manufacturávamos
+manufaturáveis manufacturáveis
+manufaturável manufacturável
+morfossintática morfossintáctica
+morfossintáticas morfossintácticas
+morfossintático morfossintáctico
+morfossintáticos morfossintácticos
+noturna nocturna
+noturnal nocturnal
+noturnas nocturnas
+noturno nocturno
+noturnos nocturnos
+objeta objecta
+objetada objectada
+objetadas objectadas
+objetado objectado
+objetados objectados
+objetai objectai
+objetais objectais
+objetal objectal
+objetam objectam
+objetamos objectamos
+objetando objectando
+objetante objectante
+objetantes objectantes
+objetar objectar
+objetara objectara
+objetaram objectaram
+objetaras objectaras
+objetardes objectardes
+objetarei objectarei
+objetareis objectareis
+objetarem objectarem
+objetaremos objectaremos
+objetares objectares
+objetaria objectaria
+objetariam objectariam
+objetarias objectarias
+objetarmos objectarmos
+objetará objectará
+objetarás objectarás
+objetarão objectarão
+objetaríamos objectaríamos
+objetaríeis objectaríeis
+objetas objectas
+objetasse objectasse
+objetassem objectassem
+objetasses objectasses
+objetaste objectaste
+objetastes objectastes
+objetava objectava
+objetavam objectavam
+objetavas objectavas
+objete objecte
+objetei objectei
+objeteis objecteis
+objetem objectem
+objetemos objectemos
+objetes objectes
+objetiva objectiva
+objetivada objectivada
+objetivadas objectivadas
+objetivado objectivado
+objetivados objectivados
+objetivai objectivai
+objetivais objectivais
+objetivam objectivam
+objetivamente objectivamente
+objetivamos objectivamos
+objetivando objectivando
+objetivante objectivante
+objetivantes objectivantes
+objetivar objectivar
+objetivara objectivara
+objetivaram objectivaram
+objetivaras objectivaras
+objetivardes objectivardes
+objetivarei objectivarei
+objetivareis objectivareis
+objetivarem objectivarem
+objetivaremos objectivaremos
+objetivares objectivares
+objetivaria objectivaria
+objetivariam objectivariam
+objetivarias objectivarias
+objetivarmos objectivarmos
+objetivará objectivará
+objetivarás objectivarás
+objetivarão objectivarão
+objetivaríamos objectivaríamos
+objetivaríeis objectivaríeis
+objetivas objectivas
+objetivasse objectivasse
+objetivassem objectivassem
+objetivasses objectivasses
+objetivaste objectivaste
+objetivastes objectivastes
+objetivava objectivava
+objetivavam objectivavam
+objetivavas objectivavas
+objetivação objectivação
+objetivações objectivações
+objetive objective
+objetivei objectivei
+objetiveis objectiveis
+objetivem objectivem
+objetivemos objectivemos
+objetives objectives
+objetividade objectividade
+objetividades objectividades
+objetivismo objectivismo
+objetivismos objectivismos
+objetivista objectivista
+objetivistas objectivistas
+objetivo objectivo
+objetivos objectivos
+objetivou objectivou
+objetivá objectivá
+objetivámos objectivámos
+objetiváramos objectiváramos
+objetiváreis objectiváreis
+objetivásseis objectivásseis
+objetivássemos objectivássemos
+objetivávamos objectivávamos
+objetiváveis objectiváveis
+objetivável objectivável
+objeto objecto
+objetor objector
+objetora objectora
+objetoras objectoras
+objetores objectores
+objetos objectos
+objetou objectou
+objetá objectá
+objetámos objectámos
+objetáramos objectáramos
+objetáreis objectáreis
+objetásseis objectásseis
+objetássemos objectássemos
+objetávamos objectávamos
+objetáveis objectáveis
+objetável objectável
+objeção objecção
+objeções objecções
+olfata olfacta
+olfatada olfactada
+olfatadas olfactadas
+olfatado olfactado
+olfatados olfactados
+olfatai olfactai
+olfatais olfactais
+olfatam olfactam
+olfatamos olfactamos
+olfatando olfactando
+olfatar olfactar
+olfatara olfactara
+olfataram olfactaram
+olfataras olfactaras
+olfatardes olfactardes
+olfatarei olfactarei
+olfatareis olfactareis
+olfatarem olfactarem
+olfataremos olfactaremos
+olfatares olfactares
+olfataria olfactaria
+olfatariam olfactariam
+olfatarias olfactarias
+olfatarmos olfactarmos
+olfatará olfactará
+olfatarás olfactarás
+olfatarão olfactarão
+olfataríamos olfactaríamos
+olfataríeis olfactaríeis
+olfatas olfactas
+olfatasse olfactasse
+olfatassem olfactassem
+olfatasses olfactasses
+olfataste olfactaste
+olfatastes olfactastes
+olfatava olfactava
+olfatavam olfactavam
+olfatavas olfactavas
+olfate olfacte
+olfatei olfactei
+olfateis olfacteis
+olfatem olfactem
+olfatemos olfactemos
+olfates olfactes
+olfativa olfactiva
+olfativas olfactivas
+olfativo olfactivo
+olfativos olfactivos
+olfato olfacto
+olfatou olfactou
+olfatá olfactá
+olfatámos olfactámos
+olfatáramos olfactáramos
+olfatáreis olfactáreis
+olfatásseis olfactásseis
+olfatássemos olfactássemos
+olfatávamos olfactávamos
+olfatáveis olfactáveis
+olfática olfáctica
+olfáticas olfácticas
+olfático olfáctico
+olfáticos olfácticos
+otaviano octaviano
+oticamente opticamente
+oticidade opticidade
+oticidades opticidades
+otimamente optimamente
+otimismo optimismo
+otimismos optimismos
+otimista optimista
+otimistas optimistas
+otimiza optimiza
+otimizada optimizada
+otimizadas optimizadas
+otimizado optimizado
+otimizados optimizados
+otimizai optimizai
+otimizais optimizais
+otimizam optimizam
+otimizamos optimizamos
+otimizando optimizando
+otimizar optimizar
+otimizara optimizara
+otimizaram optimizaram
+otimizaras optimizaras
+otimizardes optimizardes
+otimizarei optimizarei
+otimizareis optimizareis
+otimizarem optimizarem
+otimizaremos optimizaremos
+otimizares optimizares
+otimizaria optimizaria
+otimizariam optimizariam
+otimizarias optimizarias
+otimizarmos optimizarmos
+otimizará optimizará
+otimizarás optimizarás
+otimizarão optimizarão
+otimizaríamos optimizaríamos
+otimizaríeis optimizaríeis
+otimizas optimizas
+otimizasse optimizasse
+otimizassem optimizassem
+otimizasses optimizasses
+otimizaste optimizaste
+otimizastes optimizastes
+otimizava optimizava
+otimizavam optimizavam
+otimizavas optimizavas
+otimização optimização
+otimizações optimizações
+otimize optimize
+otimizei optimizei
+otimizeis optimizeis
+otimizem optimizem
+otimizemos optimizemos
+otimizes optimizes
+otimizo optimizo
+otimizou optimizou
+otimizá optimizá
+otimizámos optimizámos
+otimizáramos optimizáramos
+otimizáreis optimizáreis
+otimizásseis optimizásseis
+otimizássemos optimizássemos
+otimizávamos optimizávamos
+otimizáveis optimizáveis
+perceciona percepciona
+percecionada percepcionada
+percecionadas percepcionadas
+percecionado percepcionado
+percecionados percepcionados
+percecionai percepcionai
+percecionais percepcionais
+percecionam percepcionam
+percecionamos percepcionamos
+percecionando percepcionando
+percecionar percepcionar
+percecionara percepcionara
+percecionaram percepcionaram
+percecionaras percepcionaras
+percecionardes percepcionardes
+percecionarei percepcionarei
+percecionareis percepcionareis
+percecionarem percepcionarem
+percecionaremos percepcionaremos
+percecionares percepcionares
+percecionaria percepcionaria
+percecionariam percepcionariam
+percecionarias percepcionarias
+percecionarmos percepcionarmos
+percecionará percepcionará
+percecionarás percepcionarás
+percecionarão percepcionarão
+percecionaríamos percepcionaríamos
+percecionaríeis percepcionaríeis
+percecionas percepcionas
+percecionasse percepcionasse
+percecionassem percepcionassem
+percecionasses percepcionasses
+percecionaste percepcionaste
+percecionastes percepcionastes
+percecionava percepcionava
+percecionavam percepcionavam
+percecionavas percepcionavas
+percecione percepcione
+percecionei percepcionei
+percecioneis percepcioneis
+percecionem percepcionem
+percecionemos percepcionemos
+perceciones percepciones
+percecionismo percepcionismo
+percecionismos percepcionismos
+perceciono percepciono
+percecionou percepcionou
+percecioná percepcioná
+percecionámos percepcionámos
+percecionáramos percepcionáramos
+percecionáreis percepcionáreis
+percecionásseis percepcionásseis
+percecionássemos percepcionássemos
+percecionávamos percepcionávamos
+percecionáveis percepcionáveis
+percetibilidade perceptibilidade
+percetibilidades perceptibilidades
+percetiva perceptiva
+percetivas perceptivas
+percetivo perceptivo
+percetivos perceptivos
+percetual perceptual
+percetíveis perceptíveis
+percetível perceptível
+perceção percepção
+perceções percepções
+perspetiva perspectiva
+perspetivada perspectivada
+perspetivadas perspectivadas
+perspetivado perspectivado
+perspetivados perspectivados
+perspetivai perspectivai
+perspetivais perspectivais
+perspetivam perspectivam
+perspetivamos perspectivamos
+perspetivando perspectivando
+perspetivar perspectivar
+perspetivara perspectivara
+perspetivaram perspectivaram
+perspetivaras perspectivaras
+perspetivardes perspectivardes
+perspetivarei perspectivarei
+perspetivareis perspectivareis
+perspetivarem perspectivarem
+perspetivaremos perspectivaremos
+perspetivares perspectivares
+perspetivaria perspectivaria
+perspetivariam perspectivariam
+perspetivarias perspectivarias
+perspetivarmos perspectivarmos
+perspetivará perspectivará
+perspetivarás perspectivarás
+perspetivarão perspectivarão
+perspetivaríamos perspectivaríamos
+perspetivaríeis perspectivaríeis
+perspetivas perspectivas
+perspetivasse perspectivasse
+perspetivassem perspectivassem
+perspetivasses perspectivasses
+perspetivaste perspectivaste
+perspetivastes perspectivastes
+perspetivava perspectivava
+perspetivavam perspectivavam
+perspetivavas perspectivavas
+perspetivação perspectivação
+perspetivações perspectivações
+perspetive perspective
+perspetivei perspectivei
+perspetiveis perspectiveis
+perspetivem perspectivem
+perspetivemos perspectivemos
+perspetives perspectives
+perspetividade perspectividade
+perspetividades perspectividades
+perspetivismo perspectivismo
+perspetivismos perspectivismos
+perspetivo perspectivo
+perspetivou perspectivou
+perspetivá perspectivá
+perspetivámos perspectivámos
+perspetiváramos perspectiváramos
+perspetiváreis perspectiváreis
+perspetivásseis perspectivásseis
+perspetivássemos perspectivássemos
+perspetivávamos perspectivávamos
+perspetiváveis perspectiváveis
+perspético perspéctico
+piezoelétrico piezoeléctrico
+preconceção preconcepção
+predileta predilecta
+prediletas predilectas
+predileto predilecto
+prediletos predilectos
+predileção predilecção
+preleção prelecção
+projecionista projeccionista
+projecionistas projeccionistas
+projeta projecta
+projetada projectada
+projetadas projectadas
+projetado projectado
+projetados projectados
+projetai projectai
+projetais projectais
+projetam projectam
+projetamos projectamos
+projetando projectando
+projetante projectante
+projetantes projectantes
+projetar projectar
+projetara projectara
+projetaram projectaram
+projetaras projectaras
+projetardes projectardes
+projetarei projectarei
+projetareis projectareis
+projetarem projectarem
+projetaremos projectaremos
+projetares projectares
+projetaria projectaria
+projetariam projectariam
+projetarias projectarias
+projetarmos projectarmos
+projetará projectará
+projetarás projectarás
+projetarão projectarão
+projetaríamos projectaríamos
+projetaríeis projectaríeis
+projetas projectas
+projetasse projectasse
+projetassem projectassem
+projetasses projectasses
+projetaste projectaste
+projetastes projectastes
+projetava projectava
+projetavam projectavam
+projetavas projectavas
+projetação projectação
+projetações projectações
+projete projecte
+projetei projectei
+projeteis projecteis
+projetem projectem
+projetemos projectemos
+projetes projectes
+projetista projectista
+projetistas projectistas
+projetiva projectiva
+projetivas projectivas
+projetivo projectivo
+projeto projecto
+projetor projector
+projetores projectores
+projetos projectos
+projetou projectou
+projetura projectura
+projetá projectá
+projetámos projectámos
+projetáramos projectáramos
+projetáreis projectáreis
+projetásseis projectásseis
+projetássemos projectássemos
+projetávamos projectávamos
+projetáveis projectáveis
+projeção projecção
+projeções projecções
+projéteis projécteis
+projétil projéctil
+prospeta prospecta
+prospetada prospectada
+prospetadas prospectadas
+prospetado prospectado
+prospetados prospectados
+prospetai prospectai
+prospetais prospectais
+prospetam prospectam
+prospetamos prospectamos
+prospetando prospectando
+prospetar prospectar
+prospetara prospectara
+prospetaram prospectaram
+prospetaras prospectaras
+prospetardes prospectardes
+prospetarei prospectarei
+prospetareis prospectareis
+prospetarem prospectarem
+prospetaremos prospectaremos
+prospetares prospectares
+prospetaria prospectaria
+prospetariam prospectariam
+prospetarias prospectarias
+prospetarmos prospectarmos
+prospetará prospectará
+prospetarás prospectarás
+prospetarão prospectarão
+prospetaríamos prospectaríamos
+prospetaríeis prospectaríeis
+prospetas prospectas
+prospetasse prospectasse
+prospetassem prospectassem
+prospetasses prospectasses
+prospetaste prospectaste
+prospetastes prospectastes
+prospetava prospectava
+prospetavam prospectavam
+prospetavas prospectavas
+prospete prospecte
+prospetei prospectei
+prospeteis prospecteis
+prospetem prospectem
+prospetemos prospectemos
+prospetes prospectes
+prospetiva prospectiva
+prospetivas prospectivas
+prospetivo prospectivo
+prospeto prospecto
+prospetor prospector
+prospetora prospectora
+prospetoras prospectoras
+prospetores prospectores
+prospetos prospectos
+prospetou prospectou
+prospetámos prospectámos
+prospetáramos prospectáramos
+prospetáreis prospectáreis
+prospetásseis prospectásseis
+prospetássemos prospectássemos
+prospetávamos prospectávamos
+prospetáveis prospectáveis
+prospeção prospecção
+prospeções prospecções
+protecional proteccional
+protecionismo proteccionismo
+protecionismos proteccionismos
+protecionista proteccionista
+protecionistas proteccionistas
+protetor protector
+protetora protectora
+protetorado protectorado
+protetorados protectorados
+protetoral protectoral
+protetoras protectoras
+protetores protectores
+protetoria protectoria
+protetório protectório
+proteção protecção
+proteções protecções
+putrefatório putrefactório
+putrefação putrefacção
+radioativa radioactiva
+radioativas radioactivas
+radioatividade radioactividade
+radioatividades radioactividades
+radioativo radioactivo
+radioativos radioactivos
+rarefator rarefactor
+rarefação rarefacção
+reacionais reaccionais
+reacional reaccional
+reacionarismo reaccionarismo
+reacionarismos reaccionarismos
+reacionária reaccionária
+reacionárias reaccionárias
+reacionário reaccionário
+reacionários reaccionários
+readota readopta
+readotada readoptada
+readotadas readoptadas
+readotado readoptado
+readotados readoptados
+readotai readoptai
+readotais readoptais
+readotam readoptam
+readotamos readoptamos
+readotando readoptando
+readotante readoptante
+readotantes readoptantes
+readotar readoptar
+readotara readoptara
+readotaram readoptaram
+readotaras readoptaras
+readotardes readoptardes
+readotarei readoptarei
+readotareis readoptareis
+readotarem readoptarem
+readotaremos readoptaremos
+readotares readoptares
+readotaria readoptaria
+readotariam readoptariam
+readotarias readoptarias
+readotarmos readoptarmos
+readotará readoptará
+readotarás readoptarás
+readotarão readoptarão
+readotaríamos readoptaríamos
+readotaríeis readoptaríeis
+readotas readoptas
+readotasse readoptasse
+readotassem readoptassem
+readotasses readoptasses
+readotaste readoptaste
+readotastes readoptastes
+readotava readoptava
+readotavam readoptavam
+readotavas readoptavas
+readote readopte
+readotei readoptei
+readoteis readopteis
+readotem readoptem
+readotemos readoptemos
+readotes readoptes
+readoto readopto
+readotou readoptou
+readotá readoptá
+readotámos readoptámos
+readotáramos readoptáramos
+readotáreis readoptáreis
+readotásseis readoptásseis
+readotássemos readoptássemos
+readotávamos readoptávamos
+readotáveis readoptáveis
+readoção readopção
+reafeta reafecta
+reafetada reafectada
+reafetadamente reafectadamente
+reafetadas reafectadas
+reafetado reafectado
+reafetados reafectados
+reafetai reafectai
+reafetais reafectais
+reafetam reafectam
+reafetamos reafectamos
+reafetando reafectando
+reafetante reafectante
+reafetantes reafectantes
+reafetar reafectar
+reafetara reafectara
+reafetaram reafectaram
+reafetaras reafectaras
+reafetardes reafectardes
+reafetarei reafectarei
+reafetareis reafectareis
+reafetarem reafectarem
+reafetaremos reafectaremos
+reafetares reafectares
+reafetaria reafectaria
+reafetariam reafectariam
+reafetarias reafectarias
+reafetarmos reafectarmos
+reafetará reafectará
+reafetarás reafectarás
+reafetarão reafectarão
+reafetaríamos reafectaríamos
+reafetaríeis reafectaríeis
+reafetas reafectas
+reafetasse reafectasse
+reafetassem reafectassem
+reafetasses reafectasses
+reafetaste reafectaste
+reafetastes reafectastes
+reafetava reafectava
+reafetavam reafectavam
+reafetavas reafectavas
+reafetação reafectação
+reafetações reafectações
+reafete reafecte
+reafetei reafectei
+reafeteis reafecteis
+reafetem reafectem
+reafetemos reafectemos
+reafetes reafectes
+reafeto reafecto
+reafetou reafectou
+reafetá reafectá
+reafetámos reafectámos
+reafetáramos reafectáramos
+reafetáreis reafectáreis
+reafetásseis reafectásseis
+reafetássemos reafectássemos
+reafetávamos reafectávamos
+reafetáveis reafectáveis
+reativa reactiva
+reativada reactivada
+reativadas reactivadas
+reativado reactivado
+reativador reactivador
+reativadora reactivadora
+reativadoras reactivadoras
+reativadores reactivadores
+reativados reactivados
+reativai reactivai
+reativais reactivais
+reativam reactivam
+reativamos reactivamos
+reativando reactivando
+reativante reactivante
+reativantes reactivantes
+reativar reactivar
+reativara reactivara
+reativaram reactivaram
+reativaras reactivaras
+reativardes reactivardes
+reativarei reactivarei
+reativareis reactivareis
+reativarem reactivarem
+reativaremos reactivaremos
+reativares reactivares
+reativaria reactivaria
+reativariam reactivariam
+reativarias reactivarias
+reativarmos reactivarmos
+reativará reactivará
+reativarás reactivarás
+reativarão reactivarão
+reativaríamos reactivaríamos
+reativaríeis reactivaríeis
+reativas reactivas
+reativasse reactivasse
+reativassem reactivassem
+reativasses reactivasses
+reativaste reactivaste
+reativastes reactivastes
+reativava reactivava
+reativavam reactivavam
+reativavas reactivavas
+reativação reactivação
+reativações reactivações
+reative reactive
+reativei reactivei
+reativeis reactiveis
+reativem reactivem
+reativemos reactivemos
+reatives reactives
+reatividade reactividade
+reatividades reactividades
+reativo reactivo
+reativos reactivos
+reativou reactivou
+reativá reactivá
+reativámos reactivámos
+reativáramos reactiváramos
+reativáreis reactiváreis
+reativásseis reactivásseis
+reativássemos reactivássemos
+reativávamos reactivávamos
+reativáveis reactiváveis
+reator reactor
+reatores reactores
+reatualiza reactualiza
+reatualizada reactualizada
+reatualizadas reactualizadas
+reatualizado reactualizado
+reatualizador reactualizador
+reatualizadora reactualizadora
+reatualizadoras reactualizadoras
+reatualizadores reactualizadores
+reatualizados reactualizados
+reatualizai reactualizai
+reatualizais reactualizais
+reatualizam reactualizam
+reatualizamos reactualizamos
+reatualizando reactualizando
+reatualizar reactualizar
+reatualizara reactualizara
+reatualizaram reactualizaram
+reatualizaras reactualizaras
+reatualizardes reactualizardes
+reatualizarei reactualizarei
+reatualizareis reactualizareis
+reatualizarem reactualizarem
+reatualizaremos reactualizaremos
+reatualizares reactualizares
+reatualizaria reactualizaria
+reatualizariam reactualizariam
+reatualizarias reactualizarias
+reatualizarmos reactualizarmos
+reatualizará reactualizará
+reatualizarás reactualizarás
+reatualizarão reactualizarão
+reatualizaríamos reactualizaríamos
+reatualizaríeis reactualizaríeis
+reatualizas reactualizas
+reatualizasse reactualizasse
+reatualizassem reactualizassem
+reatualizasses reactualizasses
+reatualizaste reactualizaste
+reatualizastes reactualizastes
+reatualizava reactualizava
+reatualizavam reactualizavam
+reatualizavas reactualizavas
+reatualização reactualização
+reatualizações reactualizações
+reatualize reactualize
+reatualizei reactualizei
+reatualizeis reactualizeis
+reatualizem reactualizem
+reatualizemos reactualizemos
+reatualizes reactualizes
+reatualizo reactualizo
+reatualizou reactualizou
+reatualizá reactualizá
+reatualizámos reactualizámos
+reatualizáramos reactualizáramos
+reatualizáreis reactualizáreis
+reatualizásseis reactualizásseis
+reatualizássemos reactualizássemos
+reatualizávamos reactualizávamos
+reatualizáveis reactualizáveis
+reatualizável reactualizável
+reação reacção
+reações reacções
+rebatismo rebaptismo
+rebatismos rebaptismos
+rebatiza rebaptiza
+rebatizada rebaptizada
+rebatizadas rebaptizadas
+rebatizado rebaptizado
+rebatizados rebaptizados
+rebatizai rebaptizai
+rebatizais rebaptizais
+rebatizam rebaptizam
+rebatizamos rebaptizamos
+rebatizando rebaptizando
+rebatizar rebaptizar
+rebatizara rebaptizara
+rebatizaram rebaptizaram
+rebatizaras rebaptizaras
+rebatizardes rebaptizardes
+rebatizarei rebaptizarei
+rebatizareis rebaptizareis
+rebatizarem rebaptizarem
+rebatizaremos rebaptizaremos
+rebatizares rebaptizares
+rebatizaria rebaptizaria
+rebatizariam rebaptizariam
+rebatizarias rebaptizarias
+rebatizarmos rebaptizarmos
+rebatizará rebaptizará
+rebatizarás rebaptizarás
+rebatizarão rebaptizarão
+rebatizaríamos rebaptizaríamos
+rebatizaríeis rebaptizaríeis
+rebatizas rebaptizas
+rebatizasse rebaptizasse
+rebatizassem rebaptizassem
+rebatizasses rebaptizasses
+rebatizaste rebaptizaste
+rebatizastes rebaptizastes
+rebatizava rebaptizava
+rebatizavam rebaptizavam
+rebatizavas rebaptizavas
+rebatize rebaptize
+rebatizei rebaptizei
+rebatizeis rebaptizeis
+rebatizem rebaptizem
+rebatizemos rebaptizemos
+rebatizes rebaptizes
+rebatizo rebaptizo
+rebatizou rebaptizou
+rebatizá rebaptizá
+rebatizámos rebaptizámos
+rebatizáramos rebaptizáramos
+rebatizáreis rebaptizáreis
+rebatizásseis rebaptizásseis
+rebatizássemos rebaptizássemos
+rebatizávamos rebaptizávamos
+rebatizáveis rebaptizáveis
+rececionista recepcionista
+rececionistas recepcionistas
+receta recepta
+recetada receptada
+recetadas receptadas
+recetado receptado
+recetador receptador
+recetadora receptadora
+recetadoras receptadoras
+recetadores receptadores
+recetados receptados
+recetai receptai
+recetais receptais
+recetam receptam
+recetamos receptamos
+recetando receptando
+recetar receptar
+recetara receptara
+recetaram receptaram
+recetaras receptaras
+recetardes receptardes
+recetarei receptarei
+recetareis receptareis
+recetarem receptarem
+recetaremos receptaremos
+recetares receptares
+recetaria receptaria
+recetariam receptariam
+recetarias receptarias
+recetarmos receptarmos
+recetará receptará
+recetarás receptarás
+recetarão receptarão
+recetaríamos receptaríamos
+recetaríeis receptaríeis
+recetas receptas
+recetasse receptasse
+recetassem receptassem
+recetasses receptasses
+recetaste receptaste
+recetastes receptastes
+recetava receptava
+recetavam receptavam
+recetavas receptavas
+recetação receptação
+recetações receptações
+recete recepte
+recetei receptei
+receteis recepteis
+recetem receptem
+recetemos receptemos
+recetes receptes
+recetibilidade receptibilidade
+recetibilidades receptibilidades
+recetiva receptiva
+recetivas receptivas
+recetividade receptividade
+recetividades receptividades
+recetivo receptivo
+recetivos receptivos
+receto recepto
+recetor receptor
+recetora receptora
+recetoras receptoras
+recetores receptores
+recetou receptou
+recetá receptá
+recetáculo receptáculo
+recetáculos receptáculos
+recetámos receptámos
+recetáramos receptáramos
+recetáreis receptáreis
+recetásseis receptásseis
+recetássemos receptássemos
+recetávamos receptávamos
+recetáveis receptáveis
+recetível receptível
+receção recepção
+receções recepções
+recoletor recolector
+recoletora recolectora
+recoletoras recolectoras
+recoletores recolectores
+redator redactor
+redatores redactores
+redatoriais redactoriais
+redatorial redactorial
+redação redacção
+redações redacções
+redireciona redirecciona
+redirecionada redireccionada
+redirecionadas redireccionadas
+redirecionado redireccionado
+redirecionados redireccionados
+redirecionai redireccionai
+redirecionais redireccionais
+redirecionam redireccionam
+redirecionamento redireccionamento
+redirecionamentos redireccionamentos
+redirecionamos redireccionamos
+redirecionando redireccionando
+redirecionar redireccionar
+redirecionara redireccionara
+redirecionaram redireccionaram
+redirecionaras redireccionaras
+redirecionardes redireccionardes
+redirecionarei redireccionarei
+redirecionareis redireccionareis
+redirecionarem redireccionarem
+redirecionaremos redireccionaremos
+redirecionares redireccionares
+redirecionaria redireccionaria
+redirecionariam redireccionariam
+redirecionarias redireccionarias
+redirecionarmos redireccionarmos
+redirecionará redireccionará
+redirecionarás redireccionarás
+redirecionarão redireccionarão
+redirecionaríamos redireccionaríamos
+redirecionaríeis redireccionaríeis
+redirecionas redireccionas
+redirecionasse redireccionasse
+redirecionassem redireccionassem
+redirecionasses redireccionasses
+redirecionaste redireccionaste
+redirecionastes redireccionastes
+redirecionava redireccionava
+redirecionavam redireccionavam
+redirecionavas redireccionavas
+redirecione redireccione
+redirecionei redireccionei
+redirecioneis redireccioneis
+redirecionem redireccionem
+redirecionemos redireccionemos
+redireciones redirecciones
+redireciono redirecciono
+redirecionou redireccionou
+redirecionámos redireccionámos
+redirecionáramos redireccionáramos
+redirecionáreis redireccionáreis
+redirecionásseis redireccionásseis
+redirecionássemos redireccionássemos
+redirecionávamos redireccionávamos
+redirecionáveis redireccionáveis
+reflete reflecte
+refletem reflectem
+refletes reflectes
+refleti reflecti
+refletia reflectia
+refletiam reflectiam
+refletias reflectias
+refletida reflectida
+refletidas reflectidas
+refletido reflectido
+refletidor reflectidor
+refletidora reflectidora
+refletidoras reflectidoras
+refletidores reflectidores
+refletidos reflectidos
+refletimos reflectimos
+refletindo reflectindo
+refletir reflectir
+refletira reflectira
+refletiram reflectiram
+refletiras reflectiras
+refletirdes reflectirdes
+refletirei reflectirei
+refletireis reflectireis
+refletirem reflectirem
+refletiremos reflectiremos
+refletires reflectires
+refletiria reflectiria
+refletiriam reflectiriam
+refletirias reflectirias
+refletirmos reflectirmos
+refletirá reflectirá
+refletirás reflectirás
+refletirão reflectirão
+refletiríamos reflectiríamos
+refletiríeis reflectiríeis
+refletis reflectis
+refletisse reflectisse
+refletissem reflectissem
+refletisses reflectisses
+refletiste reflectiste
+refletistes reflectistes
+refletiu reflectiu
+refletividade reflectividade
+refletividades reflectividades
+refletivo reflectivo
+refletor reflector
+refletora reflectora
+refletoras reflectoras
+refletores reflectores
+refletíamos reflectíamos
+refletíeis reflectíeis
+refletíramos reflectíramos
+refletíreis reflectíreis
+refletísseis reflectísseis
+refletíssemos reflectíssemos
+reflita reflicta
+reflitais reflictais
+reflitam reflictam
+reflitamos reflictamos
+reflitas reflictas
+reflito reflicto
+refrata refracta
+refratada refractada
+refratadas refractadas
+refratado refractado
+refratados refractados
+refratai refractai
+refratais refractais
+refratam refractam
+refratamos refractamos
+refratando refractando
+refratar refractar
+refratara refractara
+refrataram refractaram
+refrataras refractaras
+refratardes refractardes
+refratarei refractarei
+refratareis refractareis
+refratarem refractarem
+refrataremos refractaremos
+refratares refractares
+refrataria refractaria
+refratariam refractariam
+refratarias refractarias
+refratarismo refractarismo
+refratarismos refractarismos
+refratarmos refractarmos
+refratará refractará
+refratarás refractarás
+refratarão refractarão
+refrataríamos refractaríamos
+refrataríeis refractaríeis
+refratas refractas
+refratasse refractasse
+refratassem refractassem
+refratasses refractasses
+refrataste refractaste
+refratastes refractastes
+refratava refractava
+refratavam refractavam
+refratavas refractavas
+refrate refracte
+refratei refractei
+refrateis refracteis
+refratem refractem
+refratemos refractemos
+refrates refractes
+refratismo refractismo
+refratismos refractismos
+refrativa refractiva
+refrativas refractivas
+refrativo refractivo
+refrativos refractivos
+refrato refracto
+refrator refractor
+refratou refractou
+refratá refractá
+refratámos refractámos
+refratáramos refractáramos
+refratáreis refractáreis
+refratária refractária
+refratárias refractárias
+refratário refractário
+refratários refractários
+refratásseis refractásseis
+refratássemos refractássemos
+refratávamos refractávamos
+refratáveis refractáveis
+refração refracção
+reinfeção reinfecção
+respetiva respectiva
+respetivamente respectivamente
+respetivas respectivas
+respetivo respectivo
+respetivos respectivos
+ressurreto ressurrecto
+reta recta
+retal rectal
+retamente rectamente
+retangular rectangular
+retangulares rectangulares
+retangularidade rectangularidade
+retangularidades rectangularidades
+retas rectas
+retidão rectidão
+retifica rectifica
+retificada rectificada
+retificadas rectificadas
+retificado rectificado
+retificador rectificador
+retificadora rectificadora
+retificadoras rectificadoras
+retificadores rectificadores
+retificados rectificados
+retificai rectificai
+retificais rectificais
+retificam rectificam
+retificamos rectificamos
+retificando rectificando
+retificar rectificar
+retificara rectificara
+retificaram rectificaram
+retificaras rectificaras
+retificardes rectificardes
+retificarei rectificarei
+retificareis rectificareis
+retificarem rectificarem
+retificaremos rectificaremos
+retificares rectificares
+retificaria rectificaria
+retificariam rectificariam
+retificarias rectificarias
+retificarmos rectificarmos
+retificará rectificará
+retificarás rectificarás
+retificarão rectificarão
+retificaríamos rectificaríamos
+retificaríeis rectificaríeis
+retificas rectificas
+retificasse rectificasse
+retificassem rectificassem
+retificasses rectificasses
+retificaste rectificaste
+retificastes rectificastes
+retificativo rectificativo
+retificava rectificava
+retificavam rectificavam
+retificavas rectificavas
+retificação rectificação
+retificações rectificações
+retifico rectifico
+retificou rectificou
+retificá rectificá
+retificámos rectificámos
+retificáramos rectificáramos
+retificáreis rectificáreis
+retificásseis rectificásseis
+retificássemos rectificássemos
+retificávamos rectificávamos
+retificáveis rectificáveis
+retificável rectificável
+retifique rectifique
+retifiquei rectifiquei
+retifiqueis rectifiqueis
+retifiquem rectifiquem
+retifiquemos rectifiquemos
+retifiques rectifiques
+retiforme rectiforme
+retiformes rectiformes
+retilinearidade rectilinearidade
+retilinearidades rectilinearidades
+retilínea rectilínea
+retilíneas rectilíneas
+retilíneo rectilíneo
+retilíneos rectilíneos
+retitude rectitude
+reto recto
+retos rectos
+retração retracção
+retroativa retroactiva
+retroativamente retroactivamente
+retroativas retroactivas
+retroatividade retroactividade
+retroatividades retroactividades
+retroativo retroactivo
+retroativos retroactivos
+retroator retroactor
+retroação retroacção
+retrofletida retroflectida
+retrofletidas retroflectidas
+retrofletido retroflectido
+retrofletidos retroflectidos
+retroprojetor retroprojector
+retroprojetores retroprojectores
+retrospetiva retrospectiva
+retrospetivamente retrospectivamente
+retrospetivas retrospectivas
+retrospetividade retrospectividade
+retrospetividades retrospectividades
+retrospetivo retrospectivo
+retrospeção retrospecção
+retângulo rectângulo
+retângulos rectângulos
+rutura ruptura
+ruturas rupturas
+seleciona selecciona
+selecionada seleccionada
+selecionadas seleccionadas
+selecionado seleccionado
+selecionador seleccionador
+selecionadora seleccionadora
+selecionadoras seleccionadoras
+selecionadores seleccionadores
+selecionados seleccionados
+selecionai seleccionai
+selecionais seleccionais
+selecionam seleccionam
+selecionamos seleccionamos
+selecionando seleccionando
+selecionar seleccionar
+selecionara seleccionara
+selecionaram seleccionaram
+selecionaras seleccionaras
+selecionardes seleccionardes
+selecionarei seleccionarei
+selecionareis seleccionareis
+selecionarem seleccionarem
+selecionaremos seleccionaremos
+selecionares seleccionares
+selecionaria seleccionaria
+selecionariam seleccionariam
+selecionarias seleccionarias
+selecionarmos seleccionarmos
+selecionará seleccionará
+selecionarás seleccionarás
+selecionarão seleccionarão
+selecionaríamos seleccionaríamos
+selecionaríeis seleccionaríeis
+selecionas seleccionas
+selecionasse seleccionasse
+selecionassem seleccionassem
+selecionasses seleccionasses
+selecionaste seleccionaste
+selecionastes seleccionastes
+selecionava seleccionava
+selecionavam seleccionavam
+selecionavas seleccionavas
+selecione seleccione
+selecionei seleccionei
+selecioneis seleccioneis
+selecionem seleccionem
+selecionemos seleccionemos
+seleciones selecciones
+selecionismo seleccionismo
+selecionismos seleccionismos
+seleciono selecciono
+selecionou seleccionou
+selecioná seleccioná
+selecionámos seleccionámos
+selecionáramos seleccionáramos
+selecionáreis seleccionáreis
+selecionásseis seleccionásseis
+selecionássemos seleccionássemos
+selecionávamos seleccionávamos
+selecionáveis seleccionáveis
+selecionável seleccionável
+seleta selecta
+seletas selectas
+seletiva selectiva
+seletivamente selectivamente
+seletivas selectivas
+seletividade selectividade
+seletividades selectividades
+seletivo selectivo
+seletivos selectivos
+seleto selecto
+seletor selector
+seletores selectores
+seleção selecção
+seleções selecções
+simplético simpléctico
+sintaticamente sintacticamente
+sintática sintáctica
+sintáticas sintácticas
+sintático sintáctico
+sintáticos sintácticos
+subdialeto subdialecto
+subdialetos subdialectos
+subdiretor subdirector
+subdiretora subdirectora
+subdiretoras subdirectoras
+subdiretores subdirectores
+subdiretoria subdirectoria
+subinspetor subinspector
+subinspetora subinspectora
+subinspetoras subinspectoras
+subinspetores subinspectores
+subjetiva subjectiva
+subjetivada subjectivada
+subjetivadas subjectivadas
+subjetivado subjectivado
+subjetivados subjectivados
+subjetivai subjectivai
+subjetivais subjectivais
+subjetivam subjectivam
+subjetivamente subjectivamente
+subjetivamos subjectivamos
+subjetivando subjectivando
+subjetivar subjectivar
+subjetivara subjectivara
+subjetivaram subjectivaram
+subjetivaras subjectivaras
+subjetivardes subjectivardes
+subjetivarei subjectivarei
+subjetivareis subjectivareis
+subjetivarem subjectivarem
+subjetivaremos subjectivaremos
+subjetivares subjectivares
+subjetivaria subjectivaria
+subjetivariam subjectivariam
+subjetivarias subjectivarias
+subjetivarmos subjectivarmos
+subjetivará subjectivará
+subjetivarás subjectivarás
+subjetivarão subjectivarão
+subjetivaríamos subjectivaríamos
+subjetivaríeis subjectivaríeis
+subjetivas subjectivas
+subjetivasse subjectivasse
+subjetivassem subjectivassem
+subjetivasses subjectivasses
+subjetivaste subjectivaste
+subjetivastes subjectivastes
+subjetivava subjectivava
+subjetivavam subjectivavam
+subjetivavas subjectivavas
+subjetivação subjectivação
+subjetivações subjectivações
+subjetive subjective
+subjetivei subjectivei
+subjetiveis subjectiveis
+subjetivem subjectivem
+subjetivemos subjectivemos
+subjetives subjectives
+subjetividade subjectividade
+subjetividades subjectividades
+subjetivismo subjectivismo
+subjetivismos subjectivismos
+subjetivista subjectivista
+subjetivistas subjectivistas
+subjetivo subjectivo
+subjetivos subjectivos
+subjetivou subjectivou
+subjetivá subjectivá
+subjetivámos subjectivámos
+subjetiváramos subjectiváramos
+subjetiváreis subjectiváreis
+subjetivásseis subjectivásseis
+subjetivássemos subjectivássemos
+subjetivávamos subjectivávamos
+subjetiváveis subjectiváveis
+subobjetiva subobjectiva
+subobjetivamente subobjectivamente
+subobjetivas subobjectivas
+subobjetividade subobjectividade
+subobjetividades subobjectividades
+subobjetivismo subobjectivismo
+subobjetivismos subobjectivismos
+subobjetivista subobjectivista
+subobjetivistas subobjectivistas
+subobjetivo subobjectivo
+subobjetivos subobjectivos
+subtrativo subtractivo
+subtrator subtractor
+subtratores subtractores
+subtração subtracção
+subtrações subtracções
+superproteção superprotecção
+superproteções superprotecções
+suscetibilidade susceptibilidade
+suscetibilidades susceptibilidades
+suscetibiliza susceptibiliza
+suscetibilizada susceptibilizada
+suscetibilizadas susceptibilizadas
+suscetibilizado susceptibilizado
+suscetibilizados susceptibilizados
+suscetibilizai susceptibilizai
+suscetibilizais susceptibilizais
+suscetibilizam susceptibilizam
+suscetibilizamos susceptibilizamos
+suscetibilizando susceptibilizando
+suscetibilizar susceptibilizar
+suscetibilizara susceptibilizara
+suscetibilizaram susceptibilizaram
+suscetibilizaras susceptibilizaras
+suscetibilizardes susceptibilizardes
+suscetibilizarei susceptibilizarei
+suscetibilizareis susceptibilizareis
+suscetibilizarem susceptibilizarem
+suscetibilizaremos susceptibilizaremos
+suscetibilizares susceptibilizares
+suscetibilizaria susceptibilizaria
+suscetibilizariam susceptibilizariam
+suscetibilizarias susceptibilizarias
+suscetibilizarmos susceptibilizarmos
+suscetibilizará susceptibilizará
+suscetibilizarás susceptibilizarás
+suscetibilizarão susceptibilizarão
+suscetibilizaríamos susceptibilizaríamos
+suscetibilizaríeis susceptibilizaríeis
+suscetibilizas susceptibilizas
+suscetibilizasse susceptibilizasse
+suscetibilizassem susceptibilizassem
+suscetibilizasses susceptibilizasses
+suscetibilizaste susceptibilizaste
+suscetibilizastes susceptibilizastes
+suscetibilizava susceptibilizava
+suscetibilizavam susceptibilizavam
+suscetibilizavas susceptibilizavas
+suscetibilize susceptibilize
+suscetibilizei susceptibilizei
+suscetibilizeis susceptibilizeis
+suscetibilizem susceptibilizem
+suscetibilizemos susceptibilizemos
+suscetibilizes susceptibilizes
+suscetibilizo susceptibilizo
+suscetibilizou susceptibilizou
+suscetibilizá susceptibilizá
+suscetibilizámos susceptibilizámos
+suscetibilizáramos susceptibilizáramos
+suscetibilizáreis susceptibilizáreis
+suscetibilizásseis susceptibilizásseis
+suscetibilizássemos susceptibilizássemos
+suscetibilizávamos susceptibilizávamos
+suscetibilizáveis susceptibilizáveis
+suscetivelmente susceptivelmente
+suscetíveis susceptíveis
+suscetível susceptível
+tateabilidade tacteabilidade
+tateabilidades tacteabilidades
+tateada tacteada
+tateadas tacteadas
+tateado tacteado
+tateados tacteados
+tateai tacteai
+tateais tacteais
+tateamento tacteamento
+tateamentos tacteamentos
+tateamos tacteamos
+tateando tacteando
+tateante tacteante
+tateantes tacteantes
+tatear tactear
+tateara tacteara
+tatearam tactearam
+tatearas tactearas
+tateardes tacteardes
+tatearei tactearei
+tateareis tacteareis
+tatearem tactearem
+tatearemos tactearemos
+tateares tacteares
+tatearia tactearia
+tateariam tacteariam
+tatearias tactearias
+tatearmos tactearmos
+tateará tacteará
+tatearás tactearás
+tatearão tactearão
+tatearíamos tactearíamos
+tatearíeis tactearíeis
+tateasse tacteasse
+tateassem tacteassem
+tateasses tacteasses
+tateaste tacteaste
+tateastes tacteastes
+tateava tacteava
+tateavam tacteavam
+tateavas tacteavas
+tateei tacteei
+tateeis tacteeis
+tateemos tacteemos
+tateia tacteia
+tateiam tacteiam
+tateias tacteias
+tateie tacteie
+tateiem tacteiem
+tateies tacteies
+tateio tacteio
+tateou tacteou
+tateá tacteá
+tateámos tacteámos
+tateáramos tacteáramos
+tateáreis tacteáreis
+tateásseis tacteásseis
+tateássemos tacteássemos
+tateávamos tacteávamos
+tateáveis tacteáveis
+tateável tacteável
+taticamente tacticamente
+tato tacto
+teleobjetiva teleobjectiva
+teleprojétil teleprojéctil
+termodielétrico termodieléctrico
+termoeletricidade termoelectricidade
+termoeletricidades termoelectricidades
+termoelétrica termoeléctrica
+termoelétricas termoeléctricas
+termoelétrico termoeléctrico
+teto tecto
+tetos tectos
+torrefação torrefacção
+trajeto trajecto
+trajetor trajector
+trajetos trajectos
+trajetória trajectória
+trajetórias trajectórias
+transaciona transacciona
+transacionada transaccionada
+transacionadas transaccionadas
+transacionado transaccionado
+transacionador transaccionador
+transacionadora transaccionadora
+transacionadoras transaccionadoras
+transacionadores transaccionadores
+transacionados transaccionados
+transacionai transaccionai
+transacionais transaccionais
+transacional transaccional
+transacionam transaccionam
+transacionamos transaccionamos
+transacionando transaccionando
+transacionar transaccionar
+transacionara transaccionara
+transacionaram transaccionaram
+transacionaras transaccionaras
+transacionardes transaccionardes
+transacionarei transaccionarei
+transacionareis transaccionareis
+transacionarem transaccionarem
+transacionaremos transaccionaremos
+transacionares transaccionares
+transacionaria transaccionaria
+transacionariam transaccionariam
+transacionarias transaccionarias
+transacionarmos transaccionarmos
+transacionará transaccionará
+transacionarás transaccionarás
+transacionarão transaccionarão
+transacionaríamos transaccionaríamos
+transacionaríeis transaccionaríeis
+transacionas transaccionas
+transacionasse transaccionasse
+transacionassem transaccionassem
+transacionasses transaccionasses
+transacionaste transaccionaste
+transacionastes transaccionastes
+transacionava transaccionava
+transacionavam transaccionavam
+transacionavas transaccionavas
+transacione transaccione
+transacionei transaccionei
+transacioneis transaccioneis
+transacionem transaccionem
+transacionemos transaccionemos
+transaciones transacciones
+transaciono transacciono
+transacionou transaccionou
+transacioná transaccioná
+transacionámos transaccionámos
+transacionáramos transaccionáramos
+transacionáreis transaccionáreis
+transacionásseis transaccionásseis
+transacionássemos transaccionássemos
+transacionávamos transaccionávamos
+transacionáveis transaccionáveis
+transata transacta
+transatas transactas
+transato transacto
+transator transactor
+transatos transactos
+transação transacção
+transações transacções
+transcetor transceptor
+transcetores transceptores
+trator tractor
+tratores tractores
+tratorista tractorista
+tratoristas tractoristas
+tração tracção
+tumefação tumefacção
+tumefações tumefacções
+tática táctica
+táticas tácticas
+tático táctico
+táticos tácticos
+ultraproteção ultraprotecção
+ultraproteções ultraprotecções
+unidirecionais unidireccionais
+unidirecional unidireccional
+vetor vector
+vetores vectores
+vetoriais vectoriais
+vetorial vectorial
+ótica óptica
+óticas ópticas
+ótico óptico
+óticos ópticos
+ótima óptima
+ótimas óptimas
+ótimo óptimo
+ótimos óptimos
+[other]
+apocalítica apocalíptica
+apocalíticas apocalípticas
+apocalítico apocalíptico
+apocalíticos apocalípticos
+assética asséptica
+asséticas assépticas
+assético asséptico
+asséticos assépticos
+bijetiva bijectiva
+carateres caracteres
+carateristicamente caracteristicamente
+carateriza caracteriza
+caraterizada caracterizada
+caraterizadas caracterizadas
+caraterizado caracterizado
+caraterizador caracterizador
+caraterizadora caracterizadora
+caraterizadoras caracterizadoras
+caraterizadores caracterizadores
+caraterizados caracterizados
+caraterizai caracterizai
+caraterizais caracterizais
+caraterizam caracterizam
+caraterizamos caracterizamos
+caraterizando caracterizando
+caraterizante caracterizante
+caraterizantes caracterizantes
+caraterizar caracterizar
+caraterizara caracterizara
+caraterizaram caracterizaram
+caraterizaras caracterizaras
+caraterizardes caracterizardes
+caraterizarei caracterizarei
+caraterizareis caracterizareis
+caraterizarem caracterizarem
+caraterizaremos caracterizaremos
+caraterizares caracterizares
+caraterizaria caracterizaria
+caraterizariam caracterizariam
+caraterizarias caracterizarias
+caraterizarmos caracterizarmos
+caraterizará caracterizará
+caraterizarás caracterizarás
+caraterizarão caracterizarão
+caraterizaríamos caracterizaríamos
+caraterizaríeis caracterizaríeis
+caraterizas caracterizas
+caraterizasse caracterizasse
+caraterizassem caracterizassem
+caraterizasses caracterizasses
+caraterizaste caracterizaste
+caraterizastes caracterizastes
+caraterizava caracterizava
+caraterizavam caracterizavam
+caraterizavas caracterizavas
+caraterização caracterização
+caraterizações caracterizações
+caraterize caracterize
+caraterizei caracterizei
+caraterizeis caracterizeis
+caraterizem caracterizem
+caraterizemos caracterizemos
+caraterizes caracterizes
+caraterizo caracterizo
+caraterizou caracterizou
+caraterizá caracterizá
+caraterizámos caracterizámos
+caraterizáramos caracterizáramos
+caraterizáreis caracterizáreis
+caraterizásseis caracterizásseis
+caraterizássemos caracterizássemos
+caraterizávamos caracterizávamos
+caraterizáveis caracterizáveis
+caraterística característica
+caraterísticas características
+caraterístico característico
+caraterísticos característicos
+caráter carácter
+circunspeta circunspecta
+circunspetas circunspectas
+circunspeto circunspecto
+circunspetos circunspectos
+concetibilidade conceptibilidade
+concetibilidades conceptibilidades
+concetismo conceptismo
+concetismos conceptismos
+concetista conceptista
+concetiva conceptiva
+concetuais conceptuais
+concetual conceptual
+concetualismo conceptualismo
+concetualismos conceptualismos
+concetualista conceptualista
+concetualistas conceptualistas
+concetualiza conceptualiza
+concetualizada conceptualizada
+concetualizadas conceptualizadas
+concetualizado conceptualizado
+concetualizados conceptualizados
+concetualizai conceptualizai
+concetualizais conceptualizais
+concetualizam conceptualizam
+concetualizamos conceptualizamos
+concetualizando conceptualizando
+concetualizar conceptualizar
+concetualizara conceptualizara
+concetualizaram conceptualizaram
+concetualizaras conceptualizaras
+concetualizardes conceptualizardes
+concetualizarei conceptualizarei
+concetualizareis conceptualizareis
+concetualizarem conceptualizarem
+concetualizaremos conceptualizaremos
+concetualizares conceptualizares
+concetualizaria conceptualizaria
+concetualizariam conceptualizariam
+concetualizarias conceptualizarias
+concetualizarmos conceptualizarmos
+concetualizará conceptualizará
+concetualizarás conceptualizarás
+concetualizarão conceptualizarão
+concetualizaríamos conceptualizaríamos
+concetualizaríeis conceptualizaríeis
+concetualizas conceptualizas
+concetualizasse conceptualizasse
+concetualizassem conceptualizassem
+concetualizasses conceptualizasses
+concetualizaste conceptualizaste
+concetualizastes conceptualizastes
+concetualizava conceptualizava
+concetualizavam conceptualizavam
+concetualizavas conceptualizavas
+concetualização conceptualização
+concetualizações conceptualizações
+concetualize conceptualize
+concetualizei conceptualizei
+concetualizeis conceptualizeis
+concetualizem conceptualizem
+concetualizemos conceptualizemos
+concetualizes conceptualizes
+concetualizo conceptualizo
+concetualizou conceptualizou
+concetualizá conceptualizá
+concetualizámos conceptualizámos
+concetualizáramos conceptualizáramos
+concetualizáreis conceptualizáreis
+concetualizásseis conceptualizásseis
+concetualizássemos conceptualizássemos
+concetualizávamos conceptualizávamos
+concetualizáveis conceptualizáveis
+concetualmente conceptualmente
+concetáculo conceptáculo
+concetível conceptível
+conetiva conectiva
+conetivas conectivas
+conetividade conectividade
+conetividades conectividades
+conetivo conectivo
+conetivos conectivos
+conetor conector
+conetores conectores
+contrativo contractivo
+contratura contractura
+datilografa dactilografa
+datilografada dactilografada
+datilografadas dactilografadas
+datilografado dactilografado
+datilografados dactilografados
+datilografai dactilografai
+datilografais dactilografais
+datilografam dactilografam
+datilografamos dactilografamos
+datilografando dactilografando
+datilografar dactilografar
+datilografara dactilografara
+datilografaram dactilografaram
+datilografaras dactilografaras
+datilografardes dactilografardes
+datilografarei dactilografarei
+datilografareis dactilografareis
+datilografarem dactilografarem
+datilografaremos dactilografaremos
+datilografares dactilografares
+datilografaria dactilografaria
+datilografariam dactilografariam
+datilografarias dactilografarias
+datilografarmos dactilografarmos
+datilografará dactilografará
+datilografarás dactilografarás
+datilografarão dactilografarão
+datilografaríamos dactilografaríamos
+datilografaríeis dactilografaríeis
+datilografas dactilografas
+datilografasse dactilografasse
+datilografassem dactilografassem
+datilografasses dactilografasses
+datilografaste dactilografaste
+datilografastes dactilografastes
+datilografava dactilografava
+datilografavam dactilografavam
+datilografavas dactilografavas
+datilografe dactilografe
+datilografei dactilografei
+datilografeis dactilografeis
+datilografem dactilografem
+datilografemos dactilografemos
+datilografes dactilografes
+datilografia dactilografia
+datilografias dactilografias
+datilografo dactilografo
+datilografou dactilografou
+datilografá dactilografá
+datilografámos dactilografámos
+datilografáramos dactilografáramos
+datilografáreis dactilografáreis
+datilografásseis dactilografásseis
+datilografássemos dactilografássemos
+datilografávamos dactilografávamos
+datilografáveis dactilografáveis
+datilográfica dactilográfica
+datilográficas dactilográficas
+datilográfico dactilográfico
+datilográficos dactilográficos
+datilógrafa dactilógrafa
+datilógrafas dactilógrafas
+datilógrafo dactilógrafo
+datilógrafos dactilógrafos
+deflete deflecte
+defletem deflectem
+defletes deflectes
+defleti deflecti
+defletia deflectia
+defletiam deflectiam
+defletias deflectias
+defletida deflectida
+defletidas deflectidas
+defletido deflectido
+defletidos deflectidos
+defletimos deflectimos
+defletindo deflectindo
+defletir deflectir
+defletira deflectira
+defletiram deflectiram
+defletiras deflectiras
+defletirdes deflectirdes
+defletirei deflectirei
+defletireis deflectireis
+defletirem deflectirem
+defletiremos deflectiremos
+defletires deflectires
+defletiria deflectiria
+defletiriam deflectiriam
+defletirias deflectirias
+defletirmos deflectirmos
+defletirá deflectirá
+defletirás deflectirás
+defletirão deflectirão
+defletiríamos deflectiríamos
+defletiríeis deflectiríeis
+defletis deflectis
+defletisse deflectisse
+defletissem deflectissem
+defletisses deflectisses
+defletiste deflectiste
+defletistes deflectistes
+defletiu deflectiu
+defletor deflector
+defletíamos deflectíamos
+defletíeis deflectíeis
+defletíramos deflectíramos
+defletíreis deflectíreis
+defletísseis deflectísseis
+defletíssemos deflectíssemos
+deflita deflicta
+deflitais deflictais
+deflitam deflictam
+deflitamos deflictamos
+deflitas deflictas
+deflito deflicto
+descarateriza descaracteriza
+descaraterizada descaracterizada
+descaraterizadas descaracterizadas
+descaraterizado descaracterizado
+descaraterizador descaracterizador
+descaraterizadora descaracterizadora
+descaraterizadoras descaracterizadoras
+descaraterizadores descaracterizadores
+descaraterizados descaracterizados
+descaraterizai descaracterizai
+descaraterizais descaracterizais
+descaraterizam descaracterizam
+descaraterizamos descaracterizamos
+descaraterizando descaracterizando
+descaraterizante descaracterizante
+descaraterizantes descaracterizantes
+descaraterizar descaracterizar
+descaraterizara descaracterizara
+descaraterizaram descaracterizaram
+descaraterizaras descaracterizaras
+descaraterizardes descaracterizardes
+descaraterizarei descaracterizarei
+descaraterizareis descaracterizareis
+descaraterizarem descaracterizarem
+descaraterizaremos descaracterizaremos
+descaraterizares descaracterizares
+descaraterizaria descaracterizaria
+descaraterizariam descaracterizariam
+descaraterizarias descaracterizarias
+descaraterizarmos descaracterizarmos
+descaraterizará descaracterizará
+descaraterizarás descaracterizarás
+descaraterizarão descaracterizarão
+descaraterizaríamos descaracterizaríamos
+descaraterizaríeis descaracterizaríeis
+descaraterizas descaracterizas
+descaraterizasse descaracterizasse
+descaraterizassem descaracterizassem
+descaraterizasses descaracterizasses
+descaraterizaste descaracterizaste
+descaraterizastes descaracterizastes
+descaraterizava descaracterizava
+descaraterizavam descaracterizavam
+descaraterizavas descaracterizavas
+descaraterização descaracterização
+descaraterizações descaracterizações
+descaraterize descaracterize
+descaraterizei descaracterizei
+descaraterizeis descaracterizeis
+descaraterizem descaracterizem
+descaraterizemos descaracterizemos
+descaraterizes descaracterizes
+descaraterizo descaracterizo
+descaraterizou descaracterizou
+descaraterizá descaracterizá
+descaraterizámos descaracterizámos
+descaraterizáramos descaracterizáramos
+descaraterizáreis descaracterizáreis
+descaraterizásseis descaracterizásseis
+descaraterizássemos descaracterizássemos
+descaraterizávamos descaracterizávamos
+descaraterizáveis descaracterizáveis
+dissetor dissector
+eclítica eclíptica
+eclíticas eclípticas
+eclítico eclíptico
+eclíticos eclípticos
+eretilidade erectilidade
+eretilidades erectilidades
+espetrais espectrais
+espetral espectral
+espetro espectro
+espetrografia espectrografia
+espetrografias espectrografias
+espetrometria espectrometria
+espetrometrias espectrometrias
+espetrométrica espectrométrica
+espetrométricas espectrométricas
+espetrométrico espectrométrico
+espetrométricos espectrométricos
+espetros espectros
+espetroscopia espectroscopia
+espetroscópio espectroscópio
+espetrógrafa espectrógrafa
+espetrógrafas espectrógrafas
+espetrógrafo espectrógrafo
+espetrógrafos espectrógrafos
+espetrómetro espectrómetro
+espetrómetros espectrómetros
+estupefativo estupefactivo
+expeta expecta
+expetada expectada
+expetadas expectadas
+expetado expectado
+expetador expectador
+expetadora expectadora
+expetadoras expectadoras
+expetadores expectadores
+expetados expectados
+expetai expectai
+expetais expectais
+expetam expectam
+expetamos expectamos
+expetando expectando
+expetante expectante
+expetantes expectantes
+expetar expectar
+expetara expectara
+expetaram expectaram
+expetaras expectaras
+expetardes expectardes
+expetarei expectarei
+expetareis expectareis
+expetarem expectarem
+expetaremos expectaremos
+expetares expectares
+expetaria expectaria
+expetariam expectariam
+expetarias expectarias
+expetarmos expectarmos
+expetará expectará
+expetarás expectarás
+expetarão expectarão
+expetaríamos expectaríamos
+expetaríeis expectaríeis
+expetas expectas
+expetasse expectasse
+expetassem expectassem
+expetasses expectasses
+expetaste expectaste
+expetastes expectastes
+expetativa expectativa
+expetativas expectativas
+expetatório expectatório
+expetava expectava
+expetavam expectavam
+expetavas expectavas
+expetação expectação
+expetações expectações
+expete expecte
+expetei expectei
+expeteis expecteis
+expetem expectem
+expetemos expectemos
+expetes expectes
+expeto expecto
+expetou expectou
+expetá expectá
+expetámos expectámos
+expetáramos expectáramos
+expetáreis expectáreis
+expetásseis expectásseis
+expetássemos expectássemos
+expetávamos expectávamos
+expetáveis expectáveis
+expetável expectável
+incaraterístico incaracterístico
+infeciona infecciona
+infecionada infeccionada
+infecionadas infeccionadas
+infecionado infeccionado
+infecionados infeccionados
+infecionai infeccionai
+infecionais infeccionais
+infecionam infeccionam
+infecionamos infeccionamos
+infecionando infeccionando
+infecionar infeccionar
+infecionara infeccionara
+infecionaram infeccionaram
+infecionaras infeccionaras
+infecionardes infeccionardes
+infecionarei infeccionarei
+infecionareis infeccionareis
+infecionarem infeccionarem
+infecionaremos infeccionaremos
+infecionares infeccionares
+infecionaria infeccionaria
+infecionariam infeccionariam
+infecionarias infeccionarias
+infecionarmos infeccionarmos
+infecionará infeccionará
+infecionarás infeccionarás
+infecionarão infeccionarão
+infecionaríamos infeccionaríamos
+infecionaríeis infeccionaríeis
+infecionas infeccionas
+infecionasse infeccionasse
+infecionassem infeccionassem
+infecionasses infeccionasses
+infecionaste infeccionaste
+infecionastes infeccionastes
+infecionava infeccionava
+infecionavam infeccionavam
+infecionavas infeccionavas
+infecione infeccione
+infecionei infeccionei
+infecioneis infeccioneis
+infecionem infeccionem
+infecionemos infeccionemos
+infeciones infecciones
+infeciono infecciono
+infecionou infeccionou
+infecioná infeccioná
+infecionámos infeccionámos
+infecionáramos infeccionáramos
+infecionáreis infeccionáreis
+infecionásseis infeccionásseis
+infecionássemos infeccionássemos
+infecionávamos infeccionávamos
+infecionáveis infeccionáveis
+infeciosa infecciosa
+infeciosas infecciosas
+infecioso infeccioso
+infeciosos infecciosos
+infeta infecta
+infetas infectas
+infeto infecto
+infetocontagiosa infectocontagiosa
+infetocontagiosas infectocontagiosas
+infetocontagioso infectocontagioso
+infetocontagiosos infectocontagiosos
+infetuoso infectuoso
+insetívora insectívora
+insetívoras insectívoras
+insetívoro insectívoro
+insetívoros insectívoros
+inteleção intelecção
+interrutor interruptor
+interrutores interruptores
+intersecional interseccional
+interseta intersecta
+intersetada intersectada
+intersetadas intersectadas
+intersetado intersectado
+intersetados intersectados
+intersetai intersectai
+intersetais intersectais
+intersetam intersectam
+intersetamos intersectamos
+intersetando intersectando
+intersetar intersectar
+intersetara intersectara
+intersetaram intersectaram
+intersetaras intersectaras
+intersetardes intersectardes
+intersetarei intersectarei
+intersetareis intersectareis
+intersetarem intersectarem
+intersetaremos intersectaremos
+intersetares intersectares
+intersetaria intersectaria
+intersetariam intersectariam
+intersetarias intersectarias
+intersetarmos intersectarmos
+intersetará intersectará
+intersetarás intersectarás
+intersetarão intersectarão
+intersetaríamos intersectaríamos
+intersetaríeis intersectaríeis
+intersetas intersectas
+intersetasse intersectasse
+intersetassem intersectassem
+intersetasses intersectasses
+intersetaste intersectaste
+intersetastes intersectastes
+intersetava intersectava
+intersetavam intersectavam
+intersetavas intersectavas
+intersete intersecte
+intersetei intersectei
+interseteis intersecteis
+intersetem intersectem
+intersetemos intersectemos
+intersetes intersectes
+interseto intersecto
+intersetou intersectou
+intersetá intersectá
+intersetámos intersectámos
+intersetáramos intersectáramos
+intersetáreis intersectáreis
+intersetásseis intersectásseis
+intersetássemos intersectássemos
+intersetávamos intersectávamos
+intersetáveis intersectáveis
+interseção intersecção
+interseções intersecções
+iterícia icterícia
+iterícias icterícias
+laticinoso lacticinoso
+laticínio lacticínio
+laticínios lacticínios
+lática láctica
+láticas lácticas
+lático láctico
+notívaga noctívaga
+notívagas noctívagas
+notívago noctívago
+notívagos noctívagos
+perfecional perfeccional
+perfecionismo perfeccionismo
+perfecionista perfeccionista
+perfecionistas perfeccionistas
+perfetibilidade perfectibilidade
+perfetibilidades perfectibilidades
+perfetibiliza perfectibiliza
+perfetibilizada perfectibilizada
+perfetibilizadas perfectibilizadas
+perfetibilizado perfectibilizado
+perfetibilizados perfectibilizados
+perfetibilizai perfectibilizai
+perfetibilizais perfectibilizais
+perfetibilizam perfectibilizam
+perfetibilizamos perfectibilizamos
+perfetibilizando perfectibilizando
+perfetibilizar perfectibilizar
+perfetibilizara perfectibilizara
+perfetibilizaram perfectibilizaram
+perfetibilizaras perfectibilizaras
+perfetibilizardes perfectibilizardes
+perfetibilizarei perfectibilizarei
+perfetibilizareis perfectibilizareis
+perfetibilizarem perfectibilizarem
+perfetibilizaremos perfectibilizaremos
+perfetibilizares perfectibilizares
+perfetibilizaria perfectibilizaria
+perfetibilizariam perfectibilizariam
+perfetibilizarias perfectibilizarias
+perfetibilizarmos perfectibilizarmos
+perfetibilizará perfectibilizará
+perfetibilizarás perfectibilizarás
+perfetibilizarão perfectibilizarão
+perfetibilizaríamos perfectibilizaríamos
+perfetibilizaríeis perfectibilizaríeis
+perfetibilizas perfectibilizas
+perfetibilizasse perfectibilizasse
+perfetibilizassem perfectibilizassem
+perfetibilizasses perfectibilizasses
+perfetibilizaste perfectibilizaste
+perfetibilizastes perfectibilizastes
+perfetibilizava perfectibilizava
+perfetibilizavam perfectibilizavam
+perfetibilizavas perfectibilizavas
+perfetibilize perfectibilize
+perfetibilizei perfectibilizei
+perfetibilizeis perfectibilizeis
+perfetibilizem perfectibilizem
+perfetibilizemos perfectibilizemos
+perfetibilizes perfectibilizes
+perfetibilizo perfectibilizo
+perfetibilizou perfectibilizou
+perfetibilizá perfectibilizá
+perfetibilizámos perfectibilizámos
+perfetibilizáramos perfectibilizáramos
+perfetibilizáreis perfectibilizáreis
+perfetibilizásseis perfectibilizásseis
+perfetibilizássemos perfectibilizássemos
+perfetibilizávamos perfectibilizávamos
+perfetibilizáveis perfectibilizáveis
+perfetivo perfectivo
+perfetível perfectível
+precetor preceptor
+precetora preceptora
+precetorado preceptorado
+precetoral preceptoral
+precetoras preceptoras
+precetores preceptores
+precetoria preceptoria
+precetorial preceptorial
+putrefativo putrefactivo
+rarefativo rarefactivo
+rarefatível rarefactível
+reinfeciona reinfecciona
+reinfecionada reinfeccionada
+reinfecionadas reinfeccionadas
+reinfecionado reinfeccionado
+reinfecionados reinfeccionados
+reinfecionai reinfeccionai
+reinfecionais reinfeccionais
+reinfecionam reinfeccionam
+reinfecionamos reinfeccionamos
+reinfecionando reinfeccionando
+reinfecionar reinfeccionar
+reinfecionara reinfeccionara
+reinfecionaram reinfeccionaram
+reinfecionaras reinfeccionaras
+reinfecionardes reinfeccionardes
+reinfecionarei reinfeccionarei
+reinfecionareis reinfeccionareis
+reinfecionarem reinfeccionarem
+reinfecionaremos reinfeccionaremos
+reinfecionares reinfeccionares
+reinfecionaria reinfeccionaria
+reinfecionariam reinfeccionariam
+reinfecionarias reinfeccionarias
+reinfecionarmos reinfeccionarmos
+reinfecionará reinfeccionará
+reinfecionarás reinfeccionarás
+reinfecionarão reinfeccionarão
+reinfecionaríamos reinfeccionaríamos
+reinfecionaríeis reinfeccionaríeis
+reinfecionas reinfeccionas
+reinfecionasse reinfeccionasse
+reinfecionassem reinfeccionassem
+reinfecionasses reinfeccionasses
+reinfecionaste reinfeccionaste
+reinfecionastes reinfeccionastes
+reinfecionava reinfeccionava
+reinfecionavam reinfeccionavam
+reinfecionavas reinfeccionavas
+reinfecione reinfeccione
+reinfecionei reinfeccionei
+reinfecioneis reinfeccioneis
+reinfecionem reinfeccionem
+reinfecionemos reinfeccionemos
+reinfeciones reinfecciones
+reinfeciono reinfecciono
+reinfecionou reinfeccionou
+reinfecioná reinfeccioná
+reinfecionámos reinfeccionámos
+reinfecionáramos reinfeccionáramos
+reinfecionáreis reinfeccionáreis
+reinfecionásseis reinfeccionásseis
+reinfecionássemos reinfeccionássemos
+reinfecionávamos reinfeccionávamos
+reinfecionáveis reinfeccionáveis
+retratilidade retractilidade
+retratilidades retractilidades
+retrativo retractivo
+retrátil retráctil
+setor sector
+setores sectores
+setoriais sectoriais
+setorial sectorial
+subcontratos subcontractos
+subsetor subsector
+subsetores subsectores
+sética séptica
+séticas sépticas
+sético séptico
+séticos sépticos
+sétupla séptupla
+sétuplas séptuplas
+sétuplo séptuplo
+tatilidade tactilidade
+tatilidades tactilidades
+telespetador telespectador
+telespetadora telespectadora
+telespetadoras telespectadoras
+telespetadores telespectadores
+tátil táctil
+veredito veredicto
+vereditos veredictos
+adeque adeqúe
+adequem adeqúem
+adeques adeqúes
+ague agúe
+aguem agúem
+agues agúes
+amiloide amilóide
+androide andróide
+androides andróides
+antedeem antedêem
+anteveem antevêem
+antique antiqúe
+antiquem antiqúem
+antiques antiqúes
+antropoide antropóide
+antropoides antropóides
+apanigue apanigúe
+apaniguem apanigúem
+apanigues apanigúes
+apazigue apazigúe
+apaziguem apazigúem
+apazigues apazigúes
+aracnoide aracnóide
+aracnoides aracnóides
+argiloide argilóide
+arguem argúem
+asteroide asteróide
+asteroides asteróides
+astroide astróide
+astroides astróides
+averigue averigúe
+averiguem averigúem
+averigues averigúes
+axoide axóide
+batracoide batracóide
+benzoico benzóico
+boia bóia
+boiam bóiam
+boias bóias
+boie bóie
+boiem bóiem
+boies bóies
+boio bóio
+cactoide cactóide
+catenoide catenóide
+cefaloide cefalóide
+celuloide celulóide
+cerebroide cerebróide
+cicloide ciclóide
+cilindroide cilindróide
+claraboia clarabóia
+coloide colóide
+coloides colóides
+conchoide conchóide
+conoide conóide
+contigue contigúe
+contiguem contigúem
+contigues contigúes
+coracoide coracóide
+coraloide coralóide
+cotiloide cotilóide
+creem crêem
+cretinoide cretinóide
+cristaloide cristalóide
+cristaloides cristalóides
+cuboide cubóide
+deem dêem
+desague desagúe
+desaguem desagúem
+desagues desagúes
+descreem descrêem
+dioico dióico
+discoide discóide
+elipsoide elipsóide
+elipsoides elipsóides
+encefaloide encefalóide
+esfenoide esfenóide
+esferoide esferóide
+espermatozoide espermatozóide
+espermatozoides espermatozóides
+esquizoide esquizóide
+esteroide esteróide
+esteroides esteróides
+estoica estóica
+estoicas estóicas
+estoico estóico
+estoicos estóicos
+fibroide fibróide
+geiser géiser
+granitoide granitóide
+haploide haplóide
+haploides haplóides
+hemisferoide hemisferóide
+hemorroida hemorróida
+hemorroidas hemorróidas
+hemorroide hemorróide
+hemorroides hemorróides
+heroica heróica
+heroicas heróicas
+heroico heróico
+heroicos heróicos
+hiperboloide hiperbolóide
+hiperboloides hiperbolóides
+hipnoide hipnóide
+hipnoides hipnóides
+introito intróito
+jiboia jibóia
+joia jóia
+joias jóias
+lambisgoia lambisgóia
+leem lêem
+mesozoica mesozóica
+mesozoicas mesozóicas
+mesozoico mesozóico
+mesozoicos mesozóicos
+metaloide metalóide
+moluscoide moluscóide
+moluscoides moluscóides
+mongoloide mongolóide
+monoide monóide
+mucoide mucóide
+narcisoide narcisóide
+negroide negróide
+nematoide nematóide
+ninfoide ninfóide
+oblique obliqúe
+obliquem obliqúem
+obliques obliqúes
+ovoide ovóide
+ovoides ovóides
+paleozoica paleozóica
+paleozoicas paleozóicas
+paleozoico paleozóico
+paleozoicos paleozóicos
+paraboloide parabolóide
+paraboloides parabolóides
+paranoia paranóia
+paranoica paranóica
+paranoicas paranóicas
+paranoico paranóico
+paranoicos paranóicos
+parvoide parvóide
+parvoides parvóides
+patetoide patetóide
+petaloide petalóide
+petaloides petalóides
+planetoide planetóide
+polaroide polaróide
+polos pólos
+preveem prevêem
+prismatoide prismatóide
+prismoide prismóide
+proveem provêem
+reem rêem
+reumatoide reumatóide
+reveem revêem
+sacaroide sacaróide
+sequoia sequóia
+sequoias sequóias
+sigmoide sigmóide
+sinusoide sinusóide
+sinusoides sinusóides
+tabloide tablóide
+tabloides tablóides
+taoista taoísta
+taoistas taoístas
+tifoide tifóide
+tigroide tigróide
+tiroide tiróide
+tramoia tramóia
+tramoias tramóias
+trapezoide trapezóide
+trapezoides trapezóides
+veem vêem
+xistoide xistóide
+zebroide zebróide
+[spoken]
+abrupta
+abruptamente
+abruptas
+abrupto
+abruptos
+actínia
+actínias
+actínio
+actínios
+adapta
+adaptabilidade
+adaptabilidades
+adaptada
+adaptadas
+adaptado
+adaptador
+adaptadora
+adaptadoras
+adaptadores
+adaptados
+adaptai
+adaptais
+adaptam
+adaptamos
+adaptando
+adaptar
+adaptara
+adaptaram
+adaptaras
+adaptardes
+adaptarei
+adaptareis
+adaptarem
+adaptaremos
+adaptares
+adaptaria
+adaptariam
+adaptarias
+adaptarmos
+adaptará
+adaptarás
+adaptarão
+adaptaríamos
+adaptaríeis
+adaptas
+adaptasse
+adaptassem
+adaptasses
+adaptaste
+adaptastes
+adaptativa
+adaptativas
+adaptativo
+adaptativos
+adaptava
+adaptavam
+adaptavas
+adaptação
+adaptações
+adapte
+adaptei
+adapteis
+adaptem
+adaptemos
+adaptes
+adapto
+adaptou
+adaptá
+adaptámos
+adaptáramos
+adaptáreis
+adaptásseis
+adaptássemos
+adaptávamos
+adaptáveis
+adaptável
+adaptómetro
+adaptómetros
+adepta
+adeptas
+adepto
+adeptos
+advecção
+advecções
+anagliptografia
+analéptica
+analépticas
+analéptico
+analépticos
+antenupcial
+antinupcial
+apendicectomia
+apta
+aptas
+aptidão
+aptidões
+aptitude
+apto
+artefacto
+artefactos
+artiodáctilo
+artiodáctilos
+aspectável
+asseptol
+autoctonia
+autoctonias
+autoctonismo
+autoctonismos
+autóctone
+autóctones
+autóptica
+autópticas
+autóptico
+autópticos
+bacteriana
+bacterianas
+bacteriano
+bacterianos
+bactericida
+bactericidas
+bacteriologia
+bacteriologista
+bacteriologistas
+bacteriológica
+bacteriológicas
+bacteriológico
+bacteriológicos
+bacterioscopia
+bacteriose
+bacteriáceo
+bacterióloga
+bacteriólogas
+bacteriólogo
+bacteriólogos
+bactéria
+bactérias
+bactérica
+bactéricas
+bactérico
+biblioclepta
+bissecção
+bráctea
+brácteas
+cactiforme
+cactiformes
+cactoide
+capta
+captada
+captadas
+captado
+captador
+captadora
+captadoras
+captadores
+captados
+captai
+captais
+captam
+captamos
+captando
+captar
+captara
+captaram
+captaras
+captardes
+captarei
+captareis
+captarem
+captaremos
+captares
+captaria
+captariam
+captarias
+captarmos
+captará
+captarás
+captarão
+captaríamos
+captaríeis
+captas
+captasse
+captassem
+captasses
+captaste
+captastes
+captava
+captavam
+captavas
+captação
+captações
+capte
+captei
+capteis
+captem
+captemos
+captes
+capto
+captor
+captores
+captou
+captura
+capturada
+capturadas
+capturado
+capturador
+capturadora
+capturadoras
+capturadores
+capturados
+capturai
+capturais
+capturam
+capturamos
+capturando
+capturar
+capturara
+capturaram
+capturaras
+capturardes
+capturarei
+capturareis
+capturarem
+capturaremos
+capturares
+capturaria
+capturariam
+capturarias
+capturarmos
+capturará
+capturarás
+capturarão
+capturaríamos
+capturaríeis
+capturas
+capturasse
+capturassem
+capturasses
+capturaste
+capturastes
+capturava
+capturavam
+capturavas
+capture
+capturei
+captureis
+capturem
+capturemos
+captures
+capturo
+capturou
+capturá
+capturámos
+capturáramos
+capturáreis
+capturásseis
+capturássemos
+capturávamos
+capturáveis
+captá
+captámos
+captáramos
+captáreis
+captásseis
+captássemos
+captávamos
+captáveis
+caracterial
+caracterologia
+caracterologias
+caracterológica
+caracterológicas
+caracterológico
+caracterológicos
+ciclóptica
+ciclópticas
+ciclóptico
+ciclópticos
+cleptofobia
+cleptofobias
+cleptomania
+cleptomanias
+cleptomaníaca
+cleptomaníacas
+cleptomaníaco
+cleptomaníacos
+cleptófoba
+cleptófobas
+cleptófobo
+cleptófobos
+cleptómana
+cleptómanas
+cleptómano
+cleptómanos
+coadapta
+coadaptada
+coadaptadas
+coadaptado
+coadaptados
+coadaptai
+coadaptais
+coadaptam
+coadaptamos
+coadaptando
+coadaptar
+coadaptara
+coadaptaram
+coadaptaras
+coadaptardes
+coadaptarei
+coadaptareis
+coadaptarem
+coadaptaremos
+coadaptares
+coadaptaria
+coadaptariam
+coadaptarias
+coadaptarmos
+coadaptará
+coadaptarás
+coadaptarão
+coadaptaríamos
+coadaptaríeis
+coadaptas
+coadaptasse
+coadaptassem
+coadaptasses
+coadaptaste
+coadaptastes
+coadaptava
+coadaptavam
+coadaptavas
+coadapte
+coadaptei
+coadapteis
+coadaptem
+coadaptemos
+coadaptes
+coadapto
+coadaptou
+coadaptá
+coadaptámos
+coadaptáramos
+coadaptáreis
+coadaptásseis
+coadaptássemos
+coadaptávamos
+coadaptáveis
+coaptidão
+compacta
+compactada
+compactadas
+compactado
+compactados
+compactai
+compactais
+compactam
+compactamos
+compactando
+compactar
+compactara
+compactaram
+compactaras
+compactardes
+compactarei
+compactareis
+compactarem
+compactaremos
+compactares
+compactaria
+compactariam
+compactarias
+compactarmos
+compactará
+compactarás
+compactarão
+compactaríamos
+compactaríeis
+compactas
+compactasse
+compactassem
+compactasses
+compactaste
+compactastes
+compactava
+compactavam
+compactavas
+compactação
+compactações
+compacte
+compactei
+compacteis
+compactem
+compactemos
+compactes
+compactidade
+compactidades
+compacto
+compactos
+compactou
+compactua
+compactuada
+compactuadas
+compactuado
+compactuados
+compactuai
+compactuais
+compactuam
+compactuamos
+compactuando
+compactuar
+compactuara
+compactuaram
+compactuaras
+compactuardes
+compactuarei
+compactuareis
+compactuarem
+compactuaremos
+compactuares
+compactuaria
+compactuariam
+compactuarias
+compactuarmos
+compactuará
+compactuarás
+compactuarão
+compactuaríamos
+compactuaríeis
+compactuas
+compactuasse
+compactuassem
+compactuasses
+compactuaste
+compactuastes
+compactuava
+compactuavam
+compactuavas
+compactue
+compactuei
+compactueis
+compactuem
+compactuemos
+compactues
+compactuo
+compactuou
+compactuá
+compactuámos
+compactuáramos
+compactuáreis
+compactuásseis
+compactuássemos
+compactuávamos
+compactuáveis
+compactámos
+compactáramos
+compactáreis
+compactásseis
+compactássemos
+compactávamos
+compactáveis
+conecta
+conectada
+conectadas
+conectado
+conectados
+conectai
+conectais
+conectam
+conectamos
+conectando
+conectar
+conectara
+conectaram
+conectaras
+conectardes
+conectarei
+conectareis
+conectarem
+conectaremos
+conectares
+conectaria
+conectariam
+conectarias
+conectarmos
+conectará
+conectarás
+conectarão
+conectaríamos
+conectaríeis
+conectas
+conectasse
+conectassem
+conectasses
+conectaste
+conectastes
+conectava
+conectavam
+conectavas
+conecte
+conectei
+conecteis
+conectem
+conectemos
+conectes
+conecto
+conectou
+conectá
+conectámos
+conectáramos
+conectáreis
+conectásseis
+conectássemos
+conectávamos
+conectáveis
+conspecto
+contacta
+contactada
+contactadas
+contactado
+contactados
+contactai
+contactais
+contactam
+contactamos
+contactando
+contactante
+contactantes
+contactar
+contactara
+contactaram
+contactaras
+contactardes
+contactarei
+contactareis
+contactarem
+contactaremos
+contactares
+contactaria
+contactariam
+contactarias
+contactarmos
+contactará
+contactarás
+contactarão
+contactaríamos
+contactaríeis
+contactas
+contactasse
+contactassem
+contactasses
+contactaste
+contactastes
+contactava
+contactavam
+contactavas
+contacte
+contactei
+contacteis
+contactem
+contactemos
+contactes
+contacto
+contactos
+contactou
+contactá
+contactámos
+contactáramos
+contactáreis
+contactásseis
+contactássemos
+contactávamos
+contactáveis
+contactável
+contracto
+contractos
+convecção
+convicta
+convictamente
+convictas
+convicto
+convictos
+convicção
+convicções
+coopta
+cooptada
+cooptadas
+cooptado
+cooptados
+cooptai
+cooptais
+cooptam
+cooptamos
+cooptando
+cooptar
+cooptara
+cooptaram
+cooptaras
+cooptardes
+cooptarei
+cooptareis
+cooptarem
+cooptaremos
+cooptares
+cooptaria
+cooptariam
+cooptarias
+cooptarmos
+cooptará
+cooptarás
+cooptarão
+cooptaríamos
+cooptaríeis
+cooptas
+cooptasse
+cooptassem
+cooptasses
+cooptaste
+cooptastes
+cooptava
+cooptavam
+cooptavas
+cooptação
+cooptações
+coopte
+cooptei
+coopteis
+cooptem
+cooptemos
+cooptes
+coopto
+cooptou
+cooptá
+cooptámos
+cooptáramos
+cooptáreis
+cooptásseis
+cooptássemos
+cooptávamos
+cooptáveis
+copta
+corrupta
+corruptas
+corruptibilidade
+corruptibilidades
+corruptivo
+corrupto
+corruptor
+corruptos
+corruptível
+corrupção
+corrupções
+cripta
+criptas
+criptografia
+criptografias
+criptograma
+criptográfica
+criptográficas
+criptográfico
+criptográficos
+criptologia
+criptologista
+criptologistas
+criptoméria
+criptógrafa
+criptógrafas
+criptógrafo
+criptógrafos
+criptóloga
+criptólogas
+criptólogo
+criptólogos
+críptica
+crípticas
+críptico
+crípticos
+crípton
+dactílico
+desadapta
+desadaptada
+desadaptadas
+desadaptado
+desadaptador
+desadaptadora
+desadaptadoras
+desadaptadores
+desadaptados
+desadaptai
+desadaptais
+desadaptam
+desadaptamos
+desadaptando
+desadaptar
+desadaptara
+desadaptaram
+desadaptaras
+desadaptardes
+desadaptarei
+desadaptareis
+desadaptarem
+desadaptaremos
+desadaptares
+desadaptaria
+desadaptariam
+desadaptarias
+desadaptarmos
+desadaptará
+desadaptarás
+desadaptarão
+desadaptaríamos
+desadaptaríeis
+desadaptas
+desadaptasse
+desadaptassem
+desadaptasses
+desadaptaste
+desadaptastes
+desadaptava
+desadaptavam
+desadaptavas
+desadaptação
+desadaptações
+desadapte
+desadaptei
+desadapteis
+desadaptem
+desadaptemos
+desadaptes
+desadapto
+desadaptou
+desadaptá
+desadaptámos
+desadaptáramos
+desadaptáreis
+desadaptásseis
+desadaptássemos
+desadaptávamos
+desadaptáveis
+desadaptável
+descompacta
+descompactada
+descompactadas
+descompactado
+descompactados
+descompactai
+descompactais
+descompactam
+descompactamos
+descompactando
+descompactar
+descompactara
+descompactaram
+descompactaras
+descompactardes
+descompactarei
+descompactareis
+descompactarem
+descompactaremos
+descompactares
+descompactaria
+descompactariam
+descompactarias
+descompactarmos
+descompactará
+descompactarás
+descompactarão
+descompactaríamos
+descompactaríeis
+descompactas
+descompactasse
+descompactassem
+descompactasses
+descompactaste
+descompactastes
+descompactava
+descompactavam
+descompactavas
+descompactação
+descompactações
+descompacte
+descompactei
+descompacteis
+descompactem
+descompactemos
+descompactes
+descompacto
+descompactou
+descompactámos
+descompactáramos
+descompactáreis
+descompactásseis
+descompactássemos
+descompactávamos
+descompactáveis
+desconecta
+desconectada
+desconectadas
+desconectado
+desconectados
+desconectai
+desconectais
+desconectam
+desconectamos
+desconectando
+desconectar
+desconectara
+desconectaram
+desconectaras
+desconectardes
+desconectarei
+desconectareis
+desconectarem
+desconectaremos
+desconectares
+desconectaria
+desconectariam
+desconectarias
+desconectarmos
+desconectará
+desconectarás
+desconectarão
+desconectaríamos
+desconectaríeis
+desconectas
+desconectasse
+desconectassem
+desconectasses
+desconectaste
+desconectastes
+desconectava
+desconectavam
+desconectavas
+desconecte
+desconectei
+desconecteis
+desconectem
+desconectemos
+desconectes
+desconecto
+desconectou
+desconectá
+desconectámos
+desconectáramos
+desconectáreis
+desconectásseis
+desconectássemos
+desconectávamos
+desconectáveis
+desencripta
+desencriptada
+desencriptadas
+desencriptado
+desencriptados
+desencriptai
+desencriptais
+desencriptam
+desencriptamos
+desencriptando
+desencriptar
+desencriptara
+desencriptaram
+desencriptaras
+desencriptardes
+desencriptarei
+desencriptareis
+desencriptarem
+desencriptaremos
+desencriptares
+desencriptaria
+desencriptariam
+desencriptarias
+desencriptarmos
+desencriptará
+desencriptarás
+desencriptarão
+desencriptaríamos
+desencriptaríeis
+desencriptas
+desencriptasse
+desencriptassem
+desencriptasses
+desencriptaste
+desencriptastes
+desencriptava
+desencriptavam
+desencriptavas
+desencriptação
+desencriptações
+desencripte
+desencriptei
+desencripteis
+desencriptem
+desencriptemos
+desencriptes
+desencripto
+desencriptou
+desencriptá
+desencriptámos
+desencriptáramos
+desencriptáreis
+desencriptásseis
+desencriptássemos
+desencriptávamos
+desencriptáveis
+desencriptável
+dicção
+dioptria
+dioptrias
+disruptiva
+disruptivas
+disruptivo
+disruptivos
+disrupção
+dióptrica
+dióptricas
+dióptrico
+ductilidade
+ductilidades
+dáctilo
+dáctilos
+díptico
+dípticos
+dúcteis
+dúctil
+dúctila
+dúctilas
+ectoderme
+ectoplasma
+egiptologia
+egiptologista
+egiptologistas
+egiptológica
+egiptológicas
+egiptológico
+egiptológicos
+egiptóloga
+egiptólogas
+egiptólogo
+egiptólogos
+egípcia
+egípcias
+egípcio
+egípcios
+electra
+elipticidade
+elipticidades
+elíptica
+elípticas
+elíptico
+elípticos
+encripta
+encriptada
+encriptadas
+encriptado
+encriptados
+encriptai
+encriptais
+encriptam
+encriptamos
+encriptando
+encriptar
+encriptara
+encriptaram
+encriptaras
+encriptardes
+encriptarei
+encriptareis
+encriptarem
+encriptaremos
+encriptares
+encriptaria
+encriptariam
+encriptarias
+encriptarmos
+encriptará
+encriptarás
+encriptarão
+encriptaríamos
+encriptaríeis
+encriptas
+encriptasse
+encriptassem
+encriptasses
+encriptaste
+encriptastes
+encriptava
+encriptavam
+encriptavas
+encriptação
+encriptações
+encripte
+encriptei
+encripteis
+encriptem
+encriptemos
+encriptes
+encripto
+encriptou
+encriptá
+encriptámos
+encriptáramos
+encriptáreis
+encriptásseis
+encriptássemos
+encriptávamos
+encriptáveis
+encriptável
+eruptiva
+eruptivas
+eruptivo
+eruptivos
+erupção
+erupções
+esplenectomia
+estalactite
+estalactites
+estalactítico
+estreptococo
+estreptococos
+estupefacta
+estupefactas
+estupefacto
+estupefactos
+eucalipto
+eucaliptos
+facciona
+faccionada
+faccionadas
+faccionado
+faccionados
+faccionai
+faccionais
+faccionam
+faccionamos
+faccionando
+faccionar
+faccionara
+faccionaram
+faccionaras
+faccionardes
+faccionarei
+faccionareis
+faccionarem
+faccionaremos
+faccionares
+faccionaria
+faccionariam
+faccionarias
+faccionarmos
+faccionará
+faccionarás
+faccionarão
+faccionaríamos
+faccionaríeis
+faccionas
+faccionasse
+faccionassem
+faccionasses
+faccionaste
+faccionastes
+faccionava
+faccionavam
+faccionavas
+faccione
+faccionei
+faccioneis
+faccionem
+faccionemos
+facciones
+facciono
+faccionou
+faccioná
+faccionámos
+faccionáramos
+faccionáreis
+faccionário
+faccionários
+faccionásseis
+faccionássemos
+faccionávamos
+faccionáveis
+facciosidade
+facciosidades
+facciosismo
+facciosismos
+faccioso
+facto
+factos
+factuais
+factual
+factualidade
+factualidades
+factício
+factível
+ficcionais
+ficcional
+ficcionista
+ficcionistas
+ficticiamente
+fictícia
+fictícias
+fictício
+fictícios
+ficção
+ficções
+fricciona
+friccionada
+friccionadas
+friccionado
+friccionador
+friccionadora
+friccionadoras
+friccionadores
+friccionados
+friccionai
+friccionais
+friccionam
+friccionamos
+friccionando
+friccionar
+friccionara
+friccionaram
+friccionaras
+friccionardes
+friccionarei
+friccionareis
+friccionarem
+friccionaremos
+friccionares
+friccionaria
+friccionariam
+friccionarias
+friccionarmos
+friccionará
+friccionarás
+friccionarão
+friccionaríamos
+friccionaríeis
+friccionas
+friccionasse
+friccionassem
+friccionasses
+friccionaste
+friccionastes
+friccionava
+friccionavam
+friccionavas
+friccione
+friccionei
+friccioneis
+friccionem
+friccionemos
+fricciones
+fricciono
+friccionou
+friccioná
+friccionámos
+friccionáramos
+friccionáreis
+friccionásseis
+friccionássemos
+friccionávamos
+friccionáveis
+fricção
+fricções
+galactose
+galáctica
+galácticas
+galáctico
+galácticos
+geotectónica
+geotectónicas
+geotectónico
+geotectónicos
+hectare
+hectares
+hectograma
+hectogramas
+hectolitro
+hectolitros
+hectométrico
+hectométricos
+hectómetro
+hectómetros
+helicóptero
+helicópteros
+heptaedro
+heptagonal
+heptatlo
+heptatlos
+heptágono
+impacta
+impactada
+impactadas
+impactado
+impactados
+impactai
+impactais
+impactam
+impactamos
+impactando
+impactar
+impactara
+impactaram
+impactaras
+impactardes
+impactarei
+impactareis
+impactarem
+impactaremos
+impactares
+impactaria
+impactariam
+impactarias
+impactarmos
+impactará
+impactarás
+impactarão
+impactaríamos
+impactaríeis
+impactas
+impactasse
+impactassem
+impactasses
+impactaste
+impactastes
+impactava
+impactavam
+impactavas
+impacte
+impactei
+impacteis
+impactem
+impactemos
+impactes
+impacto
+impactos
+impactou
+impactá
+impactámos
+impactáramos
+impactáreis
+impactásseis
+impactássemos
+impactávamos
+impactáveis
+inadaptabilidade
+inadaptabilidades
+inadaptada
+inadaptadas
+inadaptado
+inadaptados
+inadaptação
+inadaptações
+inadaptáveis
+inadaptável
+inapta
+inaptas
+inaptidão
+inapto
+inaptos
+inconceptível
+incontactáveis
+incontactável
+incorruptibilidade
+incorruptibilidades
+incorrupto
+incorruptíveis
+incorruptível
+incorrupção
+inepta
+ineptamente
+ineptas
+ineptidão
+ineptidões
+ineptitude
+ineptitudes
+inepto
+ineptos
+ininterrupta
+ininterruptamente
+ininterruptas
+ininterrupto
+ininterruptos
+ininterrupção
+intacta
+intactas
+intacto
+intactos
+intelecto
+intelectos
+intelectuais
+intelectual
+intelectualidade
+intelectualidades
+intelectualismo
+intelectualismos
+intelectualista
+intelectualistas
+intelectualiza
+intelectualizada
+intelectualizadas
+intelectualizado
+intelectualizados
+intelectualizai
+intelectualizais
+intelectualizam
+intelectualizamos
+intelectualizando
+intelectualizar
+intelectualizara
+intelectualizaram
+intelectualizaras
+intelectualizardes
+intelectualizarei
+intelectualizareis
+intelectualizarem
+intelectualizaremos
+intelectualizares
+intelectualizaria
+intelectualizariam
+intelectualizarias
+intelectualizarmos
+intelectualizará
+intelectualizarás
+intelectualizarão
+intelectualizaríamos
+intelectualizaríeis
+intelectualizas
+intelectualizasse
+intelectualizassem
+intelectualizasses
+intelectualizaste
+intelectualizastes
+intelectualizava
+intelectualizavam
+intelectualizavas
+intelectualização
+intelectualizações
+intelectualize
+intelectualizei
+intelectualizeis
+intelectualizem
+intelectualizemos
+intelectualizes
+intelectualizo
+intelectualizou
+intelectualizá
+intelectualizámos
+intelectualizáramos
+intelectualizáreis
+intelectualizásseis
+intelectualizássemos
+intelectualizávamos
+intelectualizáveis
+intelectualmente
+intergaláctico
+intergalácticos
+interrupto
+interrupção
+interrupções
+invicta
+invictas
+invicto
+invictos
+inépcia
+irruptivo
+irruptivos
+irrupção
+irrupções
+jactância
+jactâncias
+lacta
+lactada
+lactadas
+lactado
+lactados
+lactai
+lactais
+lactam
+lactamos
+lactando
+lactante
+lactantes
+lactar
+lactara
+lactaram
+lactaras
+lactardes
+lactarei
+lactareis
+lactarem
+lactaremos
+lactares
+lactaria
+lactariam
+lactarias
+lactarmos
+lactará
+lactarás
+lactarão
+lactaríamos
+lactaríeis
+lactas
+lactasse
+lactassem
+lactasses
+lactaste
+lactastes
+lactava
+lactavam
+lactavas
+lactação
+lactações
+lacte
+lactei
+lacteis
+lactem
+lactemos
+lactente
+lactentes
+lactes
+lacto
+lactose
+lactoso
+lactou
+lactá
+lactámos
+lactáramos
+lactáreis
+lactário
+lactásseis
+lactássemos
+lactávamos
+lactáveis
+lactífera
+lactíferas
+lactífero
+lactíferos
+leptão
+leptões
+láctea
+lácteas
+lácteo
+lácteos
+mentecapta
+mentecaptas
+mentecapto
+mentecaptos
+mictório
+nectariza
+nectarizada
+nectarizadas
+nectarizado
+nectarizados
+nectarizai
+nectarizais
+nectarizam
+nectarizamos
+nectarizando
+nectarizar
+nectarizara
+nectarizaram
+nectarizaras
+nectarizardes
+nectarizarei
+nectarizareis
+nectarizarem
+nectarizaremos
+nectarizares
+nectarizaria
+nectarizariam
+nectarizarias
+nectarizarmos
+nectarizará
+nectarizarás
+nectarizarão
+nectarizaríamos
+nectarizaríeis
+nectarizas
+nectarizasse
+nectarizassem
+nectarizasses
+nectarizaste
+nectarizastes
+nectarizava
+nectarizavam
+nectarizavas
+nectarize
+nectarizei
+nectarizeis
+nectarizem
+nectarizemos
+nectarizes
+nectarizo
+nectarizou
+nectarizá
+nectarizámos
+nectarizáramos
+nectarizáreis
+nectarizásseis
+nectarizássemos
+nectarizávamos
+nectarizáveis
+nectarífero
+nectário
+neptuniana
+neptunianas
+neptuniano
+neptunianos
+neptuno
+nupciais
+nupcial
+nupcialidade
+nupcialidades
+néctar
+núpcias
+occipitais
+occipital
+octaedro
+octaedros
+octana
+octanas
+octangular
+octano
+octante
+octantes
+octaédrico
+octaédricos
+octeto
+octetos
+octingentésima
+octingentésimas
+octingentésimo
+octogenário
+octogonais
+octogonal
+octogésima
+octogésimas
+octogésimo
+octostilo
+octávio
+octógono
+opcionais
+opcional
+opcionalidade
+opcionalidades
+opcionalmente
+opta
+optada
+optadas
+optado
+optados
+optai
+optais
+optam
+optamos
+optando
+optante
+optantes
+optar
+optara
+optaram
+optaras
+optardes
+optarei
+optareis
+optarem
+optaremos
+optares
+optaria
+optariam
+optarias
+optarmos
+optará
+optarás
+optarão
+optaríamos
+optaríeis
+optas
+optasse
+optassem
+optasses
+optaste
+optastes
+optativa
+optativas
+optativo
+optativos
+optava
+optavam
+optavas
+optação
+optações
+opte
+optei
+opteis
+optem
+optemos
+optes
+opto
+optou
+optámos
+optáramos
+optáreis
+optásseis
+optássemos
+optávamos
+optáveis
+opção
+opções
+ovolactovegetariana
+ovolactovegetarianas
+ovolactovegetariano
+ovolactovegetarianos
+pacteada
+pacteadas
+pacteado
+pacteados
+pacteai
+pacteais
+pacteamos
+pacteando
+pactear
+pacteara
+pactearam
+pactearas
+pacteardes
+pactearei
+pacteareis
+pactearem
+pactearemos
+pacteares
+pactearia
+pacteariam
+pactearias
+pactearmos
+pacteará
+pactearás
+pactearão
+pactearíamos
+pactearíeis
+pacteasse
+pacteassem
+pacteasses
+pacteaste
+pacteastes
+pacteava
+pacteavam
+pacteavas
+pacteei
+pacteeis
+pacteemos
+pacteia
+pacteiam
+pacteias
+pacteie
+pacteiem
+pacteies
+pacteio
+pacteou
+pacteámos
+pacteáramos
+pacteáreis
+pacteásseis
+pacteássemos
+pacteávamos
+pacteáveis
+pacto
+pactos
+pactua
+pactuada
+pactuadas
+pactuado
+pactuados
+pactuai
+pactuais
+pactuam
+pactuamos
+pactuando
+pactuante
+pactuantes
+pactuar
+pactuara
+pactuaram
+pactuaras
+pactuardes
+pactuarei
+pactuareis
+pactuarem
+pactuaremos
+pactuares
+pactuaria
+pactuariam
+pactuarias
+pactuarmos
+pactuará
+pactuarás
+pactuarão
+pactuaríamos
+pactuaríeis
+pactuas
+pactuasse
+pactuassem
+pactuasses
+pactuaste
+pactuastes
+pactuava
+pactuavam
+pactuavas
+pactue
+pactuei
+pactueis
+pactuem
+pactuemos
+pactues
+pactuo
+pactuou
+pactuá
+pactuámos
+pactuáramos
+pactuáreis
+pactuário
+pactuásseis
+pactuássemos
+pactuávamos
+pactuáveis
+pectíneo
+perissodáctilo
+pictografia
+pictografias
+pictograma
+pictogramas
+pictográfica
+pictográficas
+pictográfico
+pictográficos
+pictural
+pictórica
+pictóricas
+pictórico
+pictóricos
+profectício
+proléptica
+prolépticas
+proléptico
+prolépticos
+putrefacta
+putrefactas
+putrefacto
+putrefactos
+rapta
+raptada
+raptadas
+raptado
+raptador
+raptadora
+raptadoras
+raptadores
+raptados
+raptai
+raptais
+raptam
+raptamos
+raptando
+raptar
+raptara
+raptaram
+raptaras
+raptardes
+raptarei
+raptareis
+raptarem
+raptaremos
+raptares
+raptaria
+raptariam
+raptarias
+raptarmos
+raptará
+raptarás
+raptarão
+raptaríamos
+raptaríeis
+raptas
+raptasse
+raptassem
+raptasses
+raptaste
+raptastes
+raptava
+raptavam
+raptavas
+rapte
+raptei
+rapteis
+raptem
+raptemos
+raptes
+rapto
+raptor
+raptora
+raptoras
+raptores
+raptos
+raptou
+raptá
+raptámos
+raptáramos
+raptáreis
+raptásseis
+raptássemos
+raptávamos
+raptáveis
+rarefacto
+reactância
+reactâncias
+readapta
+readaptada
+readaptadas
+readaptado
+readaptador
+readaptadora
+readaptadoras
+readaptadores
+readaptados
+readaptai
+readaptais
+readaptam
+readaptamos
+readaptando
+readaptar
+readaptara
+readaptaram
+readaptaras
+readaptardes
+readaptarei
+readaptareis
+readaptarem
+readaptaremos
+readaptares
+readaptaria
+readaptariam
+readaptarias
+readaptarmos
+readaptará
+readaptarás
+readaptarão
+readaptaríamos
+readaptaríeis
+readaptas
+readaptasse
+readaptassem
+readaptasses
+readaptaste
+readaptastes
+readaptava
+readaptavam
+readaptavas
+readaptação
+readaptações
+readapte
+readaptei
+readapteis
+readaptem
+readaptemos
+readaptes
+readapto
+readaptou
+readaptá
+readaptámos
+readaptáramos
+readaptáreis
+readaptásseis
+readaptássemos
+readaptávamos
+readaptáveis
+readaptável
+recaptura
+recapturada
+recapturadas
+recapturado
+recapturados
+recapturai
+recapturais
+recapturam
+recapturamos
+recapturando
+recapturar
+recapturara
+recapturaram
+recapturaras
+recapturardes
+recapturarei
+recapturareis
+recapturarem
+recapturaremos
+recapturares
+recapturaria
+recapturariam
+recapturarias
+recapturarmos
+recapturará
+recapturarás
+recapturarão
+recapturaríamos
+recapturaríeis
+recapturas
+recapturasse
+recapturassem
+recapturasses
+recapturaste
+recapturastes
+recapturava
+recapturavam
+recapturavas
+recapture
+recapturei
+recaptureis
+recapturem
+recapturemos
+recaptures
+recapturo
+recapturou
+recapturá
+recapturámos
+recapturáramos
+recapturáreis
+recapturásseis
+recapturássemos
+recapturávamos
+recapturáveis
+reptada
+reptadas
+reptado
+reptados
+reptai
+reptais
+reptam
+reptamos
+reptando
+reptar
+reptara
+reptaram
+reptaras
+reptardes
+reptarei
+reptareis
+reptarem
+reptaremos
+reptares
+reptaria
+reptariam
+reptarias
+reptarmos
+reptará
+reptarás
+reptarão
+reptaríamos
+reptaríeis
+reptasse
+reptassem
+reptasses
+reptaste
+reptastes
+reptava
+reptavam
+reptavas
+repte
+reptei
+repteis
+reptem
+reptemos
+reptes
+reptilário
+reptou
+reptá
+reptámos
+reptáramos
+reptáreis
+reptásseis
+reptássemos
+reptávamos
+reptáveis
+répteis
+réptil
+secciona
+seccionada
+seccionadas
+seccionado
+seccionados
+seccionai
+seccionais
+seccional
+seccionam
+seccionamento
+seccionamentos
+seccionamos
+seccionando
+seccionar
+seccionara
+seccionaram
+seccionaras
+seccionardes
+seccionarei
+seccionareis
+seccionarem
+seccionaremos
+seccionares
+seccionaria
+seccionariam
+seccionarias
+seccionarmos
+seccionará
+seccionarás
+seccionarão
+seccionaríamos
+seccionaríeis
+seccionas
+seccionasse
+seccionassem
+seccionasses
+seccionaste
+seccionastes
+seccionava
+seccionavam
+seccionavas
+seccione
+seccionei
+seccioneis
+seccionem
+seccionemos
+secciones
+secciono
+seccionou
+seccioná
+seccionámos
+seccionáramos
+seccionáreis
+seccionásseis
+seccionássemos
+seccionávamos
+seccionáveis
+sectarismo
+sectarismos
+sectarista
+sectária
+sectárias
+sectário
+sectários
+sectório
+secção
+secções
+septenal
+septicemia
+septicemias
+septo
+septos
+septuagenária
+septuagenárias
+septuagenário
+septuagenários
+septuagésimo
+sináptica
+sinápticas
+sináptico
+sinápticos
+sinóptica
+sinópticas
+sinóptico
+sinópticos
+subcontracto
+subsecção
+subsecções
+sucção
+tectónica
+tectónicas
+tectónico
+tectónicos
+tetradáctila
+tetradáctilas
+tetradáctilo
+tetradáctilos
+vasectomia
+vasectomias
+voluptuosa
+voluptuosamente
+voluptuosas
+voluptuosidade
+voluptuosidades
+voluptuoso
+voluptuosos
+óctupla
+óctuplas
+óctuplo
+óctuplos
+[brazil]
+bisseção bissecção
+seciona secciona
+secionada seccionada
+secionadas seccionadas
+secionado seccionado
+secionados seccionados
+secionai seccionai
+secionais seccionais
+secional seccional
+secionam seccionam
+secionamento seccionamento
+secionamentos seccionamentos
+secionamos seccionamos
+secionando seccionando
+secionar seccionar
+secionara seccionara
+secionaram seccionaram
+secionaras seccionaras
+secionardes seccionardes
+secionarei seccionarei
+secionareis seccionareis
+secionarem seccionarem
+secionaremos seccionaremos
+secionares seccionares
+secionaria seccionaria
+secionariam seccionariam
+secionarias seccionarias
+secionarmos seccionarmos
+secionará seccionará
+secionarás seccionarás
+secionarão seccionarão
+secionaríamos seccionaríamos
+secionaríeis seccionaríeis
+secionas seccionas
+secionasse seccionasse
+secionassem seccionassem
+secionasses seccionasses
+secionaste seccionaste
+secionastes seccionastes
+secionava seccionava
+secionavam seccionavam
+secionavas seccionavas
+secione seccione
+secionei seccionei
+secioneis seccioneis
+secionem seccionem
+secionemos seccionemos
+seciones secciones
+seciono secciono
+secionou seccionou
+secioná seccioná
+secionámos seccionámos
+secionáramos seccionáramos
+secionáreis seccionáreis
+secionásseis seccionásseis
+secionássemos seccionássemos
+secionávamos seccionávamos
+secionáveis seccionáveis
+seção secção
+seções secções
+subseção subsecção
+subseções subsecções
+[trema]
+adequei adeqüei
+aguei agüei
+aguenta agüenta
+aguentada agüentada
+aguentadas agüentadas
+aguentado agüentado
+aguentador agüentador
+aguentadora agüentadora
+aguentadoras agüentadoras
+aguentadores agüentadores
+aguentados agüentados
+aguentai agüentai
+aguentais agüentais
+aguentam agüentam
+aguentamos agüentamos
+aguentando agüentando
+aguentar agüentar
+aguentara agüentara
+aguentaram agüentaram
+aguentaras agüentaras
+aguentardes agüentardes
+aguentarei agüentarei
+aguentareis agüentareis
+aguentarem agüentarem
+aguentaremos agüentaremos
+aguentares agüentares
+aguentaria agüentaria
+aguentariam agüentariam
+aguentarias agüentarias
+aguentarmos agüentarmos
+aguentará agüentará
+aguentarás agüentarás
+aguentarão agüentarão
+aguentaríamos agüentaríamos
+aguentaríeis agüentaríeis
+aguentas agüentas
+aguentasse agüentasse
+aguentassem agüentassem
+aguentasses agüentasses
+aguentaste agüentaste
+aguentastes agüentastes
+aguentava agüentava
+aguentavam agüentavam
+aguentavas agüentavas
+aguente agüente
+aguentei agüentei
+aguenteis agüenteis
+aguentem agüentem
+aguentemos agüentemos
+aguentes agüentes
+aguento agüento
+aguentou agüentou
+aguentá agüentá
+aguentámos agüentámos
+aguentáramos agüentáramos
+aguentáreis agüentáreis
+aguentásseis agüentásseis
+aguentássemos agüentássemos
+aguentávamos agüentávamos
+aguentáveis agüentáveis
+ambiguidade ambigüidade
+ambiguidades ambigüidades
+antiquei antiqüei
+apaniguei apanigüei
+apaziguei apazigüei
+arguem argüem
+arguente argüente
+arguentes argüentes
+argui argüi
+arguia argüia
+arguiam argüiam
+arguias argüias
+arguida argüida
+arguidas argüidas
+arguido argüido
+arguidor argüidor
+arguidora argüidora
+arguidoras argüidoras
+arguidores argüidores
+arguidos argüidos
+arguimo argüimo
+arguimos argüimos
+arguindo argüindo
+arguir argüir
+arguira argüira
+arguiram argüiram
+arguiras argüiras
+arguirdes argüirdes
+arguirei argüirei
+arguireis argüireis
+arguirem argüirem
+arguiremos argüiremos
+arguires argüires
+arguiria argüiria
+arguiriam argüiriam
+arguirias argüirias
+arguirmos argüirmos
+arguirá argüirá
+arguirás argüirás
+arguirão argüirão
+arguiríamos argüiríamos
+arguiríeis argüiríeis
+arguis argüis
+arguisse argüisse
+arguissem argüissem
+arguisses argüisses
+arguiste argüiste
+arguistes argüistes
+arguitivo argüitivo
+arguiu argüiu
+arguição argüição
+arguições argüições
+arguíamos argüíamos
+arguíeis argüíeis
+arguíramos argüíramos
+arguíreis argüíreis
+arguísseis argüísseis
+arguíssemos argüíssemos
+arguíveis argüíveis
+arguível argüível
+audiofrequência audiofreqüência
+audiofrequências audiofreqüências
+averiguei averigüei
+bilingue bilingüe
+bilingues bilingües
+bilinguismo bilingüismo
+bilinguismos bilingüismos
+cinquenta cinqüenta
+cinquentavo cinqüentavo
+cinquentenária cinqüentenária
+cinquentenárias cinqüentenárias
+cinquentenário cinqüentenário
+cinquentenários cinqüentenários
+cinquentona cinqüentona
+cinquentonas cinqüentonas
+cinquentão cinqüentão
+cinquentões cinqüentões
+codelinquente codelinqüente
+codelinquência codelinqüência
+codelinquências codelinqüências
+consequenciais conseqüenciais
+consequencial conseqüencial
+consequente conseqüente
+consequentemente conseqüentemente
+consequentes conseqüentes
+consequência conseqüência
+consequências conseqüências
+contiguei contigüei
+contiguidade contigüidade
+contiguidades contigüidades
+delinquente delinqüente
+delinquentes delinqüentes
+delinquência delinqüência
+delinquências delinqüências
+desadequei desadeqüei
+desaguei desagüei
+desambigue desambigüe
+desambiguei desambigüei
+desambigueis desambigüeis
+desambiguem desambigüem
+desambiguemos desambigüemos
+desambigues desambigües
+eloquente eloqüente
+eloquentemente eloqüentemente
+eloquentes eloqüentes
+eloquência eloqüência
+eloquências eloqüências
+enxague enxagüe
+enxaguei enxagüei
+enxagueis enxagüeis
+enxaguem enxagüem
+enxaguemos enxagüemos
+enxagues enxagües
+equestre eqüestre
+equestres eqüestres
+equina eqüina
+equinas eqüinas
+equino eqüino
+equinos eqüinos
+exequibilidade exeqüibilidade
+exequibilidades exeqüibilidades
+exequíveis exeqüíveis
+exequível exeqüível
+exiguidade exigüidade
+exiguidades exigüidades
+frequencímetro freqüencímetro
+frequencímetros freqüencímetros
+frequenta freqüenta
+frequentada freqüentada
+frequentadas freqüentadas
+frequentado freqüentado
+frequentador freqüentador
+frequentadora freqüentadora
+frequentadoras freqüentadoras
+frequentadores freqüentadores
+frequentados freqüentados
+frequentai freqüentai
+frequentais freqüentais
+frequentam freqüentam
+frequentamos freqüentamos
+frequentando freqüentando
+frequentar freqüentar
+frequentara freqüentara
+frequentaram freqüentaram
+frequentaras freqüentaras
+frequentardes freqüentardes
+frequentarei freqüentarei
+frequentareis freqüentareis
+frequentarem freqüentarem
+frequentaremos freqüentaremos
+frequentares freqüentares
+frequentaria freqüentaria
+frequentariam freqüentariam
+frequentarias freqüentarias
+frequentarmos freqüentarmos
+frequentará freqüentará
+frequentarás freqüentarás
+frequentarão freqüentarão
+frequentaríamos freqüentaríamos
+frequentaríeis freqüentaríeis
+frequentas freqüentas
+frequentasse freqüentasse
+frequentassem freqüentassem
+frequentasses freqüentasses
+frequentaste freqüentaste
+frequentastes freqüentastes
+frequentava freqüentava
+frequentavam freqüentavam
+frequentavas freqüentavas
+frequentação freqüentação
+frequentações freqüentações
+frequente freqüente
+frequentei freqüentei
+frequenteis freqüenteis
+frequentem freqüentem
+frequentemente freqüentemente
+frequentemos freqüentemos
+frequentes freqüentes
+frequento freqüento
+frequentou freqüentou
+frequentá freqüentá
+frequentámos freqüentámos
+frequentáramos freqüentáramos
+frequentáreis freqüentáreis
+frequentásseis freqüentásseis
+frequentássemos freqüentássemos
+frequentávamos freqüentávamos
+frequentáveis freqüentáveis
+frequência freqüência
+frequências freqüências
+inconsequente inconseqüente
+inconsequentes inconseqüentes
+inconsequência inconseqüência
+inconsequências inconseqüências
+inexequibilidade inexeqüibilidade
+inexequibilidades inexeqüibilidades
+inexequível inexeqüível
+infrequentado infreqüentado
+infrequente infreqüente
+infrequência infreqüência
+infrequências infreqüências
+iniquidade iniqüidade
+iniquidades iniqüidades
+intranquilidade intranqüilidade
+intranquilidades intranqüilidades
+intranquilo intranqüilo
+intranquilos intranqüilos
+linguista lingüista
+linguistas lingüistas
+linguiça lingüiça
+linguiças lingüiças
+linguística lingüística
+linguísticas lingüísticas
+linguístico lingüístico
+linguísticos lingüísticos
+minguei mingüei
+monolingue monolingüe
+monolingues monolingües
+multilingue multilingüe
+multilingues multilingües
+obliquei obliqüei
+obsequente obseqüente
+pinguim pingüim
+pinguins pingüins
+plurilingue plurilingüe
+prequela preqüela
+prequelas preqüelas
+quinquagenário qüinquagenário
+quinquagésima qüinquagésima
+quinquagésimas qüinquagésimas
+quinquagésimo qüinquagésimo
+quinquenais qüinqüenais
+quinquenal qüinqüenal
+quinquenário qüinqüenário
+quinquénio qüinqüénio
+radiofrequência radiofreqüência
+radiofrequências radiofreqüências
+sagui sagüi
+saguim sagüim
+saguis sagüis
+sequela seqüela
+sequelas seqüelas
+sequencia seqüencia
+sequenciada seqüenciada
+sequenciadas seqüenciadas
+sequenciado seqüenciado
+sequenciados seqüenciados
+sequenciai seqüenciai
+sequenciais seqüenciais
+sequencial seqüencial
+sequencialmente seqüencialmente
+sequenciam seqüenciam
+sequenciamento seqüenciamento
+sequenciamentos seqüenciamentos
+sequenciamos seqüenciamos
+sequenciando seqüenciando
+sequenciar seqüenciar
+sequenciara seqüenciara
+sequenciaram seqüenciaram
+sequenciaras seqüenciaras
+sequenciardes seqüenciardes
+sequenciarei seqüenciarei
+sequenciareis seqüenciareis
+sequenciarem seqüenciarem
+sequenciaremos seqüenciaremos
+sequenciares seqüenciares
+sequenciaria seqüenciaria
+sequenciariam seqüenciariam
+sequenciarias seqüenciarias
+sequenciarmos seqüenciarmos
+sequenciará seqüenciará
+sequenciarás seqüenciarás
+sequenciarão seqüenciarão
+sequenciaríamos seqüenciaríamos
+sequenciaríeis seqüenciaríeis
+sequencias seqüencias
+sequenciasse seqüenciasse
+sequenciassem seqüenciassem
+sequenciasses seqüenciasses
+sequenciaste seqüenciaste
+sequenciastes seqüenciastes
+sequenciava seqüenciava
+sequenciavam seqüenciavam
+sequenciavas seqüenciavas
+sequenciação seqüenciação
+sequencie seqüencie
+sequenciei seqüenciei
+sequencieis seqüencieis
+sequenciem seqüenciem
+sequenciemos seqüenciemos
+sequencies seqüencies
+sequencio seqüencio
+sequenciou seqüenciou
+sequenciámos seqüenciámos
+sequenciáramos seqüenciáramos
+sequenciáreis seqüenciáreis
+sequenciásseis seqüenciásseis
+sequenciássemos seqüenciássemos
+sequenciávamos seqüenciávamos
+sequenciáveis seqüenciáveis
+sequência seqüência
+sequências seqüências
+subsequente subseqüente
+subsequentemente subseqüentemente
+subsequentes subseqüentes
+subsequência subseqüência
+subsequências subseqüências
+tranquila tranqüila
+tranquilamente tranqüilamente
+tranquilas tranqüilas
+tranquilidade tranqüilidade
+tranquilidades tranqüilidades
+tranquiliza tranqüiliza
+tranquilizada tranqüilizada
+tranquilizadas tranqüilizadas
+tranquilizado tranqüilizado
+tranquilizador tranqüilizador
+tranquilizadora tranqüilizadora
+tranquilizadoras tranqüilizadoras
+tranquilizadores tranqüilizadores
+tranquilizados tranqüilizados
+tranquilizai tranqüilizai
+tranquilizais tranqüilizais
+tranquilizam tranqüilizam
+tranquilizamos tranqüilizamos
+tranquilizando tranqüilizando
+tranquilizante tranqüilizante
+tranquilizantes tranqüilizantes
+tranquilizar tranqüilizar
+tranquilizara tranqüilizara
+tranquilizaram tranqüilizaram
+tranquilizaras tranqüilizaras
+tranquilizardes tranqüilizardes
+tranquilizarei tranqüilizarei
+tranquilizareis tranqüilizareis
+tranquilizarem tranqüilizarem
+tranquilizaremos tranqüilizaremos
+tranquilizares tranqüilizares
+tranquilizaria tranqüilizaria
+tranquilizariam tranqüilizariam
+tranquilizarias tranqüilizarias
+tranquilizarmos tranqüilizarmos
+tranquilizará tranqüilizará
+tranquilizarás tranqüilizarás
+tranquilizarão tranqüilizarão
+tranquilizaríamos tranqüilizaríamos
+tranquilizaríeis tranqüilizaríeis
+tranquilizas tranqüilizas
+tranquilizasse tranqüilizasse
+tranquilizassem tranqüilizassem
+tranquilizasses tranqüilizasses
+tranquilizaste tranqüilizaste
+tranquilizastes tranqüilizastes
+tranquilizava tranqüilizava
+tranquilizavam tranqüilizavam
+tranquilizavas tranqüilizavas
+tranquilize tranqüilize
+tranquilizei tranqüilizei
+tranquilizeis tranqüilizeis
+tranquilizem tranqüilizem
+tranquilizemos tranqüilizemos
+tranquilizes tranqüilizes
+tranquilizo tranqüilizo
+tranquilizou tranqüilizou
+tranquilizá tranqüilizá
+tranquilizámos tranqüilizámos
+tranquilizáramos tranqüilizáramos
+tranquilizáreis tranqüilizáreis
+tranquilizásseis tranqüilizásseis
+tranquilizássemos tranqüilizássemos
+tranquilizávamos tranqüilizávamos
+tranquilizáveis tranqüilizáveis
+tranquilo tranqüilo
+tranquilos tranqüilos
+trilingue trilingüe
+trilingues trilingües
+ubiquidade ubiqüidade
+ubiquidades ubiqüidades
+unguenta ungüenta
+unguentas ungüentas
+unguento ungüento
+unguentos ungüentos

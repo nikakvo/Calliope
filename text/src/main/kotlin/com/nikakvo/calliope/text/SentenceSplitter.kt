@@ -137,6 +137,8 @@ class SentenceSplitter(private val maxChars: Int = 300) {
             "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
             // Polish, only those that no other language ends a sentence with
             "godz", "inż", "hab", "św", "ks", "ds", "ws", "zob", "wyd", "woj", "gm", "kpt", "tzw", "tzn", "tj", "nr", "gen", "im",
+            // Portuguese, those that no other language ends a sentence with
+            "sra", "srs", "dra", "séc", "sécs", "pág", "págs", "arq", "exmo", "exma", "av",
         )
         /** Polish ones that are words elsewhere ("art"): only before a number. */
         private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par")

@@ -88,6 +88,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         fun stress(i: Int) = stress[i]
+        fun stress(i: Int, level: Int) { stress[i] = level }
 
         /** Without the unknown sounds: the models have never heard one. */
         fun part(from: Int, to: Int): TinyTokens {
@@ -122,7 +123,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
+        val IDS = setOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
 
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
         fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
@@ -135,6 +136,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             "ml" -> TinyMalayalam(espeak)
             "nl" -> TinyDutch(espeak)
             "pl" -> TinyPolish()
+            "pt" -> TinyPortuguese(data)
             "pt-br" -> TinyBrazilian(espeak)
             "ru" -> TinyRussian(data)
             "si" -> TinySinhala(espeak)

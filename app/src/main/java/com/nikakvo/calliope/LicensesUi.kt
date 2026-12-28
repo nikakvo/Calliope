@@ -74,10 +74,12 @@ private val components = listOf(
         "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
     Component("TinyVoca", "Text rules of the TinyVoca voices, ported to Kotlin with changes: tiny-voca by Muhammed Nazeem and its versions for " +
         "English (dizione), Spanish (marcosmaceo), French (DanielSuncost), Dutch (tetsuo), Brazilian Portuguese (tiny-voca-ptbr-kokoro, Copyright 2026 Aleph Santos), " +
-        "Russian (egnch), Sinhala (Emindu), Turkish (oddadmix), Chinese (qora-voca-zh, Copyright 2026 ValueMoonLab) Greek (tiny-voca-gr by Konstantinos Perifanos), Hindi (tiny-voca-hindi by RL10x), Malayalam (malayalam-tiny-voca by AslamSDM), Persian and Urdu (oddadmix), Telugu (telugu-tiny-voca by JaiJaya) and Uzbek (Inomjonov)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
+        "Russian (egnch), Sinhala (Emindu), Turkish (oddadmix), Chinese (qora-voca-zh, Copyright 2026 ValueMoonLab) Greek (tiny-voca-gr by Konstantinos Perifanos), Hindi (tiny-voca-hindi by RL10x), Malayalam (malayalam-tiny-voca by AslamSDM), Persian and Urdu (oddadmix), Portuguese (tiny-voca-pt-pt with pronuncia-pt 0.4.6, Copyright 2026 José Rui), Telugu (telugu-tiny-voca by JaiJaya) and Uzbek (Inomjonov)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
     Component("persian-g2p-tiny", "Readings of the Persian TinyVoca voice, downloaded with it; by mehdi-hf, exported to ONNX", "MIT", "https://huggingface.co/mehdi-hf/persian-g2p-tiny"),
     Component("wymowa", "Polish text rules and word lists of the TinyVoca voice, ported to Kotlin with changes: slyszeglosy by Damian Trojnar, " +
         "mikolai-tts-tyci by adamo1139", "Apache-2.0", "https://github.com/adamo1139/mikolai-tts-tyci"),
+    Component("Natura dictionaries 20251001", "Spelling lists of the Portuguese TinyVoca voice, derived from the Hunspell dictionaries for European Portuguese", "LGPL-2.1, distributed under GPL-3.0",
+        "https://natura.di.uminho.pt", "Copyright (C) 2006-2009 José João de Almeida, Rui Vilela, Alberto Simões, Universidade do Minho"),
     Component("Navoiy TTS", "Number rules of the Uzbek TinyVoca voice, ported to Kotlin with changes", "Apache-2.0", "https://huggingface.co/aisha-org/navoiy-tts", "Copyright 2026 Aisha AI"),
     Component("CMUdict", "English word list of the TinyVoca voice, changed by dizione and packed for this app", "BSD-2-Clause", "https://github.com/cmusphinx/cmudict", CMUDICT_TEXT),
     Component("Wikipedia Homograph Data", "By Google; the weights that tell English words spelled alike apart were trained on it", "Apache-2.0",

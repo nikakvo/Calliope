@@ -8,6 +8,7 @@
 #include <random>
 
 #include "ort_util.h"
+#include "tiny_question.h"
 
 namespace calliope {
 namespace {
@@ -15,19 +16,57 @@ namespace {
 constexpr size_t kMaxTokens = 512;
 constexpr size_t kMaxNoise = 3000 * 256; // the longest sentence the models can speak
 
+// Of the model with a question rise
+constexpr int64_t kQuestionMark = 7;
+constexpr int kWhisperingSpeaker = 1;
+
+/** Puts the loudest end that does not exceed the rest of the sentence into [audio]. */
+template <typename Speak>
+void strengthen_end(std::vector<float> &audio, const Speak &speak) {
+  size_t from = 0, to = 0;
+  float rest = 0;
+  for (const float scale : kBoostScales) {
+    const std::vector<float> w = speak(scale);
+    expect(w.size() == audio.size(), "audio length");
+    if (scale == 1.0f) {
+      while (from < w.size() && w[from] == audio[from]) from++;
+      to = w.size();
+      while (to > from && w[to - 1] == audio[to - 1]) to--;
+      float end = 0;
+      for (size_t i = 0; i < audio.size(); i++) {
+        float &peak = i >= from && i < to ? end : rest;
+        peak = std::max(peak, std::abs(audio[i]));
+      }
+      if (from == to || end > rest) return;
+    }
+    if (std::all_of(w.begin() + from, w.begin() + to, [&](float v) { return std::abs(v) <= rest; })) {
+      std::copy(w.begin() + from, w.begin() + to, audio.begin() + from);
+      return;
+    }
+  }
+}
+
 } // namespace
 
 TinyVoice::TinyVoice(const std::string &model, const Ort::SessionOptions &options)
     : session_(ort_env(), model.c_str(), options) {
   std::set<std::string> in{"tokens", "stress", "voice", "speed", "pitch_shift", "pitch_range"};
-  if (session_.GetInputCount() == 7) {
+  rises_ = session_.GetInputCount() == 9;
+  if (rises_) {
+    in.insert({"pitch_offset", "voice_boost"});
+  }
+  if (session_.GetInputCount() == 7 || rises_) {
     in.insert("noise");
     std::mt19937 random(1);
     std::normal_distribution<float> normal;
     noise_.resize(kMaxNoise);
     std::generate(noise_.begin(), noise_.end(), [&] { return normal(random); });
   }
-  check_names(session_, "the model", in, {"audio", "durations"});
+  std::set<std::string> out{"audio", "durations"};
+  if (rises_) {
+    out.insert({"pitch", "voicing", "energy", "voice_ratio", "f0"});
+  }
+  check_names(session_, "the model", in, out);
 }
 
 void TinyVoice::cancel() {
@@ -46,6 +85,13 @@ std::vector<int32_t> TinyVoice::speak(std::vector<int64_t> ids, std::vector<int6
     throw std::runtime_error("bad sentence length");
   }
   const auto n = static_cast<int64_t>(ids.size());
+  bool question = false;
+  for (size_t i = 0; i < ids.size() && rises_; i++) {
+    if (ids[i] == kQuestionMark && stress[i] != 0) {
+      question = true;
+      stress[i] = 0;
+    }
+  }
   std::vector<int64_t> voice{speaker};
   std::vector<float> spd{speed}, shift{0.0f}, range{1.0f};
   std::vector<Ort::Value> in;
@@ -58,9 +104,43 @@ std::vector<int32_t> TinyVoice::speak(std::vector<int64_t> ids, std::vector<int6
   if (!noise_.empty()) {
     in.push_back(tensor(noise_, {1, static_cast<int64_t>(noise_.size())}));
   }
-  const char *in_names[] = {"tokens", "stress", "voice", "speed", "pitch_shift", "pitch_range", "noise"};
-  const char *out_names[] = {"audio", "durations"};
-  auto out = session_.Run(run_, in_names, in.data(), in.size(), out_names, 2);
+  std::vector<float> offset(1), boost(1); // short ones count as followed by zeros
+  const char *in_names[] = {"tokens", "stress", "voice", "speed", "pitch_shift", "pitch_range", "noise", "pitch_offset", "voice_boost"};
+  const char *out_names[] = {"audio", "durations", "pitch", "voicing", "energy", "voice_ratio", "f0"};
+  if (rises_) {
+    in.push_back(tensor(offset, {1, 1}));
+    in.push_back(tensor(boost, {1, 1}));
+  }
+  auto out = session_.Run(run_, in_names, in.data(), in.size(), out_names, question ? 7 : 2);
+  audio_ = floats(out[0]);
+  if (question) {
+    TinyProsody p{{}, floats(out[2]), floats(out[3]), floats(out[4]), floats(out[5]), {}};
+    expect(count(out[1]) == ids.size(), "durations");
+    p.durations.assign(out[1].GetTensorData<int64_t>(), out[1].GetTensorData<int64_t>() + ids.size());
+    const auto frames = static_cast<size_t>(std::accumulate(p.durations.begin(), p.durations.end(), int64_t{0}));
+    expect(frames > 0 && p.pitch.size() == frames && p.voicing.size() == frames && p.energy.size() == frames && p.ratio.size() == frames, "prosody");
+    const TinyRise rise = question_rise(p, ids, stress);
+    if (!rise.offset.empty()) {
+      const auto again = [&] {
+        in[7] = tensor(offset, {1, static_cast<int64_t>(offset.size())});
+        in[8] = tensor(boost, {1, static_cast<int64_t>(boost.size())});
+        return session_.Run(run_, in_names, in.data(), in.size(), out_names, 7);
+      };
+      offset = rise.offset;
+      auto risen = again();
+      audio_ = floats(risen[0]);
+      p.f0 = floats(risen[6]);
+      expect(p.f0.size() == frames && audio_.size() == frames * 256, "pitch");
+      if (speaker == kWhisperingSpeaker && !rise_heard(audio_, p, rise)) {
+        const std::vector<float> full = voice_boost(p, rise);
+        strengthen_end(audio_, [&](float scale) {
+          boost = full;
+          for (auto &v : boost) v *= scale;
+          return floats(again()[0]);
+        });
+      }
+    }
+  }
 
   expect(count(out[1]) == ids.size(), "durations");
   std::vector<int32_t> samples(ids.size());
@@ -73,7 +153,6 @@ std::vector<int32_t> TinyVoice::speak(std::vector<int64_t> ids, std::vector<int6
     const auto *d = out[1].GetTensorData<float>();
     std::transform(d, d + ids.size(), samples.begin(), [](float v) { return static_cast<int32_t>(std::lrint(v)); });
   }
-  audio_ = floats(out[0]);
   // Frames so far; how many samples one has depends on the sample rate of the model
   const auto frames = std::accumulate(samples.begin(), samples.end(), int64_t{0});
   expect(frames > 0 && audio_.size() % frames == 0, "audio length");

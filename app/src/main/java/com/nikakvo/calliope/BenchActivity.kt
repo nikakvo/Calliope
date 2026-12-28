@@ -157,8 +157,10 @@ class BenchActivity : Activity() {
             }
         }
         val tests = JSONArray()
+        val own = intent.getStringExtra("text")?.split('|')?.mapIndexed { i, t -> "own$i" to t }
+        val speaker = intent.getIntExtra("speaker", 0)
         for (v in voices) {
-            val list = texts[v.family] ?: com.nikakvo.calliope.ttsservice.TestSentences(this).lines(v.family).sortedBy { it.length }
+            val list = own ?: texts[v.family] ?: com.nikakvo.calliope.ttsservice.TestSentences(this).lines(v.family).sortedBy { it.length }
                 .takeIf { it.isNotEmpty() }?.let { listOf("short" to it.first(), "long" to it.last()) } ?: continue
             for ((label, text) in list) {
                 for (streaming in listOf(true, false)) {
@@ -169,7 +171,7 @@ class BenchActivity : Activity() {
                         val t0 = SystemClock.elapsedRealtimeNanos()
                         var first = -1L
                         var samples = 0L
-                        engine.synthesize(text, v.key, SynthOptions(streaming = streaming)).collect { c ->
+                        engine.synthesize(text, v.key, SynthOptions(speaker = speaker, streaming = streaming)).collect { c ->
                             if (first < 0) first = (SystemClock.elapsedRealtimeNanos() - t0) / 1_000_000
                             samples += c.samples.size
                             if (i > 0 && c.startMs > 0) texts += c.startMs
