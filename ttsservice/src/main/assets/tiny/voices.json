@@ -411,14 +411,10 @@
   "note": "",
   "speakers": [
    {
-    "name": "Man",
-    "gain": -0.4,
-    "sample": "el/samples/man.wav"
-   },
-   {
     "name": "Woman",
     "gain": -1.5,
-    "sample": "el/samples/woman.wav"
+    "sample": "el/samples/woman.wav",
+    "id": 1
    }
   ]
  },

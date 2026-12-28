@@ -48,7 +48,7 @@ object TinyCatalog {
         val code = o.getString("language")
         val oid = o.getString("sha256")
         val license = o.getString("license")
-        val model = TinyModel(o.getString("front"), code, o.getString("english"), s.map { TinySpeaker(it.getString("name"), it.getDouble("gain").toFloat()) }, o.optInt("rate", 24000))
+        val model = TinyModel(o.getString("front"), code, o.getString("english"), s.mapIndexed { i, x -> TinySpeaker(x.getString("name"), x.getDouble("gain").toFloat(), x.optInt("id", i)) }, o.optInt("rate", 24000))
         val extra = o.optJSONArray("extra")?.let { a -> List(a.length()) { a.getJSONObject(it) } }.orEmpty()
             .map { CatalogFile(it.getString("path"), it.getLong("size"), "", it.getString("sha256"), it.getString("path").substringAfterLast('/')) }
         val sig = MessageDigest.getInstance("SHA-256").digest((listOf(license, oid) + extra.map { it.oid }).joinToString("\n").toByteArray()).take(16).joinToString("") { "%02x".format(it) }

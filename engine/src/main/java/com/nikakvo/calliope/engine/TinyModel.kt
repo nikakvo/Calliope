@@ -11,8 +11,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-/** A speaker with the correction (dB) that makes all of them equally loud. */
-data class TinySpeaker(val name: String, val gainDb: Float)
+/** A speaker with the correction (dB) that makes all of them equally loud. [id]: its number in the model, which may have more speakers than the app offers. */
+data class TinySpeaker(val name: String, val gainDb: Float, val id: Int)
 
 /** Description of an installed TinyVoca voice (tiny.json in its directory). */
 data class TinyModel(
@@ -25,7 +25,7 @@ data class TinyModel(
     val sampleRate: Int = 24000,
 ) {
     fun toJson(): JSONObject = JSONObject().put("front", front).put("language", languageCode).put("name", languageName).put("rate", sampleRate)
-        .put("speakers", JSONArray(speakers.map { JSONObject().put("name", it.name).put("gain", it.gainDb.toString().toDouble()) }))
+        .put("speakers", JSONArray(speakers.map { JSONObject().put("name", it.name).put("gain", it.gainDb.toString().toDouble()).put("id", it.id) }))
 
     companion object {
         const val FILE = "tiny.json"
@@ -34,7 +34,7 @@ data class TinyModel(
         fun fromJson(o: JSONObject): TinyModel {
             val s = o.getJSONArray("speakers")
             return TinyModel(o.getString("front"), o.getString("language"), o.getString("name"), List(s.length()) { i ->
-                s.getJSONObject(i).let { TinySpeaker(it.getString("name"), it.optDouble("gain", 0.0).toFloat()) }
+                s.getJSONObject(i).let { TinySpeaker(it.getString("name"), it.optDouble("gain", 0.0).toFloat(), it.optInt("id", i)) }
             }, o.optInt("rate", 24000))
         }
 

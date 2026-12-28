@@ -209,9 +209,10 @@ class PiperEngine(
             var startNs = System.nanoTime()
             val parts = checkNotNull(tinyText) { "no text rules for ${v.info.key}" }.of(v.info).encode(text, if (options.endsSentence) '.' else ',')
             var setup = (System.nanoTime() - startNs) / 1e6
+            val speaker = m.speakers[options.speaker]
             for (t in parts) {
                 currentCoroutineContext().ensureActive()
-                val samples = TinyNative.nSpeak(v.handle, t.ids, t.stress, options.speaker, 1f / options.lengthFactor, m.speakers[options.speaker].gainDb) ?: break
+                val samples = TinyNative.nSpeak(v.handle, t.ids, t.stress, speaker.id, 1f / options.lengthFactor, speaker.gainDb) ?: break
                 val a = TinyNative.nAudio(v.handle)
                 emit(chunk(a, v, (System.nanoTime() - startNs) / 1e6, setup, t.chars.takeIf { parts.size == 1 }, samples))
                 setup = 0.0

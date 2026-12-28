@@ -41,6 +41,15 @@ class TinyCatalogTest {
         }
     }
 
+    @Test fun hiddenSpeakerKeepsTheNumbersOfTheModel() {
+        val m = voices.first { it.key == "el_GR-tinyvoca-medium" }.tiny!!.model
+        assertEquals(listOf("Woman" to 1), m.speakers.map { it.name to it.id })
+        assertEquals(m, TinyModel.fromJson(JSONObject(m.toJson().toString())))
+        // Installed by an older version: no numbers in the file
+        val old = JSONObject("""{"front":"tr","language":"tr_TR","name":"Turkish","speakers":[{"name":"Man","gain":1},{"name":"Woman","gain":2}]}""")
+        assertEquals(listOf(0, 1), TinyModel.fromJson(old).speakers.map { it.id })
+    }
+
     @Test fun updateAndCollection() {
         val v = voices[0]
         val c = Catalog("abc", voices)
