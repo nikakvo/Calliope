@@ -124,7 +124,7 @@ class BenchActivity : Activity() {
     ) {
         res.put("pss_start_kb", Memory.pssKb())
         val espeak = EspeakData.ensure(this)
-        val engine = PiperEngine(espeak, EngineConfig(threads, pin, cfg, purge), GlasText.from(this, espeak)) { EspeakData.ensure152(this) }
+        val engine = PiperEngine(espeak, EngineConfig(threads, pin, cfg, purge), GlasText.from(this, espeak), com.nikakvo.calliope.engine.TinyText.from(this))
         val only = intent.getStringExtra("voices")?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }
         val voices = VoiceStore(filesDir).list().filter { only == null || it.key in only }
         val loads = JSONObject()

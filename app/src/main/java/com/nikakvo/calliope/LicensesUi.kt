@@ -56,7 +56,8 @@ private val components = listOf(
         "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
     Component("TinyVoca", "Text rules of the TinyVoca voices, ported to Kotlin with changes: tiny-voca by Muhammed Nazeem and its versions for " +
         "Spanish (marcosmaceo), French (DanielSuncost), Dutch (tetsuo), Brazilian Portuguese (tiny-voca-ptbr-kokoro, Copyright 2026 Aleph Santos), " +
-        "Sinhala (Emindu) and Turkish (oddadmix)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
+        "Russian (egnch), Sinhala (Emindu) and Turkish (oddadmix)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
+    Component("ruaccent", "Russian stress dictionary and stress models of the TinyVoca voice for Russian", "MIT", "https://github.com/Den4ikAI/ruaccent"),
     Component("Example sentences", "Piper test sentences (rhasspy/piper-samples, commit 48a0bbd), mostly the first sentences of " +
         "Wikipedia's article about the rainbow in each language, by Wikipedia contributors", "CC BY-SA 4.0",
         "https://creativecommons.org/licenses/by-sa/4.0/"),

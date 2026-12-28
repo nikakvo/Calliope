@@ -49,13 +49,15 @@ object TinyCatalog {
         val oid = o.getString("sha256")
         val license = o.getString("license")
         val model = TinyModel(o.getString("front"), code, o.getString("english"), s.map { TinySpeaker(it.getString("name"), it.getDouble("gain").toFloat()) })
-        val sig = MessageDigest.getInstance("SHA-256").digest("$license\n$oid".toByteArray()).take(16).joinToString("") { "%02x".format(it) }
+        val extra = o.optJSONArray("extra")?.let { a -> List(a.length()) { a.getJSONObject(it) } }.orEmpty()
+            .map { CatalogFile(it.getString("path"), it.getLong("size"), "", it.getString("sha256"), it.getString("path").substringAfterLast('/')) }
+        val sig = MessageDigest.getInstance("SHA-256").digest((listOf(license, oid) + extra.map { it.oid }).joinToString("\n").toByteArray()).take(16).joinToString("") { "%02x".format(it) }
         return CatalogVoice(
             key = o.getString("key"), name = "TinyVoca", languageCode = code, family = code.substringBefore('_'), region = code.substringAfter('_'),
             nameNative = o.getString("native"), nameEnglish = o.getString("english"), countryEnglish = o.getString("country"),
             quality = o.getString("key").substringAfterLast('-'), numSpeakers = s.size,
             speakers = if (s.size > 1) s.withIndex().associate { (i, x) -> i to x.getString("name") } else emptyMap(),
-            files = listOf(CatalogFile(o.getString("path"), o.getLong("size"), "", oid, TinyModel.MODEL)),
+            files = listOf(CatalogFile(o.getString("path"), o.getLong("size"), "", oid, TinyModel.MODEL)) + extra,
             aliases = emptyList(), repo = o.getString("repo"), sha = o.getString("sha"),
             tiny = TinyEntry(
                 model, license, o.getString("credit"), o.getString("note"), sig, ModelDates.parseIso(o.getString("date")) ?: 0L, s.map { it.getString("sample") },

@@ -64,4 +64,28 @@ std::vector<int32_t> TinyVoice::speak(std::vector<int64_t> ids, std::vector<int6
   return samples;
 }
 
+TinyTextModel::TinyTextModel(const std::vector<char> &model, const Ort::SessionOptions &options)
+    : session_(ort_env(), model.data(), model.size(), options), types_(session_.GetInputCount() == 3) {
+  std::set<std::string> in{"input_ids", "attention_mask"};
+  if (types_) {
+    in.insert("token_type_ids");
+  }
+  check_names(session_, "the text model", in, {"logits"});
+}
+
+std::vector<float> TinyTextModel::run(std::vector<int64_t> ids) {
+  const auto n = static_cast<int64_t>(ids.size());
+  std::vector<int64_t> mask(ids.size(), 1), types(ids.size(), 0);
+  std::vector<Ort::Value> in;
+  in.push_back(tensor(ids, {1, n}));
+  in.push_back(tensor(mask, {1, n}));
+  if (types_) {
+    in.push_back(tensor(types, {1, n}));
+  }
+  const char *in_names[] = {"input_ids", "attention_mask", "token_type_ids"};
+  const char *out_names[] = {"logits"};
+  auto out = session_.Run(Ort::RunOptions{nullptr}, in_names, in.data(), in.size(), out_names, 1);
+  return floats(out[0]);
+}
+
 } // namespace calliope

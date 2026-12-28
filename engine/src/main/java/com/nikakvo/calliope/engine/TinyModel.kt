@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope.engine
 
+import android.content.Context
 import com.nikakvo.calliope.text.Espeak
+import com.nikakvo.calliope.text.TinyData
 import com.nikakvo.calliope.text.TinyFrontend
 import org.json.JSONArray
 import org.json.JSONObject
@@ -37,8 +39,9 @@ data class TinyModel(
 
         /** Loads the model once and frees it; throws if this Calliope cannot use it. */
         fun check(dir: File, m: TinyModel) {
-            requireNotNull(TinyFrontend.of(m.front) { _, _ -> "" }) { "no text rules for ${m.front}" }
+            require(m.front in TinyFrontend.IDS) { "no text rules for ${m.front}" }
             TinyNative.nFree(create(dir, 2, emptyList(), emptyList()))
+            for (f in dir.listFiles().orEmpty()) if (f.name.endsWith(".onnx") && f.name != MODEL) TinyNative.nTextFree(TinyNative.nTextCreate(f.readBytes()))
             PiperNative.nPurge()
         }
 
@@ -48,12 +51,42 @@ data class TinyModel(
 }
 
 /** Text side of the TinyVoca voices, by [TinyModel.front]. Used only on the engine thread. */
-class TinyText(espeakData: () -> File) {
+class TinyText(private val asset: (String) -> ByteArray, espeakData: () -> File) {
     private val data by lazy(espeakData)
     private val espeak = Espeak { voice, text ->
         PiperNative.nIpa(data.path, voice, text, '_') ?: throw IllegalStateException("espeak-ng has no voice $voice")
     }
-    private val fronts = HashMap<String, TinyFrontend>()
 
-    fun of(front: String): TinyFrontend = fronts.getOrPut(front) { requireNotNull(TinyFrontend.of(front, espeak)) { "no text rules for $front" } }
+    /** Text rules of one voice, with the small models they ask for: from its folder, else from the app. */
+    private inner class Front(val dir: File, private val front: String) : TinyData {
+        private val models = HashMap<String, Long>()
+        val rules = requireNotNull(TinyFrontend.of(front, espeak, this)) { "no text rules for $front" }
+
+        override fun asset(name: String) = this@TinyText.asset(name)
+
+        override fun logits(model: String, ids: LongArray): FloatArray = TinyNative.nTextRun(
+            models.getOrPut(model) {
+                val f = File(dir, "$model.onnx")
+                TinyNative.nTextCreate(if (f.isFile) f.readBytes() else asset("$front/$model.onnx"))
+            },
+            ids,
+        )
+
+        fun close() {
+            models.values.forEach { TinyNative.nTextFree(it) }
+            models.clear()
+        }
+    }
+
+    private val fronts = HashMap<File, Front>()
+
+    fun of(info: VoiceInfo): TinyFrontend = fronts.getOrPut(info.dir) { Front(info.dir, info.tiny!!.front) }.rules
+
+    /** Frees the word lists and models of a voice. */
+    fun drop(info: VoiceInfo) { fronts.remove(info.dir)?.close() }
+
+    companion object {
+        /** With the word lists shipped in the app. */
+        fun from(context: Context) = TinyText({ f -> context.assets.open("tiny/$f").use { it.readBytes() } }) { EspeakData.ensure152(context) }
+    }
 }

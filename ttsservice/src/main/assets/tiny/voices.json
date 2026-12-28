@@ -47,7 +47,7 @@
   "speakers": [
    {
     "name": "Woman",
-    "gain": -3.2,
+    "gain": -3.1,
     "sample": "samples/FR_F1-1.wav"
    },
    {
@@ -107,6 +107,42 @@
     "name": "Man",
     "gain": 1.3,
     "sample": "samples/bom-dia-M.wav"
+   }
+  ]
+ },
+ {
+  "key": "ru_RU-tinyvoca-medium",
+  "front": "ru",
+  "language": "ru_RU",
+  "native": "Русский",
+  "english": "Russian",
+  "country": "Russia",
+  "repo": "egnch/tiny-voca-ru",
+  "sha": "406538817cc365e55b6571c12b81ca74e4cb878c",
+  "path": "onnx/model.onnx",
+  "size": 21398935,
+  "sha256": "52427c7cba5cd0ae92634d93fd52ed7fb42935617bb3393f0d89a9d069210f42",
+  "date": "2026-11-25T16:14:24.000Z",
+  "license": "Apache-2.0",
+  "credit": "egnch; word stress: ruaccent",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": -4.5,
+    "sample": "samples/f_greeting.wav"
+   },
+   {
+    "name": "Man",
+    "gain": -1.8,
+    "sample": "samples/m_greeting.wav"
+   }
+  ],
+  "extra": [
+   {
+    "path": "onnx/omograph.onnx",
+    "size": 10517401,
+    "sha256": "420bb1c83a5c3b5de01692fc7f73be333c6ffb181c30fe32b42294ebaa205b7d"
    }
   ]
  },

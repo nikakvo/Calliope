@@ -7,7 +7,6 @@ import com.nikakvo.calliope.engine.TinyModel
 import com.nikakvo.calliope.text.TinyFrontend
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -16,15 +15,15 @@ class TinyCatalogTest {
     private val voices = TinyCatalog.parse(File("src/main/assets/tiny/voices.json").readText())
 
     @Test fun shippedListIsComplete() {
-        assertEquals(6, voices.map { it.key }.toSet().size)
+        assertEquals(7, voices.map { it.key }.toSet().size)
         for (v in voices) {
             assertTrue(v.key, Regex("[a-z]{2}_[A-Z]{2}-tinyvoca-medium").matches(v.key))
-            assertNotNull(TinyFrontend.of(v.tiny!!.model.front) { _, _ -> "" })
-            assertTrue(Regex("[0-9a-f]{40}").matches(v.sha) && Regex("[0-9a-f]{64}").matches(v.files.single().oid))
+            assertTrue(v.tiny!!.model.front in TinyFrontend.IDS)
+            assertTrue(Regex("[0-9a-f]{40}").matches(v.sha) && v.files.all { Regex("[0-9a-f]{64}").matches(it.oid) })
             assertTrue(v.totalBytes > 20_000_000 && v.tiny!!.date > 0)
             assertEquals(v.numSpeakers, v.tiny!!.samples.size)
             assertEquals(v.numSpeakers, v.tiny!!.model.speakers.size)
-            assertEquals(TinyModel.MODEL, v.files.single().name)
+            assertEquals(TinyModel.MODEL, v.files.first().name)
             assertEquals(listOf(v.tiny!!.license), ModelCard.licenses(TinyCatalog.card(v.tiny!!, v.repo)))
         }
     }
@@ -44,6 +43,6 @@ class TinyCatalogTest {
         val u = c.diff(have.copy(modelMd5 = "old", modelDate = 1))
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(v.files, u.files)
-        assertEquals(6, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals(7, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
     }
 }

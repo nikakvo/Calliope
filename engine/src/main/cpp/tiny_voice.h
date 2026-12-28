@@ -36,4 +36,15 @@ private:
   std::vector<float> audio_;
 };
 
+/** A small text model (word stress of Russian): one sequence of numbers in, "logits" out. */
+class TinyTextModel {
+public:
+  TinyTextModel(const std::vector<char> &model, const Ort::SessionOptions &options);
+  std::vector<float> run(std::vector<int64_t> ids);
+
+private:
+  Ort::Session session_;
+  bool types_ = false; // also asks for token_type_ids
+};
+
 } // namespace calliope

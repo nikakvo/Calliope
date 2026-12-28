@@ -36,11 +36,9 @@ class PiperEngine(
     private val espeakData: File, val config: EngineConfig,
     /** Text rules and the shared stress model of the Glas BG voices. */
     private val glasText: GlasText? = null,
-    /** espeak-ng data of the TinyVoca voices, asked for when one speaks. */
-    tinyEspeakData: () -> File = { espeakData },
+    /** Text rules of the TinyVoca voices. */
+    private val tinyText: TinyText? = null,
 ) : SpeechEngine {
-    private val tinyText = TinyText(tinyEspeakData)
-
     private val thread = Executors.newSingleThreadExecutor { r ->
         Thread({
             Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
@@ -93,7 +91,7 @@ class PiperEngine(
 
     private fun free(v: LoadedVoice) = when {
         v.info.glas != null -> GlasNative.nFree(v.handle)
-        v.info.tiny != null -> TinyNative.nFree(v.handle)
+        v.info.tiny != null -> { TinyNative.nFree(v.handle); tinyText?.drop(v.info) }
         else -> PiperNative.nFree(v.handle)
     }
 
@@ -209,7 +207,7 @@ class PiperEngine(
         running = v
         try {
             var startNs = System.nanoTime()
-            val parts = tinyText.of(m.front).encode(text, if (options.endsSentence) '.' else ',')
+            val parts = checkNotNull(tinyText) { "no text rules for ${v.info.key}" }.of(v.info).encode(text, if (options.endsSentence) '.' else ',')
             var setup = (System.nanoTime() - startNs) / 1e6
             for (t in parts) {
                 currentCoroutineContext().ensureActive()

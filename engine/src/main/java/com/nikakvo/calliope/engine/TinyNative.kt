@@ -25,4 +25,12 @@ object TinyNative {
     @JvmStatic external fun nReset(handle: Long)
 
     @JvmStatic external fun nFree(handle: Long)
+
+    /** A small model that reads text (word stress): numbers in, "logits" out. */
+    @JvmStatic external fun nTextCreate(model: ByteArray): Long
+
+    /** All answers for the sequence [ids] in a row. */
+    @JvmStatic external fun nTextRun(handle: Long, ids: LongArray): FloatArray
+
+    @JvmStatic external fun nTextFree(handle: Long)
 }

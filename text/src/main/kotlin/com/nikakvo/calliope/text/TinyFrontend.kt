@@ -92,12 +92,16 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             return if (last in ".!?\u2026,;:") body else body + closing
         }
 
+        /** Front ends of this version. */
+        val IDS = setOf("es", "fr", "nl", "pt-br", "ru", "si", "tr")
+
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
-        fun of(id: String, espeak: Espeak): TinyFrontend? = when (id) {
+        fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
             "es" -> TinySpanish(espeak)
             "fr" -> TinyFrench(espeak)
             "nl" -> TinyDutch(espeak)
             "pt-br" -> TinyBrazilian(espeak)
+            "ru" -> TinyRussian(data)
             "si" -> TinySinhala(espeak)
             "tr" -> TinyTurkish(espeak)
             else -> null

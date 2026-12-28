@@ -11,6 +11,7 @@ import com.nikakvo.calliope.engine.EngineConfig
 import com.nikakvo.calliope.engine.EspeakData
 import com.nikakvo.calliope.engine.GlasText
 import com.nikakvo.calliope.engine.PiperEngine
+import com.nikakvo.calliope.engine.TinyText
 import com.nikakvo.calliope.engine.VoiceInfo
 import com.nikakvo.calliope.engine.VoiceStore
 import com.nikakvo.calliope.text.Script
@@ -106,7 +107,7 @@ class CalliopeCore private constructor(private val app: Context) {
                 espeak,
                 EngineConfig(threads = settings.threads, sessionConfig = settings.parsedSessionConfig()),
                 GlasText.from(app, espeak),
-                { EspeakData.ensure152(app) },
+                TinyText.from(app),
             )
             val list = store.list()
             _voices.value = list

@@ -10,16 +10,24 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("es", "fr", "nl", "pt-br", "si", "tr")
+    private val ids = listOf("es", "fr", "nl", "pt-br", "ru", "si", "tr")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
+
+    /** Files of the app; the small models give no opinion. */
+    private val assets = Files { _, ids -> FloatArray(ids.size * 3) }
+
+    private class Files(val answer: (String, LongArray) -> FloatArray) : TinyData {
+        override fun asset(name: String) = File("../ttsservice/src/main/assets/tiny/$name").readBytes()
+        override fun logits(model: String, ids: LongArray) = answer(model, ids)
+    }
 
     private fun names(f: TinyFrontend, text: String, closing: Char = '.') =
         f.encode(text, closing).map { t -> t.ids.joinToString(" ") { f.symbols[it.toInt()] } }
 
     @Test fun marksAndWords() {
-        val f = TinyFrontend.of("es", anySound)!!
+        val f = TinyFrontend.of("es", anySound, assets)!!
         assertEquals(listOf("<bos> ¿ a a <sp> a ? <eos>"), names(f, "¿si o?"))
         assertEquals(listOf("<bos> a a , <eos>"), names(f, "si", ','))
         assertEquals(listOf("<bos> a a . \" <eos>"), names(f, "si.\""))
@@ -27,7 +35,7 @@ class TinyFrontendTest {
     }
 
     @Test fun stressAndTags() {
-        val f = TinyFrontend.of("es", { _, _ -> "(en)w_ˈɪ_t(es) k_ˌaɪ" })!!
+        val f = TinyFrontend.of("es", { _, _ -> "(en)w_ˈɪ_t(es) k_ˌaɪ" }, assets)!!
         val t = f.encode("x", '.').single()
         assertEquals("<bos> w i t <sp> k aɪ . <eos>", t.ids.joinToString(" ") { f.symbols[it.toInt()] })
         assertEquals("0 0 1 0 0 0 2 0 0", t.stress.joinToString(" "))
@@ -36,8 +44,8 @@ class TinyFrontendTest {
 
     @Test fun longTextComesInParts() {
         for (id in ids) {
-            val f = TinyFrontend.of(id, anySound)!!
-            val parts = f.encode(List(200) { "abcde" }.joinToString(" "), '.')
+            val f = TinyFrontend.of(id, anySound, assets)!!
+            val parts = f.encode(List(200) { if (id == "ru") "бавод" else "abcde" }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= 302)
@@ -49,7 +57,7 @@ class TinyFrontendTest {
         for (id in ids) for (s in listOf(
             "", " ", ".", "\"", "'", "%", "R$", "$", "€", "0", "00", "-5", "1/0", "0/1", "99999999999999999999999", "R$ 99999999999999999999,5", "1.000.000.000.000.000.000.000",
             "€ 99999999999999999999", "\u0301", "\ud83d\ude00", "\ud83d", "32/13/2020", "25:99", "99:99 uur", "0-0-0000", "1º", "IIII. X", "A.", "'a'", "½", "٣", "x²", "3 °", "\u200d",
-        )) TinyFrontend.of(id, anySound)!!.encode(s, '.')
+        )) TinyFrontend.of(id, anySound, assets)!!.encode(s, '.')
     }
 
     @Test fun numbersInWords() {
@@ -71,9 +79,13 @@ class TinyFrontendTest {
         for (id in ids) {
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id == "ru") emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
-            val f = TinyFrontend.of(id, { v, t -> answers[v to t] ?: "".also { asked += "[$t]" } })!!
+            val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
+            val data = Files { m, ids ->
+                models[m to ids.joinToString(" ")]?.split(' ')?.let { a -> FloatArray(a.size) { a[it].toFloat() } } ?: FloatArray(ids.size * 3).also { asked += "[$m]" }
+            }
+            val f = TinyFrontend.of(id, { v, t -> answers[v to t] ?: "".also { asked += "[$t]" } }, data)!!
             var same = 0
             // Numbers of 16 digits and more are read digit by digit here, on purpose
             val lines = rows("ref").filter { !Regex("[0-9]{16}").containsMatchIn(it[0]) }
