@@ -105,12 +105,12 @@ class UtterancePlanner(
         if (words.size < SPLIT_FROM_WORDS) return pieces
         var cut = -1
         for (i in MIN_HEAD - 1 until minOf(MAX_HEAD, words.size - MIN_REST)) {
-            if (words[i].last() in ",;:—") { cut = i + 1; break }
+            if (words[i].last() == '—' || words[i].last() in Marks.CLAUSE) { cut = i + 1; break }
         }
         if (cut < 0) cut = HEAD_WORDS
         val head = words.subList(0, cut).joinToString(" ")
         val rest = words.subList(cut, words.size).joinToString(" ")
-        val headEndsClause = head.last() in ",;:—"
+        val headEndsClause = head.last() == '—' || head.last() in Marks.CLAUSE
         // The mapped text has single spaces, so the slices equal head and rest
         val src = first.source?.takeIf { it.text == first.text }
         val headSrc = src?.slice(0, ranges[cut - 1].last + 1)

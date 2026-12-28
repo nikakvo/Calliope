@@ -30,10 +30,10 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         var i = 0
         while (i < line.length) {
             val c = line[i]
-            if (c in WIDE_ENDS) {
-                // Chinese and Japanese: no space follows, and these marks have no other use
+            if (c in OWN_ENDS && !(line.getOrNull(i - 1)?.isDigit() == true && line.getOrNull(i + 1)?.isDigit() == true)) {
+                // Often no space follows, and these marks have no other use
                 i++
-                while (i < line.length && (line[i] in WIDE_ENDS || line[i] in WIDE_CLOSERS || line[i] in CLOSERS || line[i] == ' ')) i++
+                while (i < line.length && (line[i] in OWN_ENDS || line[i] in ".!?\u2026" || line[i] in WIDE_CLOSERS || line[i] in CLOSERS || line[i] == ' ')) i++
                 out.add(line.substring(start, i).trim())
                 start = i
                 continue
@@ -89,7 +89,7 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         var best = -1
         var bestDist = Int.MAX_VALUE
         for ((idx, ch) in s.withIndex()) {
-            if (ch in ",;:" && idx + 1 < s.length && s[idx + 1] == ' ') {
+            if (ch in ",;:\u060C\u061B" && idx + 1 < s.length && s[idx + 1] == ' ') {
                 val d = kotlin.math.abs(idx - mid)
                 if (d < bestDist) { best = idx; bestDist = d }
             }
@@ -117,7 +117,7 @@ class SentenceSplitter(private val maxChars: Int = 300) {
     }
 
     companion object {
-        private const val WIDE_ENDS = "\u3002\uFF01\uFF1F"
+        private const val OWN_ENDS = Marks.WIDE_ENDS + Marks.INDIC_ARABIC_ENDS
         private const val WIDE_CLOSERS = "\u300D\u300F\u300B\u3011\uFF09"
         private const val WIDE_MARKS = "\uFF0C\uFF1B\uFF1A\u3001\u2026"
 

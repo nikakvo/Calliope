@@ -305,9 +305,9 @@ object Clauses {
                 out.add(cur); cur = ArrayList()
             }
             cur.add(w)
-            val end = w.trimEnd { it in ".!?\u2026" }
+            val end = w.trimEnd { it in Marks.SENTENCE }
             val last = end.lastOrNull()
-            if (last != null && (last in ",;:" || last in CLOSE || last in "\u2013\u2014") && i < words.lastIndex) {
+            if (last != null && (last in Marks.CLAUSE || last in CLOSE || last in "\u2013\u2014") && i < words.lastIndex) {
                 out.add(cur); cur = ArrayList()
             }
         }

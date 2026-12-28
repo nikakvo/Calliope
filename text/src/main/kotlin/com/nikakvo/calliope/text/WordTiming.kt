@@ -222,7 +222,7 @@ class PieceWordTimer(private val text: String) {
 
     companion object {
         private const val MAX_CANDIDATES = 4
-        private const val ENDS = ".!?\u2026\u3002\uFF01\uFF1F"
+        private const val ENDS = Marks.SENTENCE
         private const val HAN = "\\u4E00-\\u9FFF\\u3400-\\u4DBF"
 
         /** Between spaces; every Chinese character with the marks after it. */

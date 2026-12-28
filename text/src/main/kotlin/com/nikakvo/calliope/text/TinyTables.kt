@@ -88,4 +88,38 @@ internal object TinyTables {
         "",
         "",
     )
+    val uz = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ q f v s z ʃ ʒ h x ɣ m n ŋ l r j tʃ dʒ ʔ a e i ɒ o u",
+        "a e i ɒ o u",
+        "",
+        "",
+    )
+    val ur = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : … p b t d ʈ ɖ k ɡ q pʰ bʰ tʰ dʰ ʈʰ ɖʰ kʰ ɡʰ c ɟ cʰ ɟʰ f s z ʃ ʒ x ɣ h m n ŋ l r ɽ ɽʰ j ʋ ə ɪ ʊ aː iː uː eː oː " +
+        "ɛː ɔː ãː ẽː õː ĩː ũː",
+        "ə ɪ ʊ aː iː uː eː oː ɛː ɔː ãː ẽː õː ĩː ũː",
+        "a=ə ʌ=ə ɐ=ə e=eː o=oː i=iː u=uː ɛ=ɛː ɔ=ɔː ɪː=iː ʊː=uː ẽ=ẽː ã=ãː õ=õː ĩ=ĩː ũ=ũː ɛ̃=ẽː ɛ̃ː=ẽː ʂ=s ʐ=z ð=z θ=s r.=ɽ r.ʰ=ɽʰ ɹ=r ɾ=r w=ʋ v=ʋ ɦ=h tʃ=c dʒ=ɟ " +
+        "tʃʰ=cʰ dʒʰ=ɟʰ ɑ=aː ɑː=aː æ=ɛː ɜː=ə ɒ=ɔː aɪ=aː,ɪ aʊ=aː,ʊ əl=ə,l eɪ=eː oʊ=oː əʊ=oː",
+        "",
+    )
+    val pl = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ c ɟ f v s z ʂ ʐ ɕ ʑ x ts dz tʂ dʐ tɕ dʑ m n ɲ ŋ l r w j a ɛ i ɨ ɔ u ɛ̃ ɔ̃",
+        "a ɛ i ɨ ɔ u ɛ̃ ɔ̃",
+        "",
+        "",
+    )
+    val ml = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … aɪ aʊ aː b bʰ c cʰ d dʰ e eː f h i iː j k kʰ kː l m n o oː p pʰ pː r r. r̩ s t tʰ tː u uː v ŋ ɐ ɕ " +
+        "ɖ ə ɛ ɟ ɟʰ ɡ ɡʰ ɨ ɪ ɭ ɲ ɳ ɾ ʂ ʈ ʈʈ ʈʰ ʲ θ ð z ʃ ʒ ɹ w tʃ dʒ ʔ ɚ ᵻ æ ʌ ɑː ɔ ɔː ʊ ɜː eɪ ɔɪ oʊ iə ɑːɹ ɔːɹ oːɹ ɪɹ ɛɹ ʊɹ aɪɚ aɪə əl n̩",
+        "aɪ aʊ aː e eː i iː o oː u uː ɐ ə ɛ ɨ ɪ ɚ ᵻ æ ʌ ɑː ɔ ɔː ʊ ɜː eɪ ɔɪ oʊ iə ɑːɹ ɔːɹ oːɹ ɪɹ ɛɹ ʊɹ aɪɚ aɪə əl",
+        "",
+        "",
+    )
+    val hi = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … k kʰ ɡ ɡʱ ŋ tʃ tʃʰ dʒ dʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t̪ t̪ʰ d̪ d̪ʱ n p pʰ b bʱ m j ɾ l ʋ ʃ ʂ s ɦ ɽ ɽʱ q x ɣ z " +
+        "f ʒ ə aː ɪ iː ʊ uː eː ɛː oː ɔː æ ɔ",
+        "ə aː ɪ iː ʊ uː eː ɛː oː ɔː æ ɔ",
+        "",
+        "",
+    )
 }

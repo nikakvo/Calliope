@@ -18,13 +18,15 @@ object TextCleaner {
     private val spaces = Regex("[\\t\\x0B\\f\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000 ]+")
     private val lineBreaks = Regex("\\s*(\\r\\n|\\r|\\n|\\u2028|\\u2029)\\s*")
     private val repeatedPunct = Regex("([.!?\u2026,;:])(?:\\s+[.!?\u2026,;:])+")
-    private val spaceBeforePunct = Regex(" +([.!?\u2026,;:])")
+    private val spaceBeforePunct = Regex(" +([.!?\u2026,;:\u0964\u0965\u06D4\u061F\u060C\u061B])")
 
     fun clean(raw: CharSequence): String = cleanMapped(raw).text
 
     /** [clean] that keeps the map to the original text (word highlight). */
     fun cleanMapped(raw: CharSequence): MappedText {
         var s = MappedText.of(raw.toString())
+        // Malayalam letters in the old way of writing end in a joiner, the only one that is heard
+        if ('\u200D' in s.text) s = TinyMalayalam.oldChillu.replaceMapped(s) { TinyMalayalam.chillu(it.value) }
         s = invisible.replaceMapped(s, "")
         s = lineBreaks.replaceMapped(s) { "\n" }
         s = spaces.replaceMapped(s) { " " }

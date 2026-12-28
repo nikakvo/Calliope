@@ -47,6 +47,29 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         return out
     }
 
+    /**
+     * One word of an espeak answer (sounds parted by "_") for the voices with a map of sounds: a long
+     * consonant is the sound twice, and only the last main stress of a word counts.
+     */
+    internal fun espeakWord(ipa: String, others: Map<String, List<String>> = emptyMap()): List<Pair<String, Int>> {
+        val out = ArrayList<Pair<String, Int>>()
+        for (raw in shortTag.replace(ipa, "").split('_')) {
+            var p = longs.replace(Unicode.normalize(raw.filter { it !in "\u02C8\u02CC\u02B2" }, Form.NFC), "\u02D0")
+            if (p.isEmpty()) continue
+            val double = p.endsWith("\u02D0") && p.dropLast(1).let { table.isSound(it) && it !in table.vowels }
+            if (double) p = p.dropLast(1)
+            val half = p.substring(0, p.length / 2)
+            val sounds = table.fallback[p] ?: others[p] ?: if (!table.isSound(p) && half + half == p && table.isSound(half)) listOf(half, half) else listOf(p)
+            sounds.forEachIndexed { i, name ->
+                if (!table.isSound(name)) out += UNK to 0
+                else out += name to if ('\u02C8' in raw && i == 0 && name in table.vowels) 1 else 0
+            }
+            if (double && sounds.isNotEmpty()) out += out.last().first to 0
+        }
+        val last = out.indexOfLast { it.second == 1 }
+        return out.mapIndexed { i, (name, level) -> name to if (i == last) level else 0 }
+    }
+
     internal class Tokens(private val table: TinySymbols) {
         private val names = ArrayList<String>()
         private val stress = ArrayList<Int>()
@@ -84,16 +107,18 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
 
         /** The models take 512 tokens and 32 seconds. */
         private const val MAX_TOKENS = 300
+        private val shortTag = Regex("\\([a-z]+\\)")
+        private val longs = Regex("\u02D0+")
         private const val CLOSING = "\"'\u201D\u2019)]\u00BB\uFF09\u300B\u300D\u300F\u3011 "
 
         internal fun finished(text: String, closing: Char): String {
             val body = text.trimEnd()
             val last = body.trimEnd { it in CLOSING }.lastOrNull() ?: return body
-            return if (last in ".!?\u2026,;:\u3002\uFF01\uFF1F\uFF0C\uFF1B\uFF1A\u3001\u037E") body else body + closing
+            return if (last in ".!?\u2026,;:\u3002\uFF01\uFF1F\uFF0C\uFF1B\uFF1A\u3001\u037E\u0964\u0965\u06D4\u061F\u060C\u061B") body else body + closing
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("el", "en", "es", "fr", "nl", "pt-br", "ru", "si", "tr", "zh")
+        val IDS = setOf("el", "en", "es", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "tr", "ur", "uz", "zh")
 
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
         fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
@@ -101,11 +126,16 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             "en" -> TinyEnglish(data)
             "es" -> TinySpanish(espeak)
             "fr" -> TinyFrench(espeak)
+            "hi" -> TinyHindi(espeak, data)
+            "ml" -> TinyMalayalam(espeak)
             "nl" -> TinyDutch(espeak)
+            "pl" -> TinyPolish()
             "pt-br" -> TinyBrazilian(espeak)
             "ru" -> TinyRussian(data)
             "si" -> TinySinhala(espeak)
             "tr" -> TinyTurkish(espeak)
+            "ur" -> TinyUrdu(espeak)
+            "uz" -> TinyUzbek()
             "zh" -> TinyChinese(data)
             else -> null
         }

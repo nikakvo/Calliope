@@ -11,6 +11,7 @@ import com.nikakvo.calliope.engine.audio.SilenceTrimmer
 import com.nikakvo.calliope.engine.audio.TimeStretcher
 import kotlin.math.abs
 import com.nikakvo.calliope.text.MarkClock
+import com.nikakvo.calliope.text.Marks
 import com.nikakvo.calliope.text.Piece
 import com.nikakvo.calliope.text.PieceWordTimer
 import com.nikakvo.calliope.text.UtterancePlanner
@@ -215,8 +216,8 @@ class UtteranceRenderer(private val core: CalliopeCore) {
         val t = p.text.trimEnd { it in CLOSERS }
         val last = t.lastOrNull() ?: return 0
         return when {
-            last in ".!?\u2026" -> sentencePause
-            last in ",;:" -> sentencePause / 2
+            last in Marks.SENTENCE -> sentencePause
+            last in Marks.CLAUSE -> sentencePause / 2
             voiceSwitch -> 60
             p.endsSentence -> 100
             else -> 40

@@ -391,5 +391,225 @@
     "sample": "samples/tr_female_1.wav"
    }
   ]
+ },
+ {
+  "key": "el_GR-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "el",
+  "language": "el_GR",
+  "native": "Ελληνικά",
+  "english": "Greek",
+  "country": "Greece",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "8f643b83eea4b2a6627e381d8e0577160acf4daf",
+  "path": "el/model.onnx",
+  "size": 21339843,
+  "sha256": "d8738c22fb68cbf98aded5ed0dd4c1a48e4c03ff42935e845eca67c35bf979f2",
+  "date": "2026-12-28T21:36:46.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "Konstantinos Perifanos (tiny-voca-gr), changed: exported to ONNX; trained on STOMA by M. Raptakis, Y. Pantazis and A. Angelakis",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": -0.4,
+    "sample": "el/samples/man.wav"
+   },
+   {
+    "name": "Woman",
+    "gain": -1.5,
+    "sample": "el/samples/woman.wav"
+   }
+  ]
+ },
+ {
+  "key": "hi_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "hi",
+  "language": "hi_IN",
+  "native": "हिन्दी",
+  "english": "Hindi",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "8f643b83eea4b2a6627e381d8e0577160acf4daf",
+  "path": "hi/model.onnx",
+  "size": 42089879,
+  "sha256": "864804aff12c978d10e1b236002e44d9dfbf1721f6c57dc1125bc7e04a859eb5",
+  "date": "2026-12-28T21:36:46.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-hindi), changed: exported to ONNX; trained on Rasa by AI4Bharat",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 2.2,
+    "sample": "hi/samples/neutral.wav"
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 3.5,
+    "sample": "hi/samples/conversation.wav"
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 1.3,
+    "sample": "hi/samples/happy.wav"
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 3.5,
+    "sample": "hi/samples/sad.wav"
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 0.4,
+    "sample": "hi/samples/angry.wav"
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 6.1,
+    "sample": "hi/samples/afraid.wav"
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 0.3,
+    "sample": "hi/samples/surprised.wav"
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 0.8,
+    "sample": "hi/samples/disgusted.wav"
+   }
+  ]
+ },
+ {
+  "key": "ml_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "ml",
+  "language": "ml_IN",
+  "native": "മലയാളം",
+  "english": "Malayalam",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "8f643b83eea4b2a6627e381d8e0577160acf4daf",
+  "path": "ml/model.onnx",
+  "size": 22539380,
+  "sha256": "323f531d450710e031ec3f2ad67803df947221d2b99dcb43497a5a9d720b5398",
+  "date": "2026-12-28T21:36:46.000Z",
+  "license": "CC-BY-SA-4.0",
+  "credit": "AslamSDM (malayalam-tiny-voca), changed: exported to ONNX; trained on malayalam-maya2-jahnavi-20h by Tamal Hansda, a voice of Maya Research",
+  "note": "Tell your listeners that the voice is synthetic. Do not use it to impersonate a person or to deceive people.",
+  "speakers": [
+   {
+    "name": "Jahnavi",
+    "gain": 5.9,
+    "sample": "ml/samples/jahnavi.wav"
+   },
+   {
+    "name": "Jahnavi, deep",
+    "gain": 6.6,
+    "sample": "ml/samples/deep.wav"
+   },
+   {
+    "name": "Jahnavi, young",
+    "gain": 5.5,
+    "sample": "ml/samples/young.wav"
+   },
+   {
+    "name": "Jahnavi, bright",
+    "gain": 5.1,
+    "sample": "ml/samples/bright.wav"
+   },
+   {
+    "name": "Man",
+    "gain": 7.2,
+    "sample": "ml/samples/man.wav"
+   },
+   {
+    "name": "Older man",
+    "gain": 7.3,
+    "sample": "ml/samples/older-man.wav"
+   }
+  ]
+ },
+ {
+  "key": "pl_PL-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "pl",
+  "language": "pl_PL",
+  "native": "Polski",
+  "english": "Polish",
+  "country": "Poland",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "8f643b83eea4b2a6627e381d8e0577160acf4daf",
+  "path": "pl/model.onnx",
+  "size": 21343942,
+  "sha256": "75cc1df7c4de8afc4f4bb6a72ed89a5c1d47fa591f51dfe43ac5879d50678008",
+  "date": "2026-12-28T21:36:46.000Z",
+  "license": "OpenMDW-1.1",
+  "credit": "cpral (MikolAI Tyci Tyci), exported to ONNX; text rules by Damian Trojnar and adamo1139",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": 1.4,
+    "sample": "pl/samples/poziomka.wav"
+   }
+  ]
+ },
+ {
+  "key": "ur_PK-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "ur",
+  "language": "ur_PK",
+  "native": "اردو",
+  "english": "Urdu",
+  "country": "Pakistan",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "8f643b83eea4b2a6627e381d8e0577160acf4daf",
+  "path": "ur/model.onnx",
+  "size": 21358085,
+  "sha256": "57ec73003bd206968a6f74d1f1f57deb90a81170f19f0c827551039df46a31a6",
+  "date": "2026-12-28T21:36:46.000Z",
+  "license": "Apache-2.0",
+  "credit": "oddadmix, exported to ONNX",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": -3.7,
+    "sample": "ur/samples/man.wav"
+   },
+   {
+    "name": "Woman",
+    "gain": 3.2,
+    "sample": "ur/samples/woman.wav"
+   }
+  ]
+ },
+ {
+  "key": "uz_UZ-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "uz",
+  "language": "uz_UZ",
+  "native": "Oʻzbekcha",
+  "english": "Uzbek",
+  "country": "Uzbekistan",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "8f643b83eea4b2a6627e381d8e0577160acf4daf",
+  "path": "uz/model.onnx",
+  "size": 21337782,
+  "sha256": "f113191b7afc5afce027d346259809ac758f33a96b4d07b37f5d54f24a596b47",
+  "date": "2026-12-28T21:36:46.000Z",
+  "license": "Apache-2.0",
+  "credit": "Inomjonov, exported to ONNX; trained on speech of Navoiy TTS by Aisha AI",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": -1.5,
+    "sample": "uz/samples/man.wav"
+   }
+  ]
  }
 ]

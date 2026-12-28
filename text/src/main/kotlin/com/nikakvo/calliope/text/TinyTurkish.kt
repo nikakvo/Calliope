@@ -41,33 +41,14 @@ internal class TinyTurkish(private val espeak: Espeak) : TinyFrontend(TinyTables
         return out
     }
 
-    private fun word(ipa: String): List<Pair<String, Int>> {
-        // espeak reads ı-ğ-ı as three ı; it is one long one
-        val s = threeI.replace(tag.replace(ipa, "")) { it.groupValues[1] + "ɯɯ" }
-        val out = ArrayList<Pair<String, Int>>()
-        for (raw in s.split('_')) {
-            var p = longs.replace(Unicode.normalize(raw.filter { it !in "\u02C8\u02CC\u02B2" }, Form.NFC), "\u02D0")
-            if (p.isEmpty()) continue
-            val double = p.endsWith("\u02D0") && p.dropLast(1).let { table.isSound(it) && it !in table.vowels }
-            if (double) p = p.dropLast(1)
-            val sounds = table.fallback[p] ?: listOf(p)
-            sounds.forEachIndexed { i, name ->
-                if (!table.isSound(name)) out += UNK to 0
-                else out += name to if ('\u02C8' in raw && i == 0 && name in table.vowels) 1 else 0
-            }
-            if (double && sounds.isNotEmpty()) out += out.last().first to 0
-        }
-        // One stress in a word: the last
-        val last = out.indexOfLast { it.second == 1 }
-        return out.mapIndexed { i, (name, level) -> name to if (i == last) level else 0 }
-    }
+    /** espeak reads ı-ğ-ı as three ı; it is one long one. */
+    private fun word(ipa: String): List<Pair<String, Int>> =
+        espeakWord(threeI.replace(ipa) { it.groupValues[1] + "ɯɯ" })
 
     private companion object {
         const val MARKS = ",.?!:;\u2026"
         val LETTERS = (('a'..'z') + ('A'..'Z') + "çğıöşüâîûÇĞİÖŞÜÂÎÛ".toList()).toSet()
-        val tag = Regex("\\([a-z]+\\)")
         val threeI = Regex("ɯɯ_([\u02C8\u02CC]?)ɯ(?![ɯ\u02D0])")
-        val longs = Regex("\u02D0+")
     }
 }
 
