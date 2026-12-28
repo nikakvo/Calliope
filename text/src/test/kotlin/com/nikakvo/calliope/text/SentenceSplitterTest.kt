@@ -25,6 +25,16 @@ class SentenceSplitterTest {
         assertEquals(listOf("Проф. Иванов дойде.", "Всички станаха."), s.split("Проф. Иванов дойде. Всички станаха."))
     }
 
+    @Test fun polishAbbreviationsDoNotSplit() {
+        for (t in listOf("Spotkanie od godz. 9:05 w szkole im. Jana Pawła.", "Zgodnie z art. 5 ust. 2 ustawy.", "Przyszło ok. 20 osób.")) assertEquals(listOf(t), s.split(t))
+        assertEquals(listOf("He likes art.", "She does not."), s.split("He likes art. She does not."))
+    }
+
+    @Test fun marksOfOtherScripts() {
+        assertEquals(listOf("यह पहला वाक्य है।", "यह दूसरा वाक्य है।"), s.split("यह पहला वाक्य है।यह दूसरा वाक्य है।"))
+        assertEquals(listOf("یہ پہلا جملہ ہے۔", "کیا یہ تیسرا ہے؟"), s.split("یہ پہلا جملہ ہے۔ کیا یہ تیسرا ہے؟"))
+    }
+
     @Test fun initialsAndNumbersDoNotSplit() {
         assertEquals(listOf("J. R. R. Tolkien wrote it in 1937."), s.split("J. R. R. Tolkien wrote it in 1937."))
         assertEquals(listOf("Цената е 3.50 лв за брой."), s.split("Цената е 3.50 лв за брой."))

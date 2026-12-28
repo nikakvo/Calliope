@@ -77,6 +77,7 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         // Initials: "J. R. R. Tolkien", "Ив. Вазов" has 2 letters (abbreviation list)
         if (word.length == 1 && word[0].isLetter() && word[0].isUpperCase()) return false
         if (word.lowercase() in ABBREVIATIONS) return false
+        if (next.isDigit() && word.lowercase() in NUMBER_ABBREVIATIONS) return false
         // "т.е." / "e.g." style: letters separated by periods
         if (word.contains('.') && word.split('.').all { it.length <= 2 }) return false
         return true
@@ -134,6 +135,10 @@ class SentenceSplitter(private val maxChars: Int = 300) {
             "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "etc", "e.g", "i.e",
             "fig", "vol", "mt", "ft", "approx", "dept", "inc", "ltd", "jan", "feb",
             "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
+            // Polish, only those that no other language ends a sentence with
+            "godz", "inż", "hab", "św", "ks", "ds", "ws", "zob", "wyd", "woj", "gm", "kpt", "tzw", "tzn", "tj", "nr", "gen", "im",
         )
+        /** Polish ones that are words elsewhere ("art"): only before a number. */
+        private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par")
     }
 }
