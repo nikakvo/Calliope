@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("es", "fr", "nl", "pt-br", "ru", "si", "tr")
+    private val ids = listOf("en", "es", "fr", "nl", "pt-br", "ru", "si", "tr")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -45,11 +45,11 @@ class TinyFrontendTest {
     @Test fun longTextComesInParts() {
         for (id in ids) {
             val f = TinyFrontend.of(id, anySound, assets)!!
-            val parts = f.encode(List(200) { if (id == "ru") "бавод" else "abcde" }.joinToString(" "), '.')
+            val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en" -> "stamp"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= 302)
-            assertEquals(4, f.encode("a".repeat(1000), '.').size)
+            if (id != "en") assertEquals(4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -58,6 +58,16 @@ class TinyFrontendTest {
             "", " ", ".", "\"", "'", "%", "R$", "$", "€", "0", "00", "-5", "1/0", "0/1", "99999999999999999999999", "R$ 99999999999999999999,5", "1.000.000.000.000.000.000.000",
             "€ 99999999999999999999", "\u0301", "\ud83d\ude00", "\ud83d", "32/13/2020", "25:99", "99:99 uur", "0-0-0000", "1º", "IIII. X", "A.", "'a'", "½", "٣", "x²", "3 °", "\u200d",
         )) TinyFrontend.of(id, anySound, assets)!!.encode(s, '.')
+    }
+
+    @Test fun english() {
+        val f = TinyFrontend.of("en", anySound, assets)!!
+        fun say(s: String) = f.encode(s, '.').joinToString(" | ") { t -> t.ids.drop(1).dropLast(1).joinToString(" ") { f.symbols[it.toInt()] } }
+        assertEquals(say("Doctor Smith paid twenty dollars."), say("Dr. Smith paid $20."))
+        assertTrue("ɹ ɛ d" in say("I have read it.") && "ɹ iː d" in say("I will read it."))
+        // Unknown words, very long and strange ones
+        for (s in listOf("Zxqwrtk", "ab".repeat(500), "xyz".repeat(300), "x-y-z-x-y", "k", "'", "''", "a'b'c", "{", "{HH AH0 L OW1}", "{x}", "\uE000abc\uE001", "\uE003\uE100\uE003",
+            "<<<>>>", "((((", "1".repeat(400), "1/".repeat(100), "€" + "9".repeat(30), "#", "@@", "www.", "a@b.c", "Ss", "k!", "1:2:3", "00:00", "31/31/31", "²", "½½")) f.encode(s, '.')
     }
 
     @Test fun numbersInWords() {
@@ -79,7 +89,7 @@ class TinyFrontendTest {
         for (id in ids) {
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id == "ru") emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id == "ru" || id == "en") emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->

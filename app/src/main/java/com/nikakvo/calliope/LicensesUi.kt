@@ -37,6 +37,24 @@ private const val MIT_TEXT = "Permission is hereby granted, free of charge, to a
     "CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION " +
     "WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
 
+private const val CMUDICT_TEXT = "Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.\n\n" +
+    "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following " +
+    "conditions are met:\n\n" +
+    "1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. " +
+    "The contents of this file are deemed to be source code.\n\n" +
+    "2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following " +
+    "disclaimer in the documentation and/or other materials provided with the distribution.\n\n" +
+    "This work was supported in part by funding from the Defense Advanced Research Projects Agency, the Office of Naval Research and " +
+    "the National Science Foundation of the United States of America, and by member companies of the Carnegie Mellon Sphinx Speech " +
+    "Consortium. We acknowledge the contributions of many volunteers to the expansion and improvement of this dictionary.\n\n" +
+    "THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT " +
+    "LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL " +
+    "CARNEGIE MELLON UNIVERSITY NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR " +
+    "CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR " +
+    "PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT " +
+    "(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF " +
+    "SUCH DAMAGE."
+
 private val components = listOf(
     Component("Calliope", "This app", "GPL-3.0-or-later", "https://www.gnu.org/licenses/gpl-3.0.html"),
     Component("Piper (libpiper) 1.9.0", "Speech synthesis, OHF-Voice/piper1-gpl, with Calliope's patches", "GPL-3.0",
@@ -55,8 +73,11 @@ private val components = listOf(
     Component("Glas BG (bgmtts2 0.4.9, bgmtts3 0.1.1, bgmstress2 2.1.0)", "Bulgarian text rules, word lists and synthesis code for the Glas BG voices, " +
         "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
     Component("TinyVoca", "Text rules of the TinyVoca voices, ported to Kotlin with changes: tiny-voca by Muhammed Nazeem and its versions for " +
-        "Spanish (marcosmaceo), French (DanielSuncost), Dutch (tetsuo), Brazilian Portuguese (tiny-voca-ptbr-kokoro, Copyright 2026 Aleph Santos), " +
+        "English (dizione), Spanish (marcosmaceo), French (DanielSuncost), Dutch (tetsuo), Brazilian Portuguese (tiny-voca-ptbr-kokoro, Copyright 2026 Aleph Santos), " +
         "Russian (egnch), Sinhala (Emindu) and Turkish (oddadmix)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
+    Component("CMUdict", "English word list of the TinyVoca voice, changed by dizione and packed for this app", "BSD-2-Clause", "https://github.com/cmusphinx/cmudict", CMUDICT_TEXT),
+    Component("Wikipedia Homograph Data", "By Google; the weights that tell English words spelled alike apart were trained on it", "Apache-2.0",
+        "https://github.com/google-research-datasets/WikipediaHomographData"),
     Component("ruaccent", "Russian stress dictionary and stress models of the TinyVoca voice for Russian", "MIT", "https://github.com/Den4ikAI/ruaccent"),
     Component("Example sentences", "Piper test sentences (rhasspy/piper-samples, commit 48a0bbd), mostly the first sentences of " +
         "Wikipedia's article about the rainbow in each language, by Wikipedia contributors", "CC BY-SA 4.0",

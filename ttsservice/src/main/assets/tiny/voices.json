@@ -1,5 +1,34 @@
 [
  {
+  "key": "en_US-tinyvoca-medium",
+  "front": "en",
+  "language": "en_US",
+  "native": "English",
+  "english": "English",
+  "country": "United States",
+  "repo": "n4ze3m/tiny-voca",
+  "sha": "5fe06641d0afecb3c04bc9faca2cf64d9b2b1600",
+  "path": "onnx/model.onnx",
+  "size": 21386372,
+  "sha256": "fe6d918791a15b82e37465981d7f27a070e46b46635e5a3482fc8dff87a1ae46",
+  "date": "2026-11-14T15:46:41.000Z",
+  "license": "Apache-2.0",
+  "credit": "Muhammed Nazeem (n4ze3m)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": -0.9,
+    "sample": "samples/F2-1.wav"
+   },
+   {
+    "name": "Man",
+    "gain": 0.0,
+    "sample": "samples/M2-1.wav"
+   }
+  ]
+ },
+ {
   "key": "es_ES-tinyvoca-medium",
   "front": "es",
   "language": "es_ES",

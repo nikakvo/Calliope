@@ -15,7 +15,7 @@ class TinyCatalogTest {
     private val voices = TinyCatalog.parse(File("src/main/assets/tiny/voices.json").readText())
 
     @Test fun shippedListIsComplete() {
-        assertEquals(7, voices.map { it.key }.toSet().size)
+        assertEquals(8, voices.map { it.key }.toSet().size)
         for (v in voices) {
             assertTrue(v.key, Regex("[a-z]{2}_[A-Z]{2}-tinyvoca-medium").matches(v.key))
             assertTrue(v.tiny!!.model.front in TinyFrontend.IDS)
@@ -43,6 +43,6 @@ class TinyCatalogTest {
         val u = c.diff(have.copy(modelMd5 = "old", modelDate = 1))
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(v.files, u.files)
-        assertEquals(7, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals(8, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
     }
 }
