@@ -33,7 +33,7 @@ data class TinyEntry(
 }
 
 /**
- * The TinyVoca voices: one small model per language, each from its own maker on Hugging Face. A
+ * The TinyVoca voices: one small model per language, each from its own maker. A
  * model only works with the text rules and the sound list it was trained with, and those are part
  * of the app. So the list (tiny/voices.json) and its commits are fixed; new ones come with a new Calliope.
  */
@@ -48,12 +48,12 @@ object TinyCatalog {
         val code = o.getString("language")
         val oid = o.getString("sha256")
         val license = o.getString("license")
-        val model = TinyModel(o.getString("front"), code, o.getString("english"), s.map { TinySpeaker(it.getString("name"), it.getDouble("gain").toFloat()) })
+        val model = TinyModel(o.getString("front"), code, o.getString("english"), s.map { TinySpeaker(it.getString("name"), it.getDouble("gain").toFloat()) }, o.optInt("rate", 24000))
         val extra = o.optJSONArray("extra")?.let { a -> List(a.length()) { a.getJSONObject(it) } }.orEmpty()
             .map { CatalogFile(it.getString("path"), it.getLong("size"), "", it.getString("sha256"), it.getString("path").substringAfterLast('/')) }
         val sig = MessageDigest.getInstance("SHA-256").digest((listOf(license, oid) + extra.map { it.oid }).joinToString("\n").toByteArray()).take(16).joinToString("") { "%02x".format(it) }
         return CatalogVoice(
-            key = o.getString("key"), name = "TinyVoca", languageCode = code, family = code.substringBefore('_'), region = code.substringAfter('_'),
+            key = o.getString("key"), name = o.getString("name"), languageCode = code, family = code.substringBefore('_'), region = code.substringAfter('_'),
             nameNative = o.getString("native"), nameEnglish = o.getString("english"), countryEnglish = o.getString("country"),
             quality = o.getString("key").substringAfterLast('-'), numSpeakers = s.size,
             speakers = if (s.size > 1) s.withIndex().associate { (i, x) -> i to x.getString("name") } else emptyMap(),
@@ -69,5 +69,5 @@ object TinyCatalog {
     fun card(e: TinyEntry, repo: String): String =
         "# TinyVoca ${e.model.languageName}\n\n* Language: ${e.model.languageCode}\n* Speakers: ${e.model.speakers.size}\n* License: ${e.license}\n" +
             "* Credits: ${e.credit}; based on tiny-voca by Muhammed Nazeem\n" + (if (e.note.isEmpty()) "" else "* Note: ${e.note}\n") +
-            "* Source: https://huggingface.co/$repo\n"
+            "* Source: ${HfClient.repoUrl(repo)}\n"
 }

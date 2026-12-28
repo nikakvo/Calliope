@@ -55,13 +55,14 @@ object PhonemeWords {
  */
 object WordAligner {
     const val DIGIT_WEIGHT = 8
+    private const val HAN_WEIGHT = 2
     private const val MERGE_PENALTY = 1.0
     private const val MAX_TOKENS = 4
     private const val MAX_WORDS = 6
 
     fun weight(token: CharSequence): Int {
         var w = 0
-        for (c in token) if (c.isDigit()) w += DIGIT_WEIGHT else if (c.isLetter()) w++
+        for (c in token) if (c.isDigit()) w += DIGIT_WEIGHT else if (Han.isHan(c)) w += HAN_WEIGHT else if (c.isLetter()) w++
         return maxOf(w, 1)
     }
 
@@ -161,7 +162,7 @@ object MarkClock {
 class PieceWordTimer(private val text: String) {
     private class Token(val start: Int, val end: Int, val weight: Int, val endsSentence: Boolean)
 
-    private val tokens: List<Token> = Regex("[^ ]+").findAll(text).mapNotNull { m ->
+    private val tokens: List<Token> = tokenRe.findAll(text).mapNotNull { m ->
         val s = m.value
         if (s.none { it.isLetterOrDigit() }) return@mapNotNull null
         // Highlight the word without surrounding punctuation
@@ -221,7 +222,11 @@ class PieceWordTimer(private val text: String) {
 
     companion object {
         private const val MAX_CANDIDATES = 4
-        private const val ENDS = ".!?\u2026"
+        private const val ENDS = ".!?\u2026\u3002\uFF01\uFF1F"
+        private const val HAN = "\\u4E00-\\u9FFF\\u3400-\\u4DBF"
+
+        /** Between spaces; every Chinese character with the marks after it. */
+        private val tokenRe = Regex("[$HAN][^ $HAN\\p{L}\\p{N}]*|[^ $HAN]+")
         private const val CLOSERS = "\"'\u201D\u2019\u201C\u00BB\u203A)]}"
     }
 }

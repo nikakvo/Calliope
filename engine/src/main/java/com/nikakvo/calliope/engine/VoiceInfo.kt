@@ -59,7 +59,7 @@ data class VoiceInfo(
         fun ofTiny(key: String, dir: File, tiny: TinyModel, modelBytes: Long, md5: String) = VoiceInfo(
             key = key, dir = dir, languageCode = tiny.languageCode, family = tiny.languageCode.substringBefore('_'), languageName = tiny.languageName,
             dataset = key.split('-').getOrElse(1) { key }, quality = key.split('-').getOrElse(2) { "" },
-            sampleRate = 24000, numSpeakers = tiny.speakers.size, modelBytes = modelBytes, md5 = md5,
+            sampleRate = tiny.sampleRate, numSpeakers = tiny.speakers.size, modelBytes = modelBytes, md5 = md5,
             speakerNames = tiny.speakers.withIndex().associate { (i, s) -> i to s.name }, tiny = tiny,
         )
 

@@ -80,23 +80,24 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         internal const val EOS = "<eos>"
         internal const val SP = "<sp>"
         internal const val UNK = "<unk>"
-        private val PAUSES = setOf(",", ".", "?", "!", ";", ":", "—", "…")
+        private val PAUSES = setOf(",", ".", "?", "!", ";", ":", "—", "…", "，", "。", "？", "！", "；", "：", "、")
 
         /** The models take 512 tokens and 32 seconds. */
         private const val MAX_TOKENS = 300
-        private const val CLOSING = "\"'\u201D\u2019)]\u00BB "
+        private const val CLOSING = "\"'\u201D\u2019)]\u00BB\uFF09\u300B\u300D\u300F\u3011 "
 
         internal fun finished(text: String, closing: Char): String {
             val body = text.trimEnd()
             val last = body.trimEnd { it in CLOSING }.lastOrNull() ?: return body
-            return if (last in ".!?\u2026,;:") body else body + closing
+            return if (last in ".!?\u2026,;:\u3002\uFF01\uFF1F\uFF0C\uFF1B\uFF1A\u3001\u037E") body else body + closing
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("en", "es", "fr", "nl", "pt-br", "ru", "si", "tr")
+        val IDS = setOf("el", "en", "es", "fr", "nl", "pt-br", "ru", "si", "tr", "zh")
 
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
         fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
+            "el" -> TinyGreek(espeak)
             "en" -> TinyEnglish(data)
             "es" -> TinySpanish(espeak)
             "fr" -> TinyFrench(espeak)
@@ -105,6 +106,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             "ru" -> TinyRussian(data)
             "si" -> TinySinhala(espeak)
             "tr" -> TinyTurkish(espeak)
+            "zh" -> TinyChinese(data)
             else -> null
         }
     }
@@ -221,6 +223,31 @@ internal abstract class TinyEspeakFrontend(table: TinySymbols, private val voice
 }
 
 internal class TinySpanish(espeak: Espeak) : TinyEspeakFrontend(TinyTables.es, "es", espeak)
+
+/** Text rules of tiny-voca-gr by Konstantinos Perifanos (Apache License 2.0). */
+internal class TinyGreek(espeak: Espeak) : TinyEspeakFrontend(TinyTables.el, "el", espeak) {
+    override fun prepare(text: String): String {
+        val s = Unicode.normalize(text, Form.NFC)
+        return spaces.replace(dots.replace(String(CharArray(s.length) { i -> MARKS[s[i]] ?: s[i] }), "\u2026"), " ").trim()
+    }
+
+    /** The sounds of English words and the "sia" of 200 to 900, which the original leaves out. */
+    override fun canonical(sound: String) = super.canonical(sound) ?: OTHERS[sound]
+
+    private companion object {
+        val OTHERS: Map<String, List<String>> = ("ðʲ=ð,i ʂ=s,j ɪ=i ɪː=i ɛ=e ɛː=e ɜː=e ə=a ɐ=a ʌ=a æ=a ɑː=a ɒ=o ɔ=o ɔː=o ʊ=u əʊ=o,u oʊ=o,u aʊ=a,u aɪ=a,i eɪ=e,i oɪ=o,i ɔɪ=o,i " +
+            "iə=i,a ɪə=i,a eə=e,a ʊə=u,a aɪə=a,i,a əl=a,l ɹ=r ɚ=a,r ɫ=l h=x w=u ʃ=s ʒ=z tʃ=t,s dʒ=d,z tɕ=t,s n̩=a,n")
+            .split(' ').associate { it.substringBefore('=') to it.substringAfter('=').split(',') }
+
+        /** ";" is the Greek question mark, the raised dot a colon. */
+        val MARKS = mapOf(
+            ';' to '?', '\u037E' to '?', '\u00B7' to ':', '\u0387' to ':', '\u00AB' to '"', '\u00BB' to '"', '\u201C' to '"', '\u201D' to '"',
+            '\u2019' to '\'', '\u2013' to '\u2014',
+        )
+        val dots = Regex("\\.{3,}")
+        val spaces = Regex("\\s+")
+    }
+}
 
 internal class TinyFrench(espeak: Espeak) : TinyEspeakFrontend(TinyTables.fr2, "fr", espeak) {
     override fun prepare(text: String): String {

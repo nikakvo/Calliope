@@ -14,8 +14,8 @@ import java.net.URL
 class PermanentDownloadError(message: String) : IOException(message)
 
 /**
- * Voice downloads: rhasspy/piper-voices and the repos of the other voices on Hugging Face.
- * Every file comes from resolve/<sha>/<path>, so one download set is pinned to one commit.
+ * Voice downloads: rhasspy/piper-voices and the repos of the other voices on Hugging Face, some on
+ * GitHub ("github:owner/name"). Every address has the commit in it, so one download set is pinned to it.
  */
 object HfClient {
     const val REPO = "rhasspy/piper-voices"
@@ -23,8 +23,13 @@ object HfClient {
     private const val UA = "Calliope (Android TTS engine)"
     private val SHA_RE = Regex("[0-9a-f]{40}")
 
+    private const val GITHUB = "github:"
+
+    /** Page of [repo] for people. */
+    fun repoUrl(repo: String): String = if (repo.startsWith(GITHUB)) "https://github.com/" + repo.removePrefix(GITHUB) else "$BASE/$repo"
+
     fun fileUrl(sha: String, path: String, repo: String = REPO): String =
-        "$BASE/$repo/resolve/$sha/" + path.split('/').joinToString("/") { java.net.URLEncoder.encode(it, "UTF-8").replace("+", "%20") }
+        (if (repo.startsWith(GITHUB)) "https://raw.githubusercontent.com/${repo.removePrefix(GITHUB)}/$sha/" else "$BASE/$repo/resolve/$sha/") + path.split('/').joinToString("/") { java.net.URLEncoder.encode(it, "UTF-8").replace("+", "%20") }
 
     private fun open(url: String, method: String = "GET", follow: Boolean = true): HttpURLConnection =
         (URL(url).openConnection() as HttpURLConnection).apply {

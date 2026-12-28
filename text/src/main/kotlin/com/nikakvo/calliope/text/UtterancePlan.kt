@@ -54,7 +54,7 @@ class UtterancePlanner(
         rewrite: (MappedText, String) -> MappedText = { t, _ -> t },
         cutFirst: (Piece) -> Boolean = { true },
     ): List<Piece> {
-        val clean = TextCleaner.cleanMapped(raw)
+        val clean = Han.spaced(TextCleaner.cleanMapped(raw))
         if (clean.isEmpty()) return emptyList()
         val out = ArrayList<Piece>()
         val segmenter = LanguageSegmenter()

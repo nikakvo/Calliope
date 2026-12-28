@@ -30,6 +30,14 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         var i = 0
         while (i < line.length) {
             val c = line[i]
+            if (c in WIDE_ENDS) {
+                // Chinese and Japanese: no space follows, and these marks have no other use
+                i++
+                while (i < line.length && (line[i] in WIDE_ENDS || line[i] in WIDE_CLOSERS || line[i] in CLOSERS || line[i] == ' ')) i++
+                out.add(line.substring(start, i).trim())
+                start = i
+                continue
+            }
             if (c == '.' || c == '!' || c == '?' || c == '\u2026') {
                 var end = i + 1
                 while (end < line.length && (line[end] in ".!?\u2026")) end++
@@ -75,6 +83,7 @@ class SentenceSplitter(private val maxChars: Int = 300) {
     }
 
     private fun splitLong(s: String): List<String> {
+        if (s.length > MAX_HAN && s.count(Han::isHan) > MAX_HAN) return splitWide(s)
         if (s.length <= maxChars) return listOf(s)
         val mid = s.length / 2
         var best = -1
@@ -99,7 +108,21 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         return splitLong(s.substring(0, best + 1).trim()) + splitLong(s.substring(best + 2).trim())
     }
 
+    /** Near the middle after a wide mark, else at any place: a character is a syllable or two. */
+    private fun splitWide(s: String): List<String> {
+        val mid = s.length / 2
+        val mark = (1 until s.length).filter { s[it - 1] in WIDE_MARKS }.minByOrNull { kotlin.math.abs(it - mid) }
+        val cut = mark ?: if (s[mid].isLowSurrogate()) mid + 1 else mid
+        return splitLong(s.substring(0, cut).trim()) + splitLong(s.substring(cut).trim())
+    }
+
     companion object {
+        private const val WIDE_ENDS = "\u3002\uFF01\uFF1F"
+        private const val WIDE_CLOSERS = "\u300D\u300F\u300B\u3011\uFF09"
+        private const val WIDE_MARKS = "\uFF0C\uFF1B\uFF1A\u3001\u2026"
+
+        /** About 10 seconds of speech: the time a model needs grows much faster than the length. */
+        private const val MAX_HAN = 50
         private const val CLOSERS = "\"'\u201D\u2019\u00BB\u203A)]}"
         private const val OPENERS = "\"'\u201C\u201E\u2018\u00AB\u2039([{"
         private val ABBREVIATIONS = setOf(

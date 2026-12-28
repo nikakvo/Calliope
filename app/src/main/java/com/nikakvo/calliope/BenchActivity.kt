@@ -164,6 +164,7 @@ class BenchActivity : Activity() {
                 for (streaming in listOf(true, false)) {
                     val firsts = ArrayList<Long>()
                     val rtfs = ArrayList<Double>()
+                    val texts = ArrayList<Double>()
                     repeat(runs + 1) { i ->
                         val t0 = SystemClock.elapsedRealtimeNanos()
                         var first = -1L
@@ -171,6 +172,7 @@ class BenchActivity : Activity() {
                         engine.synthesize(text, v.key, SynthOptions(streaming = streaming)).collect { c ->
                             if (first < 0) first = (SystemClock.elapsedRealtimeNanos() - t0) / 1_000_000
                             samples += c.samples.size
+                            if (i > 0 && c.startMs > 0) texts += c.startMs
                         }
                         val total = (SystemClock.elapsedRealtimeNanos() - t0) / 1e6
                         if (i > 0) { // first run is warm-up
@@ -180,6 +182,7 @@ class BenchActivity : Activity() {
                     }
                     tests.put(JSONObject().put("voice", v.key).put("text", label).put("streaming", streaming)
                         .put("firstMs_median", firsts.sorted()[firsts.size / 2]).put("firstMs", JSONArray(firsts))
+                        .put("textMs_median", texts.sorted().getOrNull(texts.size / 2) ?: 0.0)
                         .put("rtf_median", rtfs.sorted()[rtfs.size / 2]))
                 }
             }

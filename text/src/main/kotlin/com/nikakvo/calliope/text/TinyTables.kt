@@ -76,4 +76,16 @@ internal object TinyTables {
         "",
         "",
     )
+    val el = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ f v θ ð s z m n ŋ l r ɾ j x ɣ ç ʝ ɲ ʎ c ɟ a e i o u",
+        "a e i o u",
+        "g=ɡ ts=t,s dz=d,z",
+        "",
+    )
+    val zh = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> ， 。 ？ ！ ； ： 、 … — “ ” （ ） p t k b d g ch jh ts dz f s sh zh h m n ng l r a o e i u ü ir",
+        "a e i ir o u ü",
+        "",
+        "",
+    )
 }

@@ -1,0 +1,2068 @@
+# jieba
+total	60101967
+start	-0.26268660809250016	-1.4652633398537678
+trans	BE	-0.51082562376599
+trans	BM	-0.916290731874155
+trans	EB	-0.5897149736854513
+trans	ES	-0.8085250474669937
+trans	ME	-0.33344856811948514
+trans	MM	-1.2603623820268226
+trans	SB	-0.7211965654669841
+trans	SS	-0.6658631448798212
+# syllables
+l i ng	2
+ch i u	1
+t i a n	4
+k u a	4
+u	3
+i n	3
+i	2
+sh i e	2
+ch o u	2
+n u o	4
+d a n	1
+sh ü	4
+sh i ng	2
+sh i o ng	1
+l i u	2
+l i n	3
+sh i a ng	1
+i o ng	1
+sh i n	4
+zh e n	3
+d a i	4
+u	4
+p a n	1
+r u	2
+m a	3
+ch i a n	4
+i	4
+i n	2
+n e i	4
+ch a ng	4
+f a ng	1
+zh u o	1
+f a ng	3
+a o	3
+dz u o	4
+zh o u	4
+d o ng	4
+s u	4
+ch i o ng	2
+k u a ng	1
+l e i	4
+n a o	3
+zh u	4
+sh u	1
+sh ü	3
+sh e n	1
+jh i e	4
+d i e	2
+n u o	2
+l o ng	4
+i ng	4
+b a ng	3
+l a n	2
+m i a o	2
+l i	4
+jh i	4
+ü	3
+l u o	2
+ch a i	2
+h u e n	2
+h u e i	4
+r a o	3
+h a n	4
+sh i	4
+t a i	4
+i a o	2
+jh ü n	4
+m a	4
+l ü e	4
+t a ng	2
+zh a o	4
+zh a i	1
+zh u o	2
+ir	4
+r a n	3
+ch i	3
+ch i	4
+t a ng	3
+s e	4
+s i	1
+l e i	2
+s a	4
+k u e i	3
+p u	2
+t a	4
+sh u	2
+i a ng	1
+o u	3
+t a i	2
+m i a n	2
+i n	4
+d i a o	4
+m i e	4
+n i a o	3
+sh i e	4
+i o u	2
+ch e	4
+l e i	3
+l u o	3
+ch ü a n	2
+ts a i	2
+l i a ng	3
+g u	3
+m a o	4
+g u a	3
+s u e i	4
+m a n	2
+ch ü a n	1
+sh i	4
+l i	2
+u a ng	3
+k o u	4
+d u	4
+zh e n	4
+t i ng	1
+b i ng	4
+h u o	4
+g o ng	4
+ch a ng	1
+ch i n	1
+jh i o ng	3
+l u	4
+sh i ng	4
+n a n	2
+b i	4
+jh i e	2
+g o ng	1
+i o u	4
+ch i a	4
+p i	2
+d i a n	4
+f u	3
+l u o	4
+t a ng	1
+b a i	1
+g a n	1
+ts i	2
+sh ü a n	1
+l a ng	3
+sh e	2
+d i a o	1
+h u a	4
+t o u	2
+p i a n	1
+d i	1
+r u a n	3
+e	4
+ch i e	4
+r u e i	4
+jh i a n	1
+ch o ng	2
+sh i	1
+d a ng	1
+l i n	2
+jh ü e	2
+sh i a o	4
+dz a n	4
+zh u	3
+zh a n	3
+dz o u	4
+ch u a	1
+sh i	2
+jh i a n	3
+jh i	2
+f e i	4
+ch u	4
+b a ng	1
+b a	2
+k u a i	4
+sh i a	1
+b i e	1
+b a i	4
+i a ng	3
+l ü	4
+b e i	4
+l u	3
+sh ü a n	2
+h a ng	2
+g u e i	3
+sh ü a n	3
+l o u	4
+t i	1
+l e	4
+s u e n	3
+i a o	4
+sh i a n	1
+ch ü e	4
+zh i	3
+jh i a	2
+h u	4
+l a	1
+i	3
+k e	4
+f u	1
+ch i n	2
+a i	4
+ch u	2
+sh i e	3
+u e i	1
+h u a n	4
+zh a o	3
+sh i	3
+sh u a	1
+k u e i	4
+sh u a ng	1
+h e	2
+g a i	4
+i a n	3
+ch i u	2
+f a n	4
+p a ng	4
+d a n	3
+a o	1
+n e	4
+sh ü e	4
+h u a	2
+ch e n	2
+g u o	2
+n	3
+f a	2
+sh i a o	1
+p o u	3
+s i	4
+l i n	4
+h o u	3
+ch ü	2
+ir	2
+sh ü n	2
+n i e	4
+u e i	3
+t i	2
+h o ng	2
+t u e n	3
+zh e n	1
+u a i	1
+sh o u	4
+i e	4
+ch i	2
+t o u	4
+h a n	2
+d o ng	3
+h u e n	1
+jh ü	1
+t i a n	3
+l u e n	2
+g e	2
+i a n	1
+sh i	2
+sh ü e	2
+p e n	1
+ch u e n	3
+n i u	2
+d u o	3
+dz e	2
+i o u	1
+sh a ng	3
+u e n	3
+k u	1
+h u	2
+sh i a	2
+m a n	4
+h o u	2
+zh i	4
+b a i	0
+zh u e i	1
+ch i a n	1
+g o u	4
+d a n	4
+b e i	1
+b o	2
+ch u	1
+sh i u	4
+t i	4
+ts u	4
+k u o	4
+l a o	2
+sh i e	1
+zh a	1
+ts o ng	2
+t a	3
+i a n	2
+p o	1
+s a i	3
+g u o	1
+sh i a ng	3
+sh ü e	1
+l a ng	1
+sh i a n	2
+t a i	3
+r o ng	2
+jh ü	4
+h a n	3
+p a o	4
+ch ü	1
+k a n	1
+ch i	3
+u a ng	3
+u a n	1
+h a o	4
+jh i ng	3
+a o	4
+t a n	1
+jh ü	2
+b u	4
+dz a ng	4
+l i u	4
+m e i	2
+d u e i	4
+b a ng	1
+b a o	3
+sh i a	4
+ch a ng	2
+d u o	1
+f u	4
+i e	3
+k u e i	2
+i a o	1
+l o ng	3
+sh i ng	1
+b u	3
+ch i	2
+i	1
+dz o ng	1
+zh a ng	4
+g u e n	4
+l i a o	2
+d a	1
+i o ng	3
+k a n	3
+ch a n	4
+zh i	2
+b a o	4
+m a ng	2
+ch a n	2
+ch i a o	4
+n a ng	4
+ü n	1
+l o ng	2
+k a i	1
+g a o	3
+t a o	4
+sh a n	3
+l a i	3
+f u	2
+ch i e	2
+b a n	4
+jh i a	1
+k o ng	1
+ü	4
+sh e n	3
+ch u o	4
+jh i	3
+n u	2
+sh i a o	2
+ü	2
+jh ü n	1
+sh i n	2
+p e i	1
+ch a n	1
+d o ng	1
+ir	3
+m a o	3
+ü n	4
+jh i	1
+ch i a o	3
+p a o	2
+p a ng	1
+n u o	3
+d u o	4
+l ü	3
+s o u	3
+ts a n	4
+d o u	4
+s u o	1
+ch i e	1
+p o	4
+sh i n	1
+t o ng	3
+ü n	2
+l a n	3
+m a n	3
+ch i a ng	3
+zh o u	2
+i a n	4
+s a o	3
+f a	4
+t a n	4
+sh u	4
+p i a n	2
+a n	1
+k u a	1
+ch a	1
+l i a n	4
+m i	4
+m u	4
+n o u	3
+d a	2
+l i a n	2
+ts a o	2
+ts a n	1
+n e n	4
+a n	3
+ts u e i	1
+ts o ng	1
+r a n	2
+n i a n	3
+m a i	2
+ü e	4
+n a i	2
+l a n	4
+h u a i	2
+m a ng	4
+u a n	3
+m i	2
+dz i	3
+h a i	2
+m i a n	3
+ch u e n	2
+l u a n	2
+sh o u	3
+l i a o	3
+jh i u	4
+d i ng	4
+m a ng	2
+i a o	3
+n i ng	2
+l a ng	2
+i o ng	2
+i a	1
+m a o	2
+m i ng	2
+dz u e i	4
+m i	3
+k a ng	1
+sh i ng	3
+ts u e i	4
+ch i a o	2
+ch i n	3
+u a n	2
+d e	2
+b i a n	4
+n o u	2
+jh i n	3
+ü	1
+ch u e i	2
+dz u o	3
+b o	3
+h u e i	1
+t u e i	3
+b o	1
+dz a	1
+b a	3
+zh e	2
+ch i	4
+d u	1
+n i a o	4
+t u e i	1
+s o ng	2
+ts e n	2
+n a o	2
+ch i n	4
+i o ng	4
+d o u	3
+m i n	3
+h u a ng	2
+k e	3
+dz u	2
+ch a ng	2
+n i	2
+a n	4
+m u	3
+sh i a ng	2
+i a ng	2
+ts u o	4
+t u o	3
+m a ng	3
+ch ü n	1
+b i n	1
+t i a o	2
+p e i	2
+zh a n	4
+sh i a ng	4
+g a ng	3
+ts e n	1
+d u a n	1
+m i n	2
+t u	1
+m i ng	3
+ü a n	2
+d a	0
+l o u	2
+a o	2
+b i a o	3
+d a o	3
+r u e n	4
+t o ng	2
+ch i	1
+jh i a o	4
+h a o	2
+u o	4
+n i	4
+ts u a n	2
+l u	2
+b i	3
+r e n	4
+h u a ng	1
+f a n	2
+k u	4
+sh a	1
+ü a n	1
+dz i	1
+k u a	3
+u e n	4
+i e	2
+sh a n	1
+ch i a o	1
+zh u e n	1
+k u e n	1
+i ng	1
+ch u a ng	2
+b i	1
+g o u	1
+f a ng	4
+dz a o	1
+zh a ng	4
+p i n	1
+n i e	2
+zh a i	2
+jh i u	3
+h u a n	2
+b e n	3
+zh a	4
+l i a o	4
+sh i a n	4
+ts i	4
+t u e i	2
+ch a	2
+a i	3
+i ng	3
+dz o ng	3
+s u	1
+jh i a ng	3
+jh i ng	4
+jh ü a n	4
+d i	4
+sh ü n	4
+b i e	4
+sh a n	4
+ts a ng	4
+d i ng	1
+d i	2
+s o ng	1
+d u o	2
+t a o	1
+jh i a n	4
+h u a n	3
+zh o ng	3
+u e i	2
+zh a n	1
+n i ng	4
+r e n	3
+ch a	4
+f a ng	2
+p e i	4
+ch i a	1
+f e n	1
+g e	1
+g a o	1
+b e n	4
+h a ng	2
+n i n	2
+ch o ng	1
+k o ng	3
+l i e	4
+h a i	4
+g o ng	3
+ü a n	4
+jh i a o	1
+g u a ng	4
+b e i	3
+h a n	1
+h u a ng	3
+s a n	4
+t e	4
+m e n	4
+t u e i	4
+ts a n	2
+p a ng	2
+l a i	2
+ts a i	3
+u e i	4
+sh ü	1
+sh u e n	4
+sh u e i	4
+p a ng	2
+s a o	1
+f e i	3
+ch e n	1
+h u e n	4
+f e n	3
+ts e	4
+f a ng	2
+ch a n	3
+m a	2
+d i e	1
+h u	1
+jh i n	1
+b i a n	3
+m i a o	3
+ts a n	3
+ch i a n	2
+u o	3
+zh u	1
+r u	4
+sh u a ng	4
+ch i a n	3
+ch ü	4
+t i a n	2
+sh o u	1
+i a	2
+g a ng	1
+s o ng	3
+g u a	1
+g u a i	4
+l i u	3
+dz i	4
+u a	3
+k u a i	3
+i n	1
+ch o ng	4
+sh i a n	3
+sh ü a n	4
+l a o	3
+ch e n	4
+s a n	3
+zh u o	4
+p o u	2
+k a ng	1
+t u e n	4
+b i a o	4
+g u	4
+b i ng	3
+d u e i	3
+zh o u	1
+p o	2
+ch e	3
+k u e i	1
+i ng	2
+h a i	1
+p i	1
+n a	4
+ch o u	1
+h u a ng	4
+d o u	1
+g u e n	3
+jh i n	4
+p i	4
+i a ng	4
+sh a i	1
+ü n	3
+d e n	4
+h u e i	3
+t u e n	2
+ch i a ng	2
+n i	3
+s a i	1
+t u a n	2
+zh a i	4
+ch i ng	3
+jh i a o	3
+k u e n	3
+zh i	1
+zh u e i	4
+g a ng	4
+d i	3
+g u e i	4
+ch ü n	2
+ch u a i	2
+t o u	3
+l i a n	3
+ch u a i	3
+k a i	4
+sh a o	3
+ch u o	1
+l o u	3
+s u o	3
+d i ng	3
+d u a n	4
+g e n	4
+h o u	4
+t a n	3
+ch a ng	3
+l a ng	4
+n a n	3
+f e i	1
+zh o u	3
+jh i e	1
+k u e n	4
+u e n	1
+n u a n	3
+p i a o	4
+ts a ng	2
+h e	4
+sh a i	4
+p u	4
+n a n	4
+t i a n	1
+h o ng	3
+t i a o	1
+zh a ng	1
+t u e n	1
+r a ng	2
+b a ng	4
+m o u	2
+m e i	4
+p a i	4
+ts u o	2
+b a	1
+dz u e i	1
+t u	2
+a ng	2
+b a ng	3
+n a i	4
+i o u	3
+dz a ng	1
+g u a n	4
+u	1
+u a ng	1
+sh u o	4
+s o ng	4
+h e n	2
+ch u a n	2
+k u a n	3
+t a	1
+p a o	1
+ch i ng	2
+p i n	2
+ch i	1
+h a ng	1
+h e	1
+g u e i	1
+sh e n	4
+sh a	4
+i a	4
+h e i	1
+sh i u	1
+sh i u	3
+ch u a n	3
+zh a	2
+sh a ng	1
+d u	2
+a i	2
+dz a i	3
+m o	4
+f e n	4
+g a i	1
+sh a o	2
+n a ng	4
+t a n	2
+r o ng	3
+sh u a i	1
+s a o	4
+zh o ng	4
+n i a n	4
+g u o	4
+dz e	4
+ch a i	4
+dz a n	3
+h u a	1
+ch i a ng	1
+sh e	4
+m i a n	4
+zh a	3
+n a ng	2
+ts u e i	3
+n ü	4
+p i ng	2
+b a o	2
+s u e i	2
+p i a o	3
+ts a ng	2
+dz u o	1
+ch i ng	4
+b a	4
+n a ng	3
+ch a o	3
+n o ng	2
+h o ng	4
+a i	1
+b i a o	1
+ch u e i	3
+f e n	2
+b a ng	4
+jh ü a n	3
+u	2
+d i a n	3
+k a o	4
+dz u a n	3
+l a i	4
+ts u a n	4
+u a n	4
+zh e	1
+l i	3
+k o ng	4
+t i a o	3
+p i a n	4
+k e n	4
+jh i u	1
+k e	1
+t u o	2
+dz u o	2
+l i a ng	2
+p u	3
+jh i a ng	1
+h u a n	1
+r a o	2
+zh o ng	1
+g a ng	1
+t i ng	2
+u o	1
+g o u	3
+n i u	3
+jh i u	2
+l a	4
+dz o u	1
+dz e n	1
+sh u	3
+e	2
+g u	1
+n e i	3
+d a ng	1
+a ng	4
+p a ng	4
+ch a i	1
+p i a o	2
+ch u a ng	3
+g a n	4
+r o u	2
+dz a ng	3
+f a n	3
+l i a ng	4
+g a ng	3
+k u a ng	2
+g u a i	1
+b i e	3
+b a i	2
+i a	3
+k a n	4
+p i ng	4
+d u	3
+m a ng	3
+l o u	1
+k a i	3
+k o u	1
+n a ng	2
+d u e i	1
+zh e	4
+f a	3
+ts u o	3
+jh ü	3
+b a n	1
+d u e n	1
+g a n	3
+ts a	1
+p a n	2
+m o	2
+h u o	2
+ch ü a n	4
+ch u a ng	1
+d i a o	3
+n i a n	2
+f a ng	1
+t a o	2
+jh ü a n	1
+t i ng	3
+r u e i	2
+ch ü a n	3
+ch a ng	1
+ts a ng	4
+e n	3
+n o u	4
+m e i	3
+d a o	4
+h o ng	1
+p u	1
+k u	3
+a ng	3
+b i e	2
+s a n	1
+f e i	2
+s o u	1
+sh a o	1
+l a ng	2
+o u	1
+r a ng	2
+zh u a n	4
+b a n	3
+m e n	2
+k u a ng	4
+e	1
+n i u	4
+o u	4
+t i	3
+sh i	1
+zh u	2
+r e n	2
+zh a i	3
+ts u e n	4
+m o u	3
+dz o ng	4
+u a	4
+sh ü	2
+dz a n	1
+dz a ng	1
+ch u a ng	4
+ts a o	1
+u e n	2
+g u a n	3
+zh u a n	1
+sh a o	4
+p a ng	1
+b i n	3
+s u o	4
+r u o	4
+r a ng	3
+d a ng	4
+jh i a	3
+ts a o	4
+t a ng	2
+m i ng	4
+p a ng	3
+s a ng	1
+ts a o	3
+sh i a o	3
+r i	4
+d a ng	3
+h e n	3
+dz u	3
+b i ng	1
+ch o u	4
+p a	1
+sh u a ng	3
+dz u e n	3
+l ü	2
+dz a	2
+n i a ng	4
+n ü e	4
+ch u	3
+dz a o	3
+h u	3
+sh ü n	1
+m a i	4
+k a	1
+s a ng	1
+r u a n	2
+b a i	3
+dz a ng	4
+g u o	3
+d a i	3
+g u a n	1
+t a o	3
+p i	3
+ü a n	3
+n a	2
+p i ng	1
+zh a ng	1
+ch a o	1
+t u o	1
+a n	2
+t u a n	3
+ch a i	3
+g u	2
+t u a n	1
+s u a n	1
+sh a ng	4
+ts a i	1
+jh i a ng	4
+ts u e n	1
+zh a o	1
+jh ü e	3
+ch u e n	1
+b i a n	1
+t a ng	4
+h a ng	4
+l i e	3
+f a ng	3
+ch i u	4
+d a ng	4
+u a i	4
+k a ng	3
+zh a ng	3
+s a ng	3
+zh u a n	3
+dz u a n	1
+sh i	3
+ts u	2
+sh u a i	4
+d a ng	3
+u a ng	4
+d u e n	4
+dz u a n	4
+p i e	3
+dz a o	2
+t i e	3
+h u o	1
+ch u a i	4
+g e	4
+s u e i	1
+sh u a n	4
+sh i o ng	2
+ch i ng	1
+u a	1
+sh ü e	3
+m o	3
+t i e	2
+ch a ng	4
+f a n	1
+jh i ng	1
+ch o u	3
+g a i	3
+g e n	3
+ch u a	4
+ch e n	3
+p o u	1
+e n	4
+sh e	3
+i e	1
+s u e i	3
+l a ng	4
+k a o	1
+k a o	3
+ts a i	4
+sh e n	2
+sh a ng	2
+p a i	2
+m u	2
+t i e	4
+ch i a ng	4
+n o ng	3
+dz a i	4
+sh a ng	1
+ts a	4
+ch ü	3
+sh a ng	4
+ch i e	3
+d i u	1
+s a ng	4
+ch u a n	4
+n a i	3
+m e	0
+m i e	1
+m a i	3
+l u a n	4
+r u	3
+n a	3
+zh e	3
+l e	0
+u a ng	2
+k a ng	4
+d a	4
+h a ng	1
+i e	0
+zh a ng	3
+f o	2
+ts a ng	1
+l i ng	4
+ch a o	4
+s a	1
+m e n	0
+jh i a	4
+sh i n	3
+h u o	3
+ch e	1
+n u	3
+g a	1
+ts i	3
+k a	3
+b a o	1
+h u e i	2
+g u a ng	1
+ts u e n	2
+t a	0
+ch a ng	3
+p e i	3
+s u	2
+l i a	3
+ts i	1
+t o u	1
+n u	4
+d i a n	1
+sh a	3
+s a i	4
+k u a ng	3
+t u	4
+h a n	0
+jh i o ng	1
+l a ng	3
+p a n	4
+zh u e n	3
+ts o u	4
+d a o	1
+ts u e n	3
+l a	2
+ch u a n	1
+p a ng	3
+p i a o	1
+k o u	3
+g a o	4
+l e i	1
+sh i	0
+s u a n	3
+b o	0
+g u a	4
+l u a n	3
+f a	1
+p o	3
+t u	3
+m a	0
+f o u	3
+b a	0
+sh u e n	3
+ch u e i	1
+i a	0
+d a i	1
+b e i	0
+p e n	3
+n e	0
+m	2
+dz a	3
+dz u o	0
+m i	1
+dz a n	2
+k e	2
+h u a i	4
+p i n	3
+u a	0
+h a	1
+dz a i	1
+d i e	4
+g e n	2
+m o u	1
+i o	1
+o	2
+l i	1
+sh u o	1
+g e	3
+dz a o	4
+t u o	4
+k e n	3
+a	0
+sh a	2
+l a	0
+l u o	1
+l a ng	1
+l a	3
+o	1
+p e n	4
+m i a o	1
+a	2
+l a o	4
+s u o	0
+n	2
+t o ng	1
+s o u	4
+d e	1
+l e i	0
+ch a o	2
+dz u e i	3
+e	3
+ts a ng	1
+jh ü e	1
+l u	1
+ü e	3
+g a	2
+h a o	1
+m e	1
+n a ng	1
+n a n	1
+t a i	1
+sh a ng	3
+l u e n	3
+ch o ng	3
+h a ng	4
+h a i	3
+dz u e n	1
+s a n	0
+zh u a ng	4
+sh i o ng	4
+e n	1
+b e n	1
+sh e	1
+h a	3
+n ü	3
+n u a n	2
+h a o	3
+zh u a ng	1
+m a	1
+m i a o	4
+n i u	1
+n i	1
+jh i e	3
+u a	2
+n i a ng	2
+m a n	1
+p i e	4
+b i	2
+dz i	0
+s u e n	1
+n a o	1
+b o	4
+r o u	4
+k u a n	1
+g a	3
+u a ng	1
+g a	4
+l i ng	3
+ch i a	3
+b u	1
+u a i	3
+r u	1
+p a	4
+t i e	1
+g u a ng	3
+p a i	3
+n o ng	4
+t u a n	4
+ü e	1
+dz e n	3
+h e n	4
+t o ng	4
+r e	3
+ts o ng	4
+r a ng	4
+g a ng	4
+dz e i	2
+d a	3
+r a ng	1
+k a ng	2
+zh u a	1
+l u e n	1
+n i a n	1
+p a i	1
+l i n	1
+g u a i	3
+ch i a	2
+n i n	3
+sh u a n	1
+zh u a i	1
+r u a	2
+n i e	1
+dz u e n	4
+l a o	1
+d a o	2
+r u o	2
+p a	2
+m a ng	1
+ch u a i	1
+ts u o	1
+ch i u	3
+b i n	4
+m o	1
+p i e	1
+l i a o	1
+ts u a n	1
+f a ng	4
+g e n	1
+p o	0
+s e n	1
+m e n	1
+r o u	3
+n i ng	3
+r u e i	3
+ts u	1
+s i	3
+l u	0
+sh u e i	3
+p i n	4
+t u	0
+zh u e i	3
+s a	3
+n a o	4
+p e n	2
+l i u	1
+l u e n	4
+m e	4
+ch ü e	1
+r e	4
+sh i o ng	3
+t a ng	1
+m a ng	1
+m a o	1
+u a ng	4
+sh u a i	3
+b a ng	2
+ch ü e	2
+d e	0
+d u e n	3
+t i a o	4
+zh e	0
+r u e n	2
+d u a n	3
+ts a	3
+s u a n	4
+dz u	1
+zh u e n	4
+r o ng	4
+f o u	2
+g e i	3
+r a o	4
+sh a i	3
+sh u a	3
+l e	1
+a ng	1
+t e	0
+sh u e i	2
+ch i o ng	1
+r a ng	4
+sh i u	2
+r o ng	1
+dz i	2
+sh ü	0
+h a	2
+ch a	3
+sh a ng	0
+f i a o	4
+p i a n	3
+e i	2
+sh u a	4
+m i u	4
+dz e n	4
+zh a n	2
+dz o u	3
+p a o	3
+zh u a i	3
+t a	2
+b u	2
+a	1
+sh i a	3
+s e	1
+t a ng	4
+a ng	1
+dz a ng	3
+n u e n	2
+h o u	1
+o u	2
+n i e	3
+n e i	2
+m a ng	4
+n	4
+s a	0
+zh e n	2
+r u e n	3
+n a ng	3
+ch u a	3
+zh u a	3
+d i e	3
+k a ng	3
+s a ng	4
+ts o u	1
+jh ü n	3
+zh u a ng	3
+t i ng	4
+ch i o ng	4
+zh u a i	4
+ch u e i	4
+jh ü e	4
+s u	3
+f o u	1
+ts u	3
+ts e i	4
+m i e	2
+m o u	4
+r a n	4
+o ng	4
+p a	3
+h u e n	3
+ch ü n	3
+n ü	2
+d u o	0
+k u	2
+dz u	4
+l i e	1
+ch e	2
+ts o ng	3
+ts o u	2
+sh a n	2
+p a n	3
+d i n	4
+r u a n	4
+m i u	3
+k e n	1
+s e n	3
+s u o	2
+g u a	2
+n u a n	4
+n i a ng	3
+ir	0
+t o u	0
+zh a o	2
+jh i a	0
+sh e i	2
+f a ng	0
+i	0
+jh i a o	2
+f u	0
+n a	1
+d i a	3
+g u	0
+h a	4
+l i	0
+g e	0
+n e	2
+r a ng	1
+r a ng	0
+sh i	0
+s i	0
+h u o	0
+l a o	0
+ch e n	0
+n a i	0
+b u	0
+d i	0
+d e i	3
+e	0
+t a ng	0
+sh o u	2
+sh a ng	0
+l o ng	1
+# emoji
+😃	笑脸
+😄	笑脸
+😁	笑脸
+😂	笑哭
+😊	微笑
+😍	喜欢
+😭	大哭
+😡	生气
+🙏	拜托
+💪	加油
+👍	赞
+👎	踩
+👌	好的
+❤	爱心
+🎉	庆祝
+🔥	火
+⭐	星
+✅	对勾
+❌	叉
+⚠	注意
+📈	上涨
+📉	下跌
+💰	钱
+🏠	家
+🚗	车
+🐱	猫
+🐶	狗
+☀	晴
+🌧	雨
+❄	雪
+🎵	音乐
+📱	手机
+💻	电脑
+☕	咖啡
+# marks
+,	，
+.	。
+?	？
+!	！
+;	；
+:	：
+(	（
+)	）
+"	“
+'	”
+…	…
+—	—
+“	“
+”	”
+‘	“
+’	”
+‹	“
+›	”
+〝	“
+〞	”
+《	“
+〈	“
+«	“
+「	“
+『	“
+》	”
+〉	”
+»	”
+」	”
+』	”
+【	（
+〔	（
+［	（
+[	（
+{	（
+〖	（
+】	）
+〕	）
+］	）
+]	）
+}	）
+〗	）
+·	 
+・	 
+‧	 
+•	 
+‥	…
+⋯	…
+# letters
+A	诶
+B	比
+C	西
+D	迪
+E	伊
+F	艾弗
+G	吉
+H	艾尺
+I	艾
+J	杰
+K	开
+L	艾勒
+M	艾姆
+N	恩
+O	欧
+P	皮
+Q	丘
+R	阿尔
+S	艾斯
+T	提
+U	优
+V	维
+W	达布流
+X	艾克斯
+Y	歪
+Z	贼
+# units
+km/h	公里每小时
+km2	平方公里
+km²	平方公里
+kHz	千赫兹
+MHz	兆赫兹
+GHz	吉赫兹
+rpm	转每分钟
+mph	英里每小时
+min	分钟
+kPa	千帕
+MPa	兆帕
+bar	巴
+km	公里
+cm	厘米
+mm	毫米
+kg	千克
+mg	毫克
+ml	毫升
+mL	毫升
+m3	立方米
+m³	立方米
+m2	平方米
+m²	平方米
+°C	摄氏度
+°F	华氏度
+KB	千字节
+MB	兆字节
+GB	吉字节
+TB	太字节
+PB	拍字节
+Hz	赫兹
+kW	千瓦
+MW	兆瓦
+GW	吉瓦
+mV	毫伏
+kV	千伏
+mA	毫安
+dB	分贝
+px	像素
+ms	毫秒
+us	微秒
+Pa	帕
+℃	摄氏度
+℉	华氏度
+B	字节
+W	瓦
+V	伏
+A	安
+Ω	欧姆
+t	吨
+h	小时
+s	秒
+g	克
+L	升
+m	米
+# magnitudes
+十万	100000
+百万	1000000
+千万	10000000
+十亿	1000000000
+百亿	10000000000
+千亿	100000000000
+亿	100000000
+万	10000
+千	1000
+百	100
+# number_words
+验证码
+校验码
+动态码
+密码
+口令
+取件码
+单号
+订单
+编号
+卡号
+尾号
+账号
+帐号
+账户
+电话
+手机
+座机
+传真
+邮编
+身份证
+护照
+车牌
+房号
+房间
+座位
+车次
+航班
+工号
+学号
+序号
+券码
+条码
+QQ
+微信
+# rate_units
+个人件份伏位倍元克分升台号名吨周场块天字安小层年度张成批折斤时月本楼次欧步瓦秒米组角趟里页题
+# kana_pairs
+きゃ	基呀
+キャ	基呀
+きゅ	基优
+キュ	基优
+きょ	基哟
+キョ	基哟
+しゃ	西呀
+シャ	西呀
+しゅ	西优
+シュ	西优
+しょ	西哟
+ショ	西哟
+ちゃ	七呀
+チャ	七呀
+ちゅ	七优
+チュ	七优
+ちょ	七哟
+チョ	七哟
+にゃ	尼呀
+ニャ	尼呀
+にゅ	尼优
+ニュ	尼优
+にょ	尼哟
+ニョ	尼哟
+ひゃ	希呀
+ヒャ	希呀
+ひゅ	希优
+ヒュ	希优
+ひょ	希哟
+ヒョ	希哟
+みゃ	米呀
+ミャ	米呀
+みゅ	米优
+ミュ	米优
+みょ	米哟
+ミョ	米哟
+りゃ	里呀
+リャ	里呀
+りゅ	里优
+リュ	里优
+りょ	里哟
+リョ	里哟
+ぎゃ	基呀
+ギャ	基呀
+ぎゅ	基优
+ギュ	基优
+ぎょ	基哟
+ギョ	基哟
+じゃ	机呀
+ジャ	机呀
+じゅ	机优
+ジュ	机优
+じょ	机哟
+ジョ	机哟
+ぢゃ	机呀
+ヂャ	机呀
+ぢゅ	机优
+ヂュ	机优
+ぢょ	机哟
+ヂョ	机哟
+びゃ	比呀
+ビャ	比呀
+びゅ	比优
+ビュ	比优
+びょ	比哟
+ビョ	比哟
+ぴゃ	皮呀
+ピャ	皮呀
+ぴゅ	皮优
+ピュ	皮优
+ぴょ	皮哟
+ピョ	皮哟
+# before
+あ	啊
+ア	啊
+い	衣
+イ	衣
+う	乌
+ウ	乌
+え	诶
+エ	诶
+お	哦
+オ	哦
+か	卡
+カ	卡
+き	基
+キ	基
+く	库
+ク	库
+け	科
+ケ	科
+こ	扣
+コ	扣
+さ	撒
+サ	撒
+し	西
+シ	西
+す	苏
+ス	苏
+せ	瑟
+セ	瑟
+そ	搜
+ソ	搜
+た	他
+タ	他
+ち	七
+チ	七
+つ	次
+ツ	次
+て	特
+テ	特
+と	拖
+ト	拖
+な	那
+ナ	那
+に	尼
+ニ	尼
+ぬ	努
+ヌ	努
+ね	呢
+ネ	呢
+の	诺
+ノ	诺
+は	哈
+ハ	哈
+ひ	希
+ヒ	希
+ふ	夫
+フ	夫
+へ	黑
+ヘ	黑
+ほ	火
+ホ	火
+ま	妈
+マ	妈
+み	米
+ミ	米
+む	木
+ム	木
+め	妹
+メ	妹
+も	魔
+モ	魔
+や	呀
+ヤ	呀
+ゆ	优
+ユ	优
+よ	哟
+ヨ	哟
+ら	拉
+ラ	拉
+り	里
+リ	里
+る	路
+ル	路
+れ	勒
+レ	勒
+ろ	罗
+ロ	罗
+わ	哇
+ワ	哇
+を	哦
+ヲ	哦
+ん	恩
+ン	恩
+が	嘎
+ガ	嘎
+ぎ	基
+ギ	基
+ぐ	古
+グ	古
+げ	格
+ゲ	格
+ご	国
+ゴ	国
+ざ	杂
+ザ	杂
+じ	机
+ジ	机
+ず	祖
+ズ	祖
+ぜ	则
+ゼ	则
+ぞ	佐
+ゾ	佐
+だ	达
+ダ	达
+ぢ	机
+ヂ	机
+づ	祖
+ヅ	祖
+で	得
+デ	得
+ど	多
+ド	多
+ば	巴
+バ	巴
+び	比
+ビ	比
+ぶ	布
+ブ	布
+べ	贝
+ベ	贝
+ぼ	波
+ボ	波
+ぱ	趴
+パ	趴
+ぴ	皮
+ピ	皮
+ぷ	普
+プ	普
+ぺ	配
+ペ	配
+ぽ	坡
+ポ	坡
+ゔ	乌
+ヴ	乌
+ぁ	啊
+ァ	啊
+ぃ	衣
+ィ	衣
+ぅ	乌
+ゥ	乌
+ぇ	诶
+ェ	诶
+ぉ	哦
+ォ	哦
+ゃ	呀
+ャ	呀
+ゅ	优
+ュ	优
+ょ	哟
+ョ	哟
+ゎ	哇
+ヮ	哇
+っ	、
+ッ	、
+ー	
+゙	
+゚	
+Ⅰ	一
+Ⅱ	二
+Ⅲ	三
+Ⅳ	四
+Ⅴ	五
+Ⅵ	六
+Ⅶ	七
+Ⅷ	八
+Ⅸ	九
+Ⅹ	十
+Ⅺ	十一
+Ⅻ	十二
+ⅰ	一
+ⅱ	二
+ⅲ	三
+ⅳ	四
+ⅴ	五
+ⅵ	六
+ⅶ	七
+ⅷ	八
+ⅸ	九
+ⅹ	十
+ⅺ	十一
+ⅻ	十二
+①	1 
+②	2 
+③	3 
+④	4 
+⑤	5 
+⑥	6 
+⑦	7 
+⑧	8 
+⑨	9 
+⑩	10 
+⑪	11 
+⑫	12 
+⑬	13 
+⑭	14 
+⑮	15 
+⑯	16 
+⑰	17 
+⑱	18 
+⑲	19 
+⑳	20 
+⑴	1 
+⑵	2 
+⑶	3 
+⑷	4 
+⑸	5 
+⑹	6 
+⑺	7 
+⑻	8 
+⑼	9 
+⑽	10 
+⑾	11 
+⑿	12 
+⒀	13 
+⒁	14 
+⒂	15 
+⒃	16 
+⒄	17 
+⒅	18 
+⒆	19 
+⒇	20 
+⒈	1 
+⒉	2 
+⒊	3 
+⒋	4 
+⒌	5 
+⒍	6 
+⒎	7 
+⒏	8 
+⒐	9 
+⒑	10 
+⒒	11 
+⒓	12 
+⒔	13 
+⒕	14 
+⒖	15 
+⒗	16 
+⒘	17 
+⒙	18 
+⒚	19 
+⒛	20 
+Ⓐ	A 
+Ⓑ	B 
+Ⓒ	C 
+Ⓓ	D 
+Ⓔ	E 
+Ⓕ	F 
+Ⓖ	G 
+Ⓗ	H 
+Ⓘ	I 
+Ⓙ	J 
+Ⓚ	K 
+Ⓛ	L 
+Ⓜ	M 
+Ⓝ	N 
+Ⓞ	O 
+Ⓟ	P 
+Ⓠ	Q 
+Ⓡ	R 
+Ⓢ	S 
+Ⓣ	T 
+Ⓤ	U 
+Ⓥ	V 
+Ⓦ	W 
+Ⓧ	X 
+Ⓨ	Y 
+Ⓩ	Z 
+ⓐ	A 
+ⓑ	B 
+ⓒ	C 
+ⓓ	D 
+ⓔ	E 
+ⓕ	F 
+ⓖ	G 
+ⓗ	H 
+ⓘ	I 
+ⓙ	J 
+ⓚ	K 
+ⓛ	L 
+ⓜ	M 
+ⓝ	N 
+ⓞ	O 
+ⓟ	P 
+ⓠ	Q 
+ⓡ	R 
+ⓢ	S 
+ⓣ	T 
+ⓤ	U 
+ⓥ	V 
+ⓦ	W 
+ⓧ	X 
+ⓨ	Y 
+ⓩ	Z 
+〜	~
+# signs
+@	艾特
+|	竖线
+\	反斜线
+/	斜线
+*	星号
+^	尖号
+<	小于号
+>	大于号
+~	波浪号
+_	下划线
+`	反引号
+$	美元
+%	百分号
+=	等于
+&	和
+# last_signs
++	加
+-	减
+*	乘
+/	除
+#	井号
+&	和
+%	百分号
+=	等于
+$	美元
+~	波浪号
+`	反引号
+|	竖线
+\	反斜线
+_	下划线
+<	小于号
+>	大于号
+@	艾特
+^	尖号

@@ -1,6 +1,7 @@
 [
  {
   "key": "en_US-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "en",
   "language": "en_US",
   "native": "English",
@@ -23,13 +24,130 @@
    },
    {
     "name": "Man",
-    "gain": 0.0,
+    "gain": -0.0,
     "sample": "samples/M2-1.wav"
    }
   ]
  },
  {
+  "key": "en_US-tinyvoca_styles-medium",
+  "name": "TinyVoca Styles",
+  "front": "en",
+  "language": "en_US",
+  "native": "English",
+  "english": "English",
+  "country": "United States",
+  "repo": "oddadmix/tiny-voca-english",
+  "sha": "fdc1245c29917d7fc71192ebf7103370ca2a3195",
+  "path": "onnx/model.onnx",
+  "size": 21395588,
+  "sha256": "2c84805b5982956c35f26095d3649449bbff40f4c6a018bc1e02354c716a7adf",
+  "date": "2026-11-27T00:33:21.000Z",
+  "license": "Apache-2.0",
+  "credit": "oddadmix",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, assistant",
+    "gain": -5.7,
+    "sample": "samples/a000-1.wav"
+   },
+   {
+    "name": "Man, assistant",
+    "gain": 2.4,
+    "sample": "samples/am6-1.wav"
+   },
+   {
+    "name": "Woman, news",
+    "gain": 5.1,
+    "sample": "samples/nf2-2.wav"
+   },
+   {
+    "name": "Man, news",
+    "gain": -3.2,
+    "sample": "samples/nm2-2.wav"
+   },
+   {
+    "name": "Woman, story",
+    "gain": -1.3,
+    "sample": "samples/sf1-3.wav"
+   },
+   {
+    "name": "Man, story",
+    "gain": -7.0,
+    "sample": "samples/sm3-3.wav"
+   },
+   {
+    "name": "Woman, promo",
+    "gain": -9.2,
+    "sample": "samples/pf4-4.wav"
+   },
+   {
+    "name": "Man, promo",
+    "gain": 0.5,
+    "sample": "samples/pm2-4.wav"
+   }
+  ]
+ },
+ {
+  "key": "en_US-tinyvoca_hd-high",
+  "name": "TinyVoca HD",
+  "front": "en",
+  "language": "en_US",
+  "native": "English",
+  "english": "English",
+  "country": "United States",
+  "repo": "mlntcandy/tiny-voca-hd",
+  "sha": "0b7e79e10095a7130b4fe7eff89f0df309604fce",
+  "path": "onnx/model.onnx",
+  "size": 30628254,
+  "sha256": "ff54403e54fd10700b1f2ea218a5c0757221f0b3859ae7438cf3cd1a16a8ed51",
+  "date": "2026-12-22T20:14:14.000Z",
+  "license": "Apache-2.0",
+  "credit": "mlntcandy, the voices of Muhammed Nazeem (n4ze3m) in 48 kHz",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": -0.7,
+    "sample": "samples/F2-1.wav"
+   },
+   {
+    "name": "Man",
+    "gain": -0.3,
+    "sample": "samples/M2-1.wav"
+   }
+  ],
+  "rate": 48000
+ },
+ {
+  "key": "en_US-tinyvoca_k2-medium",
+  "name": "TinyVoca K2",
+  "front": "en",
+  "language": "en_US",
+  "native": "English",
+  "english": "English",
+  "country": "United States",
+  "repo": "uezo/maid-k2-3481-tiny-voca",
+  "sha": "87afe045b02750fa9777017bde74c116b662bf03",
+  "path": "en/onnx/fp32.onnx",
+  "size": 18772584,
+  "sha256": "9c8c393d0f07df6b4727004570c673ea0a14780ece42a5c35f3a2f10c5753c69",
+  "date": "2026-12-28T09:55:30.000Z",
+  "license": "Apache-2.0",
+  "credit": "uezo (AI Maid K2-3481)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": 4.3,
+    "sample": "samples/en/00-fp32.wav"
+   }
+  ]
+ },
+ {
   "key": "es_ES-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "es",
   "language": "es_ES",
   "native": "Español",
@@ -59,6 +177,7 @@
  },
  {
   "key": "fr_FR-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "fr",
   "language": "fr_FR",
   "native": "Français",
@@ -88,6 +207,7 @@
  },
  {
   "key": "nl_NL-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "nl",
   "language": "nl_NL",
   "native": "Nederlands",
@@ -112,6 +232,7 @@
  },
  {
   "key": "pt_BR-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "pt-br",
   "language": "pt_BR",
   "native": "Português",
@@ -141,6 +262,7 @@
  },
  {
   "key": "ru_RU-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "ru",
   "language": "ru_RU",
   "native": "Русский",
@@ -177,6 +299,7 @@
  },
  {
   "key": "si_LK-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "si",
   "language": "si_LK",
   "native": "සිංහල",
@@ -205,7 +328,43 @@
   ]
  },
  {
+  "key": "zh_CN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "zh",
+  "language": "zh_CN",
+  "native": "简体中文",
+  "english": "Chinese",
+  "country": "China",
+  "repo": "github:ValueMoonLab/qora-voca-zh",
+  "sha": "bfa6f88b0d6bc694d2a4c638a8578e941f8fe52b",
+  "path": "release/onnx/model.onnx",
+  "size": 21366340,
+  "sha256": "1791e4136c74bdd1f7a325f63c55302b3fe16b07f91f31d8c1511a7dea1a72df",
+  "date": "2026-12-28T13:19:29.000Z",
+  "license": "Apache-2.0",
+  "credit": "ValueMoonLab; words: jieba, readings: pypinyin",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": -5.8,
+    "sample": "release/samples/F2-1.wav"
+   },
+   {
+    "name": "Man",
+    "gain": -0.6,
+    "sample": "release/samples/M2-1.wav"
+   },
+   {
+    "name": "Man 2",
+    "gain": -0.5,
+    "sample": "release/samples/M3-1.wav"
+   }
+  ]
+ },
+ {
   "key": "tr_TR-tinyvoca-medium",
+  "name": "TinyVoca",
   "front": "tr",
   "language": "tr_TR",
   "native": "Türkçe",

@@ -74,10 +74,13 @@ private val components = listOf(
         "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
     Component("TinyVoca", "Text rules of the TinyVoca voices, ported to Kotlin with changes: tiny-voca by Muhammed Nazeem and its versions for " +
         "English (dizione), Spanish (marcosmaceo), French (DanielSuncost), Dutch (tetsuo), Brazilian Portuguese (tiny-voca-ptbr-kokoro, Copyright 2026 Aleph Santos), " +
-        "Russian (egnch), Sinhala (Emindu) and Turkish (oddadmix)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
+        "Russian (egnch), Sinhala (Emindu), Turkish (oddadmix), Chinese (qora-voca-zh, Copyright 2026 ValueMoonLab) and Greek (tiny-voca-gr by Konstantinos Perifanos)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
     Component("CMUdict", "English word list of the TinyVoca voice, changed by dizione and packed for this app", "BSD-2-Clause", "https://github.com/cmusphinx/cmudict", CMUDICT_TEXT),
     Component("Wikipedia Homograph Data", "By Google; the weights that tell English words spelled alike apart were trained on it", "Apache-2.0",
         "https://github.com/google-research-datasets/WikipediaHomographData"),
+    Component("jieba", "Cuts Chinese sentences into words: word list, model and method, for the TinyVoca voice", "MIT", "https://github.com/fxsjy/jieba", "Copyright (c) 2013 Sun Junyi"),
+    Component("pypinyin 0.56.0", "Readings of Chinese characters and phrases for the TinyVoca voice", "MIT", "https://github.com/mozillazg/python-pinyin",
+        "Copyright (c) 2016 mozillazg, 闲耘"),
     Component("ruaccent", "Russian stress dictionary and stress models of the TinyVoca voice for Russian", "MIT", "https://github.com/Den4ikAI/ruaccent"),
     Component("Example sentences", "Piper test sentences (rhasspy/piper-samples, commit 48a0bbd), mostly the first sentences of " +
         "Wikipedia's article about the rainbow in each language, by Wikipedia contributors", "CC BY-SA 4.0",

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // TinyVoca voices on ONNX Runtime: one model from sounds to audio, the same
-// inputs and outputs for every language (https://github.com/n4ze3m/tiny-voca).
+// inputs and outputs for every language, some with the noise as one more input (https://github.com/n4ze3m/tiny-voca).
 #pragma once
 
 #include <atomic>
@@ -34,6 +34,7 @@ private:
   Ort::RunOptions run_;
   std::atomic<bool> cancelled_{false};
   std::vector<float> audio_;
+  std::vector<float> noise_; // for the models that ask for it, the others make their own
 };
 
 /** A small text model (word stress of Russian): one sequence of numbers in, "logits" out. */

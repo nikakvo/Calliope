@@ -15,17 +15,23 @@ class TinyCatalogTest {
     private val voices = TinyCatalog.parse(File("src/main/assets/tiny/voices.json").readText())
 
     @Test fun shippedListIsComplete() {
-        assertEquals(8, voices.map { it.key }.toSet().size)
+        assertEquals(voices.size, voices.map { it.key }.toSet().size)
         for (v in voices) {
-            assertTrue(v.key, Regex("[a-z]{2}_[A-Z]{2}-tinyvoca-medium").matches(v.key))
+            assertTrue(v.key, Regex("[a-z]{2}_[A-Z]{2}-tinyvoca(_[a-z0-9]+)?-(medium|high)").matches(v.key))
             assertTrue(v.tiny!!.model.front in TinyFrontend.IDS)
             assertTrue(Regex("[0-9a-f]{40}").matches(v.sha) && v.files.all { Regex("[0-9a-f]{64}").matches(it.oid) })
-            assertTrue(v.totalBytes > 20_000_000 && v.tiny!!.date > 0)
+            assertTrue(v.totalBytes > 18_000_000 && v.tiny!!.date > 0)
             assertEquals(v.numSpeakers, v.tiny!!.samples.size)
             assertEquals(v.numSpeakers, v.tiny!!.model.speakers.size)
             assertEquals(TinyModel.MODEL, v.files.first().name)
             assertEquals(listOf(v.tiny!!.license), ModelCard.licenses(TinyCatalog.card(v.tiny!!, v.repo)))
         }
+    }
+
+    @Test fun addresses() {
+        assertEquals("https://raw.githubusercontent.com/a/b/12/x/y%20z.onnx", HfClient.fileUrl("12", "x/y z.onnx", "github:a/b"))
+        assertEquals("https://huggingface.co/a/b/resolve/12/x.onnx", HfClient.fileUrl("12", "x.onnx", "a/b"))
+        assertEquals("https://github.com/a/b", HfClient.repoUrl("github:a/b"))
     }
 
     @Test fun taskSurvivesTheProcess() {
@@ -43,6 +49,6 @@ class TinyCatalogTest {
         val u = c.diff(have.copy(modelMd5 = "old", modelDate = 1))
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(v.files, u.files)
-        assertEquals(8, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals(9, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
     }
 }

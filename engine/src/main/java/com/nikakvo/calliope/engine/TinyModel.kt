@@ -22,8 +22,9 @@ data class TinyModel(
     val languageCode: String,
     val languageName: String,
     val speakers: List<TinySpeaker>,
+    val sampleRate: Int = 24000,
 ) {
-    fun toJson(): JSONObject = JSONObject().put("front", front).put("language", languageCode).put("name", languageName)
+    fun toJson(): JSONObject = JSONObject().put("front", front).put("language", languageCode).put("name", languageName).put("rate", sampleRate)
         .put("speakers", JSONArray(speakers.map { JSONObject().put("name", it.name).put("gain", it.gainDb.toString().toDouble()) }))
 
     companion object {
@@ -34,7 +35,7 @@ data class TinyModel(
             val s = o.getJSONArray("speakers")
             return TinyModel(o.getString("front"), o.getString("language"), o.getString("name"), List(s.length()) { i ->
                 s.getJSONObject(i).let { TinySpeaker(it.getString("name"), it.optDouble("gain", 0.0).toFloat()) }
-            })
+            }, o.optInt("rate", 24000))
         }
 
         /** Loads the model once and frees it; throws if this Calliope cannot use it. */

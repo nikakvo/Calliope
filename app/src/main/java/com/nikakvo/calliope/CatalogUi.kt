@@ -440,7 +440,7 @@ private fun CatalogVoiceRow(
             Secondary("${v.key} - ${v.languageLabel}")
             v.glas?.let { Secondary("${v.repo.substringAfter('/')} ${it.version} by Mony Dochev" + if (it.kind == com.nikakvo.calliope.engine.GlasKind.V2) "" else " - with English sounds") }
             v.tiny?.let {
-                Secondary("${v.repo} by ${it.credit}")
+                Secondary("${v.repo.substringAfter(':')} by ${it.credit}")
                 if (it.note.isNotEmpty()) Secondary(it.note)
             }
             if (v.numSpeakers > 1 && v.glas == null) {

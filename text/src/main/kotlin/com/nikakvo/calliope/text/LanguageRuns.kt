@@ -31,6 +31,8 @@ enum class Script { LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, OTHER, NEUTRAL;
                 i += Character.charCount(cp)
             }
             counts[NEUTRAL.ordinal] = 0
+            // "用Python写": Chinese is written without spaces, and no other voice reads its characters
+            if (counts[CJK.ordinal] > 0) return CJK
             val best = counts.indices.maxBy { counts[it] }
             return if (counts[best] == 0) NEUTRAL else entries[best]
         }
