@@ -54,6 +54,9 @@ private val components = listOf(
         "https://www.apache.org/licenses/LICENSE-2.0"),
     Component("Glas BG (bgmtts2 0.4.9, bgmtts3 0.1.1, bgmstress2 2.1.0)", "Bulgarian text rules, word lists and synthesis code for the Glas BG voices, " +
         "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
+    Component("TinyVoca", "Text rules of the TinyVoca voices, ported to Kotlin with changes: tiny-voca by Muhammed Nazeem and its versions for " +
+        "Spanish (marcosmaceo), French (DanielSuncost), Dutch (tetsuo), Brazilian Portuguese (tiny-voca-ptbr-kokoro, Copyright 2026 Aleph Santos), " +
+        "Sinhala (Emindu) and Turkish (oddadmix)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
     Component("Example sentences", "Piper test sentences (rhasspy/piper-samples, commit 48a0bbd), mostly the first sentences of " +
         "Wikipedia's article about the rainbow in each language, by Wikipedia contributors", "CC BY-SA 4.0",
         "https://creativecommons.org/licenses/by-sa/4.0/"),
@@ -94,7 +97,7 @@ fun LicensesScreen(core: CalliopeCore) {
             CardTitle("Full license texts")
             listOf(
                 "GPL-3.0" to "GPL-3.0 (Calliope, Piper, espeak-ng)",
-                "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX)",
+                "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX, TinyVoca)",
                 "MIT" to "MIT (ONNX Runtime, fastText, Glas BG)",
             ).forEach { (id, label) ->
                 Pill(if (open == id) "Hide $label" else "Show $label", onClick = { open = if (open == id) null else id })

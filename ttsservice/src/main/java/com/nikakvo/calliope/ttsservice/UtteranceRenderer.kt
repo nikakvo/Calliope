@@ -139,12 +139,12 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             // speed-up, and the pitch change too (keeps the duration exact).
             val speaker = core.settings.speakerFor(voice.key).coerceIn(0, maxOf(0, voice.numSpeakers - 1))
             val engineSpeed = minOf(speed, TimeStretcher.NATIVE_MAX_SPEED)
-            val options = SynthOptions(lengthFactor = 1f / engineSpeed, speaker = speaker, streaming = i == 0)
+            val options = SynthOptions(lengthFactor = 1f / engineSpeed, speaker = speaker, streaming = i == 0, endsSentence = pp.piece.endsSentence)
             val resampler = Resampler(voice.sampleRate.toDouble(), plan.outRate.toDouble())
             // Piper slows down less than asked: length_scale L gives about 1 + 0.75 (L - 1) times
             // the duration (measured 1.71-1.75x for L = 2, 3.2x for L = 4); Sonic adds the rest
-            // (Glas BG voices keep the exact tempo)
-            val stretchSpeed = if (speed >= TimeStretcher.NATIVE_MAX_SPEED || voice.glas != null) speed / engineSpeed else {
+            // (Glas BG and TinyVoca voices keep the exact tempo)
+            val stretchSpeed = if (speed >= TimeStretcher.NATIVE_MAX_SPEED || voice.exactTempo) speed / engineSpeed else {
                 val l = 1f / engineSpeed
                 (1f + 0.75f * (l - 1f)) / l
             }

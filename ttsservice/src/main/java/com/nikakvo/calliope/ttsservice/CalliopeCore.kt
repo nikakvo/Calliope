@@ -106,6 +106,7 @@ class CalliopeCore private constructor(private val app: Context) {
                 espeak,
                 EngineConfig(threads = settings.threads, sessionConfig = settings.parsedSessionConfig()),
                 GlasText.from(app, espeak),
+                { EspeakData.ensure152(app) },
             )
             val list = store.list()
             _voices.value = list

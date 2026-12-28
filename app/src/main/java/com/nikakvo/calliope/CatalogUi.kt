@@ -183,7 +183,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                         CircularProgressIndicator(Modifier.size(22.dp), color = c.tabCatalog, strokeWidth = 2.5.dp)
                         Text("Loading the voice catalog...", color = c.text, fontSize = 15.sp)
                     }
-                    Secondary("The voices come from Hugging Face: Piper (rhasspy/piper-voices) and Glas BG (monydochev).")
+                    Secondary("The voices come from Hugging Face: Piper (rhasspy/piper-voices), Glas BG (monydochev) and TinyVoca (several authors).")
                 }
             } else {
                 CCard(outline = c.orange.copy(alpha = 0.5f)) {
@@ -439,6 +439,10 @@ private fun CatalogVoiceRow(
             )
             Secondary("${v.key} - ${v.languageLabel}")
             v.glas?.let { Secondary("${v.repo.substringAfter('/')} ${it.version} by Mony Dochev" + if (it.kind == com.nikakvo.calliope.engine.GlasKind.V2) "" else " - with English sounds") }
+            v.tiny?.let {
+                Secondary("${v.repo} by ${it.credit}")
+                if (it.note.isNotEmpty()) Secondary(it.note)
+            }
             if (v.numSpeakers > 1 && v.glas == null) {
                 LinkText("Sample speaker $speaker" + (v.speakers[speaker]?.let { " ($it)" } ?: "") + " - change", { pickSpeaker = true })
             }

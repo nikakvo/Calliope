@@ -2,3 +2,4 @@
 -keep class com.nikakvo.calliope.engine.PiperNative { *; }
 -keep class com.nikakvo.calliope.engine.LidNative { *; }
 -keep class com.nikakvo.calliope.engine.GlasNative { *; }
+-keep class com.nikakvo.calliope.engine.TinyNative { *; }

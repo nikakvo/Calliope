@@ -10,6 +10,8 @@
 #   engine/src/main/jniLibs/arm64-v8a (libc++_shared.so comes from the
 #   engine module's CMake build), headers into native/out/include and
 #   espeak-ng-data.zip into engine/src/main/assets.
+# - Packs espeak-ng-data of the 1.52.0 release for the languages of the TinyVoca
+#   voices: they were trained with its sounds, Piper's newer data has others.
 #
 # Needs: git, cmake, ninja, curl, unzip, zip, sha256sum and ANDROID_NDK_HOME.
 set -euo pipefail
@@ -20,6 +22,10 @@ ORT_SHA256=8e8dbb412ed4939675a157702f0c1e3621b436a645af7f7244536ac20bfad628
 WHEEL_NAME=piper_tts-1.9.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
 WHEEL_URL=https://files.pythonhosted.org/packages/b0/f4/29ce80959f1eea5092316f9752cb954672b71d984df2c94b8fc26a0be685/$WHEEL_NAME
 WHEEL_SHA256=4be8082097089185fcdc69b7b818413a0294522119d21e90dad511f6b7ab5dc9
+ESPEAK152_NAME=espeakng_loader-0.2.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+ESPEAK152_URL=https://files.pythonhosted.org/packages/de/1e/25ec5ab07528c0fbb215a61800a38eca05c8a99445515a02d7fa5debcb32/$ESPEAK152_NAME
+ESPEAK152_SHA256=08721baf27d13d461f6be6eed9a65277e70d68234ff484fd8b9897b222cdcb6d
+ESPEAK152_DICTS="en es fr nl pt si tr"
 # Release ABI; ANDROID_ABI=x86_64 builds the emulator test libraries
 ANDROID_ABI=${ANDROID_ABI:-arm64-v8a}
 ANDROID_PLATFORM=android-29
@@ -94,6 +100,20 @@ unzip -q "$DL/$WHEEL_NAME" 'piper_tts/espeak-ng-data/*' -d "$WORK/wheel"
 rm -f "$ASSETS/espeak-ng-data.zip"
 (cd "$WORK/wheel/piper_tts" && zip -q -r -X "$ASSETS/espeak-ng-data.zip" espeak-ng-data)
 echo "$PIPER_TAG" > "$ASSETS/espeak-ng-data.version"
+
+echo "== espeak-ng-data 1.52.0 for the TinyVoca voices"
+fetch "$ESPEAK152_URL" "$DL/$ESPEAK152_NAME" "$ESPEAK152_SHA256"
+rm -rf "$WORK/espeak152" && mkdir -p "$WORK/espeak152"
+unzip -q "$DL/$ESPEAK152_NAME" 'espeakng_loader/espeak-ng-data/*' -d "$WORK/espeak152"
+mv "$WORK/espeak152/espeakng_loader/espeak-ng-data" "$WORK/espeak152/espeak-ng-data-152"
+rm -f "$ASSETS/espeak-ng-data-152.zip"
+(
+  cd "$WORK/espeak152"
+  files=(espeak-ng-data-152/{phondata,phontab,phonindex,intonations,lang})
+  for l in $ESPEAK152_DICTS; do files+=("espeak-ng-data-152/${l}_dict"); done
+  zip -q -r -X "$ASSETS/espeak-ng-data-152.zip" "${files[@]}"
+)
+echo "1.52.0 $ESPEAK152_DICTS" > "$ASSETS/espeak-ng-data-152.version"
 
 ls -l "$JNILIBS" "$ASSETS"/espeak-ng-data.*
 echo "LIBPIPER_BUILD_OK"

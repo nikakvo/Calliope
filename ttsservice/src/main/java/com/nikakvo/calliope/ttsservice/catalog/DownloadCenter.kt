@@ -6,6 +6,7 @@ package com.nikakvo.calliope.ttsservice.catalog
 import android.content.Context
 import android.util.Log
 import com.nikakvo.calliope.engine.GlasModel
+import com.nikakvo.calliope.engine.TinyModel
 import com.nikakvo.calliope.engine.VoiceSource
 import com.nikakvo.calliope.engine.VoiceStore
 import com.nikakvo.calliope.ttsservice.CalliopeCore
@@ -43,6 +44,7 @@ data class DownloadTask(
     val files: List<CatalogFile>,
     val repo: String = HfClient.REPO,
     val glas: GlasEntry? = null,
+    val tiny: TinyEntry? = null,
 ) {
     val isUpdate get() = kind != null
     val total get() = files.sumOf { it.size }
@@ -50,7 +52,7 @@ data class DownloadTask(
     fun toJson(): JSONObject = JSONObject().put("key", key).put("catalogKey", catalogKey).put("sha", sha)
         .put("kind", kind?.name ?: "INSTALL")
         .put("files", JSONArray().apply { files.forEach { put(JSONObject().put("path", it.path).put("size", it.size).put("md5", it.md5).put("oid", it.oid).put("saveAs", it.saveAs).put("repo", it.repo).put("sha", it.sha)) } })
-        .put("repo", repo).put("glas", glas?.toJson())
+        .put("repo", repo).put("glas", glas?.toJson()).put("tiny", tiny?.toJson())
 
     companion object {
         fun fromJson(o: JSONObject): DownloadTask {
@@ -63,6 +65,7 @@ data class DownloadTask(
                 files = List(a.length()) { i -> a.getJSONObject(i).let { CatalogFile(it.getString("path"), it.getLong("size"), it.getString("md5"), it.optString("oid"), it.optString("saveAs"), it.optString("repo"), it.optString("sha")) } },
                 repo = o.optString("repo").ifEmpty { HfClient.REPO },
                 glas = o.optJSONObject("glas")?.let { GlasEntry.fromJson(it) },
+                tiny = o.optJSONObject("tiny")?.let { TinyEntry.fromJson(it) },
             )
         }
     }
@@ -110,11 +113,11 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
 
     /** Installs a catalog voice (as [installKey], default its catalog key). */
     fun enqueueInstall(v: CatalogVoice, sha: String, installKey: String = v.key) =
-        enqueue(DownloadTask(installKey, v.key, v.sha.ifEmpty { sha }, null, if (v.glas != null) v.files else listOfNotNull(v.model, v.config, v.card), v.repo, v.glas))
+        enqueue(DownloadTask(installKey, v.key, v.sha.ifEmpty { sha }, null, if (v.own != null) v.files else listOfNotNull(v.model, v.config, v.card), v.repo, v.glas, v.tiny))
 
     fun enqueueUpdate(u: VoiceUpdate, sha: String) {
         val c = u.catalog ?: return
-        enqueue(DownloadTask(u.installedKey, c.key, c.sha.ifEmpty { sha }, u.kind, u.files, c.repo, c.glas))
+        enqueue(DownloadTask(u.installedKey, c.key, c.sha.ifEmpty { sha }, u.kind, u.files, c.repo, c.glas, c.tiny))
     }
 
     private fun enqueue(t: DownloadTask) {
@@ -257,7 +260,7 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
 
     /** Installs the downloaded files; returns a short description of what happened. */
     private suspend fun installImpl(t: DownloadTask, dir: File): String {
-        if (t.glas != null) return installGlas(t, t.glas, dir)
+        (t.glas ?: t.tiny)?.let { return installOwn(t, it, dir) }
         fun file(suffix: String) = t.files.firstOrNull { it.name.endsWith(suffix) }?.let { File(dir, it.name) }
         val model = t.files.firstOrNull { it.path.endsWith(".onnx") }?.let { File(dir, it.name) }
         val modelMd5 = t.files.firstOrNull { it.path.endsWith(".onnx") }?.md5
@@ -313,13 +316,21 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
         }
     }
 
-    private suspend fun installGlas(t: DownloadTask, g: GlasEntry, dir: File): String {
+    private suspend fun installOwn(t: DownloadTask, own: OwnVersion, dir: File): String {
         val store = core.store
         val files = t.files.associate { it.name to File(dir, it.name) }
         val oids = t.files.associate { it.name to it.oid }
-        val model = GlasModel.of(g.kind, g.version, files[GlasModel.VOICES]?.readText(), oids[GlasModel.STRESS].orEmpty())
         val update = t.kind != null
-        fun put() = store.installGlas(t.key, files, model, oids, g.sig, GlasCatalog.card(g), VoiceSource(t.catalogKey, t.sha, g.date), asPending = update)
+        fun put(description: Pair<String, JSONObject>, card: String, check: (File) -> Unit) =
+            store.installOwn(t.key, files, description, check, oids, own.sig, card, VoiceSource(t.catalogKey, t.sha, own.date), asPending = update)
+        fun put() = when (own) {
+            is GlasEntry -> {
+                val m = GlasModel.of(own.kind, own.version, files[GlasModel.VOICES]?.readText(), oids[GlasModel.STRESS].orEmpty())
+                put(GlasModel.FILE to m.toJson(), GlasCatalog.card(own)) { GlasModel.check(it, m) }
+            }
+            is TinyEntry -> put(TinyModel.FILE to own.model.toJson(), TinyCatalog.card(own, t.repo)) { TinyModel.check(it, own.model) }
+            else -> throw IllegalStateException("unknown kind of voice")
+        }
         if (!update && store.get(t.key) != null) core.replaceVoice(t.key) { put() } else { put(); core.refreshVoices() }
         return if (update) "new version downloaded - compare and choose" else "installed"
     }

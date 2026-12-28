@@ -31,6 +31,9 @@ import java.io.File
  *     [--es voices k1,k2] [--es config "key=value;key=value"] [--ez pin true] [--ez purge true] [--ei runs 5]
  *     [--es say TEXT]: also writes TEXT as files/bench/KEY-SPEAKER.f32 (raw float samples) for every speaker
  *   --es read TEXT [--es voices k]: only reads TEXT as an app would hear it, to NAME.pcm (16 bit) and the plan to NAME.json
+ *   --ez ipa true: asks espeak-ng every line of files/bench/espeak.tsv (voice, text, expected answer) and lists the differences [--es data DIR: other espeak-ng data]
+ *   --es install k1,k2: downloads and installs these catalog voices the way the Catalog tab does
+ *   --es remove k1,k2: deletes them
  * Uses its own engine (not the TTS service's) and writes files/bench/NAME.json.
  */
 class BenchActivity : Activity() {
@@ -51,15 +54,55 @@ class BenchActivity : Activity() {
                 .put("config", JSONObject(cfg as Map<*, *>)).put("bigCores", JSONArray(CpuInfo.bigCores.toList()))
             try {
                 val read = intent.getStringExtra("read")
-                if (read != null) read(res, read, outDir, name) else run(res, threads, pin, purge, runs, cfg, outDir, name)
+                if (read != null) read(res, read, outDir, name)
+                else if (intent.getBooleanExtra("ipa", false)) ipa(res, outDir)
+                else if (intent.hasExtra("install") || intent.hasExtra("remove")) voices(res)
+                else run(res, threads, pin, purge, runs, cfg, outDir, name)
                 res.put("ok", true)
             } catch (e: Throwable) {
-                res.put("ok", false).put("error", e.toString())
+                res.put("ok", false).put("error", generateSequence(e) { it.cause }.joinToString(" <- "))
             }
             res.put("cpuset", ProcInfo.cpuset())
             File(outDir, "$name.json").writeText(res.toString(2))
             runOnUiThread { finish() }
         }
+    }
+
+    private suspend fun voices(res: JSONObject) {
+        val core = com.nikakvo.calliope.ttsservice.CalliopeCore.get(this)
+        fun keys(extra: String) = intent.getStringExtra(extra).orEmpty().split(',').filter { it.isNotEmpty() }
+        val catalog = core.catalog.refresh()
+        for (k in keys("install")) core.downloads.enqueueInstall(requireNotNull(catalog[k]) { "$k is not in the catalog" }, catalog.sha)
+        for (k in keys("install")) {
+            val s = core.downloads.states.first { it[k]?.active == false }.getValue(k)
+            res.put(k, s.error ?: s.result)
+        }
+        for (k in keys("remove")) { core.deleteVoice(k); res.put(k, "removed") }
+        core.refreshVoices()
+        res.put("installed", JSONArray(core.store.list().map { it.key }))
+    }
+
+    private fun ipa(res: JSONObject, outDir: File) {
+        val data = intent.getStringExtra("data") ?: EspeakData.ensure152(this).path
+        val t0 = SystemClock.elapsedRealtime()
+        val bad = JSONArray()
+        var n = 0
+        File(outDir, "espeak.tsv").forEachLine { line ->
+            val (voice, text, want) = line.split('\t').takeIf { it.size == 3 } ?: return@forEachLine
+            val got = com.nikakvo.calliope.engine.PiperNative.nIpa(data, voice, text, '_')?.split(Regex("\\s+"))?.filter { it.isNotEmpty() }?.joinToString(" ")
+            n++
+            if (got != want) bad.put(JSONArray(listOf(voice, text, want, got)))
+        }
+        val t0ms = SystemClock.elapsedRealtime() - t0
+        // Cost of changing between the data of Piper and of TinyVoca
+        val other = EspeakData.ensure(this).path
+        val t1 = SystemClock.elapsedRealtimeNanos()
+        repeat(50) {
+            com.nikakvo.calliope.engine.PiperNative.nIpa(other, "en-us", "a", '_')
+            com.nikakvo.calliope.engine.PiperNative.nIpa(data, "es", "a", '_')
+        }
+        res.put("changeMs", (SystemClock.elapsedRealtimeNanos() - t1) / 1e8)
+        res.put("ms", t0ms).put("asked", n).put("different", bad)
     }
 
     private suspend fun read(res: JSONObject, text: String, outDir: File, name: String) {
@@ -81,7 +124,7 @@ class BenchActivity : Activity() {
     ) {
         res.put("pss_start_kb", Memory.pssKb())
         val espeak = EspeakData.ensure(this)
-        val engine = PiperEngine(espeak, EngineConfig(threads, pin, cfg, purge), GlasText.from(this, espeak))
+        val engine = PiperEngine(espeak, EngineConfig(threads, pin, cfg, purge), GlasText.from(this, espeak)) { EspeakData.ensure152(this) }
         val only = intent.getStringExtra("voices")?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }
         val voices = VoiceStore(filesDir).list().filter { only == null || it.key in only }
         val loads = JSONObject()
@@ -115,7 +158,8 @@ class BenchActivity : Activity() {
         }
         val tests = JSONArray()
         for (v in voices) {
-            val list = texts[v.family] ?: continue
+            val list = texts[v.family] ?: com.nikakvo.calliope.ttsservice.TestSentences(this).lines(v.family).sortedBy { it.length }
+                .takeIf { it.isNotEmpty() }?.let { listOf("short" to it.first(), "long" to it.last()) } ?: continue
             for ((label, text) in list) {
                 for (streaming in listOf(true, false)) {
                     val firsts = ArrayList<Long>()

@@ -16,14 +16,14 @@ data class GlasEntry(
     val version: String,
     val license: String,
     /** Identifies this version: changes with any file or with the license. */
-    val sig: String,
+    override val sig: String,
     /** Newest commit date of the files (epoch ms). */
-    val date: Long,
+    override val date: Long,
     /** Version of the word stress model. */
     val stress: String = "",
     /** What is out but needs a newer Calliope ("version 0.5"), null if there is nothing. */
     val newer: String? = null,
-) {
+) : OwnVersion {
     fun toJson(): JSONObject = JSONObject().put("kind", kind.name).put("version", version).put("license", license)
         .put("sig", sig).put("date", date).put("stress", stress)
 

@@ -1,0 +1,39 @@
+// Calliope - offline text-to-speech engine
+// Copyright (C) 2026 Tears Burn
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// TinyVoca voices on ONNX Runtime: one model from sounds to audio, the same
+// inputs and outputs for every language (https://github.com/n4ze3m/tiny-voca).
+#pragma once
+
+#include <atomic>
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include "onnxruntime_cxx_api.h"
+
+namespace calliope {
+
+class TinyVoice {
+public:
+  TinyVoice(const std::string &model, const Ort::SessionOptions &options);
+
+  /** Speaks a sentence; returns the samples of every token, take() gives the audio. */
+  std::vector<int32_t> speak(std::vector<int64_t> ids, std::vector<int64_t> stress, int speaker, float speed,
+                             float gain_db);
+  std::vector<float> take() { return std::move(audio_); }
+
+  /** Any thread: ends the running synthesis with an exception; stays so until reset(). */
+  void cancel();
+  void reset();
+  bool cancelled() const { return cancelled_; }
+
+private:
+  Ort::Session session_;
+  Ort::RunOptions run_;
+  std::atomic<bool> cancelled_{false};
+  std::vector<float> audio_;
+};
+
+} // namespace calliope

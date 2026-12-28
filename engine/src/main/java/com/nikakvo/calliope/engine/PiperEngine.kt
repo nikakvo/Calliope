@@ -36,7 +36,10 @@ class PiperEngine(
     private val espeakData: File, val config: EngineConfig,
     /** Text rules and the shared stress model of the Glas BG voices. */
     private val glasText: GlasText? = null,
+    /** espeak-ng data of the TinyVoca voices, asked for when one speaks. */
+    tinyEspeakData: () -> File = { espeakData },
 ) : SpeechEngine {
+    private val tinyText = TinyText(tinyEspeakData)
 
     private val thread = Executors.newSingleThreadExecutor { r ->
         Thread({
@@ -65,13 +68,17 @@ class PiperEngine(
             values += List(config.threads - 1) { range }.joinToString(";")
         }
         for ((k, v) in config.sessionConfig) { keys += k; values += v }
-        if (info.glas == null) addAlignmentOnce(info)
+        if (info.glas == null && info.tiny == null) addAlignmentOnce(info)
         val t0 = SystemClock.elapsedRealtime()
-        val h = if (info.glas != null) createGlas(info, info.glas, keys, values) else PiperNative.nCreate(
-            info.modelPath.path, info.configFile.path, espeakData.path, config.threads,
-            keys.toTypedArray(), values.toTypedArray(),
-        )
-        val defaults = if (info.glas != null) floatArrayOf(1f, 0f, 0f) else PiperNative.nDefaults(h)
+        val h = when {
+            info.glas != null -> createGlas(info, info.glas, keys, values)
+            info.tiny != null -> TinyModel.create(info.dir, config.threads, keys, values)
+            else -> PiperNative.nCreate(
+                info.modelPath.path, info.configFile.path, espeakData.path, config.threads,
+                keys.toTypedArray(), values.toTypedArray(),
+            )
+        }
+        val defaults = if (info.exactTempo) floatArrayOf(1f, 0f, 0f) else PiperNative.nDefaults(h)
         val lv = LoadedVoice(info, h, defaults, SystemClock.elapsedRealtime() - t0)
         voices[info.id] = lv
         if (config.purgeAfterSynthesis) PiperNative.nPurge()
@@ -84,7 +91,11 @@ class PiperEngine(
         return GlasModel.create(info.dir, m, config.threads, keys, values)
     }
 
-    private fun free(v: LoadedVoice) = if (v.info.glas != null) GlasNative.nFree(v.handle) else PiperNative.nFree(v.handle)
+    private fun free(v: LoadedVoice) = when {
+        v.info.glas != null -> GlasNative.nFree(v.handle)
+        v.info.tiny != null -> TinyNative.nFree(v.handle)
+        else -> PiperNative.nFree(v.handle)
+    }
 
     /**
      * Voices split before 0.3.1 have no phoneme durations output (needed for the word
@@ -123,13 +134,19 @@ class PiperEngine(
      * The cancelled flow ends at once instead of after the current sentence.
      */
     fun cancelRunning() {
-        running?.let { if (it.info.glas != null) GlasNative.nCancel(it.handle) else PiperNative.nCancel(it.handle) }
+        val v = running ?: return
+        when {
+            v.info.glas != null -> GlasNative.nCancel(v.handle)
+            v.info.tiny != null -> TinyNative.nCancel(v.handle)
+            else -> PiperNative.nCancel(v.handle)
+        }
     }
 
     override fun synthesize(text: String, voiceKey: String, options: SynthOptions): Flow<PcmChunk> = flow {
         val v = voices[voiceKey] ?: throw IllegalStateException("voice not loaded: $voiceKey")
         currentCoroutineContext().ensureActive()
         if (v.info.glas != null) { speakGlas(text, v, v.info.glas, options); return@flow }
+        if (v.info.tiny != null) { speakTiny(text, v, v.info.tiny, options); return@flow }
         val length = v.defaults[0] * options.lengthFactor
         running = v
         try {
@@ -174,15 +191,9 @@ class PiperEngine(
                     currentCoroutineContext().ensureActive()
                     val a = GlasNative.nNext(v.handle) ?: break
                     val now = System.nanoTime()
-                    // Word timing: only for a text said in one part. Twice per symbol, as Piper's id + pad
+                    // Word timing: only for a text said in one part
                     val timed = first && parts.size == 1
-                    emit(
-                        PcmChunk(
-                            a, v.info.sampleRate, (now - startNs) / 1e6, PiperNative.nCurrentCpu(), setup,
-                            if (timed) IntArray(2 * t.chars.size) { t.chars[it / 2].code } else null,
-                            if (timed) IntArray(2 * samples.size) { if (it % 2 == 0) samples[it / 2] else 0 } else null,
-                        ),
-                    )
+                    emit(chunk(a, v, (now - startNs) / 1e6, setup, if (timed) IntArray(t.chars.size) { t.chars[it].code } else null, samples))
                     first = false
                     setup = 0.0
                     startNs = System.nanoTime()
@@ -192,6 +203,33 @@ class PiperEngine(
             running = null
         }
     }
+
+    private suspend fun FlowCollector<PcmChunk>.speakTiny(text: String, v: LoadedVoice, m: TinyModel, options: SynthOptions) {
+        TinyNative.nReset(v.handle)
+        running = v
+        try {
+            var startNs = System.nanoTime()
+            val parts = tinyText.of(m.front).encode(text, if (options.endsSentence) '.' else ',')
+            var setup = (System.nanoTime() - startNs) / 1e6
+            for (t in parts) {
+                currentCoroutineContext().ensureActive()
+                val samples = TinyNative.nSpeak(v.handle, t.ids, t.stress, options.speaker, 1f / options.lengthFactor, m.speakers[options.speaker].gainDb) ?: break
+                val a = TinyNative.nAudio(v.handle)
+                emit(chunk(a, v, (System.nanoTime() - startNs) / 1e6, setup, t.chars.takeIf { parts.size == 1 }, samples))
+                setup = 0.0
+                startNs = System.nanoTime()
+            }
+        } finally {
+            running = null
+        }
+    }
+
+    /** Word timing ([chars] with the [samples] of each) comes twice per symbol, as Piper's id + pad. */
+    private fun chunk(a: FloatArray, v: LoadedVoice, ms: Double, setup: Double, chars: IntArray?, samples: IntArray) = PcmChunk(
+        a, v.info.sampleRate, ms, PiperNative.nCurrentCpu(), setup,
+        chars?.let { c -> IntArray(2 * c.size) { c[it / 2] } },
+        chars?.let { IntArray(2 * samples.size) { if (it % 2 == 0) samples[it / 2] else 0 } },
+    )
 
     companion object {
         /** Marker file in a voice directory: the encoder has the phoneme durations output. */

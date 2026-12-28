@@ -35,8 +35,26 @@ namespace {
 // and phonemizing (piper_synthesize_start) must not run concurrently.
 std::mutex g_espeak_mutex;
 
+// The data espeak-ng has loaded. Piper and the TinyVoca voices use different versions of it.
+std::string g_espeak_data;
+
+// Makes espeak-ng use the data in [path]; call with g_espeak_mutex held.
+bool use_espeak_data(const std::string &path) {
+  constexpr int kSynchronous = 2; // AUDIO_OUTPUT_SYNCHRONOUS
+  constexpr int kNoExit = 0x8000; // espeakINITIALIZE_DONT_EXIT
+  if (g_espeak_data != path) {
+    g_espeak_data.clear();
+    if (espeak_Initialize(kSynchronous, 0, path.c_str(), kNoExit) <= 0) {
+      return false;
+    }
+    g_espeak_data = path;
+  }
+  return true;
+}
+
 struct Handle {
   piper_synthesizer *synth = nullptr;
+  std::string espeak_data;
   int sample_rate = 0;
   bool done = true;
   std::atomic<bool> cancelled{false};
@@ -116,6 +134,8 @@ JNIEXPORT jlong JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nCreate(
   piper_synthesizer *synth = nullptr;
   try {
     std::lock_guard<std::mutex> lock(g_espeak_mutex);
+    // It loads its own espeak-ng data
+    g_espeak_data.clear();
     synth = piper_create_with_options(&opts);
   } catch (const std::exception &e) {
     throw_java(env, std::string("voice load failed: ") + e.what());
@@ -130,6 +150,7 @@ JNIEXPORT jlong JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nCreate(
   }
   auto *h = new Handle();
   h->synth = synth;
+  h->espeak_data = d;
   return reinterpret_cast<jlong>(h);
 }
 
@@ -164,6 +185,9 @@ JNIEXPORT jint JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nStart(
   h->cancelled = false;
   try {
     std::lock_guard<std::mutex> lock(g_espeak_mutex);
+    if (!use_espeak_data(h->espeak_data)) {
+      throw std::runtime_error("espeak-ng data cannot be loaded");
+    }
     const int r = piper_synthesize_start(h->synth, t.c_str(), &o);
     h->done = (r != PIPER_OK);
     return r;
@@ -289,27 +313,23 @@ JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nAddAlign
   return err.empty() ? nullptr : env->NewStringUTF(err.c_str());
 }
 
-// IPA of English text (en-us) from espeak-ng, or null when it cannot be made
-JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nEnglishIpa(
-    JNIEnv *env, jclass, jstring espeak_data, jstring text) {
-  constexpr int kSynchronous = 2; // AUDIO_OUTPUT_SYNCHRONOUS
-  constexpr int kNoExit = 0x8000; // espeakINITIALIZE_DONT_EXIT
+// IPA of a text from espeak-ng, or null when it cannot be made
+JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nIpa(
+    JNIEnv *env, jclass, jstring espeak_data, jstring voice, jstring text, jchar separator) {
   constexpr int kUtf8 = 1;        // espeakCHARS_UTF8
   constexpr int kIpa = 2;         // espeakPHONEMES_IPA
-  static bool ready = false;
+  const std::string d = jstr(env, espeak_data);
+  const std::string v = jstr(env, voice);
   const std::string t = jstr(env, text);
   std::string out;
   {
     std::lock_guard<std::mutex> lock(g_espeak_mutex);
-    if (!ready) {
-      ready = espeak_Initialize(kSynchronous, 0, jstr(env, espeak_data).c_str(), kNoExit) > 0;
-    }
-    if (!ready || espeak_SetVoiceByName("en-us") != 0) {
+    if (!use_espeak_data(d) || espeak_SetVoiceByName(v.c_str()) != 0) {
       return nullptr;
     }
     const void *p = t.c_str();
     while (p != nullptr) {
-      const char *ph = espeak_TextToPhonemes(&p, kUtf8, kIpa);
+      const char *ph = espeak_TextToPhonemes(&p, kUtf8, kIpa | separator << 8);
       if (ph != nullptr) {
         out += (out.empty() ? "" : " ") + std::string(ph);
       }

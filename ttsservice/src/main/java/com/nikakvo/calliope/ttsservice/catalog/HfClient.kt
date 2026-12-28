@@ -14,7 +14,7 @@ import java.net.URL
 class PermanentDownloadError(message: String) : IOException(message)
 
 /**
- * Voice downloads: rhasspy/piper-voices and the Glas BG repos on Hugging Face.
+ * Voice downloads: rhasspy/piper-voices and the repos of the other voices on Hugging Face.
  * Every file comes from resolve/<sha>/<path>, so one download set is pinned to one commit.
  */
 object HfClient {

@@ -29,6 +29,8 @@ data class SynthOptions(
     val speaker: Int = 0,
     /** Chunked decoding: first audio early (used for the first piece of an utterance). */
     val streaming: Boolean = false,
+    /** The text ends its sentence (false = the sentence goes on after it). */
+    val endsSentence: Boolean = true,
 )
 
 /** A text-to-speech engine. The flow is cold and can be cancelled at any point. */

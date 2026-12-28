@@ -28,6 +28,8 @@ data class VoiceInfo(
     val speakerNames: Map<Int, String> = emptyMap(),
     /** Set for Glas BG voices (own engine, no Piper config). */
     val glas: GlasModel? = null,
+    /** Set for TinyVoca voices (own engine, no Piper config). */
+    val tiny: TinyModel? = null,
 ) {
     val locale: Locale
         get() {
@@ -35,7 +37,9 @@ data class VoiceInfo(
             return if (parts.size >= 2) Locale(parts[0], parts[1]) else Locale(parts[0])
         }
     /** The first audio waits for the whole text: a long first sentence is cut (costs some intonation). */
-    val cutLongStart get() = glas == null || glas.kind == GlasKind.FAST
+    val cutLongStart get() = if (glas != null) glas.kind == GlasKind.FAST else tiny == null
+    /** The voice speaks exactly as fast as asked; Piper's length_scale does not. */
+    val exactTempo get() = glas != null || tiny != null
     /** Languages besides its own that the voice has the sounds for. */
     val alsoReads: Set<String> get() = if (glas != null && glas.kind != GlasKind.V2) setOf("en") else emptySet()
     val configFile get() = File(dir, "$key.onnx.json")
@@ -50,6 +54,13 @@ data class VoiceInfo(
             dataset = key.split('-').getOrElse(1) { key }, quality = key.split('-').getOrElse(2) { "" },
             sampleRate = 24000, numSpeakers = glas.speakers.size, modelBytes = modelBytes, md5 = md5,
             speakerNames = glas.speakers.withIndex().associate { (i, s) -> i to s.name }, glas = glas,
+        )
+
+        fun ofTiny(key: String, dir: File, tiny: TinyModel, modelBytes: Long, md5: String) = VoiceInfo(
+            key = key, dir = dir, languageCode = tiny.languageCode, family = tiny.languageCode.substringBefore('_'), languageName = tiny.languageName,
+            dataset = key.split('-').getOrElse(1) { key }, quality = key.split('-').getOrElse(2) { "" },
+            sampleRate = 24000, numSpeakers = tiny.speakers.size, modelBytes = modelBytes, md5 = md5,
+            speakerNames = tiny.speakers.withIndex().associate { (i, s) -> i to s.name }, tiny = tiny,
         )
 
         /** Parses a Piper voice config. Throws IllegalArgumentException if it is not one. */

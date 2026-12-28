@@ -5,10 +5,18 @@ package com.nikakvo.calliope.ttsservice.catalog
 
 import org.json.JSONObject
 
-/** One file of a voice in rhasspy/piper-voices (size and md5 from voices.json) or in a Glas BG repo. */
+/** Version of a voice that is not from Piper's list. */
+interface OwnVersion {
+    /** Changes with any file or with the license. */
+    val sig: String
+    /** Date of the files (epoch ms). */
+    val date: Long
+}
+
+/** One file of a voice in rhasspy/piper-voices (size and md5 from voices.json) or in a repo of its own. */
 data class CatalogFile(
     val path: String, val size: Long, val md5: String,
-    /** Glas BG instead of [md5]: sha256 of the file, or the git blob id of a small one. */
+    /** Outside Piper, instead of [md5]: sha256 of the file, or the git blob id of a small one. */
     val oid: String = "",
     /** Name on the phone when it differs from the one in the repo. */
     val saveAs: String = "",
@@ -19,7 +27,7 @@ data class CatalogFile(
     val name: String get() = saveAs.ifEmpty { path.substringAfterLast('/') }
 }
 
-/** A voice as listed in the repo's voices.json (nothing hard-coded), or a Glas BG voice ([glas]). */
+/** A voice as listed in the repo's voices.json (nothing hard-coded), a Glas BG ([glas]) or a TinyVoca voice ([tiny]). */
 data class CatalogVoice(
     val key: String,
     val name: String,
@@ -41,9 +49,13 @@ data class CatalogVoice(
     /** Path of the one sample of a Glas BG voice (all speakers in it). */
     val sample: String = "",
     val glas: GlasEntry? = null,
+    val tiny: TinyEntry? = null,
 ) {
-    /** The model file; for a Glas BG voice (several models) all files as one, with the signature as checksum. */
-    val model: CatalogFile? get() = if (glas != null) CatalogFile(repo, totalBytes, glas.sig) else files.firstOrNull { it.path.endsWith(".onnx") }
+    /** Null for a Piper voice. */
+    val own: OwnVersion? get() = glas ?: tiny
+
+    /** The model file; outside Piper all files as one, with the signature as checksum. */
+    val model: CatalogFile? get() = own?.let { CatalogFile(repo, totalBytes, it.sig) } ?: files.firstOrNull { it.path.endsWith(".onnx") }
     val config: CatalogFile? get() = files.firstOrNull { it.path.endsWith(".onnx.json") }
     val card: CatalogFile? get() = files.firstOrNull { it.name == "MODEL_CARD" }
 
@@ -53,9 +65,9 @@ data class CatalogVoice(
     /** Download size of the voice (model + config + card). */
     val totalBytes: Long get() = files.sumOf { it.size }
 
-    val collection: VoiceCollection get() = if (glas != null) VoiceCollection.MONY_DOCHEV else VoiceCollection.PIPER
+    val collection: VoiceCollection get() = if (glas != null) VoiceCollection.MONY_DOCHEV else if (tiny != null) VoiceCollection.TINYVOCA else VoiceCollection.PIPER
 
-    fun samplePath(speaker: Int): String = if (glas != null) sample else "$dir/samples/speaker_$speaker.mp3"
+    fun samplePath(speaker: Int): String = if (glas != null) sample else if (tiny != null) tiny.samples[speaker] else "$dir/samples/speaker_$speaker.mp3"
 
     /** "Bulgarian, Bulgaria" style label of the language variant. */
     val languageLabel: String get() = listOf(nameEnglish, countryEnglish).filter { it.isNotEmpty() }.joinToString(", ")
@@ -67,6 +79,7 @@ data class CatalogVoice(
  */
 enum class VoiceCollection(val title: String, val short: String, val about: String) {
     MONY_DOCHEV("Mony Dochev", "Glas BG", "Glas BG: voices trained specially for Bulgarian, with word stress chosen from the whole sentence."),
+    TINYVOCA("TinyVoca", "TinyVoca", "Small and fast voices, each trained for one language by its own author."),
     PIPER("Piper", "Piper", "The largest choice of languages. Voices of many authors, from rhasspy/piper-voices."),
 }
 
@@ -161,7 +174,7 @@ data class VoiceUpdate(val installedKey: String, val catalog: CatalogVoice?, val
                 UpdateKind.NONE, UpdateKind.REMOVED -> emptyList()
                 UpdateKind.CARD -> listOfNotNull(c.card)
                 UpdateKind.CONFIG -> listOfNotNull(c.config, c.card)
-                UpdateKind.MODEL -> if (c.glas != null) c.files else listOfNotNull(c.model, c.config, c.card)
+                UpdateKind.MODEL -> if (c.own != null) c.files else listOfNotNull(c.model, c.config, c.card)
             }
         }
 }
@@ -203,9 +216,9 @@ class Catalog(val sha: String, val voices: List<CatalogVoice>) {
     fun diff(v: InstalledVoice): VoiceUpdate {
         val c = resolve(v.catalogKey) ?: resolve(v.key) ?: return VoiceUpdate(v.key, null, UpdateKind.REMOVED)
         val model = c.model!!
-        if (c.glas != null) {
+        c.own?.let { own ->
             // An older catalog entry (e.g. a cleared cache) is not an update
-            val same = model.md5 == v.modelMd5 || (v.modelDate > 0 && c.glas.date <= v.modelDate)
+            val same = model.md5 == v.modelMd5 || (v.modelDate > 0 && own.date <= v.modelDate)
             return VoiceUpdate(v.key, c, if (same) UpdateKind.NONE else UpdateKind.MODEL)
         }
         val config = c.config!!

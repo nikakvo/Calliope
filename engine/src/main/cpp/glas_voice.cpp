@@ -9,8 +9,9 @@
 #include <algorithm>
 #include <cmath>
 #include <random>
-#include <set>
 #include <stdexcept>
+
+#include "ort_util.h"
 
 namespace calliope {
 namespace {
@@ -29,47 +30,6 @@ constexpr int kFade = 480;  // 20 ms crossfade between windows
 constexpr int kEndCut = 50;
 constexpr size_t kMaxTokens = 510;
 constexpr double kPi = 3.14159265358979323846;
-
-Ort::Env &ort_env() {
-  static Ort::Env env(ORT_LOGGING_LEVEL_ERROR, "calliope-glas");
-  return env;
-}
-
-template <typename T>
-Ort::Value tensor(std::vector<T> &data, const std::vector<int64_t> &shape) {
-  static const Ort::MemoryInfo mem = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
-  return Ort::Value::CreateTensor<T>(mem, data.data(), data.size(), shape.data(), shape.size());
-}
-
-size_t count(const Ort::Value &v) { return v.GetTensorTypeAndShapeInfo().GetElementCount(); }
-
-std::vector<float> floats(const Ort::Value &v) {
-  const float *p = v.GetTensorData<float>();
-  return {p, p + count(v)};
-}
-
-void expect(bool ok, const char *what) {
-  if (!ok) {
-    throw std::runtime_error(std::string("unexpected model output: ") + what);
-  }
-}
-
-/** A model file of a newer version may have other inputs: refuse it instead of failing later. */
-void check_names(Ort::Session &s, const std::string &file, const std::set<std::string> &in,
-                 const std::set<std::string> &out) {
-  Ort::AllocatorWithDefaultOptions a;
-  std::set<std::string> have;
-  for (size_t i = 0; i < s.GetInputCount(); i++) {
-    have.insert(s.GetInputNameAllocated(i, a).get());
-  }
-  std::set<std::string> gives;
-  for (size_t i = 0; i < s.GetOutputCount(); i++) {
-    gives.insert(s.GetOutputNameAllocated(i, a).get());
-  }
-  if (have != in || !std::includes(gives.begin(), gives.end(), out.begin(), out.end())) {
-    throw std::runtime_error(file + " does not fit this version of Calliope");
-  }
-}
 
 /** Frames x tokens alignment: 1 where a frame belongs to a token. */
 std::vector<float> alignment(const std::vector<int> &d, size_t frames) {
@@ -118,22 +78,6 @@ std::vector<float> unit_mean(const float *x, const std::vector<int32_t> &unit) {
   }
   return out;
 }
-
-void limit_peak(std::vector<float> &w, float gain) {
-  float peak = 0;
-  for (auto &v : w) {
-    v *= gain;
-    peak = std::max(peak, std::abs(v));
-  }
-  if (peak > 0.97f) {
-    const float g = 0.97f / peak;
-    for (auto &v : w) {
-      v *= g;
-    }
-  }
-}
-
-float from_db(float db) { return std::pow(10.0f, db / 20.0f); }
 
 } // namespace
 

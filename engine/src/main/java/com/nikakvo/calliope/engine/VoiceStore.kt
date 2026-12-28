@@ -24,7 +24,7 @@ data class VoiceMeta(
     val importedAt: Long,
     /** Hugging Face commit date of the model file (epoch ms), 0 = unknown. */
     val modelDate: Long = 0,
-    /** Glas BG voices: checksum of every downloaded file by its name in the voice folder. */
+    /** Voices that are not Piper: checksum of every downloaded file by its name in the voice folder. */
     val files: Map<String, String> = emptyMap(),
 ) {
     fun toJson(): JSONObject = JSONObject().put("key", key).put("modelBytes", modelBytes).put("md5", modelMd5)
@@ -114,9 +114,13 @@ class VoiceStore(filesDir: File) {
     private fun load(dir: File, key: String = dir.name, id: String = key): VoiceInfo? {
         val meta = File(dir, META)
         val glas = File(dir, GlasModel.FILE)
-        if (meta.isFile && glas.isFile) return try {
+        val tiny = File(dir, TinyModel.FILE)
+        if (meta.isFile && (glas.isFile || tiny.isFile)) return try {
             val m = JSONObject(meta.readText())
-            VoiceInfo.ofGlas(key, dir, GlasModel.fromJson(JSONObject(glas.readText())), m.optLong("modelBytes"), m.optString("md5")).copy(id = id)
+            val bytes = m.optLong("modelBytes")
+            val md5 = m.optString("md5")
+            (if (glas.isFile) VoiceInfo.ofGlas(key, dir, GlasModel.fromJson(JSONObject(glas.readText())), bytes, md5)
+            else VoiceInfo.ofTiny(key, dir, TinyModel.fromJson(JSONObject(tiny.readText())), bytes, md5)).copy(id = id)
         } catch (e: Exception) {
             null
         }
@@ -209,11 +213,12 @@ class VoiceStore(filesDir: File) {
     }
 
     /**
-     * Installs a downloaded Glas BG voice: [files] by their name in the voice folder (moved, already
-     * verified). The models are loaded once before anything is replaced. [sig] identifies the version.
+     * Installs a downloaded voice that is not a Piper one: [files] by their name in the voice folder
+     * (moved, already verified). [check] loads the models once before anything is replaced; [description]
+     * is the file that tells the kind of voice (name and content). [sig] identifies the version.
      */
-    fun installGlas(
-        key: String, files: Map<String, File>, model: GlasModel, oids: Map<String, String>, sig: String, card: String, source: VoiceSource, asPending: Boolean,
+    fun installOwn(
+        key: String, files: Map<String, File>, description: Pair<String, JSONObject>, check: (File) -> Unit, oids: Map<String, String>, sig: String, card: String, source: VoiceSource, asPending: Boolean,
     ): VoiceInfo {
         require(KEY_RE.matches(key)) { "invalid voice name: $key" }
         val tmp = File(root, ".import-$key").apply { deleteRecursively(); mkdirs() }
@@ -221,12 +226,12 @@ class VoiceStore(filesDir: File) {
             // Moved back on failure: a retry must not download them again
             files.forEach { (name, f) -> moveFile(f, File(tmp, name)) }
             try {
-                GlasModel.check(tmp, model)
+                check(tmp)
             } catch (e: Exception) {
                 files.forEach { (name, f) -> moveFile(File(tmp, name), f) }
                 throw e
             }
-            File(tmp, GlasModel.FILE).writeText(model.toJson().toString())
+            File(tmp, description.first).writeText(description.second.toString())
             File(tmp, CARD).writeText(card)
             val meta = VoiceMeta(
                 key = key, modelBytes = files.keys.sumOf { File(tmp, it).length() }, modelMd5 = sig, configBytes = 0, configMd5 = "", cardMd5 = "",

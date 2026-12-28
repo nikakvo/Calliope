@@ -10,60 +10,9 @@
 #include <vector>
 
 #include "glas_voice.h"
+#include "jni_util.h"
 
-using calliope::GlasStress;
-using calliope::GlasVoice;
-
-namespace {
-
-std::string jstr(JNIEnv *env, jstring s) {
-  const char *c = env->GetStringUTFChars(s, nullptr);
-  std::string r(c != nullptr ? c : "");
-  if (c != nullptr) {
-    env->ReleaseStringUTFChars(s, c);
-  }
-  return r;
-}
-
-void throw_java(JNIEnv *env, const std::string &msg) {
-  if (!env->ExceptionCheck()) {
-    env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), msg.c_str());
-  }
-}
-
-std::vector<int64_t> longs(JNIEnv *env, jlongArray a) {
-  std::vector<int64_t> v(static_cast<size_t>(env->GetArrayLength(a)));
-  env->GetLongArrayRegion(a, 0, static_cast<jsize>(v.size()), reinterpret_cast<jlong *>(v.data()));
-  return v;
-}
-
-std::vector<int32_t> ints(JNIEnv *env, jintArray a) {
-  std::vector<int32_t> v(static_cast<size_t>(env->GetArrayLength(a)));
-  env->GetIntArrayRegion(a, 0, static_cast<jsize>(v.size()), v.data());
-  return v;
-}
-
-std::vector<float> floats(JNIEnv *env, jfloatArray a) {
-  std::vector<float> v(static_cast<size_t>(env->GetArrayLength(a)));
-  env->GetFloatArrayRegion(a, 0, static_cast<jsize>(v.size()), v.data());
-  return v;
-}
-
-std::vector<uint8_t> bools(JNIEnv *env, jbooleanArray a) {
-  std::vector<uint8_t> v(static_cast<size_t>(env->GetArrayLength(a)));
-  env->GetBooleanArrayRegion(a, 0, static_cast<jsize>(v.size()), v.data());
-  return v;
-}
-
-jintArray to_java(JNIEnv *env, const std::vector<int32_t> &v) {
-  jintArray a = env->NewIntArray(static_cast<jsize>(v.size()));
-  if (a != nullptr) {
-    env->SetIntArrayRegion(a, 0, static_cast<jsize>(v.size()), v.data());
-  }
-  return a;
-}
-
-} // namespace
+using namespace calliope;
 
 extern "C" {
 
@@ -71,17 +20,7 @@ JNIEXPORT jlong JNICALL Java_com_nikakvo_calliope_engine_GlasNative_nCreate(
     JNIEnv *env, jclass, jint kind, jstring dir, jint threads, jobjectArray keys, jobjectArray values,
     jlongArray text_ids, jlongArray sound_ids, jfloatArray mean_hz, jfloatArray gain_db) {
   try {
-    Ort::SessionOptions o;
-    o.SetIntraOpNumThreads(threads);
-    o.SetInterOpNumThreads(1);
-    o.DisableCpuMemArena();
-    for (jsize i = 0; i < env->GetArrayLength(keys); i++) {
-      auto *k = static_cast<jstring>(env->GetObjectArrayElement(keys, i));
-      auto *v = static_cast<jstring>(env->GetObjectArrayElement(values, i));
-      o.AddConfigEntry(jstr(env, k).c_str(), jstr(env, v).c_str());
-      env->DeleteLocalRef(k);
-      env->DeleteLocalRef(v);
-    }
+    const auto o = session_options(env, threads, keys, values);
     const auto t = longs(env, text_ids);
     const auto s = longs(env, sound_ids);
     const auto m = floats(env, mean_hz);
@@ -89,12 +28,12 @@ JNIEXPORT jlong JNICALL Java_com_nikakvo_calliope_engine_GlasNative_nCreate(
     if (t.empty() || s.size() != t.size() || m.size() != t.size() || g.size() != t.size()) {
       throw std::runtime_error("bad speaker table");
     }
-    std::vector<calliope::GlasSpeaker> speakers;
+    std::vector<GlasSpeaker> speakers;
     for (size_t i = 0; i < t.size(); i++) {
       speakers.push_back({t[i], s[i], m[i], g[i]});
     }
     return reinterpret_cast<jlong>(
-        new GlasVoice(static_cast<calliope::GlasKind>(kind), jstr(env, dir), o, std::move(speakers)));
+        new GlasVoice(static_cast<GlasKind>(kind), jstr(env, dir), o, std::move(speakers)));
   } catch (const std::exception &e) {
     throw_java(env, std::string("voice load failed: ") + e.what());
   }
@@ -107,7 +46,7 @@ JNIEXPORT jintArray JNICALL Java_com_nikakvo_calliope_engine_GlasNative_nStart(
   auto &v = *reinterpret_cast<GlasVoice *>(p);
   try {
     const auto ws = bools(env, word_space);
-    const calliope::GlasSentence s{longs(env, ids), ints(env, word), ints(env, syllable),
+    const GlasSentence s{longs(env, ids), ints(env, word), ints(env, syllable),
                                    std::vector<bool>(ws.begin(), ws.end())};
     return to_java(env, v.start(s, speaker, static_cast<double>(speed), streaming != 0));
   } catch (const std::exception &e) {
@@ -126,11 +65,7 @@ JNIEXPORT jfloatArray JNICALL Java_com_nikakvo_calliope_engine_GlasNative_nNext(
     if (!v.next(s)) {
       return nullptr;
     }
-    jfloatArray a = env->NewFloatArray(static_cast<jsize>(s.size()));
-    if (a != nullptr) {
-      env->SetFloatArrayRegion(a, 0, static_cast<jsize>(s.size()), s.data());
-    }
-    return a;
+    return to_java(env, s);
   } catch (const std::exception &e) {
     v.clear();
     if (!v.cancelled()) {

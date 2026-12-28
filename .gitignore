@@ -12,6 +12,8 @@ native/out/
 engine/src/main/jniLibs/
 engine/src/main/assets/espeak-ng-data.zip
 engine/src/main/assets/espeak-ng-data.version
+engine/src/main/assets/espeak-ng-data-152.zip
+engine/src/main/assets/espeak-ng-data-152.version
 engine/src/main/assets/lid.176.ftz
 # release signing and local build settings (never committed)
 /build.local.env

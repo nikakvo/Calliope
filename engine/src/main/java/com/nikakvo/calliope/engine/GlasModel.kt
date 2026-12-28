@@ -124,7 +124,7 @@ class GlasText(private val asset: (String) -> String, private val espeakData: Fi
 
     /** The sentences of [text] as model input; a very long one comes in parts, cut between words. */
     fun tokens(text: String, rules: GlasRules): List<GlasSymbols.Tokens> {
-        val f = frontends.getOrPut(rules) { GlasFrontend(data, rules) { PiperNative.nEnglishIpa(espeakData.path, it) } }
+        val f = frontends.getOrPut(rules) { GlasFrontend(data, rules) { PiperNative.nIpa(espeakData.path, "en-us", it, '\u0000') } }
         var rest = f.ipa(text, stress)
         val out = ArrayList<GlasSymbols.Tokens>()
         while (rest.length > MAX_SYMBOLS) {

@@ -49,6 +49,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     /** Newest usable versions of the Glas BG voices, and the same test switch as [overrideJson] for them. */
     private val cacheGlas = File(dir, "glas.json")
     private val overrideGlas = File(dir, "override-glas.json")
+    private val tinyVoices by lazy { TinyCatalog.parse(app.assets.open("tiny/voices.json").bufferedReader().use { it.readText() }) }
     private val mutex = Mutex()
 
     private val _state = MutableStateFlow(CatalogState(checkedAt = core.settings.lastCheckAt))
@@ -70,8 +71,8 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         if (_state.value.catalog != null || !cacheJson.isFile || !cacheSha.isFile) return
         try {
             val json = if (overrideJson.isFile) overrideJson.readText().also { Log.w(TAG, "catalog override in use") } else cacheJson.readText()
-            val c = Catalog(cacheSha.readText().trim(), CatalogParser.parse(json) + GlasCatalog.voices(glasReleases()))
-            _state.value = _state.value.copy(catalog = c, modelDates = readDates(c.sha) + glasDates(c))
+            val c = Catalog(cacheSha.readText().trim(), CatalogParser.parse(json) + GlasCatalog.voices(glasReleases()) + tinyVoices)
+            _state.value = _state.value.copy(catalog = c, modelDates = readDates(c.sha) + ownDates(c))
         } catch (e: Exception) {
             Log.w(TAG, "catalog cache unreadable", e)
         }
@@ -105,7 +106,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         return out
     }
 
-    private fun glasDates(c: Catalog): Map<String, Long> = c.voices.mapNotNull { v -> v.glas?.date?.takeIf { it > 0 }?.let { v.key to it } }.toMap()
+    private fun ownDates(c: Catalog): Map<String, Long> = c.voices.mapNotNull { v -> v.own?.date?.takeIf { it > 0 }?.let { v.key to it } }.toMap()
 
     /** Asks the Glas BG repos for newer versions. A repo that does not answer keeps its last known one. */
     private fun refreshGlas(): List<CatalogVoice> {
@@ -161,7 +162,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
                     c = Catalog(sha, CatalogParser.parse(overrideJson.readText()))
                     Log.w(TAG, "catalog override in use: ${c.voices.size} voices")
                 }
-                c = Catalog(sha, c.voices.filter { it.glas == null } + refreshGlas())
+                c = Catalog(sha, c.voices.filter { it.own == null } + refreshGlas() + tinyVoices)
                 // Model dates: fetched once per repo commit (and again only while unknown)
                 var dates = readDates(sha)
                 if (dates.isEmpty()) dates = fetchDates(c)
@@ -169,7 +170,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
                 core.settings.lastSeenSha = sha
                 core.settings.lastCheckAt = now
                 core.settings.lastCheckError = ""
-                _state.value = CatalogState(c, refreshing = false, error = null, checkedAt = now, modelDates = dates + glasDates(c))
+                _state.value = CatalogState(c, refreshing = false, error = null, checkedAt = now, modelDates = dates + ownDates(c))
                 c
             } catch (e: Exception) {
                 val msg = e.message ?: e.toString()
@@ -192,7 +193,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
 
     /** Asks Hugging Face for the model commit dates; empty on any error (no date is ever guessed). */
     private fun fetchDates(c: Catalog): Map<String, Long> = try {
-        val byPath = c.voices.filter { it.glas == null }.mapNotNull { v -> v.model?.let { it.path to v.key } }.toMap()
+        val byPath = c.voices.filter { it.own == null }.mapNotNull { v -> v.model?.let { it.path to v.key } }.toMap()
         val dates = HashMap<String, Long>()
         for (answer in HfClient.pathsInfo(c.sha, byPath.keys.toList())) dates += ModelDates.parse(answer, byPath)
         val o = org.json.JSONObject().put("sha", c.sha).put("dates", org.json.JSONObject(dates as Map<*, *>))
@@ -216,7 +217,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         val meta = core.store.meta(key) ?: return@withContext null
         val c = _state.value.catalog ?: try { refresh() } catch (e: Exception) { return@withContext null }
         val cv = c.resolve(meta.catalogKey) ?: c.resolve(key) ?: return@withContext null
-        if (cv.glas != null) return@withContext null
+        if (cv.own != null) return@withContext null
         for (sha in listOf(meta.repoSha, c.sha).filter { it.isNotEmpty() }.distinct()) {
             try {
                 val data = HfClient.bytes(sha, cv.samplePath(0))
@@ -234,6 +235,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
     /** MODEL_CARD of a catalog voice at the catalog commit (cached by md5; a few hundred bytes). */
     suspend fun card(v: CatalogVoice, sha: String): String = withContext(Dispatchers.IO) {
         v.glas?.let { return@withContext GlasCatalog.card(it) }
+        v.tiny?.let { return@withContext TinyCatalog.card(it, v.repo) }
         val f = v.card ?: throw IllegalStateException("this voice has no model card")
         val cached = File(cardsDir, "${v.key}-${f.md5}")
         if (cached.isFile) return@withContext cached.readText()
