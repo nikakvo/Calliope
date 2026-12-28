@@ -122,4 +122,10 @@ internal object TinyTables {
         "",
         "",
     )
+    val fa = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : … b t d k ɡ q ʔ f v p s z ʃ ʒ x h tʃ dʒ m n l r j a ɑː e o iː uː",
+        "a ɑː e o iː uː",
+        "",
+        "",
+    )
 }

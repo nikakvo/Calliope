@@ -14,7 +14,8 @@ package com.nikakvo.calliope.text
  * Returns an empty string when nothing speakable is left.
  */
 object TextCleaner {
-    private val invisible = Regex("[\u00AD\u200B\u200C\u200D\u2060\uFEFF]")
+    /** The joiner between two Arabic letters stays: in Persian it parts a word ("mi-ravam"). */
+    private val invisible = Regex("[\u00AD\u200B\u200D\u2060\uFEFF]|(?<![\u0600-\u06FF])\u200C|\u200C(?![\u0600-\u06FF])")
     private val spaces = Regex("[\\t\\x0B\\f\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000 ]+")
     private val lineBreaks = Regex("\\s*(\\r\\n|\\r|\\n|\\u2028|\\u2029)\\s*")
     private val repeatedPunct = Regex("([.!?\u2026,;:])(?:\\s+[.!?\u2026,;:])+")

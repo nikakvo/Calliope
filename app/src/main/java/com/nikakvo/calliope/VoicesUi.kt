@@ -243,8 +243,7 @@ fun VoicesTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> U
                     Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp, top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         val sp = remember(v.key, loadTimes, loadedIds) { core.speeds.get(v.key) }
                         if (sp?.slow == true) {
-                            WarnBox("Too slow for smooth reading on this phone (RTF ${sp.rtf?.let { "%.2f".format(Locale.US, it) } ?: "-"}" +
-                                (sp.firstChunkMs?.let { ", first audio ${it.toInt()} ms" } ?: "") + "). A medium or low voice reads without gaps.")
+                            WarnBox("May be too slow for smooth reading on this phone (RTF ${"%.2f".format(Locale.US, sp.rtf)}). A medium or low voice reads without gaps.")
                         }
                         if (v.numSpeakers > 1) {
                             val s = core.settings.speakerFor(v.key)

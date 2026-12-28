@@ -607,5 +607,42 @@
     "sample": "uz/samples/man.wav"
    }
   ]
+ },
+ {
+  "key": "fa_IR-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "fa",
+  "language": "fa_IR",
+  "native": "فارسی",
+  "english": "Farsi",
+  "country": "Iran",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "a40e5e5b8a835b3975c1b24aac5fc2747961cd79",
+  "path": "fa/model.onnx",
+  "size": 21339603,
+  "sha256": "499009d37e9487c5716abc5f1de2c1d69820ce8dad62adc089949f7fd28d74f4",
+  "date": "2026-12-28T22:50:50.000Z",
+  "license": "Apache-2.0",
+  "credit": "oddadmix, exported to ONNX; readings by persian-g2p-tiny of mehdi-hf (MIT)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": -4.5,
+    "sample": "fa/samples/man.wav"
+   },
+   {
+    "name": "Woman",
+    "gain": 19.1,
+    "sample": "fa/samples/woman.wav"
+   }
+  ],
+  "extra": [
+   {
+    "path": "fa/g2p.onnx",
+    "size": 17006964,
+    "sha256": "4fda5322faa1f8883c0efda1297a932463c541ba9fd89b1a5e882b94ddcfadb8"
+   }
+  ]
  }
 ]

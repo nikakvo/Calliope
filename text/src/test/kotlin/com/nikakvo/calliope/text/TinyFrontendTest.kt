@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("el", "en", "es", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "tr", "ur", "uz", "zh")
+    private val ids = listOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt-br", "ru", "si", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -43,7 +43,7 @@ class TinyFrontendTest {
     }
 
     @Test fun longTextComesInParts() {
-        for (id in ids) {
+        for (id in ids - "fa") { // its sounds come from a model, see persian()
             val f = TinyFrontend.of(id, anySound, assets)!!
             val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
@@ -51,6 +51,23 @@ class TinyFrontendTest {
             for (p in parts) assertTrue(p.ids.size <= 302)
             if (id != "en" && id != "zh") assertEquals(4, f.encode("a".repeat(1000), '.').size)
         }
+    }
+
+    @Test fun persian() {
+        assertEquals("سه ممیز صفر پنج", PersianNormalizer.normalize("۳٫۰۵"))
+        assertEquals("دوازده مرداد هزار و چهارصد و دو", PersianNormalizer.normalize("۱۴۰۲/۰۵/۱۲"))
+        assertEquals("ساعت چهارده و سی دقیقه", PersianNormalizer.normalize("ساعت ۱۴:۳۰"))
+        assertEquals("نمی\u200Cدانم کتاب\u200Cها", PersianNormalizer.normalize("نمی دانم کتاب ها"))
+        // The joiner of a Persian word reaches the rules, others are cleaned away
+        assertEquals("می\u200Cروم ab", TextCleaner.clean("می\u200Cروم a\u200Cb"))
+        val asked = ArrayList<Int>()
+        val f = TinyFrontend.of("fa", anySound, Files { _, ids -> asked += ids.size; "mi-e nemidAnam".map { it.code + 3f }.toFloatArray() + 1f })!!
+        assertEquals(listOf("<bos> m iː e <sp> n e m iː d ɑː n a m . <eos>"), names(f, "می\u200Cروم نمی\u200Cدانم"))
+        assertEquals("0 0 1 0 0 0 1 0 0 0 0 0 0 0 0 0", f.encode("می\u200Cروم نمی\u200Cدانم", '.').single().stress.joinToString(" "))
+        // More than the model reads at once: cut between words
+        asked.clear()
+        f.encode(List(200) { "کتاب$it".filter { c -> !c.isDigit() } + "ابپتثجچح"[it % 8] }.joinToString(" "), '.')
+        assertTrue(asked.size > 5 && asked.all { it <= 512 })
     }
 
     @Test fun oddInputNeverFails() {
@@ -129,6 +146,8 @@ class TinyFrontendTest {
                 // English words, numbers with a point or comma, other scripts; the old spelling of a word sounds like the new one here
                 "ml" -> '\u200D' in text || " 4 " in " $answer " || Regex("[A-Za-z]|[0-9][.,][0-9]").containsMatchIn(text)
                 // English words outside the list, a number at the start (the original takes it for a list)
+                // Zeros behind the point, dates and times, which the original reads wrong
+                "fa" -> Regex("[0-9\u06F0-\u06F9][.\u066B/][0\u06F0]|/[0-9\u06F0-\u06F9]+/|[0-9\u06F0-\u06F9]:[0-9\u06F0-\u06F9]").containsMatchIn(text)
                 "hi" -> Regex("^\\d{1,2}[.)]").containsMatchIn(text) || text[0] in '\u0966'..'\u096F' || Regex("[A-Za-z]").containsMatchIn(hindi.normalize(text))
                 else -> false
             }

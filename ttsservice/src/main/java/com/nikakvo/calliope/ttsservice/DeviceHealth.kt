@@ -57,13 +57,14 @@ class ThermalMonitor(context: Context) {
 
 /** Measured speed of one voice on this phone (medians of the last uses). */
 data class VoiceSpeed(val rtf: Double?, val rtfCount: Int, val firstChunkMs: Double?, val firstCount: Int) {
-    /** Too slow for smooth reading on this phone (needs a few real measurements). */
-    val slow: Boolean get() =
-        (rtf != null && rtfCount >= MIN_COUNT && rtf > MAX_RTF) || (firstChunkMs != null && firstCount >= MIN_COUNT && firstChunkMs > MAX_FIRST_MS)
+    /**
+     * Too slow for smooth reading on this phone (needs a few real measurements). Only the RTF counts:
+     * a late first sound delays the start, it makes no gaps.
+     */
+    val slow: Boolean get() = rtf != null && rtfCount >= MIN_COUNT && rtf > MAX_RTF
 
     companion object {
         const val MAX_RTF = 0.3
-        const val MAX_FIRST_MS = 300.0
         const val MIN_COUNT = 3
     }
 }
