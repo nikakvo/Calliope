@@ -40,17 +40,19 @@ class UtterancePlanner(
     fun plan(
         raw: CharSequence, ctx: LanguageContext, stats: DetectionStats? = null,
         rewrite: (String, String) -> String = { t, _ -> t },
-    ): List<Piece> = planMapped(raw, ctx, stats) { t, f -> t.rewritten(rewrite(t.text, f)) }
+    ): List<Piece> = planMapped(raw, ctx, stats, rewrite = { t, f -> t.rewritten(rewrite(t.text, f)) })
 
     /**
      * Plan with languages: with [LanguageContext.detect] the [LanguageSegmenter] decides the
      * language of every run, otherwise runs go by script as in [plan]. [rewrite] turns the
      * text of each piece into what is spoken (normalization, user dictionary) for its language.
-     * Every piece keeps the map to the original text in [Piece.source].
+     * Every piece keeps the map to the original text in [Piece.source]. [cutFirst] is false for a
+     * first piece whose voice starts early also in a long sentence.
      */
     fun planMapped(
         raw: CharSequence, ctx: LanguageContext, stats: DetectionStats? = null,
         rewrite: (MappedText, String) -> MappedText = { t, _ -> t },
+        cutFirst: (Piece) -> Boolean = { true },
     ): List<Piece> {
         val clean = TextCleaner.cleanMapped(raw)
         if (clean.isEmpty()) return emptyList()
@@ -73,7 +75,7 @@ class UtterancePlanner(
                 else if (out.isNotEmpty() && i == r.lastIndex) out[out.lastIndex] = out.last().copy(endsSentence = true)
             }
         }
-        return splitFirst(out)
+        return if (out.isEmpty() || cutFirst(out[0])) splitFirst(out) else out
     }
 
     /**

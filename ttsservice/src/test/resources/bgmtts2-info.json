@@ -1,0 +1,188 @@
+{
+ "sha": "b5385e1f0ed732bcff7d3172445de6f0f3650787",
+ "cardData": {
+  "license": "mit"
+ },
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "blobId": "2db1d4a8efc913deb82002498dde1faefaf052d9",
+   "size": 3042
+  },
+  {
+   "rfilename": "LICENSE",
+   "blobId": "33e0f87730b8047a1fb7fca0e20f1b9d53d5fcd6",
+   "size": 1068
+  },
+  {
+   "rfilename": "README.md",
+   "blobId": "58f58c2469e19c2cc66c25e0ee3767d572ead1d2",
+   "size": 24790
+  },
+  {
+   "rfilename": "bgmtts2-0.4.9-py3-none-any.whl",
+   "blobId": "789e0b149d41b0c693210cd2574b22022c962616",
+   "size": 769625,
+   "lfs": {
+    "sha256": "3aa406ed1999b8b3abf35776b8c3f1fc2256cf3ff1783a1fceea1bdb7b5e7ffa",
+    "size": 769625,
+    "pointerSize": 131
+   }
+  },
+  {
+   "rfilename": "decoder.mix.onnx",
+   "blobId": "537c7208094eec9656d61bec1cc9402123b4a800",
+   "size": 10930184,
+   "lfs": {
+    "sha256": "777e6d3c82a9ccfa9f9ef2d9766d85d3bdd7330955447fd3835c8576b8465103",
+    "size": 10930184,
+    "pointerSize": 133
+   }
+  },
+  {
+   "rfilename": "decoder.onnx",
+   "blobId": "5c5779573a8346d5b854962e62508f4adb9acab0",
+   "size": 37139846,
+   "lfs": {
+    "sha256": "4c12ed692698bbd3beec27059e1a59f02a3d9e0f3b53b6cad4d0820da3d57e39",
+    "size": 37139846,
+    "pointerSize": 133
+   }
+  },
+  {
+   "rfilename": "decoder_gen.mix.onnx",
+   "blobId": "74463566676552446838290435892b9cd8c1c790",
+   "size": 8856197,
+   "lfs": {
+    "sha256": "c38e8deaf56d402db88f66cc9e3b121ff11cc6e5a6dafeefa7dea8db7dfcfb10",
+    "size": 8856197,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "decoder_gen.onnx",
+   "blobId": "ef96687981497ae161c89445fa8fd1f519225532",
+   "size": 32828282,
+   "lfs": {
+    "sha256": "c8691b8417a5fe43cf73b4a6f9c9f6eed033d897c2a9583390897400c47ad17a",
+    "size": 32828282,
+    "pointerSize": 133
+   }
+  },
+  {
+   "rfilename": "decoder_prosody.fp16.onnx",
+   "blobId": "9f41b14c66128a1757983f268e11721ae376d3ef",
+   "size": 2260340,
+   "lfs": {
+    "sha256": "84e8880449c2b1716c27488222dab42b16ba1b884ee4a72bccb5b4033d69a959",
+    "size": 2260340,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "decoder_prosody.onnx",
+   "blobId": "83d323b765306b64f4026d2b4c188fedd90ce44b",
+   "size": 4497917,
+   "lfs": {
+    "sha256": "e3879b1d9807bf30da920d9a5800efd65883ee662f0ea58250119fef6477dfbc",
+    "size": 4497917,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "samples/ad.wav",
+   "blobId": "7427f11a213f51ac180d11f7e80b0b2fbf6a82cb",
+   "size": 978764,
+   "lfs": {
+    "sha256": "c0867ef1a2c9e90fe96e582548fa5e780628f2120e1f59480f51500ec614733a",
+    "size": 978764,
+    "pointerSize": 131
+   }
+  },
+  {
+   "rfilename": "samples/audiobook.wav",
+   "blobId": "970dd065a44f7ff38fd29c713b1fc66b368311b7",
+   "size": 1187564,
+   "lfs": {
+    "sha256": "6b8d38d8b7c0d64d05ce5f62a605d11205235fec9568c07b884c0e16345103ab",
+    "size": 1187564,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "samples/direct_speech.wav",
+   "blobId": "04f245136683b6da7db42fb1fb011fba9d6af5ef",
+   "size": 1176044,
+   "lfs": {
+    "sha256": "118d673d795442bb820cda1d22354227f6cb81f594d3cecc4a0f704da26da7f4",
+    "size": 1176044,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "samples/five_voices.wav",
+   "blobId": "472a5b72ab9e4c08f8e19d055e140df9484f5234",
+   "size": 1267724,
+   "lfs": {
+    "sha256": "29daffefc2b13be88cb11cc5c4fdbdb7221253c7c739cd0a91d69eb0fe504e1c",
+    "size": 1267724,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "samples/samples.json",
+   "blobId": "15910fc96632b62d8b2d91cda0c6c4389775e21e",
+   "size": 10612
+  },
+  {
+   "rfilename": "samples/story.wav",
+   "blobId": "8eecd3a032030fb7ec64b0ec4724c965ee3f4c68",
+   "size": 3255404,
+   "lfs": {
+    "sha256": "74abe444953d791ff8bd8d950c0a4abc9a0d1f6d986fb2b6e501ef89a0bf68a9",
+    "size": 3255404,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "samples/tale.wav",
+   "blobId": "a8961749914698204166548f4c48355985f8c1e0",
+   "size": 1286924,
+   "lfs": {
+    "sha256": "ffed727b6fffd47224d4c07365812ce78e1ead29d1509f3cb048fdeffc14793f",
+    "size": 1286924,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "stress_small.onnx",
+   "blobId": "d0e91457f7c9d1aa6243b47b580555005a154d33",
+   "size": 18430612,
+   "lfs": {
+    "sha256": "608529df8a9050bb18e2c2ba586b0d5bc7aa095ad91cf0c470b20d3cfef6f5c8",
+    "size": 18430612,
+    "pointerSize": 133
+   }
+  },
+  {
+   "rfilename": "text.fp16.onnx",
+   "blobId": "b67e8ffdb635a5e71f248066ccbe74dd1251ecb5",
+   "size": 3924432,
+   "lfs": {
+    "sha256": "c15474d6576b480438502b0225dc94c20536b4df3e77ed5470d349c1c3e0a598",
+    "size": 3924432,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "text.onnx",
+   "blobId": "8854fafb444ec45c7657b69b6187cf80d4079f6f",
+   "size": 7832219,
+   "lfs": {
+    "sha256": "b142c5e6d345ea62fd8f7e3773a36f14c9fdfbf58e57679345b3d979cf6e7a2d",
+    "size": 7832219,
+    "pointerSize": 132
+   }
+  }
+ ]
+}

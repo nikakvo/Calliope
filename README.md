@@ -5,7 +5,7 @@
 # Calliope
 
 Calliope is an offline text-to-speech engine for Android built on [Piper](https://github.com/OHF-Voice/piper1-gpl)
-voices. It works as the system text-to-speech engine, so book readers (Librera, Moon+ Reader and others),
+voices, with the Glas BG voices for Bulgarian. It works as the system text-to-speech engine, so book readers (Librera, Moon+ Reader and others),
 TalkBack, navigation apps and every other app that uses Android text-to-speech can speak with it. It is an
 engine, not a reader app: you keep reading in the app you like, and Calliope does the speaking.
 
@@ -22,6 +22,8 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
   text-to-speech.
 - **Piper voices catalog**: every voice of [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices),
   with samples. Nothing is downloaded until you pick a voice.
+- **Glas BG voices for Bulgarian**: three generations by [Mony Dochev](https://huggingface.co/monydochev) with
+  five or six speakers each (women and men), correct word stress and intonation over the whole sentence.
 - **Mixed text**: an English quote inside a Bulgarian or Spanish book is read by an English voice. Runs in
   another script are found by their letters; same-script quotes by the fastText language model on the phone.
   It can be turned off.
@@ -56,6 +58,12 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
 - The APK contains no voices. The Catalog tab lists every voice of
   [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) with search, language filter and
   samples. Downloads resume after a network loss and every file is checked against the catalog checksum.
+- Glas BG (Bulgarian, in the same catalog): **Glas BG 2** ([bgmtts2](https://huggingface.co/monydochev/bgmtts2),
+  32 MB, 5 speakers) starts speaking first, **Glas BG 3** ([bgmtts3](https://huggingface.co/monydochev/bgmtts3),
+  35 MB, 6 speakers) also has English sounds, **Glas BG 3 Fast**
+  ([bgmtts3-fast](https://huggingface.co/monydochev/bgmtts3-fast), 50 MB, 6 speakers) needs the least CPU time.
+  The speaker is chosen on the voice card. New versions are offered like those of the Piper voices; one that needs
+  a newer Calliope is only announced.
 - One voice per language is used for reading; you choose it on the voice card ("Used for ...").
 - Updates: Calliope checks the voice repository (only its commit, a few KB; the list is fetched again only
   when it changed). A changed config or model card downloads only that small file; a retrained model is
@@ -128,9 +136,10 @@ matching `piper-tts` wheel. The fastText 0.9.2 sources used for language detecti
 
 Project layout:
 
-- `engine` - libpiper through JNI, voice store and import (each model is split into encoder and decoder for
+- `engine` - libpiper and the Glas BG synthesis through JNI, voice store and import (each model is split into encoder and decoder for
   streaming), audio processing (silence trim, resampling, speed and pitch).
-- `text` - text cleanup, sentence splitting, language runs and detection, normalization, user dictionary.
+- `text` - text cleanup, sentence splitting, language runs and detection, normalization, user dictionary, Glas BG
+  text rules (their word lists are made by `tools/glas-assets.py`).
   Plain Kotlin, unit tested.
 - `ttsservice` - the Android `TextToSpeechService`, voice selection, warm voices, catalog, downloads,
   updates, settings.
@@ -143,11 +152,13 @@ Calliope is licensed under **GPL-3.0-or-later** (see [LICENSE](LICENSE)).
 
 - libpiper ([OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)) and espeak-ng: GPL-3.0
 - ONNX Runtime and the fastText code: MIT
+- Glas BG text rules, word lists and synthesis code (ported), Copyright (c) 2026 Mony Dochev: MIT
 - fastText language model lid.176 ([fasttext.cc](https://fasttext.cc/docs/en/language-identification.html)):
   CC BY-SA 3.0, shipped unchanged as a separate asset
 - Sonic (speed and pitch) and AndroidX: Apache-2.0
 - Test sentences (from rhasspy/piper-samples, mostly Wikipedia text): CC BY-SA 4.0
-- Voices: each voice has its own license, shown on its card and in its MODEL_CARD on Hugging Face
+- Voices: each voice has its own license, shown on its card and in its MODEL_CARD on Hugging Face. Glas BG 2 and 3: MIT.
+  Glas BG 3 Fast: CC BY 4.0, by Mony Dochev, adapted from Kartoffel-TinyVoca-v0.4 by Sebastian Bodza
 
 Settings -> About & licenses in the app lists every component with its full license text.
 

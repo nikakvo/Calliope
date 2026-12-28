@@ -9,6 +9,7 @@ import android.os.SystemClock
 import com.nikakvo.calliope.engine.CpuInfo
 import com.nikakvo.calliope.engine.EngineConfig
 import com.nikakvo.calliope.engine.EspeakData
+import com.nikakvo.calliope.engine.GlasText
 import com.nikakvo.calliope.engine.Memory
 import com.nikakvo.calliope.engine.PiperEngine
 import com.nikakvo.calliope.engine.ProcInfo
@@ -28,6 +29,7 @@ import java.io.File
  * Measurements over adb (root, the activity is not exported):
  *   am start -n com.nikakvo.calliope/.BenchActivity --es name NAME --ei threads 4
  *     [--es voices k1,k2] [--es config "key=value;key=value"] [--ez pin true] [--ez purge true] [--ei runs 5]
+ *     [--es say TEXT]: also writes TEXT as files/bench/KEY-SPEAKER.f32 (raw float samples) for every speaker
  * Uses its own engine (not the TTS service's) and writes files/bench/NAME.json.
  */
 class BenchActivity : Activity() {
@@ -64,7 +66,7 @@ class BenchActivity : Activity() {
     ) {
         res.put("pss_start_kb", Memory.pssKb())
         val espeak = EspeakData.ensure(this)
-        val engine = PiperEngine(espeak, EngineConfig(threads, pin, cfg, purge))
+        val engine = PiperEngine(espeak, EngineConfig(threads, pin, cfg, purge), GlasText.from(this, espeak))
         val only = intent.getStringExtra("voices")?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }
         val voices = VoiceStore(filesDir).list().filter { only == null || it.key in only }
         val loads = JSONObject()
@@ -85,6 +87,17 @@ class BenchActivity : Activity() {
                 "long" to "When the sun finally rose above the peaks, the shepherds drove their flocks up to the high meadows, where the grass was still wet with dew.",
             ),
         )
+        intent.getStringExtra("say")?.let { text ->
+            for (v in voices) for (s in 0 until v.numSpeakers) {
+                val buf = java.io.ByteArrayOutputStream()
+                engine.synthesize(text, v.key, SynthOptions(speaker = s)).collect { c ->
+                    val b = java.nio.ByteBuffer.allocate(4 * c.samples.size).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                    b.asFloatBuffer().put(c.samples)
+                    buf.write(b.array())
+                }
+                File(outDir, "${v.key}-$s.f32").writeBytes(buf.toByteArray())
+            }
+        }
         val tests = JSONArray()
         for (v in voices) {
             val list = texts[v.family] ?: continue

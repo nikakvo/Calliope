@@ -5,6 +5,7 @@ package com.nikakvo.calliope.ttsservice.catalog
 
 import android.content.Context
 import android.util.Log
+import com.nikakvo.calliope.engine.GlasModel
 import com.nikakvo.calliope.engine.VoiceSource
 import com.nikakvo.calliope.engine.VoiceStore
 import com.nikakvo.calliope.ttsservice.CalliopeCore
@@ -40,13 +41,16 @@ data class DownloadTask(
     val sha: String,
     val kind: UpdateKind?,
     val files: List<CatalogFile>,
+    val repo: String = HfClient.REPO,
+    val glas: GlasEntry? = null,
 ) {
     val isUpdate get() = kind != null
     val total get() = files.sumOf { it.size }
 
     fun toJson(): JSONObject = JSONObject().put("key", key).put("catalogKey", catalogKey).put("sha", sha)
         .put("kind", kind?.name ?: "INSTALL")
-        .put("files", JSONArray().apply { files.forEach { put(JSONObject().put("path", it.path).put("size", it.size).put("md5", it.md5)) } })
+        .put("files", JSONArray().apply { files.forEach { put(JSONObject().put("path", it.path).put("size", it.size).put("md5", it.md5).put("oid", it.oid).put("saveAs", it.saveAs)) } })
+        .put("repo", repo).put("glas", glas?.toJson())
 
     companion object {
         fun fromJson(o: JSONObject): DownloadTask {
@@ -56,7 +60,9 @@ data class DownloadTask(
                 catalogKey = o.getString("catalogKey"),
                 sha = o.getString("sha"),
                 kind = o.optString("kind").let { k -> if (k == "INSTALL") null else UpdateKind.valueOf(k) },
-                files = List(a.length()) { i -> a.getJSONObject(i).let { CatalogFile(it.getString("path"), it.getLong("size"), it.getString("md5")) } },
+                files = List(a.length()) { i -> a.getJSONObject(i).let { CatalogFile(it.getString("path"), it.getLong("size"), it.getString("md5"), it.optString("oid"), it.optString("saveAs")) } },
+                repo = o.optString("repo").ifEmpty { HfClient.REPO },
+                glas = o.optJSONObject("glas")?.let { GlasEntry.fromJson(it) },
             )
         }
     }
@@ -104,11 +110,11 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
 
     /** Installs a catalog voice (as [installKey], default its catalog key). */
     fun enqueueInstall(v: CatalogVoice, sha: String, installKey: String = v.key) =
-        enqueue(DownloadTask(installKey, v.key, sha, null, listOfNotNull(v.model, v.config, v.card)))
+        enqueue(DownloadTask(installKey, v.key, v.sha.ifEmpty { sha }, null, if (v.glas != null) v.files else listOfNotNull(v.model, v.config, v.card), v.repo, v.glas))
 
     fun enqueueUpdate(u: VoiceUpdate, sha: String) {
         val c = u.catalog ?: return
-        enqueue(DownloadTask(u.installedKey, c.key, sha, u.kind, u.files))
+        enqueue(DownloadTask(u.installedKey, c.key, c.sha.ifEmpty { sha }, u.kind, u.files, c.repo, c.glas))
     }
 
     private fun enqueue(t: DownloadTask) {
@@ -182,8 +188,10 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
                 val done = File(dir, f.name)
                 if (done.isFile && done.length() == f.size) { before += f.size; continue }
                 val part = File(dir, f.name + ".part")
+                // A file that an installed voice has already is copied, not downloaded
+                if (f.oid.isNotEmpty() && !part.isFile) core.store.findFile(f.oid)?.copyTo(part)
                 publish(DlPhase.DOWNLOADING, before + (if (part.isFile) part.length() else 0))
-                HfClient.download(t.sha, f.path, part, f.size, isStopped) { have -> publish(DlPhase.DOWNLOADING, before + have) }
+                HfClient.download(t.repo, t.sha, f.path, part, f.size, isStopped) { have -> publish(DlPhase.DOWNLOADING, before + have) }
                 publish(DlPhase.VERIFYING, before + f.size)
                 verify(t, f, part)
                 if (!part.renameTo(done)) throw IOException("cannot store ${f.name}")
@@ -229,6 +237,12 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
 
     private fun verify(t: DownloadTask, f: CatalogFile, part: File) {
         if (part.length() != f.size) throw IOException("${f.name}: size ${part.length()}, expected ${f.size}")
+        if (f.oid.isNotEmpty()) {
+            val oid = if (f.oid.length == 64) VoiceStore.sha256Of(part) else VoiceStore.gitBlobId(part)
+            if (oid == f.oid) return
+            part.delete()
+            throw PermanentDownloadError("${f.name}: checksum mismatch ($oid, expected ${f.oid})")
+        }
         val md5 = VoiceStore.md5Of(part)
         if (md5.equals(f.md5, true)) return
         // voices.json can lag behind a re-upload: check the LFS sha256 of the pinned commit
@@ -243,6 +257,7 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
 
     /** Installs the downloaded files; returns a short description of what happened. */
     private suspend fun installImpl(t: DownloadTask, dir: File): String {
+        if (t.glas != null) return installGlas(t, t.glas, dir)
         fun file(suffix: String) = t.files.firstOrNull { it.name.endsWith(suffix) }?.let { File(dir, it.name) }
         val model = t.files.firstOrNull { it.path.endsWith(".onnx") }?.let { File(dir, it.name) }
         val modelMd5 = t.files.firstOrNull { it.path.endsWith(".onnx") }?.md5
@@ -296,6 +311,17 @@ class DownloadCenter(private val app: Context, private val core: CalliopeCore) {
             }
             else -> return "nothing to do"
         }
+    }
+
+    private suspend fun installGlas(t: DownloadTask, g: GlasEntry, dir: File): String {
+        val store = core.store
+        val files = t.files.associate { it.name to File(dir, it.name) }
+        val oids = t.files.associate { it.name to it.oid }
+        val model = GlasModel.of(g.kind, g.version, files[GlasModel.VOICES]?.readText(), oids[GlasModel.STRESS].orEmpty())
+        val update = t.kind != null
+        fun put() = store.installGlas(t.key, files, model, oids, g.sig, GlasCatalog.card(g), VoiceSource(t.catalogKey, t.sha, g.date), asPending = update)
+        if (!update && store.get(t.key) != null) core.replaceVoice(t.key) { put() } else { put(); core.refreshVoices() }
+        return if (update) "new version downloaded - compare and choose" else "installed"
     }
 
     private fun install(t: DownloadTask, dir: File): String = kotlinx.coroutines.runBlocking { installImpl(t, dir) }

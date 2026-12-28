@@ -9,6 +9,7 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
@@ -31,7 +32,11 @@ class LoadedVoice(val info: VoiceInfo, val handle: Long, val defaults: FloatArra
  * libpiper engine. All native calls run on one engine thread (pinned to the
  * big cores); ONNX Runtime adds its own intra-op threads, also pinned.
  */
-class PiperEngine(private val espeakData: File, val config: EngineConfig) : SpeechEngine {
+class PiperEngine(
+    private val espeakData: File, val config: EngineConfig,
+    /** Text rules and the shared stress model of the Glas BG voices. */
+    private val glasText: GlasText? = null,
+) : SpeechEngine {
 
     private val thread = Executors.newSingleThreadExecutor { r ->
         Thread({
@@ -60,17 +65,26 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
             values += List(config.threads - 1) { range }.joinToString(";")
         }
         for ((k, v) in config.sessionConfig) { keys += k; values += v }
-        addAlignmentOnce(info)
+        if (info.glas == null) addAlignmentOnce(info)
         val t0 = SystemClock.elapsedRealtime()
-        val h = PiperNative.nCreate(
+        val h = if (info.glas != null) createGlas(info, info.glas, keys, values) else PiperNative.nCreate(
             info.modelPath.path, info.configFile.path, espeakData.path, config.threads,
             keys.toTypedArray(), values.toTypedArray(),
         )
-        val lv = LoadedVoice(info, h, PiperNative.nDefaults(h), SystemClock.elapsedRealtime() - t0)
+        val defaults = if (info.glas != null) floatArrayOf(1f, 0f, 0f) else PiperNative.nDefaults(h)
+        val lv = LoadedVoice(info, h, defaults, SystemClock.elapsedRealtime() - t0)
         voices[info.id] = lv
         if (config.purgeAfterSynthesis) PiperNative.nPurge()
         lv
     }
+
+    private fun createGlas(info: VoiceInfo, m: GlasModel, keys: List<String>, values: List<String>): Long {
+        val text = glasText ?: throw IllegalStateException("no text rules for ${info.key}")
+        text.loadStress(File(info.dir, GlasModel.STRESS), m.stressId)
+        return GlasModel.create(info.dir, m, config.threads, keys, values)
+    }
+
+    private fun free(v: LoadedVoice) = if (v.info.glas != null) GlasNative.nFree(v.handle) else PiperNative.nFree(v.handle)
 
     /**
      * Voices split before 0.3.1 have no phoneme durations output (needed for the word
@@ -86,14 +100,15 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
     }
 
     suspend fun unload(key: String) = withContext(dispatcher) {
-        voices.remove(key)?.let { PiperNative.nFree(it.handle) }
+        voices.remove(key)?.let { free(it) }
         if (config.purgeAfterSynthesis) PiperNative.nPurge()
     }
 
     suspend fun close() {
         withContext(dispatcher) {
-            voices.values.forEach { PiperNative.nFree(it.handle) }
+            voices.values.forEach { free(it) }
             voices.clear()
+            glasText?.close()
         }
         thread.shutdown()
     }
@@ -108,12 +123,13 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
      * The cancelled flow ends at once instead of after the current sentence.
      */
     fun cancelRunning() {
-        running?.let { PiperNative.nCancel(it.handle) }
+        running?.let { if (it.info.glas != null) GlasNative.nCancel(it.handle) else PiperNative.nCancel(it.handle) }
     }
 
     override fun synthesize(text: String, voiceKey: String, options: SynthOptions): Flow<PcmChunk> = flow {
         val v = voices[voiceKey] ?: throw IllegalStateException("voice not loaded: $voiceKey")
         currentCoroutineContext().ensureActive()
+        if (v.info.glas != null) { speakGlas(text, v, v.info.glas, options); return@flow }
         val length = v.defaults[0] * options.lengthFactor
         running = v
         try {
@@ -140,6 +156,42 @@ class PiperEngine(private val espeakData: File, val config: EngineConfig) : Spee
             running = null
         }
     }.flowOn(dispatcher)
+
+    private suspend fun FlowCollector<PcmChunk>.speakGlas(text: String, v: LoadedVoice, m: GlasModel, options: SynthOptions) {
+        GlasNative.nReset(v.handle)
+        running = v
+        try {
+            var startNs = System.nanoTime()
+            val parts = glasText!!.tokens(text, m.kind.rules)
+            var setup = (System.nanoTime() - startNs) / 1e6
+            for ((i, t) in parts.withIndex()) {
+                currentCoroutineContext().ensureActive()
+                val samples = GlasNative.nStart(
+                    v.handle, t.ids, t.word, t.syllable, t.wordSpace, options.speaker, 1f / options.lengthFactor, options.streaming && i == 0,
+                ) ?: break
+                var first = true
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val a = GlasNative.nNext(v.handle) ?: break
+                    val now = System.nanoTime()
+                    // Word timing: only for a text said in one part. Twice per symbol, as Piper's id + pad
+                    val timed = first && parts.size == 1
+                    emit(
+                        PcmChunk(
+                            a, v.info.sampleRate, (now - startNs) / 1e6, PiperNative.nCurrentCpu(), setup,
+                            if (timed) IntArray(2 * t.chars.size) { t.chars[it / 2].code } else null,
+                            if (timed) IntArray(2 * samples.size) { if (it % 2 == 0) samples[it / 2] else 0 } else null,
+                        ),
+                    )
+                    first = false
+                    setup = 0.0
+                    startNs = System.nanoTime()
+                }
+            }
+        } finally {
+            running = null
+        }
+    }
 
     companion object {
         /** Marker file in a voice directory: the encoder has the phoneme durations output. */

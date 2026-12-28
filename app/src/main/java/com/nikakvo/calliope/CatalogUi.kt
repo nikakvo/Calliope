@@ -80,8 +80,8 @@ fun downloadLine(s: DownloadState): String = when (s.phase) {
     DlPhase.QUEUED -> "Queued" + if (s.bytesDone > 0) " - ${mb(s.bytesDone)} of ${mb(s.bytesTotal)} already here" else ""
     DlPhase.WAITING_NETWORK -> "${s.error ?: "Waiting for network"} - ${mb(s.bytesDone)} of ${mb(s.bytesTotal)}"
     DlPhase.DOWNLOADING -> "Downloading ${mb(s.bytesDone)} of ${mb(s.bytesTotal)} (${s.bytesDone * 100 / maxOf(1, s.bytesTotal)}%)"
-    DlPhase.VERIFYING -> "Checking md5 - ${mb(s.bytesDone)} of ${mb(s.bytesTotal)}"
-    DlPhase.INSTALLING -> "Installing (splitting the model for streaming)"
+    DlPhase.VERIFYING -> "Verifying - ${mb(s.bytesDone)} of ${mb(s.bytesTotal)}"
+    DlPhase.INSTALLING -> "Installing"
     DlPhase.DONE -> "Done: ${s.result ?: "installed"}"
     DlPhase.FAILED -> "Failed: ${s.error ?: "unknown error"}"
 }
@@ -169,7 +169,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                         CircularProgressIndicator(Modifier.size(22.dp), color = c.tabCatalog, strokeWidth = 2.5.dp)
                         Text("Loading the voice catalog...", color = c.text, fontSize = 15.sp)
                     }
-                    Secondary("The list of Piper voices comes from Hugging Face (rhasspy/piper-voices).")
+                    Secondary("The voices come from Hugging Face: Piper (rhasspy/piper-voices) and Glas BG (monydochev).")
                 }
             } else {
                 CCard(outline = c.orange.copy(alpha = 0.5f)) {
@@ -325,6 +325,7 @@ private fun CatalogVoiceRow(
                     modelDate?.let { "model ${day(it)}" },
                 )
                 Secondary(parts.joinToString(" - "))
+                v.glas?.newer?.let { Secondary("version $it needs a newer Calliope", color = c.textSecondary) }
                 when {
                     waitsForChoice -> Secondary("new version downloaded - compare it in Voices", color = c.info)
                     hasUpdate && skipped -> Secondary("newer version skipped", color = c.textSecondary)
@@ -332,12 +333,13 @@ private fun CatalogVoiceRow(
                     installedKey != null -> Secondary(if (installedKey != v.key) "installed as $installedKey" else "installed", color = c.green)
                 }
             }
+            // Glas BG: one sample with all speakers, from the voice's own repo
             val id = "${v.key}#$speaker"
             val playing = sampleId == id
             CircleIconButton(
                 if (playing) CIcons.Stop else CIcons.Play,
                 if (playing) "Stop sample of ${v.name}" else "Play sample of ${v.name}",
-                onClick = { if (playing) samples.stop() else samples.play(id, HfClient.fileUrl(sha, v.samplePath(speaker))) },
+                onClick = { if (playing) samples.stop() else samples.play(id, HfClient.fileUrl(v.sha.ifEmpty { sha }, v.samplePath(speaker), v.repo)) },
                 tint = c.primary,
             )
             when {
@@ -363,7 +365,8 @@ private fun CatalogVoiceRow(
                 },
             )
             Secondary("${v.key} - ${v.languageLabel}")
-            if (v.numSpeakers > 1) {
+            v.glas?.let { Secondary("${v.repo.substringAfter('/')} ${it.version} by Mony Dochev" + if (it.kind == com.nikakvo.calliope.engine.GlasKind.V2) "" else " - with English sounds") }
+            if (v.numSpeakers > 1 && v.glas == null) {
                 LinkText("Sample speaker $speaker" + (v.speakers[speaker]?.let { " ($it)" } ?: "") + " - change", { pickSpeaker = true })
             }
             if (installedKey != null) Secondary("Manage it in the Voices tab.")

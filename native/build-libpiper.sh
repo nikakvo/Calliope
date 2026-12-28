@@ -83,6 +83,9 @@ cp "$ORT_DIR/lib/libonnxruntime.so" "$JNILIBS/"
 # libc++_shared.so is packaged by the engine module's CMake build (ANDROID_STL=c++_shared)
 rm -f "$JNILIBS/libc++_shared.so"
 cp "$SRC/libpiper/include/piper.h" "$OUT/include/"
+# ONNX Runtime headers for the Glas BG engine
+rm -rf "$OUT/include/onnxruntime" && mkdir -p "$OUT/include/onnxruntime"
+cp "$ORT_DIR"/include/* "$OUT/include/onnxruntime/"
 
 echo "== espeak-ng-data from the piper-tts wheel"
 fetch "$WHEEL_URL" "$DL/$WHEEL_NAME" "$WHEEL_SHA256"

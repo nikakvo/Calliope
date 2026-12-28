@@ -9,6 +9,7 @@ import android.os.SystemClock
 import android.util.Log
 import com.nikakvo.calliope.engine.EngineConfig
 import com.nikakvo.calliope.engine.EspeakData
+import com.nikakvo.calliope.engine.GlasText
 import com.nikakvo.calliope.engine.PiperEngine
 import com.nikakvo.calliope.engine.VoiceInfo
 import com.nikakvo.calliope.engine.VoiceStore
@@ -104,6 +105,7 @@ class CalliopeCore private constructor(private val app: Context) {
             val e = PiperEngine(
                 espeak,
                 EngineConfig(threads = settings.threads, sessionConfig = settings.parsedSessionConfig()),
+                GlasText.from(app, espeak),
             )
             val list = store.list()
             _voices.value = list

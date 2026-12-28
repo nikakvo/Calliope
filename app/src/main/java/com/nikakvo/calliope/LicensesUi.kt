@@ -52,6 +52,8 @@ private val components = listOf(
     Component("Sonic (AndroidX Media3 1.11.1)", "Speed and pitch changes", "Apache-2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
     Component("AndroidX, Jetpack Compose, Kotlin, kotlinx.coroutines", "App framework libraries", "Apache-2.0",
         "https://www.apache.org/licenses/LICENSE-2.0"),
+    Component("Glas BG (bgmtts2 0.4.9, bgmtts3 0.1.1)", "Bulgarian text rules, word lists and synthesis code for the Glas BG voices, " +
+        "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
     Component("Example sentences", "Piper test sentences (rhasspy/piper-samples, commit 48a0bbd), mostly the first sentences of " +
         "Wikipedia's article about the rainbow in each language, by Wikipedia contributors", "CC BY-SA 4.0",
         "https://creativecommons.org/licenses/by-sa/4.0/"),
@@ -93,7 +95,7 @@ fun LicensesScreen(core: CalliopeCore) {
             listOf(
                 "GPL-3.0" to "GPL-3.0 (Calliope, Piper, espeak-ng)",
                 "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX)",
-                "MIT" to "MIT (ONNX Runtime, fastText)",
+                "MIT" to "MIT (ONNX Runtime, fastText, Glas BG)",
             ).forEach { (id, label) ->
                 Pill(if (open == id) "Hide $label" else "Show $label", onClick = { open = if (open == id) null else id })
                 if (open == id) fullText?.let { Secondary(it) }
@@ -101,7 +103,7 @@ fun LicensesScreen(core: CalliopeCore) {
         }
         CCard {
             CardTitle("Installed voices")
-            Secondary("From each voice's model card (rhasspy/piper-voices).")
+            Secondary("From each voice's model card.")
             if (voices.isEmpty()) Secondary("No voices installed.")
             voices.sortedBy { it.key }.forEach { v ->
                 val lic = ModelCard.licenses(core.store.card(v.key))

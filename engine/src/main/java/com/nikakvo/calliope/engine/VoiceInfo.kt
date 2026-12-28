@@ -26,12 +26,16 @@ data class VoiceInfo(
     val id: String = key,
     /** Speaker names by id from the config's speaker_id_map (empty for single-speaker voices). */
     val speakerNames: Map<Int, String> = emptyMap(),
+    /** Set for Glas BG voices (own engine, no Piper config). */
+    val glas: GlasModel? = null,
 ) {
     val locale: Locale
         get() {
             val parts = languageCode.split('_', '-')
             return if (parts.size >= 2) Locale(parts[0], parts[1]) else Locale(parts[0])
         }
+    /** The first audio waits for the whole text: a long first sentence is cut (costs some intonation). */
+    val cutLongStart get() = glas == null || glas.kind == GlasKind.FAST
     val configFile get() = File(dir, "$key.onnx.json")
     /** Path libpiper gets; the split files sit next to it, the full model is not kept. */
     val modelPath get() = File(dir, "$key.onnx")
@@ -39,6 +43,13 @@ data class VoiceInfo(
     val decoderFile get() = File(dir, "$key.decoder.onnx")
 
     companion object {
+        fun ofGlas(key: String, dir: File, glas: GlasModel, modelBytes: Long, md5: String) = VoiceInfo(
+            key = key, dir = dir, languageCode = "bg_BG", family = "bg", languageName = "Bulgarian",
+            dataset = key.split('-').getOrElse(1) { key }, quality = key.split('-').getOrElse(2) { "" },
+            sampleRate = 24000, numSpeakers = glas.speakers.size, modelBytes = modelBytes, md5 = md5,
+            speakerNames = glas.speakers.withIndex().associate { (i, s) -> i to s.name }, glas = glas,
+        )
+
         /** Parses a Piper voice config. Throws IllegalArgumentException if it is not one. */
         fun parseConfig(key: String, dir: File, json: String, modelBytes: Long, md5: String): VoiceInfo {
             val o = try { JSONObject(json) } catch (e: Exception) {

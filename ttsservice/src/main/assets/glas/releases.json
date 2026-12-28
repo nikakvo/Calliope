@@ -1,0 +1,89 @@
+{
+ "V2": {
+  "sha": "b5385e1f0ed732bcff7d3172445de6f0f3650787",
+  "version": "0.4.9",
+  "license": "MIT",
+  "date": "2026-12-11T06:01:52.000Z",
+  "sample": "samples/five_voices.wav",
+  "files": [
+   {
+    "path": "text.fp16.onnx",
+    "size": 3924432,
+    "oid": "c15474d6576b480438502b0225dc94c20536b4df3e77ed5470d349c1c3e0a598"
+   },
+   {
+    "path": "decoder_prosody.fp16.onnx",
+    "size": 2260340,
+    "oid": "84e8880449c2b1716c27488222dab42b16ba1b884ee4a72bccb5b4033d69a959"
+   },
+   {
+    "path": "decoder_gen.mix.onnx",
+    "size": 8856197,
+    "oid": "c38e8deaf56d402db88f66cc9e3b121ff11cc6e5a6dafeefa7dea8db7dfcfb10"
+   },
+   {
+    "path": "stress_small.onnx",
+    "size": 18430612,
+    "oid": "608529df8a9050bb18e2c2ba586b0d5bc7aa095ad91cf0c470b20d3cfef6f5c8"
+   }
+  ]
+ },
+ "V3": {
+  "sha": "0aaccbe5fecad26040336184acaf0697d750bde0",
+  "version": "0.1.1",
+  "license": "MIT",
+  "date": "2026-12-11T06:58:45.000Z",
+  "sample": "samples/six_voices.wav",
+  "files": [
+   {
+    "path": "text.fp16.onnx",
+    "size": 4076248,
+    "oid": "a716b9d901e762f11a0b65bb701318ab7bdde9d925413ad3dba2fb25a6cfd27f"
+   },
+   {
+    "path": "prosody.fp16.onnx",
+    "size": 2254050,
+    "oid": "ecb17a46010c1ece57dcbdc9e9dfc641d637fb765b6fe9d8242f4c020afb6a4b"
+   },
+   {
+    "path": "decoder.mix.onnx",
+    "size": 11914402,
+    "oid": "1c91cc599898db507220a416168a0c067735b6e2509c9eee23ee0ca5844c0d38"
+   },
+   {
+    "path": "stress_small.onnx",
+    "size": 18430612,
+    "oid": "608529df8a9050bb18e2c2ba586b0d5bc7aa095ad91cf0c470b20d3cfef6f5c8"
+   },
+   {
+    "path": "voices.json",
+    "size": 382,
+    "oid": "ee698d32d5b55390d421bf5fe4a57ef40159ac9d"
+   }
+  ]
+ },
+ "FAST": {
+  "sha": "d1e139655191155836dcff0b7070c0538a0cce2c",
+  "version": "0.2.0",
+  "license": "CC BY 4.0",
+  "date": "2026-12-18T14:29:37.000Z",
+  "sample": "samples/six_voices.wav",
+  "files": [
+   {
+    "path": "text.q8.onnx",
+    "size": 13961718,
+    "oid": "e1b1597c7e5c7dc8714997986f54ca3e9fa1b2b8c925c320777a8cbbbcd02fc5"
+   },
+   {
+    "path": "sound.q8.onnx",
+    "size": 19477533,
+    "oid": "8d46cbe972de16e656fe47c2040e491312543a26ad1943247d30c669e6361e49"
+   },
+   {
+    "path": "stress_small.onnx",
+    "size": 18430612,
+    "oid": "608529df8a9050bb18e2c2ba586b0d5bc7aa095ad91cf0c470b20d3cfef6f5c8"
+   }
+  ]
+ }
+}

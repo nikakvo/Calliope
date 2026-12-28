@@ -24,11 +24,13 @@ data class VoiceMeta(
     val importedAt: Long,
     /** Hugging Face commit date of the model file (epoch ms), 0 = unknown. */
     val modelDate: Long = 0,
+    /** Glas BG voices: checksum of every downloaded file by its name in the voice folder. */
+    val files: Map<String, String> = emptyMap(),
 ) {
     fun toJson(): JSONObject = JSONObject().put("key", key).put("modelBytes", modelBytes).put("md5", modelMd5)
         .put("configBytes", configBytes).put("configMd5", configMd5).put("cardMd5", cardMd5)
         .put("catalogKey", catalogKey).put("repoSha", repoSha).put("importedAt", importedAt)
-        .put("modelDate", modelDate)
+        .put("modelDate", modelDate).apply { if (files.isNotEmpty()) put("files", JSONObject(files)) }
 
     companion object {
         fun fromJson(o: JSONObject, key: String) = VoiceMeta(
@@ -42,6 +44,7 @@ data class VoiceMeta(
             repoSha = o.optString("repoSha"),
             importedAt = o.optLong("importedAt"),
             modelDate = o.optLong("modelDate"),
+            files = o.optJSONObject("files")?.let { f -> f.keys().asSequence().associateWith { f.getString(it) } } ?: emptyMap(),
         )
     }
 }
@@ -110,6 +113,13 @@ class VoiceStore(filesDir: File) {
 
     private fun load(dir: File, key: String = dir.name, id: String = key): VoiceInfo? {
         val meta = File(dir, META)
+        val glas = File(dir, GlasModel.FILE)
+        if (meta.isFile && glas.isFile) return try {
+            val m = JSONObject(meta.readText())
+            VoiceInfo.ofGlas(key, dir, GlasModel.fromJson(JSONObject(glas.readText())), m.optLong("modelBytes"), m.optString("md5")).copy(id = id)
+        } catch (e: Exception) {
+            null
+        }
         val cfg = File(dir, "$key.onnx.json")
         if (!meta.isFile || !cfg.isFile) return null
         if (!File(dir, "$key.encoder.onnx").isFile || !File(dir, "$key.decoder.onnx").isFile) return null
@@ -198,6 +208,45 @@ class VoiceStore(filesDir: File) {
         }
     }
 
+    /**
+     * Installs a downloaded Glas BG voice: [files] by their name in the voice folder (moved, already
+     * verified). The models are loaded once before anything is replaced. [sig] identifies the version.
+     */
+    fun installGlas(
+        key: String, files: Map<String, File>, model: GlasModel, oids: Map<String, String>, sig: String, card: String, source: VoiceSource, asPending: Boolean,
+    ): VoiceInfo {
+        require(KEY_RE.matches(key)) { "invalid voice name: $key" }
+        val tmp = File(root, ".import-$key").apply { deleteRecursively(); mkdirs() }
+        try {
+            // Moved back on failure: a retry must not download them again
+            files.forEach { (name, f) -> moveFile(f, File(tmp, name)) }
+            try {
+                GlasModel.check(tmp, model)
+            } catch (e: Exception) {
+                files.forEach { (name, f) -> moveFile(File(tmp, name), f) }
+                throw e
+            }
+            File(tmp, GlasModel.FILE).writeText(model.toJson().toString())
+            File(tmp, CARD).writeText(card)
+            val meta = VoiceMeta(
+                key = key, modelBytes = files.keys.sumOf { File(tmp, it).length() }, modelMd5 = sig, configBytes = 0, configMd5 = "", cardMd5 = "",
+                catalogKey = source.catalogKey, repoSha = source.repoSha, importedAt = System.currentTimeMillis(), modelDate = source.modelDate, files = oids,
+            )
+            File(tmp, META).writeText(meta.toJson().toString())
+            if (!asPending) return commit(tmp, File(root, key), key)
+            val dest = pendingDir(key)
+            dest.deleteRecursively()
+            if (!tmp.renameTo(dest)) throw IllegalStateException("cannot store the update of $key")
+            return load(dest, key, "$key@new") ?: throw IllegalStateException("downloaded update cannot be read")
+        } finally {
+            tmp.deleteRecursively()
+        }
+    }
+
+    /** An installed file with this checksum (the Glas BG voices share the word stress model). */
+    fun findFile(oid: String): File? = (root.listFiles() ?: emptyArray()).filter { it.isDirectory && !it.name.startsWith(".") }
+        .firstNotNullOfOrNull { d -> meta(d.name)?.files?.entries?.firstOrNull { it.value == oid }?.let { File(d, it.key) }?.takeIf { it.isFile } }
+
     /** Writes meta.json into [dir]; splits [modelFile] (then deletes it) when given. */
     private fun build(dir: File, key: String, modelFile: File?, modelMd5: String?, source: VoiceSource?, keep: VoiceMeta?) {
         var bytes = keep?.modelBytes ?: 0L
@@ -281,8 +330,12 @@ class VoiceStore(filesDir: File) {
 
         fun sha256Of(f: File): String = digestOf(f, "SHA-256")
 
-        private fun digestOf(f: File, alg: String): String {
+        /** Id git gives to the content of a file. */
+        fun gitBlobId(f: File): String = digestOf(f, "SHA-1", "blob ${f.length()}\u0000")
+
+        private fun digestOf(f: File, alg: String, prefix: String = ""): String {
             val md = MessageDigest.getInstance(alg)
+            md.update(prefix.toByteArray())
             f.inputStream().use { input ->
                 val buf = ByteArray(1 shl 16)
                 while (true) {

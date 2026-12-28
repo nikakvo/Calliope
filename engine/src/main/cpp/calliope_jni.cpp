@@ -19,6 +19,13 @@
 
 #include "onnx_split.h"
 
+// espeak-ng is linked into libpiper and exported by it (speak_lib.h is not installed)
+extern "C" {
+int espeak_Initialize(int output, int buflength, const char *path, int options);
+int espeak_SetVoiceByName(const char *name);
+const char *espeak_TextToPhonemes(const void **textptr, int textmode, int phonememode);
+}
+
 #define LOG_TAG "CalliopeJni"
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
@@ -280,6 +287,35 @@ JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nAddAlign
     err = "alignment output failed";
   }
   return err.empty() ? nullptr : env->NewStringUTF(err.c_str());
+}
+
+// IPA of English text (en-us) from espeak-ng, or null when it cannot be made
+JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nEnglishIpa(
+    JNIEnv *env, jclass, jstring espeak_data, jstring text) {
+  constexpr int kSynchronous = 2; // AUDIO_OUTPUT_SYNCHRONOUS
+  constexpr int kNoExit = 0x8000; // espeakINITIALIZE_DONT_EXIT
+  constexpr int kUtf8 = 1;        // espeakCHARS_UTF8
+  constexpr int kIpa = 2;         // espeakPHONEMES_IPA
+  static bool ready = false;
+  const std::string t = jstr(env, text);
+  std::string out;
+  {
+    std::lock_guard<std::mutex> lock(g_espeak_mutex);
+    if (!ready) {
+      ready = espeak_Initialize(kSynchronous, 0, jstr(env, espeak_data).c_str(), kNoExit) > 0;
+    }
+    if (!ready || espeak_SetVoiceByName("en-us") != 0) {
+      return nullptr;
+    }
+    const void *p = t.c_str();
+    while (p != nullptr) {
+      const char *ph = espeak_TextToPhonemes(&p, kUtf8, kIpa);
+      if (ph != nullptr) {
+        out += (out.empty() ? "" : " ") + std::string(ph);
+      }
+    }
+  }
+  return env->NewStringUTF(out.c_str());
 }
 
 // Return freed heap pages to the system (scudo/jemalloc)

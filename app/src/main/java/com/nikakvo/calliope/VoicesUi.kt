@@ -481,8 +481,8 @@ fun CompareScreen(core: CalliopeCore, key: String, onDone: () -> Unit) {
         CCard {
             CardTitle("What changed", c.info)
             Text(if (modelChanged) "The model was retrained." else "Only the settings file or model card changed.", color = c.text, fontSize = 15.sp)
-            Secondary("Old: model md5 ${oldMeta?.modelMd5?.take(8)}, ${mb(oldMeta?.modelBytes ?: 0)}, commit ${oldMeta?.repoSha?.take(7)?.ifEmpty { "-" }}")
-            Secondary("New: model md5 ${newMeta?.modelMd5?.take(8)}, ${mb(newMeta?.modelBytes ?: 0)}, commit ${newMeta?.repoSha?.take(7)}")
+            Secondary("Old: model ${oldMeta?.modelMd5?.take(8)}, ${mb(oldMeta?.modelBytes ?: 0)}, commit ${oldMeta?.repoSha?.take(7)?.ifEmpty { "-" }}")
+            Secondary("New: model ${newMeta?.modelMd5?.take(8)}, ${mb(newMeta?.modelBytes ?: 0)}, commit ${newMeta?.repoSha?.take(7)}")
             if (licenseChanged) {
                 WarnBox("The license changed. Old: ${oldLic.joinToString("; ").ifEmpty { "not stated" }}. New: ${newLic.joinToString("; ").ifEmpty { "not stated" }}.")
             } else {

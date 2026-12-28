@@ -77,7 +77,9 @@ class UtteranceRenderer(private val core: CalliopeCore) {
     fun plan(text: CharSequence, main: VoiceInfo): UtterancePlan {
         val t0 = System.nanoTime()
         val stats = com.nikakvo.calliope.text.DetectionStats()
-        val pieces = UtterancePlanner().planMapped(text, core.languageContext(main), stats, core.rewriter()).map { p ->
+        val pieces = UtterancePlanner().planMapped(text, core.languageContext(main), stats, core.rewriter()) {
+            core.voiceForPiece(it.family, it.script, main).cutLongStart
+        }.map { p ->
             PlannedPiece(p, core.voiceForPiece(p.family, p.script, main))
         }
         return UtterancePlan(main, pieces, stats, (System.nanoTime() - t0) / 1e6)
@@ -86,7 +88,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
     /** Plan that reads everything with [voice] (old/new comparison of one voice, voice Sample). */
     fun planSingle(text: CharSequence, voice: VoiceInfo): UtterancePlan {
         val t0 = System.nanoTime()
-        val pieces = UtterancePlanner().planMapped(text, core.languageContext(voice, detect = false), null, core.rewriter())
+        val pieces = UtterancePlanner().planMapped(text, core.languageContext(voice, detect = false), null, core.rewriter()) { voice.cutLongStart }
             .map { PlannedPiece(it.copy(family = voice.family), voice) }
         return UtterancePlan(voice, pieces, null, (System.nanoTime() - t0) / 1e6)
     }
@@ -141,7 +143,8 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             val resampler = Resampler(voice.sampleRate.toDouble(), plan.outRate.toDouble())
             // Piper slows down less than asked: length_scale L gives about 1 + 0.75 (L - 1) times
             // the duration (measured 1.71-1.75x for L = 2, 3.2x for L = 4); Sonic adds the rest
-            val stretchSpeed = if (speed >= TimeStretcher.NATIVE_MAX_SPEED) speed / engineSpeed else {
+            // (Glas BG voices keep the exact tempo)
+            val stretchSpeed = if (speed >= TimeStretcher.NATIVE_MAX_SPEED || voice.glas != null) speed / engineSpeed else {
                 val l = 1f / engineSpeed
                 (1f + 0.75f * (l - 1f)) / l
             }

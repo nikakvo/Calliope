@@ -28,6 +28,8 @@ android {
     }
 }
 dependencies {
+    // Text rules of the Glas BG voices
+    api(project(":text"))
     api(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
     // Sonic time stretching (fast speech beyond Piper's length_scale range)

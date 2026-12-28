@@ -14,7 +14,7 @@ import java.net.URL
 class PermanentDownloadError(message: String) : IOException(message)
 
 /**
- * The only network access of Calliope: rhasspy/piper-voices on Hugging Face.
+ * Voice downloads: rhasspy/piper-voices and the Glas BG repos on Hugging Face.
  * Every file comes from resolve/<sha>/<path>, so one download set is pinned to one commit.
  */
 object HfClient {
@@ -23,8 +23,8 @@ object HfClient {
     private const val UA = "Calliope (Android TTS engine)"
     private val SHA_RE = Regex("[0-9a-f]{40}")
 
-    fun fileUrl(sha: String, path: String): String =
-        "$BASE/$REPO/resolve/$sha/" + path.split('/').joinToString("/") { java.net.URLEncoder.encode(it, "UTF-8").replace("+", "%20") }
+    fun fileUrl(sha: String, path: String, repo: String = REPO): String =
+        "$BASE/$repo/resolve/$sha/" + path.split('/').joinToString("/") { java.net.URLEncoder.encode(it, "UTF-8").replace("+", "%20") }
 
     private fun open(url: String, method: String = "GET", follow: Boolean = true): HttpURLConnection =
         (URL(url).openConnection() as HttpURLConnection).apply {
@@ -57,12 +57,23 @@ object HfClient {
         }
     }
 
+    /** Commit, file list and checksums of [repo] (about 10 KB). */
+    fun repoInfo(repo: String): String {
+        val c = open("$BASE/api/models/$repo?blobs=true")
+        try {
+            check(c, "repo info")
+            return c.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            c.disconnect()
+        }
+    }
+
     /**
      * Last-commit date of each path at commit [sha] (paths-info API with expand=true),
      * as the raw JSON answers of batches of up to 200 paths.
      */
-    fun pathsInfo(sha: String, paths: List<String>): List<String> = paths.chunked(200).map { batch ->
-        val c = open("$BASE/api/models/$REPO/paths-info/$sha", "POST")
+    fun pathsInfo(sha: String, paths: List<String>, repo: String = REPO): List<String> = paths.chunked(200).map { batch ->
+        val c = open("$BASE/api/models/$repo/paths-info/$sha", "POST")
         try {
             c.doOutput = true
             c.setRequestProperty("Content-Type", "application/json")
@@ -124,11 +135,11 @@ object HfClient {
      * Returns when the file has [expected] bytes; throws IOException on network
      * errors (the part file stays for the next attempt).
      */
-    fun download(sha: String, path: String, part: File, expected: Long, isCancelled: () -> Boolean, onBytes: (Long) -> Unit) {
+    fun download(repo: String, sha: String, path: String, part: File, expected: Long, isCancelled: () -> Boolean, onBytes: (Long) -> Unit) {
         var have = if (part.isFile) part.length() else 0L
         if (have > expected) { part.delete(); have = 0 }
         if (have == expected) { onBytes(have); return }
-        val c = open(fileUrl(sha, path))
+        val c = open(fileUrl(sha, path, repo))
         if (have > 0) c.setRequestProperty("Range", "bytes=$have-")
         try {
             check(c, path.substringAfterLast('/'))

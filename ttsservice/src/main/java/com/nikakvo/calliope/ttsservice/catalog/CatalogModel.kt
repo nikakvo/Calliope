@@ -5,12 +5,18 @@ package com.nikakvo.calliope.ttsservice.catalog
 
 import org.json.JSONObject
 
-/** One file of a voice in rhasspy/piper-voices (size and md5 from voices.json). */
-data class CatalogFile(val path: String, val size: Long, val md5: String) {
-    val name: String get() = path.substringAfterLast('/')
+/** One file of a voice in rhasspy/piper-voices (size and md5 from voices.json) or in a Glas BG repo. */
+data class CatalogFile(
+    val path: String, val size: Long, val md5: String,
+    /** Glas BG instead of [md5]: sha256 of the file, or the git blob id of a small one. */
+    val oid: String = "",
+    /** Name on the phone when it differs from the one in the repo. */
+    val saveAs: String = "",
+) {
+    val name: String get() = saveAs.ifEmpty { path.substringAfterLast('/') }
 }
 
-/** A voice as listed in the repo's voices.json. Nothing here is hard-coded. */
+/** A voice as listed in the repo's voices.json (nothing hard-coded), or a Glas BG voice ([glas]). */
 data class CatalogVoice(
     val key: String,
     val name: String,
@@ -26,8 +32,15 @@ data class CatalogVoice(
     val speakers: Map<Int, String>,
     val files: List<CatalogFile>,
     val aliases: List<String>,
+    val repo: String = HfClient.REPO,
+    /** Commit of [repo], empty = the commit of the catalog. */
+    val sha: String = "",
+    /** Path of the one sample of a Glas BG voice (all speakers in it). */
+    val sample: String = "",
+    val glas: GlasEntry? = null,
 ) {
-    val model: CatalogFile? get() = files.firstOrNull { it.path.endsWith(".onnx") }
+    /** The model file; for a Glas BG voice (several models) all files as one, with the signature as checksum. */
+    val model: CatalogFile? get() = if (glas != null) CatalogFile(repo, totalBytes, glas.sig) else files.firstOrNull { it.path.endsWith(".onnx") }
     val config: CatalogFile? get() = files.firstOrNull { it.path.endsWith(".onnx.json") }
     val card: CatalogFile? get() = files.firstOrNull { it.name == "MODEL_CARD" }
 
@@ -37,7 +50,7 @@ data class CatalogVoice(
     /** Download size of the voice (model + config + card). */
     val totalBytes: Long get() = files.sumOf { it.size }
 
-    fun samplePath(speaker: Int): String = "$dir/samples/speaker_$speaker.mp3"
+    fun samplePath(speaker: Int): String = if (glas != null) sample else "$dir/samples/speaker_$speaker.mp3"
 
     /** "Bulgarian, Bulgaria" style label of the language variant. */
     val languageLabel: String get() = listOf(nameEnglish, countryEnglish).filter { it.isNotEmpty() }.joinToString(", ")
@@ -107,6 +120,7 @@ data class InstalledVoice(
     val configBytes: Long,
     val configMd5: String,
     val cardMd5: String,
+    val modelDate: Long = 0,
 )
 
 /** Identifies one catalog version of a voice (model, config and card checksums). */
@@ -116,8 +130,7 @@ object UpdateSkip {
 
     fun sig(c: CatalogVoice): String? {
         val model = c.model ?: return null
-        val config = c.config ?: return null
-        return sig(model.md5, config.md5, c.card?.md5)
+        return sig(model.md5, c.config?.md5.orEmpty(), c.card?.md5)
     }
 }
 
@@ -134,7 +147,7 @@ data class VoiceUpdate(val installedKey: String, val catalog: CatalogVoice?, val
                 UpdateKind.NONE, UpdateKind.REMOVED -> emptyList()
                 UpdateKind.CARD -> listOfNotNull(c.card)
                 UpdateKind.CONFIG -> listOfNotNull(c.config, c.card)
-                UpdateKind.MODEL -> listOfNotNull(c.model, c.config, c.card)
+                UpdateKind.MODEL -> if (c.glas != null) c.files else listOfNotNull(c.model, c.config, c.card)
             }
         }
 }
@@ -176,6 +189,11 @@ class Catalog(val sha: String, val voices: List<CatalogVoice>) {
     fun diff(v: InstalledVoice): VoiceUpdate {
         val c = resolve(v.catalogKey) ?: resolve(v.key) ?: return VoiceUpdate(v.key, null, UpdateKind.REMOVED)
         val model = c.model!!
+        if (c.glas != null) {
+            // An older catalog entry (e.g. a cleared cache) is not an update
+            val same = model.md5 == v.modelMd5 || (v.modelDate > 0 && c.glas.date <= v.modelDate)
+            return VoiceUpdate(v.key, c, if (same) UpdateKind.NONE else UpdateKind.MODEL)
+        }
         val config = c.config!!
         val kind = when {
             !model.md5.equals(v.modelMd5, true) || model.size != v.modelBytes -> UpdateKind.MODEL

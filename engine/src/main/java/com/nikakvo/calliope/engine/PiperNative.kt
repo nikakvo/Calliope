@@ -39,6 +39,9 @@ object PiperNative {
     /** Returns null on success, otherwise the error. */
     @JvmStatic external fun nSplit(model: String, encoder: String, decoder: String): String?
 
+    /** espeak-ng IPA (en-us) of English words inside Bulgarian text, null on failure. */
+    @JvmStatic external fun nEnglishIpa(espeakData: String, text: String): String?
+
     @JvmStatic external fun nPurge()
 
     @JvmStatic external fun nPinThread(cpus: IntArray): Boolean
