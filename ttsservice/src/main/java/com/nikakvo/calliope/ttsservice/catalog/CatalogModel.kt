@@ -53,10 +53,21 @@ data class CatalogVoice(
     /** Download size of the voice (model + config + card). */
     val totalBytes: Long get() = files.sumOf { it.size }
 
+    val collection: VoiceCollection get() = if (glas != null) VoiceCollection.MONY_DOCHEV else VoiceCollection.PIPER
+
     fun samplePath(speaker: Int): String = if (glas != null) sample else "$dir/samples/speaker_$speaker.mp3"
 
     /** "Bulgarian, Bulgaria" style label of the language variant. */
     val languageLabel: String get() = listOf(nameEnglish, countryEnglish).filter { it.isNotEmpty() }.joinToString(", ")
+}
+
+/**
+ * Voices that come from the same maker or model type: a section of the catalog. The order here is
+ * the order on the screen. [short] names it where voices of all sections are listed together.
+ */
+enum class VoiceCollection(val title: String, val short: String, val about: String) {
+    MONY_DOCHEV("Mony Dochev", "Glas BG", "Glas BG: voices trained specially for Bulgarian, with word stress chosen from the whole sentence."),
+    PIPER("Piper", "Piper", "The largest choice of languages. Voices of many authors, from rhasspy/piper-voices."),
 }
 
 /** All voices of one language family, as shown in the catalog. */
@@ -169,13 +180,13 @@ class Catalog(val sha: String, val voices: List<CatalogVoice>) {
     /**
      * Languages sorted by English name; inside a language installed voices come
      * first, then by name and quality. [query] matches key, name, language
-     * (native/English), country and language code.
+     * (native/English), country, language code and collection; [collection] limits the list to one.
      */
-    fun languages(installedCatalogKeys: Set<String>, query: String = ""): List<CatalogLanguage> {
+    fun languages(installedCatalogKeys: Set<String>, query: String = "", collection: VoiceCollection? = null): List<CatalogLanguage> {
         val q = query.trim().lowercase()
         val qualityRank = mapOf("x_low" to 0, "low" to 1, "medium" to 2, "high" to 3)
-        return voices.filter { v ->
-            q.isEmpty() || listOf(v.key, v.name, v.nameNative, v.nameEnglish, v.countryEnglish, v.languageCode)
+        return voices.filter { v -> collection == null || v.collection == collection }.filter { v ->
+            q.isEmpty() || listOf(v.key, v.name, v.nameNative, v.nameEnglish, v.countryEnglish, v.languageCode, v.collection.title)
                 .any { it.lowercase().contains(q) }
         }.groupBy { it.family }.map { (family, list) ->
             val first = list.first()

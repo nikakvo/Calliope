@@ -109,6 +109,8 @@ class Nav(tab: Int, screen: Screen) {
     var screen by mutableStateOf(screen)
     /** Catalog opened from the empty state for one language (family code), or null. */
     var catalogFocus by mutableStateOf<String?>(null)
+    /** Open section of the Catalog: a VoiceCollection name, ALL_LANGUAGES, or null for the list of sections. */
+    var catalogSection by mutableStateOf<String?>(null)
     var compareKey by mutableStateOf<String?>(null)
 
     fun openCatalog(family: String?) { catalogFocus = family; tab = 1; screen = Screen.MAIN }

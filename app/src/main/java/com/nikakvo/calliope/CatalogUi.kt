@@ -60,6 +60,8 @@ import com.nikakvo.calliope.ttsservice.catalog.ModelCard
 import com.nikakvo.calliope.ttsservice.catalog.Net
 import com.nikakvo.calliope.ttsservice.catalog.NetState
 import com.nikakvo.calliope.ttsservice.catalog.UpdateKind
+import com.nikakvo.calliope.ttsservice.catalog.VoiceCollection
+import androidx.activity.compose.BackHandler
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -103,6 +105,9 @@ fun DownloadProgress(s: DownloadState, onCancel: (() -> Unit)? = null) {
         }
     }
 }
+
+/** [Nav.catalogSection]: the voices of all collections, by language. */
+private const val ALL_LANGUAGES = "ALL_LANGUAGES"
 
 private enum class CatalogFilter { ALL, INSTALLED, UPDATES }
 
@@ -152,7 +157,16 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
     val realUpdates = updates.filterValues {
         it.kind != UpdateKind.NONE && it.kind != UpdateKind.REMOVED && !it.skipped && it.installedKey !in pending
     }
-    val allLangs = remember(catalog, query, installedByCatalog) { catalog?.languages(installedByCatalog.keys, query) ?: emptyList() }
+    // Search and the Installed / Updates filters look into all sections
+    val everywhere = query.isNotBlank() || filter != CatalogFilter.ALL
+    val section = VoiceCollection.entries.firstOrNull { it.name == nav.catalogSection }.takeIf { !everywhere }
+    val showSections = !everywhere && nav.catalogSection == null
+    val allLangs = remember(catalog, query, installedByCatalog, section) {
+        catalog?.languages(installedByCatalog.keys, query, section) ?: emptyList()
+    }
+    BackHandler(everywhere || nav.catalogSection != null) {
+        if (everywhere) { query = ""; filter = CatalogFilter.ALL } else nav.catalogSection = null
+    }
     val langs = when (filter) {
         CatalogFilter.ALL -> allLangs
         CatalogFilter.INSTALLED -> allLangs.mapNotNull { l -> l.voices.filter { it.key in installedByCatalog }.takeIf { it.isNotEmpty() }?.let { l.copy(voices = it) } }
@@ -218,6 +232,36 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
         message?.let { Secondary(it, color = c.primary) }
         sample.error?.let { Secondary("Sample: $it", color = c.delete) }
 
+        if (!everywhere && nav.catalogSection != null) {
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClickLabel = "All sections") { nav.catalogSection = null }
+                    .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(CIcons.Back, contentDescription = "Back to all sections", tint = c.tabCatalog, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(12.dp))
+                Text(section?.title ?: "All languages", color = c.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+
+        if (showSections) {
+            LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                item { Spacer(Modifier.height(2.dp)) }
+                items(VoiceCollection.entries.filter { s -> catalog.voices.any { it.collection == s } }, key = { it.name }) { s ->
+                    val list = catalog.voices.filter { it.collection == s }
+                    SectionCard(
+                        s.title, s.about, list, list.count { it.key in installedByCatalog },
+                        list.count { v -> installedByCatalog[v.key]?.let { it in realUpdates } == true },
+                    ) { nav.catalogSection = s.name }
+                }
+                item(key = ALL_LANGUAGES) {
+                    SectionCard("All languages", "The voices of all sections together, by language.", catalog.voices, 0, 0) { nav.catalogSection = ALL_LANGUAGES }
+                }
+                item { Spacer(Modifier.height(24.dp)) }
+            }
+            return@Column
+        }
+
         LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item { Spacer(Modifier.height(2.dp)) }
             if (langs.isEmpty()) item {
@@ -228,13 +272,14 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                 })
             }
             items(langs, key = { it.family }) { lang ->
-                val open = lang.family in expanded || (query.isNotBlank() && langs.size == 1)
+                val open = lang.family in expanded || ((query.isNotBlank() || section != null) && langs.size == 1)
                 LanguageCard(lang, open, onToggle = { toggle(lang.family) }) {
                     lang.voices.forEach { v ->
                         HorizontalDivider(color = c.divider)
                         val installedKey = installedByCatalog[v.key]
                         CatalogVoiceRow(
                             core, v, catalog.sha, installedKey, catalogState.modelDates[v.key],
+                            showCollection = section == null,
                             update = installedKey?.let { updates[it] }?.kind,
                             skipped = installedKey?.let { updates[it] }?.skipped == true,
                             waitsForChoice = installedKey != null && installedKey in pending,
@@ -261,6 +306,29 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun SectionCard(title: String, about: String, voices: List<CatalogVoice>, installed: Int, updates: Int, onOpen: () -> Unit) {
+    val c = C.colors
+    val families = voices.map { it.family }.distinct()
+    CCard(padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+        Row(
+            Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = "Open", onClick = onOpen).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(title, color = c.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Secondary(about)
+                val language = if (families.size == 1) voices.first().nameEnglish else "${families.size} languages"
+                Secondary("$language - ${voices.size} voice${if (voices.size == 1) "" else "s"}", color = c.tabCatalog)
+                if (installed > 0) Secondary("$installed installed", color = c.green)
+                if (updates > 0) Secondary("$updates update${if (updates == 1) "" else "s"} available", color = c.info)
+            }
+            Spacer(Modifier.width(10.dp))
+            Icon(CIcons.ChevronRight, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(22.dp))
         }
     }
 }
@@ -293,7 +361,7 @@ private fun LanguageCard(lang: CatalogLanguage, open: Boolean, onToggle: () -> U
 
 @Composable
 private fun CatalogVoiceRow(
-    core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, modelDate: Long?, update: UpdateKind?,
+    core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, modelDate: Long?, showCollection: Boolean, update: UpdateKind?,
     skipped: Boolean, waitsForChoice: Boolean, download: DownloadState?,
     expanded: Boolean, onToggle: () -> Unit, samples: SamplePlayer, sampleId: String?, sampleLoading: Boolean,
     onDownload: () -> Unit, onUpdate: () -> Unit,
@@ -319,12 +387,17 @@ private fun CatalogVoiceRow(
                 }, fontSize = 15.sp)
                 // Only real values: size, speakers, model date from Hugging Face when known
                 val parts = listOfNotNull(
+                    if (showCollection) v.collection.short else null,
                     mb(v.totalBytes),
                     if (v.numSpeakers > 1) "${v.numSpeakers} speakers" else null,
                     v.countryEnglish.takeIf { it.isNotEmpty() },
                     modelDate?.let { "model ${day(it)}" },
                 )
                 Secondary(parts.joinToString(" - "))
+                // Speed on this phone, once the voice has been used
+                installedKey?.let { k -> remember(k) { core.speeds.get(k) } }?.rtf?.takeIf { it > 0 }?.let {
+                    Secondary("measured on this phone: ${"%.0f".format(Locale.US, 1 / it)}x real time")
+                }
                 v.glas?.newer?.let { Secondary("$it needs a newer Calliope", color = c.textSecondary) }
                 when {
                     waitsForChoice -> Secondary("new version downloaded - compare it in Voices", color = c.info)

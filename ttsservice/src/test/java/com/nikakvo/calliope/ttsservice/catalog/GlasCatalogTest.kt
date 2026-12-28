@@ -78,6 +78,13 @@ class GlasCatalogTest {
         assertEquals("word stress 3.0", GlasCatalog.voices(shipped, mapOf("STRESS" to "3.0"))[0].glas!!.newer)
     }
 
+    @Test fun collections() {
+        val c = Catalog("abc", GlasCatalog.voices(shipped))
+        assertEquals(3, c.languages(emptySet(), "", VoiceCollection.MONY_DOCHEV).single().voices.size)
+        assertTrue(c.languages(emptySet(), "", VoiceCollection.PIPER).isEmpty())
+        assertEquals(3, c.languages(emptySet(), "dochev").single().voices.size)
+    }
+
     @Test fun taskKeepsRepoAndNames() {
         val v = voice(GlasKind.V2)
         val t = DownloadTask(v.key, v.key, v.sha, null, v.files, v.repo, v.glas)
