@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("da", "el", "en", "es", "fa", "fr", "hi", "id", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("ar", "da", "el", "en", "es", "fa", "fr", "hi", "id", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -43,13 +43,13 @@ class TinyFrontendTest {
     }
 
     @Test fun longTextComesInParts() {
-        for (id in ids - "fa" - "da") { // their sounds come from a model, see persian() and danish()
+        for (id in ids - "ar" - "fa" - "da") { // their sounds come from a model, see persian() and danish()
             val f = TinyFrontend.of(id, anySound, assets)!!
             val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en", "te" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
-            if (id != "en" && id !in setOf("zh", "id", "lg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
+            if (id != "en" && id !in setOf("zh", "ar", "id", "lg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -179,6 +179,9 @@ class TinyFrontendTest {
                 // Years, other kinds of numbers and money, short forms, letters of other alphabets, a dash as a pause, signs between words
                 // Money, old years, ranges, ordinals, Roman numbers, units, signs, foreign letters
                 // Foreign letters, decimals with a point, years before Christ, coordinates
+                // Dates, times, money, units, letters of other scripts, vowel marks of the writer; "aː aː" and "a n aː" in words like "هدًى"
+                "ar" -> ArabicNormalizer.normalize(text) != ArabicNormalizer.original(text) || Regex("[\u064B-\u0652\u0670]").containsMatchIn(text) ||
+                    Regex(" 44 44 | 41 23 44 ").containsMatchIn(" $answer ")
                 "id" -> indonesian.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "da" -> Regex("[^\\s/]/").containsMatchIn(text) || DanishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "te" -> Regex("(?<!\\d)1[1-9]\\d\\d(?!\\d)|\\d[.,]\\d|\\d:\\d\\d:|\\d ?వ(?!\\p{M})|\\d ?[-–]\\d| [-–—]+ |—|రూ\\.|[&/+…]|[A-Za-z]|°").containsMatchIn(text) ||
@@ -234,6 +237,29 @@ class TinyFrontendTest {
         assertEquals(listOf("Toget kører kl. 14.30 fra spor 3.", "Husk f.eks. Jensen og ca. 5 æbler."), SentenceSplitter().split("Toget kører kl. 14.30 fra spor 3. Husk f.eks. Jensen og ca. 5 æbler."))
     }
 
+    @Test fun arabic() {
+        val n = ArabicNormalizer::normalize
+        assertEquals("ثلاثة دولارات، دولار واحد، خمسون دولارا، مائة دولار، دولاران", n("$3، $1، 50$، 100$، $2"))
+        assertEquals("خمسة كيلومترات، اثنان وثلاثون كيلومترا مربعا، اثنان فاصلة خمسة متر", n("5 كم، 32 كم²، 2.5 م"))
+        assertEquals("خمسة وعشرون يوليو ألفان وستة وعشرون", n("25/7/2026"))
+        assertEquals("الساعة الثانية والنصف مساء، الساعة الخامسة، العاشرة وعشرة دقائق", n("الساعة 14:30، الساعة 5، 10:10"))
+        assertEquals("ألف وتسعمائة وسبعة وثمانون ميلادية، ثلاثمائة قبل الميلاد", n("1987م، 300 ق.م"))
+        assertEquals("الدكتور أحمد وثلاثون رجلا، باريس غاز", n("الد. أحمد و30 رجلا، پاريس گاز"))
+        assertEquals("ألف وتسعمائة وتسعة وثلاثون إلى ألف وتسعمائة وخمسة وأربعون", n("1939 – 1945"))
+        fun marks(vararg x: Int) = Files { _, ids -> FloatArray(ids.size - 1) { x.getOrElse(it) { 3 }.toFloat() } }
+        // The writer's marks win over those of the model (all "a" here)
+        val a = marks(*IntArray(50) { 13 })
+        assertEquals(listOf("<bos> k u t i b . <eos>"), names(TinyFrontend.of("ar", anySound, a)!!, "كُتِب"))
+        assertEquals(listOf("<bos> k a t a b . <eos>"), names(TinyFrontend.of("ar", anySound, a)!!, "كتب"))
+        // Both spellings of the ending -an; no second long vowel behind it
+        for (s in listOf("هُدًى", "هُدىً", "هُدًا", "هُداً")) assertEquals(listOf("<bos> h u d aː . <eos>"), names(TinyFrontend.of("ar", anySound, a)!!, s))
+        assertEquals(listOf("<bos> h u d a n <sp> l a k aː . <eos>"), names(TinyFrontend.of("ar", anySound, a)!!, "هُدًى لَكَا"))
+        // A long phrase goes to the model in parts; three of the four are the same and asked once
+        val asked = ArrayList<Int>()
+        TinyFrontend.of("ar", anySound, Files { _, ids -> asked += ids.size; FloatArray(ids.size - 1) { 13f } })!!.encode(List(300) { "كتاب" }.joinToString(" "), '.')
+        assertTrue(asked.size == 2 && asked.all { it <= 402 })
+    }
+
     @Test fun swahili() {
         val n = SwahiliNormalizer::normalize
         assertEquals("elfu moja na mia tano, elfu mbili na ishirini na mbili", n("1500, 2022"))
@@ -269,6 +295,11 @@ class TinyFrontendTest {
         val file = System.getenv("TINY_READ")?.let(::File)
         assumeTrue(file != null && file.isFile)
         val lines = file!!.readLines().filter { it.isNotBlank() }
+        if (file.name.startsWith("ar")) {
+            File(file.path + ".original").writeText(lines.joinToString("\n") { ArabicNormalizer.original(it) })
+            File(file.path + ".out").writeText(lines.joinToString("\n") { ArabicNormalizer.normalize(it) })
+            return
+        }
         File(file.path + ".out").writeText(lines.joinToString("\n") { SwahiliNormalizer.normalize(it) })
         val f = TinyFrontend.of("sw", anySound, assets)!!
         File(file.path + ".tokens").writeText(lines.joinToString("\n") { x ->

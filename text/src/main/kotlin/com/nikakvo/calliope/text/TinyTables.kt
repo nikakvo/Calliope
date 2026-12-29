@@ -173,4 +173,10 @@ internal object TinyTables {
         "",
         "",
     )
+val ar = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : … b d dʒ dˤ f h j k l lˤ m n q r s sˤ t tˤ w x z ð ðˤ ħ ɣ ʃ ʔ ʕ θ a i u aː iː uː ɑ ɑː",
+        "a i u aː iː uː ɑ ɑː",
+        "",
+        "",
+    )
 }

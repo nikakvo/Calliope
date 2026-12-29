@@ -881,5 +881,72 @@
     "sample": "sw/samples/man-3.wav"
    }
   ]
+ },
+ {
+  "key": "ar_SA-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "ar",
+  "language": "ar_SA",
+  "native": "العربية",
+  "english": "Arabic",
+  "country": "Modern Standard",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "974968a4d9d66288b2a7f30abc62e50fb19c77b2",
+  "path": "ar/model.onnx",
+  "size": 21374796,
+  "sha256": "5e4d26c9188345142080dd84f1382678e8ec066798bdf36607a42ad23ab2d1ca",
+  "date": "2026-12-29T08:41:26.000Z",
+  "license": "Apache-2.0",
+  "credit": "oddadmix (tiny-voca-arabic v2.1), trained on synthetic speech; vowel marks by CATT of Abjad AI, exported to ONNX",
+  "note": "Tell your listeners that the voice is synthetic.",
+  "speakers": [
+   {
+    "name": "Woman, assistant",
+    "gain": 3.4,
+    "sample": "ar/samples/assistant-woman.wav"
+   },
+   {
+    "name": "Man, assistant",
+    "gain": 10.4,
+    "sample": "ar/samples/assistant-man.wav"
+   },
+   {
+    "name": "Woman, news",
+    "gain": 9.9,
+    "sample": "ar/samples/news-woman.wav"
+   },
+   {
+    "name": "Man, news",
+    "gain": 0.4,
+    "sample": "ar/samples/news-man.wav"
+   },
+   {
+    "name": "Woman, story",
+    "gain": 4.0,
+    "sample": "ar/samples/story-woman.wav"
+   },
+   {
+    "name": "Man, story",
+    "gain": 1.3,
+    "sample": "ar/samples/story-man.wav"
+   },
+   {
+    "name": "Woman, promo",
+    "gain": 3.1,
+    "sample": "ar/samples/promo-woman.wav"
+   },
+   {
+    "name": "Man, promo",
+    "gain": 1.5,
+    "sample": "ar/samples/promo-man.wav"
+   }
+  ],
+  "extra": [
+   {
+    "path": "ar/g2p.onnx",
+    "size": 23470278,
+    "sha256": "15a7d4bd8b2fc21d2d1f288b79c88e80cba17ca681c6f322d461f203ddd2d4d2"
+   }
+  ]
  }
 ]

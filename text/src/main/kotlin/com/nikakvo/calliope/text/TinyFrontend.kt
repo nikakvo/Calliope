@@ -123,10 +123,11 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("da", "el", "en", "es", "fa", "fr", "hi", "id", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+        val IDS = setOf("ar", "da", "el", "en", "es", "fa", "fr", "hi", "id", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
         fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
+            "ar" -> TinyArabic(data)
             "da" -> TinyDanish(espeak, data)
             "el" -> TinyGreek(espeak)
             "en" -> TinyEnglish(data)
