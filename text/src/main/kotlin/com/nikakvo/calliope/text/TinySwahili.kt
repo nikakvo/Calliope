@@ -96,7 +96,7 @@ internal object SwahiliNormalizer {
     private val moneyLast = any("(?<![0-9.,])$N ?(?:/=|(USD|EUR|GBP|KES|TZS|UGX|\u20AC)$E)")
     private val isoDate = Regex("(?<![0-9-])([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(?![0-9-])")
     private val date = Regex("(?<![0-9/.-])(0?[1-9]|[12][0-9]|3[01])([/.-])(0?[1-9]|1[0-2])\\2([12][0-9]{3})(?![0-9])")
-    private val time = any("$B(saa +)?([0-9]{1,2})[:.]([0-5][0-9])$E(?![.,:][0-9])")
+    private val time = any("$B(saa +)?([0-9]{1,2})[.:]([0-5][0-9])$E(?![.,:][0-9])")
     private val phone = Regex("(?:\\+|(?<![0-9A-Za-z.,])0(?=[0-9]))[0-9]+(?:[ -][0-9]+)*")
     private val percent = Regex("$N ?(?:%|\u2030)")
     private val range = Regex("(?<![\\w.,-])([0-9][0-9,]*(?:\\.[0-9]+)?) ?[-\u2013\u2014] ?(?=[0-9][0-9,.]*%?(?![0-9A-Za-z-]))")
