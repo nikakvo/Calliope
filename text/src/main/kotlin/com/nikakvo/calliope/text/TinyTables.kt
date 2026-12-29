@@ -7,7 +7,7 @@
 package com.nikakvo.calliope.text
 
 /** What the sounds of a voice are called. The position of a symbol is its number in the model. */
-internal class TinySymbols(symbols: String, vowels: String, fallback: String, abbreviations: String) {
+internal class TinySymbols(symbols: String, vowels: String, fallback: String, abbreviations: String, /** Stress of the begin and end tokens. */ val edge: Int = 0) {
     val names: List<String> = symbols.split(' ')
     val ids: Map<String, Int> = names.withIndex().associate { (i, s) -> s to i }
     val vowels: Set<String> = vowels.split(' ').toSet()
@@ -207,6 +207,14 @@ val it = TinySymbols(
         "a e ɛ i o ɔ u",
         "ɪ=i ʊ=u ss=sː ɾ=r g=ɡ ɑ=a eɪ=e,i ɛɪ=ɛ,i aɪ=a,i oɪ=o,i ɔɪ=ɔ,i uɪ=u,i aʊ=a,u eʊ=e,u ɛʊ=ɛ,u",
         "arch art avv cap dott dr ecc geom ing nr pag prof sig sigg tel vol",
+    )
+    /** Pocket Voices: stress = place in the syllable (0 first consonant, 1 vowel, 2 last consonant, 3 other) + 4 * tone. */
+    val ko = TinySymbols(
+        "<pad> <bos> <eos> <sp> , . ? ! ; : — p t k tɕ p͈ t͈ k͈ tɕ͈ pʰ tʰ kʰ tɕʰ s s͈ h m n ŋ l p̚ t̚ k̚ i e ɛ a ʌ o u ɯ j w ɰ",
+        "i e ɛ a ʌ o u ɯ",
+        "",
+        "",
+        edge = 3,
     )
     val mg = TinySymbols(
         "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … b d f g h j k l m n ñ p r s t v z c q w x a e i y o ô u",

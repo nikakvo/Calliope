@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -43,7 +43,7 @@ class TinyFrontendTest {
     }
 
     @Test fun longTextComesInParts() {
-        for (id in ids - "ar" - "be" - "fa" - "da") { // their sounds come from a model, see persian() and danish()
+        for (id in ids - "ar" - "be" - "fa" - "da" - "ko") { // their sounds come from a model, see persian() and danish(); Korean spells Latin letters, see korean()
             val f = TinyFrontend.of(id, anySound, assets)!!
             val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en", "te" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
@@ -149,7 +149,7 @@ class TinyFrontendTest {
         for (id in ids - "sw") { // its maker does not publish his rules, see swahili()
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id in setOf("de", "ru", "en", "id", "te", "pt", "zh", "mg")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id in setOf("de", "ru", "en", "id", "te", "pt", "zh", "mg", "ko")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->
@@ -200,7 +200,7 @@ class TinyFrontendTest {
                 val t = f.tokens(r[0])
                 val n = (0 until t.size)
                 val got = if (n.none { t.isSound(it) }) "-" else (listOf(1) + n.map { f.symbols.indexOf(t.name(it)) } + end).joinToString(" ") + "\t" +
-                    (listOf(0) + n.map { t.stress(it) } + 0).joinToString(" ")
+                    (listOf(f.table.edge) + n.map { t.stress(it) } + f.table.edge).joinToString(" ")
                 val want = r.drop(1).joinToString("\t")
                 if (got == want) same++ else if (improved(r[0], r[1])) better++ else report.append("$id\t${r[0]}\n  want ${show(f, want)}\n  got  ${show(f, got)}\n  not asked by the original: $asked\n")
             }
@@ -209,6 +209,18 @@ class TinyFrontendTest {
         }
         File(ref, "diff.txt").writeText(report.toString())
         assertEquals("see diff.txt", 0, bad)
+    }
+
+    @Test fun korean() {
+        val f = TinyFrontend.of("ko", anySound, assets)!!
+        val t = f.encode("국물이 맛있다", '.').single()
+        assertEquals("<bos> k u ŋ m u l i <sp> m a s i t̚ t͈ a . <eos>", t.ids.joinToString(" ") { f.symbols[it.toInt()] })
+        assertEquals("3 0 1 2 0 1 0 1 3 0 1 0 1 2 0 1 3 3", t.stress.joinToString(" "))
+        assertEquals(3L, t.stress.first())
+        assertEquals(3L, t.stress.last())
+        val parts = f.encode(List(150) { "가나다라" }.joinToString(" "), '.')
+        assertTrue(parts.size >= 3)
+        for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
     }
 
     @Test fun malagasy() {

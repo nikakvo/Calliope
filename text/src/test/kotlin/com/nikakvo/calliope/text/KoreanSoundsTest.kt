@@ -19,6 +19,17 @@ class KoreanSoundsTest {
         assertEquals("일거요", p("읽어요"))
     }
 
+    /** The normalizer against the maker's normalize.js: ko.norm.tsv holds text and the original's answer. */
+    @Test fun normalizerSameAsTheOriginal() {
+        val ref = System.getenv("TINY_REF")?.let(::File)
+        assumeTrue(ref != null && File(ref, "ko.norm.tsv").isFile)
+        val rows = File(ref, "ko.norm.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
+        val bad = rows.filter { KoreanNormalizer.normalize(it[0]) != it[1] }
+        File(ref, "ko-norm-diff.txt").writeText(bad.joinToString("") { "${it[0]}\n  want ${it[1]}\n  got  ${KoreanNormalizer.normalize(it[0])}\n" })
+        println("ko normalizer: ${rows.size - bad.size} of ${rows.size} the same")
+        assertEquals(emptyList<String>(), bad.take(5).map { it[0] })
+    }
+
     /** Against the maker's JavaScript on the same normalized text: TINY_REF as in TinyFrontendTest. */
     @Test fun sameAsTheOriginal() {
         val ref = System.getenv("TINY_REF")?.let(::File)

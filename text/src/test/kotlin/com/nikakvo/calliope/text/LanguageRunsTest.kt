@@ -87,6 +87,17 @@ class LanguageRunsTest {
         assertEquals(1, p.size)
     }
 
+    @Test fun koreanIsNotChinese() {
+        val r = LanguageRuns()
+        assertEquals(listOf(Run("大韓民國의 首都는 서울이다.", Script.HANGUL)), r.runs("大韓民國의 首都는 서울이다.", Script.HANGUL))
+        assertEquals(listOf(Run("大韓民國 首都 서울", Script.HANGUL)), r.runs("大韓民國 首都 서울", Script.HANGUL))
+        assertEquals(
+            listOf(Run("Той каза", Script.CYRILLIC), Run("안녕하세요 만나서 반갑습니다", Script.HANGUL), Run("и си тръгна.", Script.CYRILLIC)),
+            r.runs("Той каза 안녕하세요 만나서 반갑습니다 и си тръгна.", Script.CYRILLIC),
+        )
+        assertEquals(Script.CJK, Script.ofWord("北京"))
+    }
+
     @Test fun planMixedUtterance() {
         val p = UtterancePlanner().plan("  Той прочете „The Lord of the Rings“. Беше доволен. . ", Script.CYRILLIC)
         assertEquals(

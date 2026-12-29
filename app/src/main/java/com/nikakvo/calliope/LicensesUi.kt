@@ -81,6 +81,8 @@ private val components = listOf(
     Component("German Wiktionary and WikiPron", "Pronunciation of 700 000 German words, made into a compact list", "CC-BY-SA-4.0", "https://de.wiktionary.org"),
     Component("GrammarDB 1.0.1", "Belarusian word forms with stress, made into a compact list; by Aleś Bułojčyk and contributors", "CC-BY-SA-4.0", "https://github.com/Belarus/GrammarDB"),
     Component("SmallBE TTS", "Belarusian TinyVoca voice, downloaded by you from its maker archivartaunik", "MIT", "https://huggingface.co/archivartaunik/SmallBE_TTS"),
+    Component("Pocket Voices (Korean)", "Korean text rules, ported to Kotlin, and the TinyVoca voice by datmt, changed (tone and place in the syllable in one input) and hosted in nikakvo/calliope-voices; trained on synthetic speech of VoxCPM2 by OpenBMB (Apache-2.0)", "Apache-2.0", "https://huggingface.co/datmt24/pocket-voices"),
+    Component("hanja_hangul", "Readings of Hanja in the Korean text rules, by Masoris Karam Kim", "CC0-1.0", "https://github.com/masoris/hanja_hangul"),
     Component("mg-voca", "Malagasy text rules, ported to Kotlin with changes, and the TinyVoca voices, downloaded by you from their maker darioooooo0o; trained on the Afrivoice Malagasy dataset by Digital Umuganda (CC BY 4.0)", "Apache-2.0", "https://huggingface.co/darioooooo0o/malagasy-tts-mgvoca"),
     Component("CATT", "Vowel marks of the Arabic TinyVoca voice, downloaded with it; by Abjad AI, exported to ONNX", "Apache-2.0", "https://github.com/abjadai/catt"),
     Component("persian-g2p-tiny", "Readings of the Persian TinyVoca voice, downloaded with it; by mehdi-hf, exported to ONNX", "MIT", "https://huggingface.co/mehdi-hf/persian-g2p-tiny"),

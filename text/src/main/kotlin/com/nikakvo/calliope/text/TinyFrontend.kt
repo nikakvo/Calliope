@@ -100,7 +100,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             val end = table.ids[EOS] ?: table.ids.getValue(BOS) // Telugu has one silence for both
             return TinyTokens(
                 LongArray(n + 2) { (if (it > n) end + offset else if (it == 0) table.ids.getValue(BOS) + offset else table.ids.getValue(names[at[it - 1]]) + offsets[at[it - 1]]).toLong() },
-                LongArray(n + 2) { if (it in 1..n) stress[at[it - 1]].toLong() else 0L },
+                LongArray(n + 2) { if (it in 1..n) stress[at[it - 1]].toLong() else table.edge.toLong() },
                 IntArray(n + 2) { if (it in 1..n && isSound(at[it - 1])) 'a'.code else ' '.code },
             )
         }
@@ -126,7 +126,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "in-bn", "in-gu", "in-kn", "in-mni", "in-mr", "in-or", "in-pa", "in-sa", "in-sd", "in-ta", "it", "kk", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "in-bn", "in-gu", "in-kn", "in-mni", "in-mr", "in-or", "in-pa", "in-sa", "in-sd", "in-ta", "it", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
         private val INDIAN = IDS.filter { it.startsWith("in-") }
 
@@ -146,6 +146,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             in INDIAN -> TinyIndic(id.substring(3), espeak, data)
             "it" -> TinyItalian(espeak)
             "kk" -> TinyKazakh()
+            "ko" -> TinyKorean()
             "lg" -> TinyLuganda()
             "mg" -> TinyMalagasy()
             "ml" -> TinyMalayalam(espeak)

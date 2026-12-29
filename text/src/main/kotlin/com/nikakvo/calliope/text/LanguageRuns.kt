@@ -5,7 +5,7 @@ package com.nikakvo.calliope.text
 
 /** Writing system of a run of text (language detection level 1). */
 enum class Script {
-    LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK,
+    LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, HANGUL,
     DEVANAGARI, BENGALI, GURMUKHI, GUJARATI, ODIA, TAMIL, TELUGU, KANNADA, MALAYALAM, SINHALA, MEITEI,
     OTHER, NEUTRAL;
 
@@ -19,7 +19,8 @@ enum class Script {
                 Character.UnicodeScript.ARABIC -> ARABIC
                 Character.UnicodeScript.HEBREW -> HEBREW
                 Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA,
-                Character.UnicodeScript.KATAKANA, Character.UnicodeScript.HANGUL -> CJK
+                Character.UnicodeScript.KATAKANA -> CJK
+                Character.UnicodeScript.HANGUL -> HANGUL
                 Character.UnicodeScript.DEVANAGARI -> DEVANAGARI
                 Character.UnicodeScript.BENGALI -> BENGALI
                 Character.UnicodeScript.GURMUKHI -> GURMUKHI
@@ -45,6 +46,8 @@ enum class Script {
                 i += Character.charCount(cp)
             }
             counts[NEUTRAL.ordinal] = 0
+            // "大韓民國의": Korean words can carry Hanja, which the Korean voice reads itself
+            if (counts[HANGUL.ordinal] > 0) return HANGUL
             // "用Python写": Chinese is written without spaces, and no other voice reads its characters
             if (counts[CJK.ordinal] > 0) return CJK
             val best = counts.indices.maxBy { counts[it] }
@@ -68,6 +71,8 @@ class LanguageRuns(var minForeignWords: Int = 3) {
         val words = sentence.split(' ').filter { it.isNotEmpty() }
         if (words.isEmpty()) return emptyList()
         val scripts = words.map { Script.ofWord(it) }.toMutableList()
+        // Hanja in Korean text: the Korean voice reads them, the Chinese one would read them in Chinese
+        if (mainScript == Script.HANGUL) for (i in scripts.indices) if (scripts[i] == Script.CJK) scripts[i] = Script.HANGUL
         // Neutral words follow the previous word, at the start the next one
         for (i in scripts.indices) if (scripts[i] == Script.NEUTRAL && i > 0) scripts[i] = scripts[i - 1]
         for (i in scripts.indices.reversed()) if (scripts[i] == Script.NEUTRAL && i + 1 < scripts.size) scripts[i] = scripts[i + 1]

@@ -21,8 +21,9 @@ object Scripts {
             UScript.GREEK -> Script.GREEK
             UScript.ARABIC -> Script.ARABIC
             UScript.HEBREW -> Script.HEBREW
-            UScript.HAN, UScript.HIRAGANA, UScript.KATAKANA, UScript.HANGUL,
-            UScript.SIMPLIFIED_HAN, UScript.TRADITIONAL_HAN, UScript.JAPANESE, UScript.KOREAN -> Script.CJK
+            UScript.HAN, UScript.HIRAGANA, UScript.KATAKANA,
+            UScript.SIMPLIFIED_HAN, UScript.TRADITIONAL_HAN, UScript.JAPANESE -> Script.CJK
+            UScript.HANGUL, UScript.KOREAN -> Script.HANGUL
             UScript.DEVANAGARI -> Script.DEVANAGARI
             UScript.BENGALI -> Script.BENGALI
             UScript.GURMUKHI -> Script.GURMUKHI
@@ -47,6 +48,7 @@ object Scripts {
         Script.ARABIC to "ar",
         Script.HEBREW to "he",
         Script.CJK to "zh",
+        Script.HANGUL to "ko",
         Script.DEVANAGARI to "hi",
         Script.BENGALI to "bn",
     )

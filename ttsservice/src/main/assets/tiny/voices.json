@@ -1884,5 +1884,31 @@
     "sample": "audio/01_M.wav"
    }
   ]
+ },
+ {
+  "key": "ko_KR-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "ko",
+  "language": "ko_KR",
+  "native": "한국어",
+  "english": "Korean",
+  "country": "South Korea",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "7fa0b6951c54f1d814a1627f4047656f658ae065",
+  "path": "ko/model.onnx",
+  "size": 14337133,
+  "sha256": "a32c084fba28c998fab3d26573a243c2bae624757a708fed5d62374d4001844f",
+  "date": "2026-12-29T12:38:32.000Z",
+  "license": "Apache-2.0",
+  "credit": "datmt (Pocket Voices), changed: tone and place in the syllable in one input; trained on synthetic speech of VoxCPM2 by OpenBMB",
+  "note": "Tell your listeners that the voice is synthetic. Do not use it to impersonate a person, for fraud or for disinformation.",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": 6.5,
+    "sample": "ko/samples/woman.wav",
+    "id": 1
+   }
+  ]
  }
 ]
