@@ -43,7 +43,7 @@ class TinyFrontendTest {
     }
 
     @Test fun longTextComesInParts() {
-        for (id in ids - "fa") { // its sounds come from a model, see persian()
+        for (id in ids - "fa" - "da") { // their sounds come from a model, see persian() and danish()
             val f = TinyFrontend.of(id, anySound, assets)!!
             val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en", "te" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
@@ -221,6 +221,10 @@ class TinyFrontendTest {
         assertEquals("Den anden verdenskrig, nitten hundrede niogtredive til femogfyrre, i firserne", n("Den 2. verdenskrig, 1939-45, i 80'erne"))
         assertEquals("Christian den tiende, en milliard kroner, halvanden liter, tre kvart", n("Christian X, 1 mia. kr., 1½ liter, 3/4"))
         assertEquals("tre gange fire, for eksempel fem kvadratmeter, fjorten komma nul fem.", n("3 x 4, f.eks. 5 m², 14.05."))
+        val f = TinyFrontend.of("da", { _, _ -> "" }, assets)!!
+        val parts = f.encode(List(200) { "hund" }.joinToString(" "), '.')
+        assertTrue(parts.size >= 4 && parts.all { it.ids.size <= f.maxTokens + 2 })
+        assertEquals(600, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
         // "hun" and "hund" differ by the stød only
         assertEquals("nst:h nst:u nst:n", TinyDanish.sampa("\"hun")[0].joinToString(" ") { it.first })
         assertEquals("nst:h nst:u nst:n\u02C0", TinyDanish.sampa("\"hun?")[0].joinToString(" ") { it.first })

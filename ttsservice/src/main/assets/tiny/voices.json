@@ -724,5 +724,37 @@
     "sample": "samples/M02-1-jardim.wav"
    }
   ]
+ },
+ {
+  "key": "da_DK-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "da",
+  "language": "da_DK",
+  "native": "Dansk",
+  "english": "Danish",
+  "country": "Denmark",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "975b0eef6e3996b72f172726da02c9d0a106926e",
+  "path": "da/model.onnx",
+  "size": 28029436,
+  "sha256": "81007c67563d18fca5412820aecf87ba1f62429d7999662809c5a8e73fdde54d",
+  "date": "2026-12-29T07:46:13.000Z",
+  "license": "Apache-2.0",
+  "credit": "gowombat (tiny-voca-da), sound rules exported to ONNX; trained on CoRal-tts, words from the NST lexicon",
+  "note": "Tell your listeners that the voice is synthetic. Do not use it to impersonate a person or to deceive people.",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": 2.5,
+    "sample": "da/samples/man.wav"
+   }
+  ],
+  "extra": [
+   {
+    "path": "da/g2p.onnx",
+    "size": 21833220,
+    "sha256": "7293f64f4e54c630f47a68086c6a531b9cb1f16320aeb369ae0557a41ede3f91"
+   }
+  ]
  }
 ]

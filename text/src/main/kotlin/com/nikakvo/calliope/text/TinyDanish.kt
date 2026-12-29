@@ -19,6 +19,9 @@ internal class TinyDanish(private val espeak: Espeak, private val data: TinyData
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<Pair<String, Int>>>) = size > 500
     }
 
+    /** The recordings of the training had 5 s on average. */
+    override val maxTokens get() = 200
+
     override fun tokens(text: String): Tokens {
         val out = Tokens(table)
         for ((mark, piece) in chunks(DanishNormalizer.normalize(text))) {
