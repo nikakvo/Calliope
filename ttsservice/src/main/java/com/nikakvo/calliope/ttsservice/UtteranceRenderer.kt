@@ -155,7 +155,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             fun out(pcm: ByteArray) = stretcher?.process(pcm) ?: pcm
             val trimmer = SilenceTrimmer(voice.sampleRate)
             val source = pp.piece.source
-            val timer = source?.let { PieceWordTimer(pp.piece.text) }
+            var timer: PieceWordTimer? = null
             val pieceStart = frames
             var pieceSamples = 0L
             var pieceEngineMs = 0.0
@@ -175,9 +175,10 @@ class UtteranceRenderer(private val core: CalliopeCore) {
                 }
                 val kept = trimmer.push(chunk.samples)
                 // A chunk that starts a sentence carries its phoneme timing
-                if (timer != null && source != null && chunk.phonemes != null && chunk.alignments != null) {
+                if (source != null && chunk.phonemes != null && chunk.alignments != null) {
+                    val timing = timer ?: PieceWordTimer(pp.piece.text, chunk.soundsOf).also { timer = it }
                     val speedNow = if (stretcher != null) stretchSpeed else 1f
-                    for (m in timer.nextSentence(chunk.phonemes!!, chunk.alignments!!).toSource(source)) {
+                    for (m in timing.nextSentence(chunk.phonemes!!, chunk.alignments!!).toSource(source)) {
                         val f = MarkClock.frame(pieceSamples + m.sample, trimmer.trimmedLeading, voice.sampleRate, plan.outRate, speedNow, pieceStart)
                         words.add(WordRange(f, m.start, m.end))
                     }

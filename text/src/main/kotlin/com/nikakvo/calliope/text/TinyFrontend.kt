@@ -50,6 +50,9 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         return out
     }
 
+    /** How many sounds [word] has when it stands alone: for the word timing. */
+    fun sounds(word: String): Int = encode(word, ',').sumOf { t -> t.chars.count { it > ' '.code && it.toChar() !in ",.?!;:" } }
+
     /**
      * One word of an espeak answer (sounds parted by "_") for the voices with a map of sounds: a long
      * consonant is the sound twice, and only the last main stress of a word counts.

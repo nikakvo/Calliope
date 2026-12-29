@@ -114,7 +114,12 @@ class BenchActivity : Activity() {
         val plan = renderer.plan(text, main)
         res.put("rate", plan.outRate).put("pieces", JSONArray(plan.pieces.map { "${it.voice.key}: ${it.piece.text}" }))
         val buf = java.io.ByteArrayOutputStream()
-        renderer.render(plan, 1f, 1f).collect { buf.write(it.pcm) }
+        val words = JSONArray() // what the reader app highlights, and when
+        renderer.render(plan, 1f, 1f).collect { a ->
+            for (w in a.words) words.put("${w.frame * 1000 / plan.outRate} ${text.substring(w.start, w.end)}")
+            buf.write(a.pcm)
+        }
+        res.put("words", words)
         File(outDir, "$name.pcm").writeBytes(buf.toByteArray())
     }
 

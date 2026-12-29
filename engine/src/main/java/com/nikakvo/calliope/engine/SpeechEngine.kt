@@ -21,6 +21,8 @@ class PcmChunk(
      */
     val phonemes: IntArray? = null,
     val alignments: IntArray? = null,
+    /** Japanese and Korean, with [phonemes]: how many sounds a word has. The letters do not tell. */
+    val soundsOf: ((String) -> Int)? = null,
 )
 
 data class SynthOptions(

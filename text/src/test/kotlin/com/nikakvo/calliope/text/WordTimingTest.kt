@@ -15,6 +15,34 @@ import org.junit.Test
  * output, made by ~/harnesses/calliope/align/fixture.py).
  */
 class WordTimingTest {
+    /** Where the marks fall against the truth: the sounds the front end makes of the text before each word. */
+    @Test fun easternMarks() {
+        val ref = System.getenv("TINY_REF")?.let { java.io.File(it) }
+        org.junit.Assume.assumeTrue(ref != null && java.io.File(ref, "ja.norm.tsv").isFile)
+        val data = object : TinyData {
+            override fun asset(name: String) = java.io.File("../ttsservice/src/main/assets/tiny/$name").readBytes()
+            override fun logits(model: String, ids: LongArray) = FloatArray(ids.size * 3)
+        }
+        for (id in listOf("ja", "ko")) {
+            val f = TinyFrontend.of(id, { _, _ -> "" }, data)!!
+            val cases = java.io.File(ref, "$id.norm.tsv").readLines().map { it.substringBefore('\t') }.filter { it.length in 12..70 }.mapNotNull { text ->
+                f.encode(text, '.').singleOrNull()?.let { text to it }
+            }
+            var n = 0
+            var good = 0
+            for ((text, t) in cases) {
+                val marks = PieceWordTimer(text, f::sounds).nextSentence(IntArray(2 * t.chars.size) { t.chars[it / 2] }, IntArray(2 * t.chars.size) { 1 - it % 2 })
+                for (m in marks) if (m.start > 0) {
+                    val got = t.chars.take(m.sample).count { it > 32 && it.toChar() !in ",.?!;:" }
+                    n++
+                    if (kotlin.math.abs(f.sounds(text.substring(0, m.start)) - got) <= 3) good++
+                }
+            }
+            println("$id marks: ${100 * good / n}% of $n words within 3 sounds")
+            assertTrue("$id: $good of $n", good * 100 >= n * (if (id == "ja") 80 else 94))
+        }
+    }
+
     private val ctx = LanguageContext("bg", setOf("bg", "en"), { if (it == "bg") Script.CYRILLIC else Script.LATIN },
         { if (it == Script.LATIN) "en" else "bg" }, detect = false, minForeignWords = 1)
     private val dict = UserDictionary(listOf(DictEntry("bg", "Калиопа", "Калиопѐ"), DictEntry("bg", "ДНК", "де ен ка", matchCase = true)))

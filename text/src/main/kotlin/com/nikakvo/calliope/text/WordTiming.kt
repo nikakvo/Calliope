@@ -56,9 +56,27 @@ object PhonemeWords {
 object WordAligner {
     const val DIGIT_WEIGHT = 8
     private const val HAN_WEIGHT = 2
+    private const val EASTERN_DIGIT_WEIGHT = 3
+    private const val KANJI_WEIGHT = 3
+    private const val SILENT_FIRST = 11 // the consonant that is only written
     private const val MERGE_PENALTY = 1.0
     private const val MAX_TOKENS = 4
     private const val MAX_WORDS = 6
+
+    /** Sounds of a [token] of Korean or Japanese text: a syllable of Hangul has two or three, a kana two, a kanji about three. */
+    fun easternWeight(token: CharSequence): Int {
+        var w = 0
+        for (c in token) w += when {
+            c.isDigit() -> EASTERN_DIGIT_WEIGHT
+            c in '\uAC00'..'\uD7A3' -> (if ((c - '\uAC00') / 588 == SILENT_FIRST) 1 else 2) + if ((c - '\uAC00') % 28 == 0) 0 else 1
+            c == '\u30FC' || c in "ゃゅょャュョっッんン" -> 1
+            Han.isKana(c) -> 2
+            Han.isHan(c) -> KANJI_WEIGHT
+            c.isLetter() -> 1
+            else -> 0
+        }
+        return maxOf(w, 1)
+    }
 
     fun weight(token: CharSequence): Int {
         var w = 0
@@ -159,9 +177,10 @@ object MarkClock {
  * Word marks of one piece, sentence by sentence as libpiper reports alignments.
  * espeak starts a new sentence after . ? !, so the tokens are grouped the same way.
  */
-class PieceWordTimer(private val text: String) {
+class PieceWordTimer(private val text: String, /** Sounds of a word when the voice knows them: a kanji can have one or six. */ sounds: ((String) -> Int)? = null) {
     private class Token(val start: Int, val end: Int, val weight: Int, val endsSentence: Boolean)
 
+    private val eastern = text.any { Han.isKana(it) || it in '\uAC00'..'\uD7A3' }
     private val tokens: List<Token> = (if (text.any(Han::isKana)) japaneseRe else tokenRe).findAll(text).mapNotNull { m ->
         val s = m.value
         if (s.none { it.isLetterOrDigit() }) return@mapNotNull null
@@ -171,9 +190,31 @@ class PieceWordTimer(private val text: String) {
         while (a < b && !s[a].isLetterOrDigit()) a++
         while (b > a && !s[b - 1].isLetterOrDigit()) b--
         val tail = s.substring(b).trimEnd { it in CLOSERS }
-        Token(m.range.first + a, m.range.first + b, WordAligner.weight(s), tail.isNotEmpty() && tail.last() in ENDS)
+        Token(m.range.first + a, m.range.first + b, if (eastern) sounds?.invoke(s)?.takeIf { it > 0 } ?: WordAligner.easternWeight(s) else WordAligner.weight(s), tail.isNotEmpty() && tail.last() in ENDS)
     }.toList()
     private var cursor = 0
+    private val counted = eastern && sounds != null
+
+    /** The sounds of every token are known: each one starts at the spoken word nearest to the sounds before it. Such a voice says the text in one go. */
+    private fun bySounds(words: List<PhonemeWord>): List<WordMark> {
+        val before = IntArray(words.size)
+        for (i in 1 until words.size) before[i] = before[i - 1] + words[i - 1].weight
+        val scale = (before.last() + words.last().weight).toDouble() / tokens.sumOf { it.weight }
+        val starts = IntArray(tokens.size)
+        var at = 0
+        var w = 0
+        for ((k, t) in tokens.withIndex()) {
+            val want = at * scale
+            while (w + 1 < words.size && kotlin.math.abs(before[w + 1] - want) <= kotlin.math.abs(before[w] - want)) w++
+            starts[k] = w
+            at += t.weight
+        }
+        cursor = tokens.size
+        return tokens.indices.filter { it == 0 || starts[it] != starts[it - 1] }.map { k ->
+            val last = (k until tokens.size).last { starts[it] == starts[k] }
+            WordMark(words[starts[k]].start, tokens[k].start, tokens[last].end)
+        }
+    }
 
     /**
      * Marks of the next sentence from its phonemes and alignments (empty when it cannot be
@@ -185,6 +226,7 @@ class PieceWordTimer(private val text: String) {
         if (cursor >= tokens.size) return emptyList()
         val words = PhonemeWords.parse(phonemes, alignments)
         if (words.isEmpty()) return emptyList()
+        if (counted) return bySounds(words)
         val ww = IntArray(words.size) { words[it].weight }
         var best: Pair<IntArray, Double>? = null
         var bestEnd = -1
@@ -227,10 +269,10 @@ class PieceWordTimer(private val text: String) {
 
         /** Between spaces; every Chinese character with the marks after it. */
         private val tokenRe = Regex("[$HAN][^ $HAN\\p{L}\\p{N}]*|[^ $HAN]+")
-        /** Japanese: a word in kanji or katakana with its endings in hiragana and the marks after it. */
+        /** Japanese: a word in kanji or katakana with its endings in hiragana and the marks after it, a number with its counter. */
         private const val KATA = "\\u30A1-\\u30FA\\u30FC\\u3005"
         private const val HIRA = "\\u3041-\\u3096"
-        private val japaneseRe = Regex("(?:[$HAN$KATA]+[$HIRA]*|[$HIRA]+)[^ $HAN$KATA$HIRA\\p{L}\\p{N}]*|[^ $HAN$KATA$HIRA]+")
+        private val japaneseRe = Regex("(?:(?:[0-9][0-9,.:]*)?[$HAN$KATA]+[$HIRA]*|[$HIRA]+)[^ $HAN$KATA$HIRA\\p{L}\\p{N}]*|[^ $HAN$KATA$HIRA]+")
         private const val CLOSERS = "\"'\u201D\u2019\u201C\u00BB\u203A)]}"
     }
 }

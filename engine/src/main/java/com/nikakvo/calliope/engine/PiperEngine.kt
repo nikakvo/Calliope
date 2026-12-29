@@ -207,14 +207,16 @@ class PiperEngine(
         running = v
         try {
             var startNs = System.nanoTime()
-            val parts = checkNotNull(tinyText) { "no text rules for ${v.info.key}" }.of(v.info).encode(text, if (options.endsSentence) '.' else ',')
+            val rules = checkNotNull(tinyText) { "no text rules for ${v.info.key}" }.of(v.info)
+            val soundsOf = if (m.front == "ja" || m.front == "ko") rules::sounds else null
+            val parts = rules.encode(text, if (options.endsSentence) '.' else ',')
             var setup = (System.nanoTime() - startNs) / 1e6
             val speaker = m.speakers[options.speaker]
             for (t in parts) {
                 currentCoroutineContext().ensureActive()
                 val samples = TinyNative.nSpeak(v.handle, t.ids, t.stress, speaker.id, 1f / options.lengthFactor, speaker.gainDb) ?: break
                 val a = TinyNative.nAudio(v.handle)
-                emit(chunk(a, v, (System.nanoTime() - startNs) / 1e6, setup, t.chars.takeIf { parts.size == 1 }, samples))
+                emit(chunk(a, v, (System.nanoTime() - startNs) / 1e6, setup, t.chars.takeIf { parts.size == 1 }, samples, soundsOf))
                 setup = 0.0
                 startNs = System.nanoTime()
             }
@@ -224,10 +226,11 @@ class PiperEngine(
     }
 
     /** Word timing ([chars] with the [samples] of each) comes twice per symbol, as Piper's id + pad. */
-    private fun chunk(a: FloatArray, v: LoadedVoice, ms: Double, setup: Double, chars: IntArray?, samples: IntArray) = PcmChunk(
+    private fun chunk(a: FloatArray, v: LoadedVoice, ms: Double, setup: Double, chars: IntArray?, samples: IntArray, soundsOf: ((String) -> Int)? = null) = PcmChunk(
         a, v.info.sampleRate, ms, PiperNative.nCurrentCpu(), setup,
         chars?.let { c -> IntArray(2 * c.size) { c[it / 2] } },
         chars?.let { IntArray(2 * samples.size) { if (it % 2 == 0) samples[it / 2] else 0 } },
+        soundsOf,
     )
 
     companion object {
