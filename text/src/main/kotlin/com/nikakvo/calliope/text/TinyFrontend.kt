@@ -129,7 +129,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fi", "fr", "he", "hi", "id", "in-bn", "in-gu", "in-kn", "in-mni", "in-mr", "in-or", "in-pa", "in-sa", "in-sd", "in-ta", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
+        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "he", "hi", "id", "in-bn", "in-gu", "in-kn", "in-mni", "in-mr", "in-or", "in-pa", "in-sa", "in-sd", "in-ta", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
 
         private val INDIAN = IDS.filter { it.startsWith("in-") }
 
@@ -143,7 +143,6 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             "en" -> TinyEnglish(data)
             "es" -> TinySpanish(espeak)
             "fa" -> TinyPersian(data)
-            "fi" -> TinyFinnish(espeak)
             "fr" -> TinyFrench(espeak)
             "he" -> TinyHebrew(data)
             "hi" -> TinyHindi(espeak, data)
@@ -228,7 +227,7 @@ internal abstract class TinyEspeakFrontend(table: TinySymbols, private val voice
             if (table.ids[c.toString()] == null || c.isLetterOrDigit()) continue
             val before = text.getOrElse(i - 1) { ' ' }
             val after = text.getOrElse(i + 1) { ' ' }
-            if ((c == '\'' || c == ':' && innerColon) && before.isLetterOrDigit() && after.isLetterOrDigit()) continue
+            if (c == '\'' && before.isLetterOrDigit() && after.isLetterOrDigit()) continue
             if (c in ".,:" && before.isDigit() && after.isDigit()) continue
             if (c == '.') {
                 if (before.isLetter() && after.isLetter()) continue
@@ -243,9 +242,6 @@ internal abstract class TinyEspeakFrontend(table: TinySymbols, private val voice
         text.substring(start).trim().let { if (it.isNotEmpty()) out += false to it }
         return out
     }
-
-    /** A colon inside a word is no pause (Finnish "EU:n"). */
-    protected open val innerColon: Boolean get() = false
 
     /** The words of an espeak answer as sounds with their stress. */
     protected open fun words(ipa: String): List<List<Pair<String, Int>>> =

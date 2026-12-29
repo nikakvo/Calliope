@@ -30,6 +30,11 @@ class SentenceSplitterTest {
         assertEquals(listOf("He likes art.", "She does not."), s.split("He likes art. She does not."))
     }
 
+    @Test fun finnishAbbreviationsDoNotSplit() {
+        assertEquals(1, s.split("Hän syntyi 6. joulukuuta 1917 klo 8.30 Turussa, vrt. Åbo.").size)
+        assertEquals(2, s.split("Hän tuli kotiin. Sitten satoi.").size)
+    }
+
     @Test fun marksOfOtherScripts() {
         assertEquals(listOf("यह पहला वाक्य है।", "यह दूसरा वाक्य है।"), s.split("यह पहला वाक्य है।यह दूसरा वाक्य है।"))
         assertEquals(listOf("یہ پہلا جملہ ہے۔", "کیا یہ تیسرا ہے؟"), s.split("یہ پہلا جملہ ہے۔ کیا یہ تیسرا ہے؟"))

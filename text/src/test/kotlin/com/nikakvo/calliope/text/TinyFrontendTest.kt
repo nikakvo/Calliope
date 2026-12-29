@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fi", "fr", "he", "hi", "id", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
+    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "he", "hi", "id", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -49,7 +49,7 @@ class TinyFrontendTest {
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
-            if (id != "en" && id !in setOf("de", "zh", "ar", "id", "lg", "mg", "sw")) assertEquals(if (id == "te" || id == "fi") 5 else 4, f.encode("a".repeat(1000), '.').size)
+            if (id != "en" && id !in setOf("de", "zh", "ar", "id", "lg", "mg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -184,8 +184,6 @@ class TinyFrontendTest {
                     Regex(" 44 44 | 41 23 44 ").containsMatchIn(" $answer ")
                 "mg" -> MalagasyNormalizer.improved(text) != text
                 "he" -> HebrewNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
-                // A final letter behind a foreign one ("Plataniás.") is no short form
-                "fi" -> Regex("[\u00E0-\u00FF&&[^\u00E4\u00F6\u00E5]][nvstkr]\\.").containsMatchIn(text) || FinnishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "be" -> answer == "-" || BelarusianNormalizer.normalize(text) != BelarusianNormalizer.original(text)
                 // Units, short forms, feminine ordinals and more; sounds without a symbol, a geminate made of a sound and its mark
                 "it" -> " 4 " in " $answer " || ItalianNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
@@ -226,32 +224,8 @@ class TinyFrontendTest {
         for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
     }
 
-    @Test fun finnish() {
-        System.getenv("FI_DUMP")?.let { d -> File(d, "fi.after").writeText(File(d, "fi.before").readLines().joinToString("\n") { FinnishNormalizer.improved(it) }) }
-        fun n(s: String) = FinnishNormalizer.improved(s)
-        assertEquals("kuudes joulukuuta 2026 kello 8 30, kahdeskymmenesneljäs joulukuuta kello 18 nolla 5", n("6.12.2026 klo 8.30, 24.12. klo 18.05"))
-        assertEquals("kello 18 nolla 5.", n("Klo 18.05."))
-        assertEquals("aan ja äksän", n("a:n ja x:n"))
-        assertEquals("kolmannella kierroksella, viidennessä luokassa, kahdennentoista luokan, ensimmäinen luokka, toiselle sijalle", n("3. kierroksella, 5. luokassa, 12. luokan, 1. luokka, 2. sijalle"))
-        assertEquals("kymmenes ja yhdestoista toukokuuta, kahdeskymmenesensimmäinen vuosisata", n("10. ja 11. toukokuuta, 21. vuosisata"))
-        assertEquals("kahdellakymmenelläneljällä asemalla, viiden hengen, sataan asti, viidettä, kolmanteen", n("24:llä asemalla, 5:n hengen, 100:aan asti, 5:ttä, 3:nteen").replace("viittä", "viidettä"))
-        assertEquals("19 euroa 90 senttiä, 5 euroa, 5,4 miljoonaa euroa, 1 miljardi euroa, viiden pilkku neljän miljoonan dollarin", n("19,90 €, 5 €, 5,4 milj. euroa, 1 mrd. €, 5,4 milj. dollarin"))
-        assertEquals("50 prosenttia, kahdentoista pilkku viiden prosentin verran, 80 kilometriä tunnissa, miinus 5 astetta", n("50 %, 12,5 %:n verran, 80 km/h, -5 °C"))
-        assertEquals("tuhannessa kuudessasadassa päivässä, kolmen tuhannen euron, vuonna 1995 metrin", n("1 600 päivässä, 3 000 euron, vuonna 1995 metrin"))
-        assertEquals("Kustaa toinen Aadolf, Aleksanteri kolmannen aika, toinen maailmansota, toisen maailmansodan", n("Kustaa II Aadolf, Aleksanteri III:n aika, II maailmansota, II maailmansodan"))
-        assertEquals("ee uun, tee uu ällän, Naton, ännä hoo ällässä, ämmä tee vee kolmen", n("EU:n, TUL:n, NATO:n, NHL:ssä, MTV3:n"))
-        assertEquals("esimerkiksi omenat ja niin edelleen. MM. A I Virtanen, paksuus 3 millimetriä.", n("Esim. omenat jne. MM. A. I. Virtanen, paksuus 3 mm.").replace("edelleen MM", "edelleen. MM"))
-        assertEquals("vuonna 753 ennen Kristusta, syntynyt kuudes toukokuuta 1960, sivu 45, noin 30 kappaletta", n("v. 753 eKr., s. 6. toukokuuta 1960, s. 45, n. 30 kpl"))
-        assertEquals("puoli tuntia, 1 ja puoli litraa, 3 kautta 8".replace(" kautta ", "/"), n("1/2 tuntia, 1½ litraa, 3/8"))
-        assertEquals("tuhannes", FinnishNumbers.ordinal(1000, FinnishNumbers.Case.NOM))
-        assertEquals("sadas kahdeskymmenesviides", FinnishNumbers.ordinal(125, FinnishNumbers.Case.NOM))
-        assertEquals("kahdeksi tuhanneksi kahdeksikymmeneksikuudeksi", FinnishNumbers.cardinal(2026, FinnishNumbers.Case.TRA))
-        assertEquals(1, SentenceSplitter().split("Hän syntyi 6. joulukuuta 1917 klo 8.30 Turussa, vrt. Åbo.").size)
-        assertEquals(2, SentenceSplitter().split("Hän tuli kotiin. Sitten satoi.").size)
-    }
-
     @Test fun hebrew() {
-        System.getenv("FI_DUMP")?.let { d -> File(d, "he.after").writeText(File(d, "he.before").readLines().joinToString("\n") { HebrewNumbers.normalize(HebrewNormalizer.improved(it)) }) }
+        System.getenv("HE_DUMP")?.let { d -> File(d, "he.after").writeText(File(d, "he.before").readLines().joinToString("\n") { HebrewNumbers.normalize(HebrewNormalizer.improved(it)) }) }
         fun n(s: String) = HebrewNumbers.normalize(HebrewNormalizer.improved(s))
         assertEquals("שני ילדים, שתי בנות, שלוש שעות", n("2 ילדים, 2 בנות, 3 שעות"))
         assertEquals("בשעה שמונה וחצי", n("בשעה 8:30"))

@@ -1968,36 +1968,6 @@
   ]
  },
  {
-  "key": "fi_FI-tinyvoca-medium",
-  "name": "TinyVoca",
-  "front": "fi",
-  "language": "fi_FI",
-  "native": "Suomi",
-  "english": "Finnish",
-  "country": "Finland",
-  "repo": "github:nikakvo/calliope-voices",
-  "sha": "d543926bbd742291f4cb936766a086dbe253fd71",
-  "path": "fi/model.onnx",
-  "size": 43938503,
-  "sha256": "3dfcb464f980a0ef03bedd12238e2dd7d4657e3f8556b7e0ff9d311fea465904",
-  "date": "2026-12-29T14:02:23.000Z",
-  "license": "Apache-2.0",
-  "credit": "Zokker1 (tiny-voca-fi-v4), changed: one graph with its vocoder, without the sound effects of the maker's script; trained on CSS10 Finnish and VoxPopuli (CC0)",
-  "note": "Tell your listeners that the voices are synthetic.",
-  "speakers": [
-   {
-    "name": "Woman",
-    "gain": 10.6,
-    "sample": "fi/samples/woman.wav"
-   },
-   {
-    "name": "Man",
-    "gain": 7.4,
-    "sample": "fi/samples/man.wav"
-   }
-  ]
- },
- {
   "key": "he_IL-noa-medium",
   "name": "noa",
   "front": "he",
