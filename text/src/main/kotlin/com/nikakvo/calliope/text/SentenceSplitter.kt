@@ -141,8 +141,10 @@ class SentenceSplitter(private val maxChars: Int = 300) {
             "kl", "ca", "bl", "f.eks", "eks", "bl.a", "mht", "pga", "jf", "evt", "inkl", "ekskl", "dvs", "hhv", "vedr", "tlf", "skt", "ifm", "iflg",
             // Portuguese, those that no other language ends a sentence with
             "sra", "srs", "dra", "séc", "sécs", "pág", "págs", "arq", "exmo", "exma", "av",
+            // Indonesian, those that no other language ends a sentence with
+            "jl", "jln", "gg", "tgl", "pkl", "telp", "tlp", "drg", "drs", "hj", "tn", "ny", "sdr", "sdri", "bpk", "yth", "kab", "kec", "prov", "hlm", "s.d", "jend", "letjen", "kapt", "kav", "hub",
         )
         /** Polish ones that are words elsewhere ("art"): only before a number. */
-        private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par")
+        private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par", "no", "hal", "rp", "ed", "nmr", "okt", "agt", "des", "agu")
     }
 }

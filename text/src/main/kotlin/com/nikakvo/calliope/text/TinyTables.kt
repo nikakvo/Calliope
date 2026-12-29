@@ -152,4 +152,10 @@ internal object TinyTables {
         "aa=aː ɑɑ=ɑː ɒɒ=ɒː ɔɔ=ɔː",
         "ca dr kl min nr prof sek",
     )
+    val id = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … n t m k r s d l b p ŋ h ʔ j ɡ dʒ ɲ tʃ w f v x z ʃ a i ə u o e aɪ aʊ eɪ oɪ",
+        "a i ə u o e aɪ aʊ eɪ oɪ",
+        "",
+        "",
+    )
 }

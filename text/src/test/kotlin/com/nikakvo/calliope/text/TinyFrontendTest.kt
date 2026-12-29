@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("da", "el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("da", "el", "en", "es", "fa", "fr", "hi", "id", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -49,7 +49,7 @@ class TinyFrontendTest {
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
-            if (id != "en" && id != "zh") assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
+            if (id != "en" && id != "zh" && id != "id") assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -149,7 +149,7 @@ class TinyFrontendTest {
         for (id in ids) {
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id in setOf("ru", "en", "te", "pt", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id in setOf("ru", "en", "id", "te", "pt", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->
@@ -161,6 +161,7 @@ class TinyFrontendTest {
             var better = 0
             // Lines the original reads incompletely, on purpose read better here
             val hindi by lazy { HindiNormalizer(String(data.asset("hi/respell.txt"), Charsets.UTF_8)) }
+            val indonesian by lazy { IndonesianNormalizer(IndonesianRules(data.asset("id/rules.txt"))) }
             fun improved(text: String, answer: String): Boolean = when (id) {
                 // Sounds the original has no symbol for (English words, 200 to 900) get the closest ones
                 "el" -> " 4 " in " $answer "
@@ -177,6 +178,8 @@ class TinyFrontendTest {
                 "pt" -> PortugueseNormalizer.normalize(text) != plainPortuguese(text)
                 // Years, other kinds of numbers and money, short forms, letters of other alphabets, a dash as a pause, signs between words
                 // Money, old years, ranges, ordinals, Roman numbers, units, signs, foreign letters
+                // Foreign letters, decimals with a point, years before Christ, coordinates
+                "id" -> indonesian.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "da" -> Regex("[^\\s/]/").containsMatchIn(text) || DanishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "te" -> Regex("(?<!\\d)1[1-9]\\d\\d(?!\\d)|\\d[.,]\\d|\\d:\\d\\d:|\\d ?వ(?!\\p{M})|\\d ?[-–]\\d| [-–—]+ |—|రూ\\.|[&/+…]|[A-Za-z]|°").containsMatchIn(text) ||
                     text.split(' ', '.').any { TeluguNormalizer.isShort(it) && "$it." in text }
@@ -229,6 +232,24 @@ class TinyFrontendTest {
         assertEquals("nst:h nst:u nst:n", TinyDanish.sampa("\"hun")[0].joinToString(" ") { it.first })
         assertEquals("nst:h nst:u nst:n\u02C0", TinyDanish.sampa("\"hun?")[0].joinToString(" ") { it.first })
         assertEquals(listOf("Toget kører kl. 14.30 fra spor 3.", "Husk f.eks. Jensen og ca. 5 æbler."), SentenceSplitter().split("Toget kører kl. 14.30 fra spor 3. Husk f.eks. Jensen og ca. 5 æbler."))
+    }
+
+    @Test fun indonesian() {
+        val n = IndonesianNormalizer(IndonesianRules(assets.asset("id/rules.txt")))::normalize
+        assertEquals("Harganya dua belas ribu lima ratus rupiah pukul delapan lewat lima belas.", n("Harganya Rp12.500 pukul 08.15."))
+        assertEquals("anak-anak dan empat belas koma lima kilometer persegi, nol koma nol delapan dua", n("anak2 & 14.5 km², 0.082"))
+        assertEquals("pukul empat belas lewat tiga puluh menit, lima ratus ribu orang", n("pukul 14.30 menit, 500,000 orang"))
+        assertEquals("lima ratus enam belas sebelum Masehi, abad kelima sebelum Masehi, tahun seribu dua ratus Masehi", n("516 SM, abad ke-5 SM, tahun 1200 M"))
+        assertEquals("lima derajat dua puluh delapan menit tiga puluh detik lintang selatan", n("5° 28\u2032 30\u2033 LS"))
+        assertEquals("dua Maret seribu delapan ratus tujuh puluh sembilan sampai tujuh belas Mei seribu sembilan ratus empat puluh tujuh", n("2 Maret 1879 – 17 Mei 1947"))
+        assertEquals("Kodam tiga belas Merdeka, Yasyar Lodz", n("Kodam XIII/Merdeka, Yaşar Łódź").replace("ó", "o"))
+        assertEquals("gelar pe ha de.", n("gelar Ph.D."))
+        val f = TinyFrontend.of("id", anySound, assets)!!
+        assertEquals(listOf("<bos> p ə tʃ ə l <sp> l e l e . <eos>"), names(f, "Pecel lele"))
+        val parts = f.encode(List(200) { "besar" }.joinToString(" "), '.')
+        assertTrue(parts.size >= 6 && parts.all { it.ids.size <= f.maxTokens + 2 })
+        assertEquals(listOf("Rumahnya di Jl. Merdeka No. 5, Kec. Menteng.", "Hub. Bpk. Andi pkl. 08.00, hlm. 12, dll."),
+            SentenceSplitter().split("Rumahnya di Jl. Merdeka No. 5, Kec. Menteng. Hub. Bpk. Andi pkl. 08.00, hlm. 12, dll."))
     }
 
     /** The marks of the original and whole numbers in words, nothing else. */

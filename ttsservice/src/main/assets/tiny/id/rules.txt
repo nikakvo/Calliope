@@ -1,0 +1,6095 @@
+@leksikon
+abdullah	abdullah
+abdurrahman	abdurrahman
+absen	absén
+abstrak	abstraK
+access	aksés
+aceh	acéh
+achille	asil
+action	éksyên
+adegan	adêgan
+adem	adêm
+admin	admin
+aduhai	aduhai
+aerobik	aérobiK
+aerosol	aérosol
+agen	agén
+agenda	agénda
+agnes	agnés
+agresif	agrésif
+ahmad	ahmad
+aib	a.ib
+aids	éds
+air	a.ir
+ajek	ajék
+akademi	akadémi
+akademik	akadémik
+akademis	akadémis
+akademisi	akadémisi
+akrobatik	akrobatiK
+aksen	aksén
+akses	aksés
+akuarel	akuarél
+albert	albért
+alek	alék
+alergi	alérgi
+alessia	alésia
+alex	aléx
+alexander	aléksandêr
+alfabet	alfabét
+alfamart	alfamart
+alice	alis
+alien	alién
+amboi	amboi
+ameba	améba
+amerika	amérika
+ampera	ampéra
+and	én
+andai	andai
+andreas	andré.as
+android	android
+aneh	anéh
+aneka	anéka
+anekdot	anékdot
+anemia	anémia
+anestesi	anéstési
+angeles	énjêlês
+anggrek	anggrék
+angke	angké
+angker	angkêr
+anime	animê
+antibiotik	antibiotiK
+antiseptik	antiséptiK
+antre	antré
+antrean	antréan
+apartemen	apartêmén
+apotek	apotéK
+apoteker	apotékêr
+apple	épêl
+apresiasi	aprésiasi
+aransemen	aransêmén
+area	aréa
+aren	arén
+arena	aréna
+argentina	argéntina
+arkeolog	arkéolog
+arkeologi	arkéologi
+armenia	arménia
+aromatik	aromatiK
+arsitek	arsiték
+arteri	artéri
+artikel	artikêl
+artistik	artistiK
+asean	aséan
+asem	asêm
+asesmen	asésmén
+asesor	asésor
+aset	asét
+asetaminofen	asétaminofén
+asisten	asistén
+asmat	asmat
+asoi	asoi
+aspek	aspék
+astronaut	astronaut
+atau	atau
+aterosklerosis	atêrosklérosis
+athena	aténa
+atlet	atlét
+atletik	atlétiK
+atmosfer	atmosfér
+audio	audio
+audit	audit
+auditor	auditor
+auditorium	auditorium
+aulia	aulia
+aura	aura
+aurora	aurora
+australia	australia
+austria	austria
+autentik	auténtiK
+autis	autis
+auto	auto
+automatis	automatis
+autopsi	autopsi
+award	êwod
+away	êwéi
+azerbaijan	azérba.ijan
+baby	bébi
+baby's	bébis
+babys	bébis
+babysitter	bébisitêr
+bacem	bacêm
+background	békgraun
+background's	békgrauns
+backgrounds	békgrauns
+backpacker	békpékêr
+backup	bék.ap
+badai	badai
+badmood	bédmud
+bagai	bagai
+baik	ba.ik
+bait	ba.it
+bakau	bakau
+baker	békêr
+bakery	békêri
+bakteri	baktéri
+balai	balai
+balet	balét
+bandel	bandêl
+bandeng	bandéng
+baner	banér
+banget	bangét
+bangkai	bangkai
+bangladesh	banggladés
+bank	bangK
+bantaeng	bantaéng
+banteng	banténg
+banyumas	banyumas
+bappeda	bapéda
+bappenas	bapénas
+barcelona	barsélona
+bareng	baréng
+baseball	bésbol
+basemen	bésmén
+basket	baskét
+baterai	batêrai
+battery	bétêri
+bau	ba.u
+baur	ba.ur
+bea	béa
+beasiswa	béasiswa
+beatles	bitêls
+beban	bêban
+bebas	bébas
+bebat	bêbat
+bebek	bébék
+beberapa	bêbêrapa
+becak	bécak
+becek	bécék
+becus	bêcus
+beda	béda
+bedah	bêdah
+bedug	bêdug
+beduk	bêduk
+beethoven	bithovên
+begadang	bêgadang
+begal	bêgal
+begawan	bêgawan
+begini	bêgini
+begitu	bêgitu
+bego	bégo
+beijing	béijing
+bekal	bêkal
+bekam	bêkam
+bekantan	bêkantan
+bekas	bêkas
+bekasi	bêkasi
+bekerja	bêkêrja
+bekicot	bêkicot
+beku	bêku
+bekuk	bêkuk
+belacu	bêlacu
+belah	bêlah
+belai	bêlai
+belajar	bêlajar
+belaka	bêlaka
+belakang	bêlakang
+belalai	bêlalai
+belalak	bêlalak
+belalang	bêlalang
+belanda	bêlanda
+belang	bêlang
+belanga	bêlanga
+belanja	bêlanja
+belantara	bêlantara
+belarus	bélarus
+belas	bêlas
+belasungkawa	bélasungkawa
+belawan	bêlawan
+belenggu	bêlênggu
+belerang	bêlérang
+belgia	bélgia
+beli	bêli
+belia	bêlia
+beliau	bêliau
+belida	bêlida
+belimbing	bêlimbing
+belit	bêlit
+belitung	bêlitung
+belok	bélok
+belom	bêlom
+belu	bélu
+beludru	bêludru
+belukar	bêlukar
+belum	bêlum
+belut	bêlut
+ben	bén
+benak	bênak
+benalu	bênalu
+benam	bênam
+benang	bênang
+benar	bênar
+bencana	bêncana
+benci	bênci
+benda	bênda
+bendera	bêndéra
+bendi	béndi
+bendung	bêndung
+bener	bênêr
+bengal	bénggal
+bengawan	bêngawan
+bengis	bêngis
+bengkak	bêngkak
+bengkel	béngkél
+bengkok	béngkok
+bengkulu	bêngkulu
+bengong	bêngong
+beni	béni
+benih	bênih
+benjamin	bénjamin
+benjol	bênjol
+benny	bénny
+beno	béno
+bensin	bénsin
+bentak	bêntak
+bentang	bêntang
+bentar	bêntar
+benteng	bénténg
+bento	bénto
+bentuk	bêntuk
+bentur	bêntur
+benua	bênua
+benyamin	bényamin
+beo	béo
+bepergian	bêpêrgian
+berabe	bêrabé
+berahi	bêrahi
+berak	bérak
+beranda	bêranda
+berandal	bêrandal
+berang	bêrang
+berangkat	bêrangkat
+berani	bêrani
+berantas	bêrantas
+berantem	bêrantêm
+beras	bêras
+berastagi	bêrastagi
+berat	bêrat
+berau	bêrau
+berdikari	bêrdikari
+berem	bérém
+beres	bérés
+beret	bérét
+beri	bêri
+beringin	bêringin
+berita	bêrita
+berkah	bêrkah
+berkas	bêrkas
+berkat	bêrkat
+berlian	bêrlian
+berlin	bêrlin
+bersih	bêrsih
+bersin	bêrsin
+beruang	bêruang
+besan	bêsan
+besar	bêsar
+besi	bêsi
+beslah	bêslah
+besok	bésok
+best	bés
+besuk	bésuk
+beta	béta
+betah	bêtah
+betapa	bêtapa
+betawi	bêtawi
+bete	bété
+beternak	bêtérnak
+betet	bétét
+betina	bêtina
+betis	bêtis
+beton	béton
+betty	béti
+betul	bêtul
+betutu	bêtutu
+bewok	bêwok
+bezuk	bézuk
+bhinneka	binéka
+biak	biak
+big	big
+bike	baiK
+birthday	bérdéi
+biseksual	biséksual
+bitcoin	bitkoin
+black	bléK
+blog	blog
+blogger	blogêr
+blok	bloK
+blue	blu
+bluetooth	blutut
+boarding	bording
+bob	bob
+boikot	boikot
+boiler	boilêr
+bokek	bokék
+boleh	boléh
+bonaparte	bonapartê
+bonceng	boncéng
+bondowoso	bondowoso
+boneka	bonéka
+bonsai	bonsai
+booking	buking
+booster	bustêr
+boss	bos
+boston	boston
+botanik	botaniK
+box	boks
+boyolali	boyolali
+brand	brén
+branding	brénding
+breakfast	brékfas
+brebes	brêbês
+brendi	bréndi
+brengsek	brêngsék
+brewok	bréwok
+briefing	brifing
+bro	bro
+browser	brosêr
+browsing	brosing
+budget	bajét
+bufet	bufét
+bug	bag
+buletin	bulétin
+bully	buli
+bullying	buling
+bulog	bulog
+burger	burgêr
+burnout	bérn.aut
+bus	bus
+business	bisnis
+businessman	bisnismén
+busway	baswéi
+butek	butêk
+butet	butét
+by	bai
+bye	bai
+cabai	cabai
+cabe	cabé
+cable	kébêl
+cafe	kafé
+cair	ca.ir
+cake	kéK
+cameron	kémêron
+cancel	kénsêl
+capai	capai
+capek	capék
+caption	képsyên
+care	kér
+case	kéis
+cash	késy
+cashback	késybéK
+cashless	késylés
+catering	katéring
+cebol	cébol
+cebur	cêbur
+cecak	cêcak
+cece	cécé
+cecer	cécér
+cedera	cêdêra
+cegah	cêgah
+cek	cék
+cekal	cêkal
+cekam	cêkam
+cekat	cêkat
+cekatan	cêkatan
+cekcok	cékcok
+ceker	cékér
+cekik	cêkik
+ceko	céko
+cekung	cêkung
+celah	cêlah
+celaka	cêlaka
+celana	cêlana
+celcius	sélsius
+cele	célé
+celeng	cêlêng
+celengan	cêlêngan
+celetuk	cêlétuk
+celoteh	cêlotéh
+celsius	sélsius
+celup	cêlup
+celurit	cêlurit
+cemar	cêmar
+cemara	cêmara
+cemas	cêmas
+cemburu	cêmburu
+cemerlang	cêmêrlang
+cemooh	cêmooh
+cempaka	cêmpaka
+cempreng	cémpréng
+cenayang	cênayang
+cendana	cêndana
+cendawan	cêndawan
+cendekia	cêndêkia
+cenderawasih	cêndêrawasih
+cenderung	cêndêrung
+cendol	céndol
+cendrawasih	cêndrawasih
+cengang	cêngang
+cengeng	céngéng
+cengkareng	cêngkaréng
+cengkeh	cêngkêh
+cengkeram	cêngkêram
+cengkih	cêngkih
+cengkok	cêngkok
+cengkrama	cêngkrama
+centeng	cénténg
+center	séntêr
+cepat	cêpat
+ceplas	cêplas
+ceplok	céplok
+ceplos	céplos
+cerah	cêrah
+cerai	cêrai
+ceramah	cêramah
+cercah	cêrcah
+cerdas	cêrdas
+cerdik	cêrdik
+ceret	cérét
+cerewet	cêrêwét
+ceri	céri
+ceria	cêria
+cerita	cêrita
+cermat	cêrmat
+cermin	cêrmin
+cerna	cêrna
+ceroboh	cêroboh
+cerobong	cêrobong
+cerpen	cêrpén
+ceruk	cêruk
+cerutu	cêrutu
+cetak	cêtak
+cetek	céték
+cetus	cêtus
+cewek	céwék
+chain	cén
+chairil	hairil
+challenge	célênj
+channel	cénêl
+charge	carj
+charger	carjêr
+charlotte	syarlot
+chat	cét
+chatting	céting
+check	céK
+check-in	cék.in
+check-up	cék.ap
+checkin	cék.in
+checkout	cék.aut
+checkup	cék.ap
+cheese	cis
+chicago	syikago
+chili	chili
+christine	kristin
+christopher	kristofêr
+ciamis	ciamis
+cidera	cidêra
+cilegon	cilêgon
+cimahi	cimahi
+cirebon	cirêbon
+city	siti
+claude	klod
+clickbait	klikbét
+cloud	klaud
+coach	koc
+coach's	kocis
+coaching	kocing
+coachs	kocis
+cobek	cobék
+code	koud
+coding	koding
+coffee	kofi
+cokelat	cokêlat
+comment	komén
+commerce	komêrs
+concert	konsér
+contek	conték
+content	kontén
+cool	kul
+copas	kopas
+copy	kopi
+coret	corét
+course	kors
+cover	kavêr
+covid	kovid
+cream	krim
+creator	kriétor
+credit	krédit
+crop	krop
+crypto	kripto
+cuek	cuék
+cukai	cukai
+customer	kastomêr
+cut	cut
+daerah	da.érah
+dahsyat	dahsyat
+damai	damai
+danau	danau
+daniel	daniél
+dansa	dansa
+database	détabés
+daun	da.un
+daur	da.ur
+dave	dév
+daycare	dékér
+deadline	dédlain
+deadline's	dédlains
+deadlines	dédlains
+deal	dil
+debar	dêbar
+debarkasi	débarkasi
+debat	débat
+debit	débit
+debitur	débitur
+debu	dêbu
+debug	dibag
+debur	dêbur
+debut	début
+decak	dêcak
+dedak	dêdak
+dedaunan	dêda.unan
+dede	dédé
+dedi	dédi
+dedikasi	dédikasi
+defect	difék
+definisi	définisi
+degan	dégan
+degradasi	dégradasi
+deh	déh
+dehidrasi	déhidrasi
+dehumanisasi	déhumanisasi
+dekan	dékan
+dekap	dêkap
+dekat	dêkat
+deklarasi	déklarasi
+dekorasi	dêkorasi
+delapan	dêlapan
+delay	diléi
+delegasi	délégasi
+deleman	déléman
+delete	dêlit
+delima	dêlima
+delivery	dêlivêri
+delta	délta
+demak	dêmak
+demam	dêmam
+demensia	déménsia
+demi	dêmi
+demikian	dêmikian
+demo	démo
+demokrasi	démokrasi
+demokrat	démokrat
+demokratis	démokratis
+demonstrasi	démonstrasi
+dempo	démpo
+denah	dênah
+denda	dênda
+dendam	dêndam
+dendeng	déndéng
+dengan	dêngan
+dengar	dêngar
+denger	dêngêr
+dengki	dêngki
+dengkul	dêngkul
+dengkur	dêngkur
+dengung	dêngung
+deni	déni
+denmark	dénmark
+dennis	dénis
+denpasar	dénpasar
+densitas	dénsitas
+denting	dênting
+denyut	dênyut
+deodoran	déodoran
+depan	dêpan
+departemen	départêmén
+depo	dépo
+depok	dépok
+deposito	déposito
+depresi	dêprési
+deputi	députi
+derai	dêrai
+derajat	dêrajat
+derak	dêrak
+derap	dêrap
+deras	dêras
+derawan	dêrawan
+derek	dérék
+deret	dérét
+deretan	dérétan
+dering	dêring
+derita	dêrita
+derma	dêrma
+dermaga	dêrmaga
+deru	dêru
+derum	dêrum
+des	dés
+desa	désa
+desah	dêsah
+desain	désa.in
+desainer	désa.inêr
+desak	dêsak
+desas	dêsas
+desember	désémbêr
+design	désain
+designer	désainêr
+desimal	désimal
+desis	dêsis
+deskripsi	déskripsi
+desta	désta
+destinasi	déstinasi
+desus	dêsus
+desy	désy
+detail	déta.il
+detak	dêtak
+deteksi	détéksi
+detektif	détéktif
+deterjen	détérjén
+detik	dêtik
+detil	détil
+developer	dêvélopêr
+deviasi	déviasi
+devisa	dévisa
+dewa	déwa
+dewan	déwan
+dewasa	déwasa
+dewata	déwata
+dewi	déwi
+dexter	dékstêr
+diabetes	diabétés
+diare	diaré
+diem	diêm
+dieng	diéng
+diet	di.ét
+dilema	diléma
+dimensi	diménsi
+dinamik	dinamiK
+dine	dain
+dinner	dinêr
+diponegoro	diponêgoro
+direksi	diréksi
+direktorat	diréktorat
+direktur	diréktur
+discount	diskon
+disentri	diséntri
+diskredit	diskrédit
+disney	disnéi
+dispepsia	dispépsia
+display	displéi
+doang	do.ang
+doi	doi
+dokter	doktêr
+dokumen	dokumén
+dokumentasi	dokuméntasi
+dokumenter	dokuméntêr
+domestik	doméstiK
+dompet	dompét
+dongeng	dongéng
+dosen	dosén
+down	daun
+download	donlod
+dramatik	dramatiK
+draw	drow
+dress	drés
+drive	draif
+drive-thru	draif tru
+driver	draivêr
+drivethru	draif tru
+dubai	dubai
+duet	duét
+e-commerce	i komêrs
+e-mail	iméil
+early	êrli
+earphone	irfon
+ecer	écér
+ecommerce	i komêrs
+edar	édar
+edema	édéma
+edi	édi
+edisi	édisi
+edison	édison
+edit	édit
+edita	édita
+editing	éditing
+editor	éditor
+edukasi	édukasi
+edukatif	édukatif
+edward	édward
+efek	éfék
+efektif	éféktif
+efektivitas	éféktivitas
+efisien	éfisién
+efisiensi	éfisiénsi
+ego	égo
+egois	égo.is
+egoisme	égo.ismê
+eh	éh
+einstein	ainstain
+eja	éja
+ejek	éjék
+eko	éko
+ekologi	ékologi
+ekologis	ékologis
+ekonom	ékonom
+ekonomi	ékonomi
+ekonomis	ékonomis
+ekor	ékor
+eksaminasi	éksaminasi
+eksekusi	éksékusi
+eksekutif	éksékutif
+eksentrik	ékséntriK
+eksis	éksis
+eksistensi	éksisténsi
+ekskavator	ékskavator
+eksklusif	éksklusif
+ekskul	ékskul
+eksoplanet	éksoplanét
+eksotis	éksotis
+ekspansi	ékspansi
+ekspedisi	ékspédisi
+ekspektasi	ékspéktasi
+eksperimen	ékspérimén
+eksploitasi	éksplo.itasi
+eksplorasi	éksplorasi
+eksponen	éksponén
+ekspor	ékspor
+eksportir	éksportir
+ekspos	ékspos
+ekspres	éksprés
+ekspresi	éksprési
+eksternal	ékstérnal
+ekstra	ékstra
+ekstrem	ékstrém
+ekstremitas	ékstrémitas
+ekstrim	ékstrim
+ekuivalen	ékuivalén
+elang	êlang
+elastis	élastis
+elegan	élégan
+elektrik	éléktrik
+elektro	éléktro
+elektron	éléktron
+elektronik	éléktroniK
+elemen	élémén
+elementer	éléméntêr
+eling	éling
+elit	élit
+elite	élit
+elok	élok
+elpiji	élpiji
+elus	êlus
+email	iméil
+emak	êmak
+emang	êmang
+emas	êmas
+embah	êmbah
+emban	êmban
+embargo	émbargo
+embarkasi	émbarkasi
+ember	émbér
+embrio	émbrio
+embun	êmbun
+embus	êmbus
+emi	émi
+emigrasi	émigrasi
+emily	émili
+emisi	émisi
+emoji	émoji
+emosi	émosi
+emosikon	émotikon
+emosional	émosional
+emotikon	émotikon
+empang	êmpang
+empas	êmpas
+empat	êmpat
+empedu	êmpêdu
+empek	émpék
+emper	émpér
+emping	êmping
+empu	êmpu
+empuk	êmpuk
+empunya	êmpunya
+emulsi	émulsi
+enak	énak
+enam	ênam
+enau	ênau
+encer	éncér
+encik	êncik
+encok	éncok
+endang	éndang
+endap	êndap
+ende	éndé
+endus	êndus
+eneng	ênéng
+energi	énêrgi
+engah	êngah
+enggak	ênggak
+enggan	ênggan
+enggang	ênggang
+engkau	êngkau
+engklek	éngklék
+engkol	éngkol
+engkong	êngkong
+english	inglis
+engsel	éngsél
+enrekang	énrékang
+ensiklopedi	énsiklopédi
+entah	êntah
+entas	êntas
+ente	énté
+enteng	énténg
+entrepreneur	ontréprênêur
+entri	éntri
+enyah	ênyah
+enyak	ênyak
+enzim	énzim
+epidemi	épidémi
+epidemiologi	épidémiologi
+epilepsi	épilépsi
+episode	épisodé
+era	éra
+erang	êrang
+erat	êrat
+ereksi	éréksi
+erik	érik
+eritrosit	éritrosit
+erna	érna
+erni	érni
+eropa	éropa
+erosi	érosi
+error	éror
+erti	êrti
+erupsi	érupsi
+es	és
+esa	ésa
+esai	ésai
+esens	éséns
+eskalator	éskalator
+eslandia	éslandia
+esok	ésok
+esperantis	éspêrantis
+esperanto	éspéranto
+essay	ésai
+estat	éstat
+ester	éstêr
+estetika	éstétika
+estetis	éstétis
+esti	ésti
+estonia	éstonia
+etalase	étalasé
+etika	étika
+etiopia	étiopia
+etnis	étnis
+etos	étos
+euro	éuro
+eva	éva
+evakuasi	évakuasi
+evaluasi	évaluasi
+even	évén
+event	ivén
+everest	évêrés
+evi	évi
+evolusi	évolusi
+excel	éksél
+eye	ai
+fabel	fabêl
+facebook	fésbuk
+fahrenheit	farênhait
+faidah	fa.idah
+faksimile	faksimilê
+familier	familiêr
+fan	fén
+fans	féns
+fashion	fésyên
+fast	fas
+fauna	fauna
+febri	fébri
+febrianti	fébrianti
+februari	fébruari
+feedback	fidbéK
+fenomena	fénoména
+fenomenal	fénoménal
+feodal	féodal
+ferdinand	férdinan
+ferguson	férguson
+feri	féri
+fermen	férmén
+fermentasi	férméntasi
+ferry	férry
+festival	féstival
+file	fail
+filter	filtêr
+finance	fainéns
+fingerprint	finggêrprin
+fintech	fintéK
+fisik	fisiK
+fitness	fitnés
+fix	fiks
+flash	flésy
+fleksibel	fléksibêl
+fleksibilitas	fléksibilitas
+flight	flait
+flores	florés
+folder	foldêr
+follow	folow
+follower	folowêr
+followers	folowêrs
+fonetik	fonétiK
+fonetis	fonétis
+food	fud
+football	futbol
+for	for
+fotografer	fotografêr
+fotosintesis	fotosintésis
+free	fri
+freelance	frilén
+freelancer	frilénsêr
+frekuensi	frékuénsi
+fresko	frésko
+friend	frén
+friends	fréns
+from	from
+full	ful
+fun	fan
+funny	fani
+gabriel	gabriél
+gadai	gadai
+gadang	gadang
+gaib	ga.ib
+galau	galau
+galeri	galéri
+game	gém
+gamelan	gamêlan
+gamer	gémêr
+games	géms
+gapai	gapai
+gaptek	gapték
+garmen	garmén
+garut	garut
+gastroenteritis	gastroéntêritis
+gaung	ga.ung
+gazebo	gazébo
+gebang	gêbang
+gebuk	gêbuk
+gebyar	gêbyar
+gede	gêdé
+gedebuk	gêdêbuk
+gedor	gêdor
+gedung	gêdung
+gegas	gêgas
+geger	gégér
+gejala	gêjala
+gejolak	gêjolak
+geladak	gêladak
+gelagat	gêlagat
+gelandang	gêlandang
+gelang	gêlang
+gelanggang	gêlanggang
+gelap	gêlap
+gelar	gêlar
+gelas	gêlas
+gelatin	gélatin
+gelayut	gêlayut
+geledah	gêlédah
+geledek	gêlêdék
+gelegar	gêlêgar
+gelembung	gêlêmbung
+geletak	gêlétak
+geletar	gêlêtar
+geletuk	gêlêtuk
+geli	gêli
+gelincir	gêlincir
+gelinding	gêlinding
+gelisah	gêlisah
+gelitik	gêlitik
+gelombang	gêlombang
+gelontor	gêlontor
+gelora	gêlora
+gelut	gêlut
+gemar	gêmar
+gemas	gêmas
+gembala	gêmbala
+gembel	gémbél
+gembira	gêmbira
+gembleng	gêmblêng
+gembok	gémbok
+gembos	gémbos
+gembung	gêmbung
+gembur	gêmbur
+gemeretak	gêmêrêtak
+gemericik	gêmêricik
+gemerincing	gêmêrincing
+gemerisik	gêmêrisik
+gemerlap	gêmêrlap
+gemes	gêmês
+gemetar	gêmêtar
+gemilang	gêmilang
+gempa	gêmpa
+gempar	gêmpar
+gempur	gêmpur
+gemuk	gêmuk
+gemulai	gêmulai
+gemuruh	gêmuruh
+gen	gén
+genang	gênang
+genap	gênap
+gencar	gêncar
+gendang	gêndang
+gendong	gêndong
+gendut	gêndut
+general	général
+generasi	générasi
+generator	générator
+genetik	génétik
+geng	géng
+genggam	gênggam
+genit	gênit
+genius	génius
+genre	génré
+gentar	gêntar
+genteng	gênténg
+genting	gênting
+geografi	géografi
+geologi	géologi
+geometri	géométri
+george	jorj
+georgia	jorjia
+gepeng	gépéng
+geprek	gépréK
+gerah	gêrah
+geraham	gêraham
+gerai	gêrai
+gerak	gêrak
+geram	gêram
+gerayang	gêrayang
+gerbang	gêrbang
+gerbong	gêrbong
+gerd	gêrd
+gereja	gêréja
+gergaji	gêrgaji
+gerhana	gêrhana
+gerigi	gêrigi
+gerilya	gêrilya
+gerimis	gêrimis
+gerobak	gêrobak
+gerombol	gêrombol
+gersang	gêrsang
+gerus	gêrus
+gerutu	gêrutu
+gesa	gêsa
+gesek	gésék
+geser	gésér
+geset	gését
+gesit	gêsit
+getah	gêtah
+getar	gêtar
+getir	gêtir
+getol	gêtol
+getuk	gêtuk
+gimik	gimiK
+giveaway	givêwéi
+gletser	glétsér
+goal	gol
+gojek	gojék
+gold	gold
+golden	goldên
+good	gud
+google	gugêl
+gorden	gordén
+goreng	goréng
+gores	gorés
+goreti	goréti
+grace	gréis
+grafik	grafiK
+grammar	gramêr
+grebek	grébêk
+green	grin
+gresik	grêsik
+grobogan	grobogan
+group	grup
+gubernur	gubêrnur
+gudeg	gudêg
+gue	gué
+guide	gaid
+gulai	gulai
+gule	gulé
+gunungsitoli	gunungsitoli
+gurau	gurau
+guys	gais
+gym	jim
+habibie	habibi
+hacker	hékêr
+haid	ha.id
+haiku	haiku
+haiti	ha.iti
+halo	halo
+halte	halté
+hamburger	hambêrgêr
+hamlet	hamlét
+hamster	hamstêr
+hand	hén
+handphone	hénfon
+happy	hépi
+hardware	hadwér
+harimau	harimau
+hashtag	héstég
+hasyim	hasyim
+hate	hét
+haul	ha.ul
+haus	ha.us
+headphone	hédfon
+healing	hiling
+health	hélt
+healthy	hélti
+hebat	hébat
+heboh	héboh
+hei	héi
+hektar	héktar
+hektare	héktaré
+helai	hêlai
+helen	hélén
+helikopter	hélikoptêr
+hello	hélo
+helm	hélm
+helmet	hélm
+helmi	hélmi
+helsinki	hélsinki
+hem	hêm
+hemat	hémat
+hematokrit	hématokrit
+hembus	hêmbus
+hemisfer	hémisfêr
+hemodialisis	hémodialisis
+hemoglobin	hémoglobin
+hempas	hêmpas
+hendak	hêndak
+hendra	héndra
+hengkang	hêngkang
+heni	héni
+hening	hêning
+hentak	hêntak
+henti	hênti
+hepatitis	hépatitis
+hepi	hépi
+heran	héran
+herbal	hérbal
+herbivora	hérbivora
+herman	hérman
+hernia	hérnia
+hero	héro
+heroik	héro.iK
+heroin	héro.in
+herpes	hérpés
+heru	héru
+heterogen	hétérogén
+hewan	héwan
+hewani	héwani
+hey	héi
+hi	hai
+hidraulik	hidrauliK
+hiena	hiéna
+hierarki	hiérarki
+high	hai
+hijau	hijau
+himbau	himbau
+hipertensi	hipêrténsi
+hipotesis	hipotésis
+histerektomi	histéréktomi
+hoax	hoaks
+hokkaido	hokaido
+hollywood	holiwud
+home	hom
+homework	homwoK
+homoseksual	homoséksual
+honorer	honorér
+horace	horês
+hore	horé
+hosting	hosting
+hotel	hotél
+hotspot	hotspot
+house	haus
+how	haw
+i'm	aim
+ice	ais
+ide	idé
+ideal	idéal
+idealis	idéalis
+identifikasi	idéntifikasi
+identik	idéntik
+identitas	idéntitas
+ideologi	idéologi
+ignore	ignor
+ikeda	ikéda
+ilegal	ilégal
+im	aim
+imajiner	imajinêr
+imanuel	imanuél
+imbau	imbau
+imlek	imlék
+imperialisme	impérialismê
+imperium	impérium
+in	in
+income	inkam
+indeks	indéks
+independen	indépéndén
+indomaret	indomarét
+indonesia	indonésia
+infeksi	inféksi
+infeksius	inféksius
+infleksi	infléksi
+influencer	influénsêr
+inframerah	inframérah
+inggeris	inggêris
+inggris	inggris
+insecure	insêkyur
+insiden	insidén
+insidental	insidéntal
+inspeksi	inspéksi
+inspektur	inspéktur
+instagram	instagram
+install	instal
+instrumen	instrumén
+instrumental	instruméntal
+intai	intai
+integrasi	intégrasi
+integritas	intégritas
+intelejen	intélêjén
+intelektual	intéléktual
+inteligensi	intéligénsi
+intelijen	intélijén
+intensi	inténsi
+intensif	inténsif
+intensitas	inténsitas
+interaksi	intêraksi
+interaktif	intêraktif
+interier	intêriêr
+internal	intêrnal
+internasional	intêrnasional
+internet	intêrnét
+interogasi	intêrogasi
+interupsi	intêrupsi
+intervensi	intêrvénsi
+interview	intêrvyu
+intoleran	intoléran
+introspeksi	introspéksi
+intuitif	intu.itif
+inventaris	invéntaris
+inventarisasi	invéntarisasi
+invest	invés
+investasi	invéstasi
+investigasi	invéstigasi
+investor	invéstor
+invoice	invois
+iphone	aifon
+irak	irak
+iran	iran
+irelevan	irélévan
+is	is
+israel	israél
+istimewa	istiméwa
+it	it
+item	itêm
+jahe	jahé
+jaket	jakét
+jambret	jambrét
+james	jéms
+jamsostek	jamsosték
+jane	jén
+jangkau	jangkau
+jatinegara	jatinêgara
+jauh	ja.uh
+jayapura	jayapura
+jeans	jins
+jebak	jêbak
+jebol	jêbol
+jeda	jêda
+jegal	jêgal
+jejak	jêjak
+jejaka	jêjaka
+jejal	jêjal
+jejer	jéjér
+jelaga	jêlaga
+jelajah	jêlajah
+jelang	jêlang
+jelantah	jélantah
+jelas	jêlas
+jelata	jêlata
+jelek	jêlék
+jeli	jéli
+jelita	jêlita
+jemaah	jêma.ah
+jemaat	jêma.at
+jemari	jêmari
+jembatan	jêmbatan
+jember	jêmbêr
+jempol	jêmpol
+jemput	jêmput
+jemu	jêmu
+jemur	jêmur
+jemuran	jêmuran
+jenaka	jênaka
+jenazah	jênazah
+jendela	jêndéla
+jenderal	jéndêral
+jeneponto	jênéponto
+jenewa	jênéwa
+jengah	jêngah
+jenggot	jénggot
+jenghis	jéngis
+jengkal	jêngkal
+jengkel	jéngkél
+jengkerik	jêngkérik
+jengki	jéngki
+jengkol	jéngkol
+jenguk	jênguk
+jenis	jênis
+jenius	jénius
+jenjang	jênjang
+jenny	jénny
+jens	jéns
+jentik	jêntik
+jenuh	jênuh
+jepang	jêpang
+jepara	jêpara
+jepit	jêpit
+jepret	jéprét
+jerami	jêrami
+jerapah	jêrapah
+jerat	jêrat
+jerawat	jêrawat
+jerembab	jêrêmbab
+jeret	jérét
+jeri	jêri
+jerigen	jérigén
+jerih	jêrih
+jerit	jêrit
+jerman	jérman
+jernih	jêrnih
+jerry	jéri
+jeruji	jêruji
+jeruk	jêruk
+jerumus	jêrumus
+jessica	jéssica
+jet	jét
+jim	jim
+job	job
+jobdesk	jobdés
+joe	jo
+joget	jogét
+jogging	joging
+johanes	yohanés
+john	jon
+jokowi	jokowi
+journal	jurnal
+juliet	juliét
+jumat	jum'at
+jupiter	yupitêr
+jurai	jurai
+kabel	kabêl
+kabupaten	kabupatén
+kacau	kacau
+kafe	kafé
+kafein	kafé.in
+kaget	kagét
+kaidah	ka.idah
+kail	ka.il
+kain	ka.in
+kaisar	kaisar
+kait	ka.it
+kakek	kakék
+kalai	kalai
+kalajengking	kalajêngking
+kalau	kalau
+kalender	kaléndêr
+kaleng	kaléng
+kamera	kaméra
+kampanye	kampanyé
+kangen	kangên
+kanker	kankêr
+kapten	kaptén
+karakter	karaktêr
+karakteristik	karaktêristiK
+karaoke	karaoké
+karate	karaté
+karawang	karawang
+kare	karé
+karen	karén
+karena	karêna
+karesidenan	karésidénan
+karet	karét
+karpet	karpét
+kartaredjasa	kartarêjasa
+kartel	kartél
+kasepuhan	kasêpuhan
+kaset	kasét
+katar	katar
+kate	kéit
+kategori	katégori
+kategorisasi	katégorisasi
+katering	katêring
+kateter	katétêr
+katolik	katoliK
+kau	kau
+kaukasia	kaukasia
+kaukus	kaukus
+kaum	ka.um
+kaus	ka.us
+kausal	kausal
+kaustik	kaustik
+ke	kê
+keanekaragaman	kêanékaragaman
+kebab	kêbab
+kebal	kêbal
+kebas	kêbas
+kebaya	kêbaya
+kebayoran	kêbayoran
+kebiri	kêbiri
+kebumen	kêbumén
+kebun	kêbun
+kecam	kêcam
+kecamatan	kêcamatan
+kecambah	kêcambah
+kecap	kécap
+kecemplung	kêcêmplung
+kecewa	kêcéwa
+kecil	kêcil
+kecimpung	kêcimpung
+kecipratan	kêcipratan
+kecoak	kêcoak
+kecoh	kêcoh
+kecuali	kêcuali
+kecup	kêcup
+kecut	kêcut
+kedai	kêdai
+kedap	kêdap
+kedelai	kêdélai
+kedip	kêdip
+kediri	kêdiri
+kedondong	kêdondong
+kedut	kêdut
+kei	kéi
+keik	kéiK
+keiko	kéiko
+kejam	kêjam
+kejap	kêjap
+kejar	kêjar
+keji	kêji
+kejora	kêjora
+keju	kéju
+kejut	kêjut
+kekal	kêkal
+kekang	kêkang
+kekar	kêkar
+kekasih	kêkasih
+keker	kékér
+kelabu	kêlabu
+kelahi	kêlahi
+kelak	kêlak
+kelam	kêlam
+kelambu	kêlambu
+kelamin	kêlamin
+kelana	kêlana
+kelantan	kêlantan
+kelap	kêlap
+kelapa	kêlapa
+kelar	kêlar
+kelas	kêlas
+kelasi	kêlasi
+kelebat	kêlêbat
+keledai	kêlédai
+kelelawar	kêlêlawar
+kelenjar	kêlênjar
+kelenteng	kêlénténg
+kelepon	kêlêpon
+kelereng	kêléréng
+keliling	kêliling
+kelimis	kêlimis
+kelimutu	kêlimutu
+kelinci	kêlinci
+kelingking	kêlingking
+kelirih	kêlirih
+keliru	kêliru
+kelok	kélok
+kelola	kêlola
+kelompok	kêlompok
+kelontang	kêlontang
+kelontong	kêlontong
+kelopak	kêlopak
+kelor	kélor
+keluang	kêluang
+keluar	kêluar
+keluarga	kêluarga
+kelud	kêlud
+keluh	kêluh
+kelumit	kêlumit
+kelupas	kêlupas
+kelurahan	kêlurahan
+kemah	kémah
+kemana	kêmana
+kemang	kêmang
+kemangi	kêmangi
+kemarau	kêmarau
+kemaren	kêmarén
+kemarin	kêmarin
+kemas	kêmas
+kemayoran	kêmayoran
+kembali	kêmbali
+kembang	kêmbang
+kembar	kêmbar
+kembung	kêmbung
+kemeja	kêméja
+kemenag	kêménag
+kemendikbud	kêméndikbud
+kemendikbudristek	kêméndikbudristék
+kemenkes	kêménkés
+kemenkeu	kêménkêu
+kemih	kêmih
+kemilau	kêmilau
+kemiri	kêmiri
+kemis	kêmis
+kemkes	kémkés
+kemo	kémo
+kempes	kémpés
+kempis	kêmpis
+kemplang	kêmplang
+kempo	kémpo
+kemudi	kêmudi
+kemudian	kêmudian
+ken	kén
+kena	kêna
+kenal	kênal
+kenan	kênan
+kenang	kênang
+kenapa	kênapa
+kenari	kênari
+kencan	kêncan
+kencana	kêncana
+kencang	kêncang
+kencing	kêncing
+kencur	kêncur
+kendala	kêndala
+kendali	kêndali
+kendang	kêndang
+kendara	kêndara
+kendari	kêndari
+kendati	kêndati
+kendi	kêndi
+kendur	kêndur
+kenduri	kênduri
+kenep	kênép
+kening	kêning
+kenji	kénji
+kennedy	kénédi
+keno	kéno
+kental	kêntal
+kentang	kêntang
+kentara	kêntara
+kentongan	kêntongan
+kentut	kêntut
+kenya	kénya
+kenyal	kênyal
+kenyang	kênyang
+keok	kéok
+keong	kéong
+kepak	kêpak
+kepal	kêpal
+kepala	kêpala
+kepang	képang
+kepengin	kêpêngin
+kepepet	kêpépét
+keping	kêping
+kepingin	kêpingin
+kepiting	kêpiting
+kepler	képlêr
+kepo	képo
+kepompong	kêpompong
+keponakan	kêponakan
+kepul	kêpul
+kepulauan	kêpulauan
+kepundung	kêpundung
+kepung	kêpung
+kerabat	kêrabat
+kerabu	kêrabu
+kerah	kêrah
+kerak	kêrak
+keram	kêram
+keramat	kêramat
+keramik	kêramiK
+keran	kêran
+kerang	kêrang
+kerangka	kêrangka
+keranjang	kêranjang
+kerap	kêrap
+keras	kêras
+kerat	kêrat
+keraton	kêraton
+kerbau	kêrbau
+kerdil	kêrdil
+kere	kéré
+keren	kêrén
+kereta	kêréta
+kerikil	kêrikil
+kerinci	kêrinci
+kering	kêring
+keringat	kêringat
+keripik	kêripik
+keris	kêris
+kerja	kêrja
+kerlap	kêrlap
+kerling	kêrling
+kerok	kérok
+keroncong	kêroncong
+kerontang	kêrontang
+keropos	kêropos
+kertak	kêrtak
+kertas	kêrtas
+kerudung	kêrudung
+keruh	kêruh
+keruk	kêruk
+kerumun	kêrumun
+kerupuk	kêrupuk
+kerut	kêrut
+kesal	kêsal
+kesan	kêsan
+kesana	kêsana
+kesatria	kêsatria
+kesehatan	kêséhatan
+kesemsem	kêsêmsêm
+keset	kését
+kesetrum	kêsétrum
+kesima	kêsima
+kesini	kêsini
+kesohor	kêsohor
+ketam	kêtam
+ketapang	kêtapang
+ketapel	kêtapêl
+ketar	kêtar
+ketat	kêtat
+ketawa	kêtawa
+ketek	kéték
+ketela	kêtéla
+ketemu	kêtêmu
+ketiak	kêtiak
+ketik	kêtik
+ketika	kêtika
+ketimbang	kêtimbang
+ketimun	kêtimun
+ketir	kêtir
+ketombe	kêtombé
+ketoprak	kêtoprak
+ketua	kêtua
+ketuk	kêtuk
+ketumbar	kêtumbar
+ketupat	kêtupat
+ketus	kêtus
+ketut	kêtut
+kevin	kévin
+kewalahan	kêwalahan
+keyboard	kibod
+khrushchev	krusycév
+kibune	kibuné
+kicau	kicau
+kiev	kiév
+kilau	kilau
+kilometer	kilométér
+klasik	klasiK
+klaten	klatén
+klausa	klausa
+klausul	klausul
+kleopatra	kléopatra
+klepon	klêpon
+klewer	kléwér
+klien	klién
+klinik	kliniK
+kobe	kobé
+koboi	koboi
+kode	kodé
+kodein	kodé.in
+koeksistensi	koéksisténsi
+koin	ko.in
+kolega	koléga
+koleksi	koléksi
+kolektif	koléktif
+kolera	koléra
+kolesterol	koléstêrol
+komang	komang
+komedi	komédi
+komentar	koméntar
+komentator	koméntator
+komersial	komérsial
+komet	komét
+komik	komiK
+komite	komité
+komitmen	komitmén
+kompatibel	kompatibêl
+kompensasi	kompénsasi
+kompeten	kompétén
+kompetensi	kompéténsi
+kompetisi	kompétisi
+kompetitif	kompétitif
+kompetitor	kompétitor
+kompleks	kompléks
+kompleksitas	kompléksitas
+komplet	komplét
+komputer	komputêr
+kondensasi	kondénsasi
+koneksi	konéksi
+konferensi	konférénsi
+kongres	konggrés
+konkret	konkrét
+konsekuen	konsékuén
+konsekuensi	konsékuénsi
+konseling	konséling
+konselor	konsélor
+konsen	konsén
+konsentrasi	konséntrasi
+konsep	konsép
+konseptual	konséptual
+konser	konsér
+konservasi	konsérvasi
+konservatif	konsérvatif
+konsumen	konsumén
+konteks	kontéks
+kontekstual	kontékstual
+konten	kontén
+kontener	konténér
+kontes	kontés
+kontrak	kontraK
+kontrasepsi	kontrasépsi
+kontroversi	kontrovérsi
+kontroversial	kontrovérsial
+konvensi	konvénsi
+konvensional	konvénsional
+konversi	konvérsi
+kooperatif	ko.opêratif
+koper	kopêr
+koperasi	kopêrasi
+korea	koréa
+korek	korék
+koreksi	koréksi
+korelasi	korélasi
+koreng	koréng
+koresponden	koréspondén
+korespondensi	koréspondénsi
+korset	korsét
+kosmetik	kosmétik
+kreasi	kréasi
+kreatif	kréatif
+kreativitas	kréativitas
+kredibel	krédibêl
+kredibilitas	krédibilitas
+kredit	krédit
+kreditur	kréditur
+krem	krém
+kremasi	krêmasi
+kremes	krêmês
+kresek	krésék
+kretek	krêték
+kristen	kristén
+kriteria	kritéria
+kritik	kritiK
+kue	kué
+kulai	kulai
+kuwait	kuwa.it
+kyoto	kyoto
+label	labêl
+labuan	labuan
+lain	la.in
+laknat	la'nat
+lalai	lalai
+lambai	lambai
+lampau	lampau
+landai	landai
+lantai	lantai
+lantau	lantau
+laper	lapêr
+laptop	léptop
+laser	lasêr
+laundri	laundri
+laung	la.ung
+laut	la.ut
+leader	lidêr
+leadership	lidêrsyip
+lebah	lêbah
+lebai	lêbai
+lebak	lêbak
+lebam	lêbam
+lebanon	lêbanon
+lebar	lébar
+lebaran	lêbaran
+lebat	lêbat
+lebay	lébay
+lebih	lêbih
+lebur	lêbur
+leceh	lécéh
+lecek	lécék
+lecet	lécét
+ledak	lêdak
+ledek	lédék
+ledeng	lédêng
+lee	li
+lega	lêga
+legal	légal
+legalitas	légalitas
+legam	lêgam
+legenda	légénda
+legislasi	législasi
+legislatif	législatif
+legislator	législator
+legit	lêgit
+legitimasi	légitimasi
+lego	légo
+leher	léhér
+lekas	lêkas
+lekat	lêkat
+lektor	léktor
+lekuk	lêkuk
+lela	léla
+lelah	lêlah
+lelaki	lêlaki
+lelang	lélang
+lelap	lêlap
+lele	lélé
+leleh	léléh
+lelembut	lêlêmbut
+lelet	lêlét
+leluasa	lêluasa
+lelucon	lêlucon
+leluhur	lêluhur
+lem	lém
+lemah	lêmah
+lemak	lêmak
+lemari	lêmari
+lemas	lêmas
+lembab	lêmbab
+lembaga	lêmbaga
+lembah	lêmbah
+lembang	lémbang
+lembap	lêmbap
+lembar	lêmbar
+lembata	lêmbata
+lembek	lêmbék
+lembing	lêmbing
+lembu	lêmbu
+lembur	lêmbur
+lembut	lêmbut
+lemes	lêmês
+lemon	lémon
+lemot	lémot
+lempar	lémpar
+lempeng	lêmpéng
+lemper	lêmpêr
+lempuk	lêmpuk
+lempung	lêmpung
+lena	léna
+lencana	lêncana
+lendir	lêndir
+lengah	lêngah
+lengan	lêngan
+lengang	lêngang
+lenggang	lénggang
+lengkap	lêngkap
+lengkeng	lêngkéng
+lengket	lêngkét
+lengking	lêngking
+lengkong	léngkong
+lengkuas	lêngkuas
+lengkung	lêngkung
+lengser	léngsér
+lenong	lénong
+lensa	lénsa
+lentera	lêntéra
+lentik	lêntik
+lentur	lêntur
+lenyap	lênyap
+leo	léo
+leonardo	léonardo
+lepas	lêpas
+lepra	lépra
+lepuh	lêpuh
+lerai	lêrai
+lereng	léréng
+lesap	lêsap
+lesat	lêsat
+lesbi	lésbi
+lesehan	léséhan
+leset	lését
+lesit	lêsit
+lestari	léstari
+lesti	lésti
+lesu	lêsu
+lesung	lêsung
+letak	lêtak
+leter	létér
+letih	lêtih
+letkol	létkol
+letnan	létnan
+letoy	lêtoy
+letup	lêtup
+letus	lêtus
+leukemia	léukémia
+leukosit	léukosit
+leuser	léusêr
+level	lévêl
+lever	lévêr
+lewat	léwat
+lezat	lêzat
+liberty	libêrti
+libya	libya
+lihai	lihai
+like	laiK
+limau	limau
+linguistik	linguistiK
+link	lingK
+lionel	lionél
+lirik	liriK
+lisensi	lisénsi
+listening	lisêning
+listrik	listriK
+liter	litêr
+literatur	litêratur
+live	laif
+loading	loding
+lobster	lobstêr
+lockdown	lokdaun
+lodeh	lodéh
+loe	lo
+login	login
+logistik	logistiK
+logout	log.aut
+loker	lokêr
+loket	lokét
+lonceng	loncéng
+london	londên
+loreng	loréng
+loretta	loréta
+loteng	loténg
+lotre	lotré
+love	lav
+low	lo
+lucky	laki
+lukas	lukas
+lumajang	lumajang
+lunch	lanc
+lunglai	lunglai
+luwes	luwês
+luxembourg	luksêmburg
+macem	macêm
+macet	macêt
+made	madé
+madura	madura
+magdalena	magdaléna
+magelang	magêlang
+magnet	magnét
+magnetik	magnétik
+main	ma.in
+makeup	mékap
+maklum	ma'lum
+maklumat	ma'lumat
+makmur	ma'mur
+makna	ma'na
+malapetaka	malapêtaka
+malaysia	malaisia
+malem	malêm
+males	malês
+malinau	malinau
+mall	mol
+management	ménéjmén
+manager	ménéjêr
+manajemen	manajêmén
+manajer	manajêr
+mancanegara	mancanêgara
+mandela	mandéla
+manekin	manékin
+mantel	mantêl
+manuver	manuvêr
+maret	marêt
+marie	mari
+marketing	markêting
+marketplace	markêtplés
+marmer	marmêr
+mary	méri
+masker	maskêr
+master	mastêr
+matematika	matématika
+materi	matéri
+material	matérial
+materialisme	matérialismê
+matius	matius
+mau	ma.u
+maut	ma.ut
+mayones	mayonés
+me	mi
+mebel	mébêl
+medali	médali
+medan	médan
+media	média
+mediasi	médiasi
+mediator	médiator
+medical	médikêl
+medis	médis
+meditasi	méditasi
+medium	médium
+medok	médok
+meet	mit
+meeting	miting
+meeting's	mitings
+meetings	mitings
+mega	méga
+megah	mêgah
+megapolitan	mégapolitan
+megawati	mégawati
+meh	méh
+mei	méi
+meja	méja
+mekanik	mékanik
+mekanis	mékanis
+mekanisme	mékanismê
+mekap	mékap
+mekar	mêkar
+meksiko	méksiko
+melanie	mélani
+melankolis	mélankolis
+melar	mêlar
+melarat	mêlarat
+melati	mêlati
+melayu	mêlayu
+melek	mêlék
+melinjo	mêlinjo
+melly	mélly
+melodi	mélodi
+melon	mélon
+melulu	mêlulu
+memang	mémang
+memar	mêmar
+member	mémbêr
+meme	mémé
+memo	mémo
+memorandum	mémorandum
+memori	mémori
+memorial	mémorial
+mempelai	mêmpêlai
+menado	ménado
+menang	mênang
+menara	mênara
+mendadak	mêndadak
+mendiang	mêndiang
+mendikbud	méndikbud
+mendoan	mêndoan
+mendung	mêndung
+mendut	mêndut
+mengapa	mêngapa
+mengenakan	mêngênakan
+mengkilap	mêngkilap
+mengkudu	mêngkudu
+menit	mênit
+menjangan	mênjangan
+menkes	ménkés
+menstruasi	ménstruasi
+menta	ménta
+mentah	mêntah
+mentalitas	méntalitas
+mentari	mêntari
+mentawai	mêntawai
+mentega	mêntéga
+menteng	mênténg
+mentereng	mêntéréng
+menteri	mêntêri
+mentimun	mêntimun
+mentor	méntor
+menu	ménu
+menung	mênung
+meong	méong
+mepet	mépét
+merah	mérah
+merak	mêrak
+merana	mêrana
+meranti	mêranti
+merapi	mêrapi
+merauke	mêrauké
+merbabu	mêrbabu
+merbau	mêrbau
+mercon	mêrcon
+mercu	mêrcu
+mercusuar	mêrcusuar
+merdeka	mêrdéka
+merdu	mêrdu
+merek	mérék
+mereka	mêréka
+merem	mêrêm
+meriah	mêriah
+meriam	mêriam
+merica	mêrica
+merinding	mêrinding
+merk	mérk
+merkuri	mérkuri
+merosot	mêrosot
+merpati	mêrpati
+mertua	mêrtua
+mery	méry
+meser	mésér
+mesias	mésias
+mesin	mêsin
+mesir	mêsir
+mesiu	mêsiu
+mesjid	mêsjid
+meski	mêski
+meskipun	mêskipun
+meson	méson
+mesra	mêsra
+messi	mési
+mesti	mêsti
+mesuji	mésuji
+mesum	mêsum
+meta	méta
+metabolisme	métabolismê
+metafora	métafora
+metal	métal
+metamorfosis	métamorfosis
+meteor	météor
+meteorologi	météorologi
+meter	métêr
+meterai	mêtêrai
+meteran	métêran
+metode	métodé
+metro	métro
+metropolitan	métropolitan
+mewah	méwah
+michael	maikêl
+michelle	misyél
+microsoft	maikrosof
+mie	mi
+mike	maik
+mikhael	mikhaél
+milenium	milénium
+miliampere	miliampér
+miliarder	miliardêr
+mililiter	mililitêr
+milimeter	milimétêr
+militer	militêr
+miliuner	miliunêr
+miller	milêr
+mineral	minéral
+minimarket	minimarkét
+minutes	minits
+misai	misai
+misteri	mistéri
+misterius	mistérius
+mistik	mistiK
+mode	modê
+model	modél
+modern	modérn
+mojokerto	mojokêrto
+molek	molék
+molekul	molékul
+momen	momén
+momentum	moméntum
+moneter	monétêr
+monster	monstêr
+monumen	monumén
+monumental	monuméntal
+monyet	monyét
+mood	mud
+moodbooster	mudbustêr
+morning	morning
+mosaik	mosa.iK
+motel	motél
+mouse	maus
+muhammad	muhammad
+muhammadiyah	muhamadiyah
+muiriel	myuriêl
+mukjizat	mu'jizat
+mulai	mulai
+mumbai	mumbai
+museum	musé.um
+music	musiK
+musik	musiK
+mute	myut
+my	mai
+nabire	nabiré
+nahdlatul	nahdatul
+naik	na.ik
+nancy	nénsi
+naples	népêls
+napoleon	napoléon
+narkotik	narkotiK
+nasionalisme	nasionalismê
+naung	na.ung
+nduga	nduga
+negara	nêgara
+negatif	négatif
+negeri	nêgêri
+negosiasi	négosiasi
+negri	nêgri
+nek	nék
+nekat	nékat
+nektar	néktar
+nelayan	nêlayan
+nelson	nélson
+nenek	nénék
+nenen	nénén
+neng	néng
+neni	néni
+neon	néon
+nepal	népal
+nepotisme	népotismê
+neptunus	néptunus
+neraca	nêraca
+neraka	nêraka
+nervus	nérvus
+nestapa	nêstapa
+netflix	nétfliks
+neti	néti
+netizen	nétizén
+netral	nétral
+netralisasi	nétralisasi
+netto	nétto
+network	nétwoK
+networking	nétwoking
+neuralgia	nêuralgia
+neurosis	néurosis
+new	nyu
+nganjuk	nganjuk
+ngawi	ngawi
+ngemil	ngêmil
+ngeri	ngêri
+ngerti	ngêrti
+nice	nais
+nigeria	nigéria
+night	nait
+nikel	nikél
+nikmat	ni'mat
+nilai	nilai
+no	no
+nobel	nobél
+norwegia	norwégia
+novel	novél
+novelis	novélis
+november	novémbêr
+nuget	nugét
+numerik	numérik
+nungky	nungky
+nunukan	nunukan
+nyenyak	nyênyak
+nyoman	nyoman
+obesitas	obésitas
+objek	objéK
+objektif	objéktif
+observasi	obsérvasi
+observatorium	obsérvatorium
+obsesi	obsési
+oei	ui
+of	of
+off	of
+office	ofis
+offline	oflain
+ojek	ojék
+ok	oké
+okay	oké
+oke	oké
+oksigen	oksigén
+oktober	oktobêr
+oleh	oléh
+oles	olés
+olimpiade	olimpiadé
+oman	oman
+omelet	omêlét
+ompreng	ompréng
+omset	omsét
+omzet	omzét
+on	on
+onde	ondé
+onderdil	ondêrdil
+one	wan
+online	onlain
+onthel	ontél
+opelet	opêlét
+opera	opéra
+operasi	opérasi
+operasional	opérasional
+operator	opérator
+oplet	oplét
+oranye	oranyê
+order	ordêr
+organisme	organismê
+oriental	oriéntal
+orientasi	oriéntasi
+orkes	orkés
+orkestra	orkéstra
+ortopedi	ortopédi
+oseania	oséania
+oseanografi	oséanografi
+otentik	oténtiK
+otomatik	otomatiK
+out	aut
+outlet	autlét
+oven	ovén
+overdosis	ovêrdosis
+overheat	ovêrhit
+overthinking	ovêrtingking
+pabean	pabéan
+pabrik	pabriK
+pacitan	pacitan
+page	péj
+pakai	pakai
+paket	pakét
+palem	palêm
+palembang	palémbang
+palestina	palêstina
+pamer	pamér
+pandai	pandai
+pandeglang	pandéglang
+pandemi	pandémi
+panel	panêl
+panen	panén
+pangeran	pangéran
+panitera	panitéra
+pankreas	pankréas
+pantai	pantai
+pantau	pantau
+papeda	papéda
+paper	pépêr
+papua	papua
+parade	paradê
+parasetamol	parasétamol
+parau	parau
+parenteral	paréntéral
+paris	paris
+parket	parkét
+parking	parking
+parlemen	parlémén
+partai	partai
+partikel	partikêl
+partner	partnêr
+party	parti
+paser	pasêr
+pasien	pasién
+pass	pas
+passive	pasif
+password	paswod
+paste	pés
+pasuruan	pasuruan
+pate	paté
+paten	patén
+patriotisme	patriotismê
+patterson	pétêrson
+paul	pol
+paulus	paulus
+paus	pa.us
+paylater	pélétêr
+pecah	pêcah
+pecat	pêcat
+pecel	pêcêl
+peci	péci
+pecundang	pêcundang
+pecut	pêcut
+pedagang	pêdagang
+pedagogi	pédagogi
+pedagogik	pédagogik
+pedal	pédal
+pedang	pêdang
+pedas	pêdas
+pedih	pêdih
+pedofil	pédofil
+pedoman	pêdoman
+pedro	pédro
+peduli	pêduli
+pegal	pêgal
+pegang	pêgang
+pegawai	pêgawai
+pejabat	pêjabat
+pejam	pêjam
+peka	pêka
+pekalongan	pêkalongan
+pekan	pêkan
+pekanbaru	pêkanbaru
+pekat	pêkat
+pekerti	pêkêrti
+pekik	pêkik
+pel	pél
+pelacur	pêlacur
+peladen	pêladén
+pelajar	pêlajar
+pelaminan	pêlaminan
+pelan	pêlan
+pelana	pêlana
+pelanggan	pêlanggan
+pelangi	pêlangi
+pelat	pêlat
+pelepah	pélépah
+peleset	pêlését
+pelet	pélét
+pelihara	pêlihara
+pelik	pêlik
+pelipis	pêlipis
+pelit	pêlit
+pelita	pêlita
+pelopor	pêlopor
+pelosok	pêlosok
+peluang	pêluang
+peluh	pêluh
+peluit	pêluit
+peluk	pêluk
+pelupuk	pêlupuk
+peluru	pêluru
+pelvis	pélvis
+pemalang	pêmalang
+pemali	pêmali
+pematangsiantar	pêmatangsiantar
+pemda	pémda
+pemerintah	pêmêrintah
+pemilu	pêmilu
+pemkot	pémkot
+pempek	pêmpék
+pemprov	pémprov
+pemuda	pêmuda
+pemudi	pêmudi
+pena	péna
+penalti	pénalti
+penasaran	pênasaran
+penat	pênat
+pencet	pêncét
+pencil	pêncil
+pendam	pêndam
+pendapa	pêndapa
+pendar	pêndar
+pendek	péndék
+pendekar	pêndékar
+pengantin	pêngantin
+pengaruh	pêngaruh
+pengen	péngén
+penghulu	pênghulu
+penghuni	pênghuni
+pengki	pêngki
+pening	pêning
+penisilin	pénisilin
+penjara	pênjara
+penjual	pênjual
+penjuru	pênjuru
+pensil	pénsil
+pensiun	pénsiun
+pentagon	péntagon
+pental	pêntal
+pentas	péntas
+penting	pênting
+pentol	pêntol
+pentung	pêntung
+penuh	pênuh
+penyet	pênyét
+penyok	pênyok
+penyu	pênyu
+peot	péot
+pepatah	pêpatah
+pepaya	pêpaya
+pepes	pépés
+pepet	pépét
+pepohonan	pêpohonan
+perahu	pêrahu
+perak	pérak
+peran	pêran
+perancis	pêrancis
+perang	pêrang
+perangai	pêrangai
+perangkap	pêrangkap
+perangkat	pêrangkat
+perangko	pêrangko
+peranti	pêranti
+peras	pêras
+perawan	pêrawan
+perawat	pêrawat
+perban	pêrban
+perbuat	pêrbuat
+percaya	pêrcaya
+percik	pêrcik
+percuma	pêrcuma
+perda	pérda
+perdana	pêrdana
+perdata	pêrdata
+perempat	pêrêmpat
+perempuan	pêrêmpuan
+peret	pérét
+perfeksionis	pêrféksionis
+pergi	pêrgi
+pergok	pêrgok
+pergol	pêrgol
+pergola	pérgola
+perih	pêrih
+periksa	pêriksa
+perilaku	pêrilaku
+perintah	pêrintah
+periode	périodé
+periodik	périodik
+periodisasi	périodisasi
+perisai	pêrisai
+peristiwa	pêristiwa
+perkakas	pêrkakas
+perkara	pêrkara
+perkasa	pêrkasa
+perkedel	pêrkêdél
+perkosa	pêrkosa
+perkutut	pêrkutut
+perlahan	pêrlahan
+perlente	pêrlênté
+perlu	pêrlu
+permadani	pêrmadani
+permai	pêrmai
+permaisuri	pêrmaisuri
+permak	pêrmak
+permanen	pêrmanén
+permata	pêrmata
+permen	pêrmén
+permisi	pêrmisi
+pernah	pêrnah
+perosok	pêrosok
+perpres	pêrprés
+pers	pérs
+persada	pêrsada
+persatuan	pêrsatuan
+persen	pêrsén
+persia	pérsia
+persib	pérsib
+persik	pêrsik
+persis	pêrsis
+personal	pêrsonal
+personel	pêrsonél
+perspektif	pêrspéktif
+pertama	pêrtama
+pertamina	pêrtamina
+pertiwi	pêrtiwi
+peru	péru
+perunggu	pêrunggu
+perut	pêrut
+perwira	pêrwira
+pesan	pêsan
+pesantren	pêsantrén
+pesat	pêsat
+pesawat	pêsawat
+pesek	pésék
+peserta	pêsérta
+peset	pését
+pesimis	pésimis
+pesimistis	pésimistis
+pesing	pêsing
+pesisir	pêsisir
+peso	péso
+pesona	pêsona
+pesta	pésta
+pestisida	péstisida
+pesugihan	pêsugihan
+pesuruh	pêsuruh
+peta	péta
+petai	pêtai
+petak	pétak
+petang	pêtang
+petani	pêtani
+petasan	pêtasan
+pete	pêté
+peter	pétêr
+peti	pêti
+petik	pêtik
+petir	pêtir
+petis	pêtis
+petisi	pétisi
+petrokimia	pétrokimia
+petroleum	pétroléum
+petrus	pétrus
+petuah	pêtuah
+petualang	pêtualang
+petugas	pêtugas
+petunjuk	pêtunjuk
+peyek	pêyék
+phone	fon
+pierre	piér
+pigmen	pigmén
+piket	pikét
+piknik	pikniK
+pilek	pilêk
+pink	pingK
+pinter	pintêr
+pisau	pisau
+pizza	piza
+planet	planét
+planetarium	planétarium
+plastik	plastiK
+play	pléi
+player	pléyêr
+playgroup	plégrup
+playlist	pléylis
+please	plis
+pleno	pléno
+plester	pléstêr
+pneumonia	nêumonia
+podcast	potkés
+poema	poéma
+poin	po.in
+poker	pokêr
+polemik	polémiK
+poliester	poliéstêr
+politik	politiK
+polres	polrés
+polsek	polsék
+ponsel	ponsél
+populer	populêr
+portabel	portabêl
+portugal	portugal
+post	pos
+poster	postêr
+posting	posting
+posyandu	posyandu
+potensi	poténsi
+potensial	poténsial
+potret	potrét
+potter	potêr
+power	powêr
+powerbank	powêrbangK
+powerpoint	powêrpoin
+praktek	prakték
+praktik	praktiK
+prancis	prancis
+prank	préngK
+pre-order	pri ordêr
+predikat	prédikat
+prediksi	prédiksi
+prefektur	préféktur
+preferensi	préférénsi
+preman	préman
+premi	prémi
+premium	prémium
+preorder	pri ordêr
+preseden	présédén
+presentasi	préséntasi
+presiden	présidén
+presidensial	présidénsial
+presisi	présisi
+prestasi	préstasi
+prevalensi	prévalénsi
+prevensi	prévénsi
+preventif	prévéntif
+preview	privyu
+primer	primér
+princess	prinsés
+print	prin
+printer	printêr
+priok	priok
+problem	problém
+probolinggo	probolinggo
+produsen	produsén
+profesi	profési
+profesional	profésional
+profesionalisme	profésionalismê
+profesor	profésor
+profile	profail
+programmer	programêr
+progres	progrés
+progresif	progrésif
+project	projék
+projektor	projéktor
+prokem	prokém
+propeler	propélêr
+properti	propêrti
+prosedur	prosédur
+proses	prosés
+prospek	prospéK
+protein	proté.in
+proteksi	protéksi
+protektif	protéktif
+protes	protés
+proyek	proyéK
+psikoterapi	psikotérapi
+psikotes	psikotés
+public	pabliK
+publik	publiK
+pudel	pudêl
+pukau	pukau
+pulau	pulau
+pulen	pulên
+pulpen	pulpén
+purwokerto	purwokêrto
+purworejo	purworêjo
+puskesmas	puskésmas
+puyeng	puyêng
+quality	kwaliti
+quiz	kuis
+quran	kur'an
+rabies	rabiês
+rahel	rahél
+raih	ra.ih
+raket	rakét
+rakyat	ra'yat
+ramai	ramai
+rame	ramé
+ramen	ramén
+rames	ramês
+random	réndêm
+ransel	ransél
+rantai	rantai
+rantau	rantau
+rapel	rapél
+raung	ra.ung
+raup	ra.up
+raut	ra.ut
+rawamangun	rawamangun
+read	réd
+reading	riding
+ready	rédi
+reagan	régan
+reaksi	réaksi
+reaktif	réaktif
+reaktor	réaktor
+realisasi	réalisasi
+realistik	réalistiK
+realistis	réalistis
+realitas	réalitas
+realiti	réaliti
+rebah	rêbah
+rebana	rêbana
+rebecca	rébécca
+rebon	rêbon
+rebung	rêbung
+rebus	rêbus
+rebut	rêbut
+receh	récéh
+recok	récok
+red	réd
+reda	réda
+redam	rêdam
+redup	rêdup
+referendum	référéndum
+referensi	référénsi
+refleks	réfléks
+refleksi	réfléksi
+reformasi	réformasi
+refund	rifan
+regang	rêgang
+regenerasi	régénérasi
+regional	régional
+registrasi	régistrasi
+regu	rêgu
+regulasi	régulasi
+reguler	régulêr
+rehabilitasi	réhabilitasi
+rehat	réhat
+reinkarnasi	ré.inkarnasi
+rejang	rêjang
+rejeki	rêjêki
+rekah	rêkah
+rekam	rékam
+rekaman	rékaman
+rekan	rêkan
+rekanan	rêkanan
+rekapitulasi	rékapitulasi
+rekat	rêkat
+rekayasa	rékayasa
+rekening	rékêning
+reklame	réklamé
+rekomendasi	rékoméndasi
+rekonsiliasi	rékonsiliasi
+rekonstruksi	rékonstruksi
+rekor	rékor
+rekreasi	rékréasi
+rekrut	rékrut
+rekrutmen	rékrutmén
+rektor	réktor
+rela	réla
+relaksasi	rélaksasi
+relasi	rélasi
+relate	rilét
+relatif	rélatif
+relationship	riléisyênsyip
+relativitas	rélativitas
+relawan	rélawan
+relevan	rélévan
+relevansi	rélévansi
+relief	réliéf
+religi	réligi
+religius	réligius
+relung	rêlung
+rem	rém
+remah	rêmah
+remaja	rêmaja
+remang	rêmang
+remas	rêmas
+rembang	rêmbang
+rembes	rêmbês
+rembuk	rêmbuk
+rembulan	rêmbulan
+remeh	réméh
+remisi	rémisi
+rempah	rêmpah
+rempeyek	rêmpêyék
+rempong	rémpong
+remuk	rêmuk
+renang	rênang
+rencana	rêncana
+renda	rénda
+rendah	rêndah
+rendam	rêndam
+rendang	rêndang
+rendering	réndêring
+rendet	réndét
+rengek	réngék
+renggang	rênggang
+renggut	rênggut
+rengkuh	rêngkuh
+reni	réni
+reno	rêno
+renovasi	rénovasi
+renta	rênta
+rentak	rêntak
+rental	réntal
+rentan	rêntan
+rentang	rêntang
+rentenir	rêntênir
+rentetan	réntétan
+renung	rênung
+renvoi	rénvoi
+renyah	rênyah
+renyuh	rênyuh
+reog	réog
+reot	réot
+reparasi	réparasi
+repertoar	répêrtoar
+replay	ripléi
+replika	réplika
+report	ripot
+reporter	réportêr
+repot	répot
+representasi	répréséntasi
+representatif	répréséntatif
+reproduksi	réproduksi
+reptil	réptil
+republik	républiK
+reputasi	réputasi
+rerumputan	rêrumputan
+reruntuhan	rêruntuhan
+resah	rêsah
+resap	rêsap
+research	risérc
+reseh	réséh
+resek	résék
+resep	rêsép
+resepsi	résépsi
+resepsionis	résépsionis
+reserse	résérsé
+reservasi	résérvasi
+resesi	résési
+reset	risét
+residen	résidén
+residu	résidu
+resign	risain
+resik	rêsik
+resiko	résiko
+resistensi	résisténsi
+resmi	rêsmi
+resolusi	résolusi
+resor	résor
+respirasi	réspirasi
+respon	réspon
+respond	réspon
+responden	réspondén
+respons	réspons
+responsif	résponsif
+restart	ristat
+restaurant	réstoran
+restaurasi	réstaurasi
+restoran	réstoran
+restorasi	réstorasi
+restore	ristor
+restu	rêstu
+resusitasi	résusitasi
+retail	ritél
+retak	rêtak
+retas	rêtas
+retina	rétina
+retno	rêtno
+retorika	rétorika
+retribusi	rétribusi
+reuni	réuni
+review	rivyu
+reviewer	rivyuwêr
+revisi	révisi
+revitalisasi	révitalisasi
+revolusi	révolusi
+revolusioner	révolusionér
+rewel	réwél
+reza	réza
+rezeki	rêzêki
+rezim	rézim
+ribet	ribét
+rini	rini
+risau	risau
+robek	robék
+robert	robért
+roger	rojêr
+roket	rokét
+romantik	romantiK
+romeo	roméo
+roset	rosét
+rote	roté
+router	rutêr
+rumania	rumania
+run	ran
+rute	rutê
+saing	sa.ing
+sakai	sakai
+sakau	sakau
+sake	saké
+sakelar	sakêlar
+sale	sél
+saleh	saléh
+salep	salép
+sales	séls
+sampai	sampai
+sampanye	sampanyê
+sampel	sampêl
+samsung	samsung
+samudera	samudêra
+samuel	samuél
+samurai	samurai
+sanitizer	sanitaisêr
+santai	santai
+sastera	sastêra
+sate	saté
+satelit	satélit
+saudagar	saudagar
+saudara	saudara
+saudari	saudari
+saudi	saudi
+saus	sa.us
+scam	ském
+scan	skén
+scanner	skénêr
+schedule	skéjul
+school	skul
+screen	skrin
+screening	skrining
+screenshot	skrinsyot
+se	sê
+search	sérc
+searching	sércing
+sebab	sêbab
+sebagai	sêbagai
+sebagian	sêbagian
+sebal	sêbal
+sebaliknya	sêbaliknya
+sebar	sêbar
+sebatik	sêbatik
+sebelah	sêbêlah
+sebelas	sêbêlas
+sebelum	sêbêlum
+sebentar	sêbêntar
+seberang	sêbêrang
+seblak	sêblak
+sebrang	sêbrang
+sebuah	sêbuah
+sebut	sêbut
+sedang	sêdang
+sedap	sêdap
+sedekah	sêdêkah
+sederhana	sêdêrhana
+sedia	sêdia
+sedih	sêdih
+sedikit	sêdikit
+sedot	sêdot
+seduh	sêduh
+segala	sêgala
+segan	sêgan
+segar	sêgar
+segara	sêgara
+segel	sêgél
+segenap	sêgênap
+seger	sêgêr
+segera	sêgêra
+segi	sêgi
+segitiga	sêgitiga
+sehari	sêhari
+sehat	séhat
+sehingga	sêhingga
+sejahtera	sêjahtêra
+sejak	sêjak
+sejarah	sêjarah
+sejati	sêjati
+sejauh	sêja.uh
+sejenak	sêjênak
+sejuk	sêjuk
+sekadar	sêkadar
+sekakmat	sékakmat
+sekali	sêkali
+sekaligus	sêkaligus
+sekam	sêkam
+sekarang	sêkarang
+sekarat	sêkarat
+sekat	sêkat
+sekedar	sêkêdar
+sekelompok	sêkêlompok
+sekeluarga	sêkêluarga
+sekelumit	sêkêlumit
+sekian	sêkian
+sekilas	sêkilas
+sekitar	sêkitar
+sekolah	sêkolah
+sekon	sékon
+sekonyong	sêkonyong
+sekop	sêkop
+sekretariat	sékrétariat
+sekretaris	sékrétaris
+sekrup	sêkrup
+seks	séks
+seksi	séksi
+seksual	séksual
+seksualitas	séksualitas
+sektor	séktor
+sektoral	séktoral
+sekularisme	sékularismê
+sekuler	sékulêr
+sekutu	sêkutu
+sel	sél
+sela	sêla
+selai	sêlai
+selain	sêla.in
+selalu	sêlalu
+selam	sêlam
+selama	sêlama
+selamat	sêlamat
+selamba	sêlamba
+selancar	sêlancar
+selandia	sélandia
+selang	sêlang
+selanjutnya	sêlanjutnya
+selaput	sêlaput
+selaras	sêlaras
+selasa	sêlasa
+selat	sêlat
+selatan	sêlatan
+seleb	séléb
+selebritas	sélébritas
+selebriti	sélébriti
+seledri	sêlédri
+seleksi	séléksi
+selektif	séléktif
+selendang	sêléndang
+selenggara	sêlénggara
+selera	sêléra
+selesai	sêlêsai
+selesma	sêlésma
+seleweng	sêléwéng
+self	sélf
+selfi	sélfi
+selfie	sélfi
+selidik	sêlidik
+selimut	sêlimut
+selinap	sêlinap
+seling	sêling
+selingkuh	sêlingkuh
+selip	sêlip
+selisih	sêlisih
+seller	sélêr
+selokan	sêlokan
+selonong	sêlonong
+selop	sêlop
+selubung	sêlubung
+seluler	sélulêr
+selundup	sêlundup
+seluruh	sêluruh
+selvi	sélvi
+semacam	sêmacam
+semai	sêmai
+semak	sêmak
+semakin	sêmakin
+semalam	sêmalam
+semangat	sêmangat
+semangka	sêmangka
+semantik	sémantik
+semaput	sêmaput
+semarak	sêmarak
+semarang	sêmarang
+semasa	sêmasa
+semata	sêmata
+semayam	sêmayam
+sembab	sêmbab
+sembah	sêmbah
+sembahyang	sêmbahyang
+sembako	sêmbako
+sembalun	sêmbalun
+sembarang	sêmbarang
+sembelih	sêmbêlih
+sembelit	sêmbêlit
+sembilan	sêmbilan
+sembrono	sêmbrono
+sembuh	sêmbuh
+sembunyi	sêmbunyi
+sembur	sêmbur
+semedi	sêmêdi
+semen	sêmén
+semena	sêmêna
+semenjak	sêmênjak
+sementara	sêmêntara
+semerbak	sêmêrbak
+semeru	sêméru
+semesta	sêmêsta
+semester	sêméstêr
+semestinya	sêmêstinya
+semifinal	sémifinal
+semikonduktor	sémikonduktor
+seminar	séminar
+seminari	séminari
+semiotika	sémiotika
+semir	sêmir
+semoga	sêmoga
+semok	sémok
+sempal	sêmpal
+sempat	sêmpat
+sempit	sêmpit
+sempoa	sêmpoa
+sempoyongan	sêmpoyongan
+semprot	sêmprot
+sempurna	sêmpurna
+semua	sêmua
+semur	sêmur
+semut	sêmut
+sen	sén
+senam	sênam
+senandung	sênandung
+senang	sênang
+senantiasa	sênantiasa
+senapan	sênapan
+senar	sênar
+senat	sénat
+senator	sénator
+senatorial	sénatorial
+senayan	sênayan
+sendat	sêndat
+sendawa	sêndawa
+sendi	sêndi
+sendiri	sêndiri
+sendok	séndok
+sendu	sêndu
+senen	sênén
+seneng	sênêng
+seng	séng
+sengaja	sêngaja
+sengat	sêngat
+sengau	sêngau
+senggama	sênggama
+senggang	sênggang
+senggigi	sênggigi
+senggol	sénggol
+sengit	sêngit
+sengketa	sêngkéta
+sengsara	sêngsara
+seni	sêni
+senin	sênin
+senior	sénior
+senja	sênja
+senjata	sênjata
+sensasi	sénsasi
+sensasional	sénsasional
+sensitif	sénsitif
+sensitive	sénsitif
+sensitivitas	sénsitivitas
+sensor	sénsor
+sensus	sénsus
+sentak	sêntak
+senter	séntér
+sentil	sêntil
+sentimen	séntimén
+sentimental	séntiméntal
+sentimeter	séntimétêr
+sentosa	sêntosa
+sentra	séntra
+sentral	séntral
+sentralisasi	séntralisasi
+sentrifugal	séntrifugal
+sentuh	sêntuh
+senyap	sênyap
+senyum	sênyum
+seorang	sêorang
+sepak	sépak
+sepakat	sêpakat
+sepakbola	sépakbola
+sepanjang	sêpanjang
+sepatu	sêpatu
+sepeda	sêpéda
+sepele	sêpélé
+seperlunya	sêpêrlunya
+seperti	sêpêrti
+sepertiga	sêpêrtiga
+sepi	sêpi
+sepoi	sêpoi
+seprai	sêprai
+sepsis	sépsis
+september	séptémbêr
+septi	sépti
+septik	séptiK
+sepuh	sêpuh
+sepuluh	sêpuluh
+serabut	sêrabut
+seragam	sêragam
+serah	sêrah
+serahkan	sêrahkan
+serai	sêrai
+serak	sérak
+serakah	sêrakah
+seram	sêram
+serambi	sêrambi
+serangga	sêrangga
+serap	sêrap
+serapah	sêrapah
+serapan	sêrapan
+serasi	sêrasi
+serat	sêrat
+seratus	sêratus
+serba	sêrba
+serbet	sêrbét
+serbia	sérbia
+serbu	sêrbu
+serbuk	sêrbuk
+serdadu	sêrdadu
+sereal	séréal
+sereh	sêréh
+seremoni	sérémoni
+seremonial	sérémonial
+serempak	sêrémpak
+serempet	sêrêmpét
+serentak	sêrêntak
+serep	sérép
+serial	sérial
+seribu	sêribu
+serigala	sêrigala
+serikat	sêrikat
+sering	sêring
+serius	sérius
+serobot	sêrobot
+serong	sérong
+serpih	sêrpih
+serpong	sérpong
+sersan	sérsan
+serta	sêrta
+sertifikasi	sértifikasi
+sertifikat	sértifikat
+seru	sêru
+seruling	sêruling
+serum	sérum
+serundeng	sêrundéng
+serupa	sêrupa
+seruput	sêruput
+serut	sêrut
+server	sérvêr
+service	sérvis
+service's	sérvisis
+services	sérvisis
+serviks	sérviks
+servis	sérvis
+sesajen	sêsajén
+sesak	sêsak
+sesal	sêsal
+sesar	sésar
+sesat	sêsat
+sesekali	sêsêkali
+seseorang	sêsêorang
+sesepuh	sêsépuh
+seset	sését
+sesi	sési
+sesuai	sêsuai
+sesuatu	sêsuatu
+set	sét
+setan	sétan
+setara	sêtara
+setel	sêtél
+setelah	sêtélah
+setengah	sêtêngah
+seteru	sêtêru
+setia	sêtia
+setiap	sêtiap
+setidaknya	sêtidaknya
+setir	sêtir
+setor	sêtor
+setrika	sêtrika
+setrum	sêtrum
+setting	séting
+setuju	sêtuju
+setup	sét.ap
+setya	sétya
+sewa	séwa
+sewaan	séwaan
+sewot	séwot
+shakespeare	sékspir
+shanghai	shanghai
+share	syér
+share-screen	syér skrin
+shareloc	syérloK
+sharescreen	syér skrin
+sharing	syéring
+shop	syop
+shop's	syops
+shopee	syopi
+shopping	syoping
+shops	syops
+show	syow
+sibolga	sibolga
+silau	silau
+silet	silét
+simetris	simétris
+simpatik	simpatiK
+simpel	simpêl
+sinagoge	sinagogê
+sinetron	sinétron
+singapura	singapura
+singkawang	singkawang
+sinta	sinta
+sinterklas	sintêrklas
+sintetik	sintétiK
+sintetis	sintétis
+sirene	siréné
+sis	sis
+sistem	sistém
+sistematik	sistématiK
+sistematis	sistématis
+skakmat	skakmat
+skema	skéma
+skenario	skénario
+sketsa	skétsa
+skill	skil
+skincare	skinkér
+skizofrenia	skizofrénia
+skype	skaip
+slamet	slamét
+sleman	sléman
+slide	slaid
+slow	slo
+small	smol
+smart	smat
+smartphone	smatfon
+snack	snéK
+sneakers	snikêrs
+sobek	sobék
+soeharto	suharto
+soekarno	sukarno
+software	sofwér
+sold	sold
+songket	songkét
+sore	soré
+sorong	sorong
+sorry	sori
+sosialisme	sosialismê
+soundtrack	saun.tréK
+soviet	soviét
+spageti	spagéti
+spam	spém
+spanyol	spanyol
+speaking	spiking
+speaking's	spikings
+speakings	spikings
+speech	spic
+speed	spid
+spektrum	spéktrum
+spekulasi	spékulasi
+spekulatif	spékulatif
+sperma	spérma
+spesial	spésial
+spesialis	spésialis
+spesies	spésiés
+spesifik	spésifik
+sport	spot
+spray	spréi
+sprei	sprai
+sri	sri
+staff	staf
+star	star
+start	star
+startup	star.tap
+statistik	statistiK
+steak	stéK
+stefanus	stéfanus
+stem	stém
+stempel	stémpél
+stenly	sténly
+stensil	sténsil
+step	stép
+stereo	stéréo
+stereotip	stéréotip
+steril	stéril
+sterilisasi	stérilisasi
+stetoskop	stétoskop
+steven	stévén
+stevie	stivi
+stock	stoK
+stoikiometri	sto.ikiométri
+stok	stoK
+stop	stop
+stoples	stoplés
+store	stor
+story	stori
+strategi	stratégi
+strategis	stratégis
+stream	strim
+streaming	striming
+stres	strés
+stress	strés
+stroberi	strobéri
+student	studén
+style	stail
+subjek	subjéK
+subjektif	subjéktif
+subscribe	sabskraib
+subscriber	sabskraibêr
+sukarelawan	sukarélawan
+sukses	suksés
+sulawesi	sulawési
+sumatera	sumatêra
+sumber	sumbêr
+sumenep	sumênêp
+sumpek	sumpêk
+sumsel	sumsél
+sungai	sungai
+super	supêr
+superior	supérior
+supermarket	supêrmarkét
+superstar	supêrstar
+supervisi	supêrvisi
+suplemen	suplémén
+supplier	saplayêr
+supply	saplai
+surau	surau
+surel	surél
+suriah	suriah
+survei	survéi
+suster	sustêr
+suvenir	suvénir
+swab	swab
+swedia	swédia
+sweter	swétêr
+swis	swis
+syailendra	syailéndra
+syair	sya.ir
+sydney	sidnéi
+syekh	syékh
+syok	syoK
+taaruf	ta'aruf
+tabel	tabêl
+tablet	tablét
+tag	tég
+taiwan	taiwan
+takdir	ta'dir
+take	téK
+takengon	takéngon
+takjub	ta'jub
+takluk	ta'luk
+taktik	taktiK
+takwa	ta'wa
+takzim	ta'zim
+talenan	talênan
+talenta	talénta
+tangen	tangén
+tangerang	tangêrang
+tangkai	tangkai
+tanjung	tanjung
+tante	tanté
+tape	tapé
+tarekat	tarékat
+target	targét
+tatoeba	tatuba
+tau	ta.u
+taufan	taufan
+tauladan	tauladan
+taurus	taurus
+taut	ta.ut
+teacher	ticêr
+team	tim
+teamwork	timwoK
+teater	téatêr
+teatrikal	téatrikal
+tebak	têbak
+tebal	têbal
+tebang	têbang
+tebar	têbar
+tebeng	têbéng
+tebet	tébét
+tebing	têbing
+tebu	têbu
+tebus	têbus
+teddy	téddy
+teduh	têduh
+tega	téga
+tegah	têgah
+tegak	têgak
+tegal	têgal
+tegang	têgang
+tegap	têgap
+tegar	têgar
+tegas	têgas
+tegel	têgêl
+teguh	têguh
+teguk	têguk
+tegun	têgun
+tegur	têgur
+teh	téh
+teheran	téhéran
+tekad	têkad
+tekan	têkan
+teken	tékén
+teki	têki
+teknik	téknik
+teknis	téknis
+teknisi	téknisi
+teknokrat	téknokrat
+teknologi	téknologi
+teko	téko
+teks	téks
+tekstil	tékstil
+tekstur	tékstur
+tekuk	têkuk
+tekun	têkun
+telaah	télaah
+teladan	têladan
+telaga	têlaga
+telah	têlah
+telak	têlak
+telan	têlan
+telanjang	têlanjang
+telantar	têlantar
+telapak	têlapak
+telat	têlat
+tele	télé
+telefon	téléfon
+telegram	télégram
+telekomunikasi	télékomunikasi
+telepon	télêpon
+teleponis	télêponis
+teler	télêr
+teleskop	téléskop
+televisi	télévisi
+telinga	têlinga
+teliti	têliti
+telivisi	télévisi
+telkom	télkom
+telkomsel	télkomsél
+telor	têlor
+telpon	télpon
+teluk	têluk
+telunjuk	têlunjuk
+telur	têlur
+telusur	têlusur
+tema	téma
+temaju	têmaju
+teman	têman
+temanggung	têmanggung
+temaram	têmaram
+tembaga	têmbaga
+tembak	témbak
+tembakau	têmbakau
+tembang	têmbang
+tembelek	têmbêlék
+tembikar	têmbikar
+tembilahan	têmbilahan
+tembok	témbok
+tembolok	têmbolok
+tembuni	têmbuni
+tembus	têmbus
+tempat	têmpat
+tempayan	têmpayan
+tempe	témpé
+tempel	témpél
+tempelak	têmpêlak
+tempeleng	têmpêléng
+temperamen	témpêramén
+temperatur	témpêratur
+tempias	têmpias
+template	témplét
+tempo	témpo
+tempolong	têmpolong
+temporer	témporêr
+tempramen	témpramén
+tempuh	têmpuh
+tempur	têmpur
+tempuruk	têmpuruk
+tempurung	têmpurung
+temu	têmu
+temungkul	têmungkul
+temurun	têmurun
+tenaga	tênaga
+tenang	tênang
+tenar	tênar
+tenda	ténda
+tendang	têndang
+tender	téndêr
+tengah	têngah
+tengara	têngara
+tenggang	tênggang
+tenggara	tênggara
+tenggarong	tênggarong
+tenggelam	tênggêlam
+tenggiri	tênggiri
+tenggo	ténggo
+tenggorokan	tênggorokan
+tengkar	têngkar
+tengkleng	téngkléng
+tengkorak	têngkorak
+tengkuk	têngkuk
+tengkulak	têngkulak
+tengkurap	têngkurap
+tengok	téngok
+tenis	ténis
+tenor	ténor
+tensimeter	ténsimétêr
+tentakel	téntakêl
+tentang	têntang
+tentara	têntara
+tenteng	ténténg
+tenteram	têntêram
+tentu	têntu
+tenun	tênun
+teologi	téologi
+teori	téori
+teoritis	téoritis
+tepat	têpat
+tepi	têpi
+tepis	têpis
+tepos	tépos
+tepuk	têpuk
+tepung	têpung
+terabas	têrabas
+terali	têrali
+terampil	têrampil
+terang	têrang
+terap	têrap
+terapi	térapi
+terapis	térapis
+terasi	têrasi
+teratai	têratai
+terbahak	têrbahak
+terbang	têrbang
+terbata	têrbata
+terbelalak	têrbêlalak
+terbit	têrbit
+teresa	térésa
+teresia	térésia
+tergantung	têrgantung
+terhadap	têrhadap
+teri	téri
+teriak	têriak
+terigu	têrigu
+terik	têrik
+terima	têrima
+terimakasih	têrimakasih
+teritorial	téritorial
+terjal	têrjal
+terjang	têrjang
+terjemah	têrjêmah
+terjun	têrjun
+terka	têrka
+terkadang	têrkadang
+terkejut	têrkêjut
+terkenal	têrkênal
+terlalu	têrlalu
+terlebih	têrlêbih
+termal	térmal
+termasuk	têrmasuk
+terminal	términal
+terminologi	términologi
+termometer	térmométêr
+termos	térmos
+ternak	têrnak
+ternate	têrnaté
+ternyata	têrnyata
+terobos	têrobos
+terompet	têrompét
+terong	térong
+teropong	têropong
+teror	téror
+teroris	téroris
+terorisme	térorismê
+terowongan	têrowongan
+terpa	têrpa
+terpal	têrpal
+tersebut	têrsêbut
+terserah	têrsêrah
+tertawa	têrtawa
+terung	têrung
+terus	têrus
+terutama	têrutama
+tes	tés
+tesis	tésis
+tesla	tésla
+test	tés
+testimoni	téstimoni
+testing	tésting
+tetangga	têtangga
+tetanus	tétanus
+tetap	têtap
+tetapi	têtapi
+teteh	têtéh
+tetelo	tétélo
+tetes	tétés
+tetiba	têtiba
+tetikus	têtikus
+tetra	tétra
+tetris	tétris
+tetty	tétty
+tetua	têtua
+teuku	têuku
+teve	tévé
+tewas	téwas
+texas	téksas
+thailand	thailand
+thames	téms
+thank	téngK
+thanks	téngks
+the	dê
+three	tri
+thru	tru
+ticket	tikét
+tiket	tikét
+tiktok	tiktok
+timbel	timbêl
+time	taim
+timeline	taimlain
+timika	timika
+timpal	timpal
+tinjau	tinjau
+tionghoa	tionghoa
+tipe	tipê
+tips	tips
+tirai	tirai
+tjokroaminoto	cokroaminoto
+to	tu
+toba	toba
+toefl	toufêl
+toilet	toilét
+tokek	tokék
+token	tokên
+tokopedia	tokopédia
+tokyo	tokyo
+toleh	toléh
+toleran	toléran
+toleransi	toléransi
+tolitoli	tolitoli
+tom	tom
+tool	tul
+tools	tuls
+topeng	topéng
+topik	topiK
+toserba	tosérba
+touchscreen	tacskrin
+tour	tur
+toxic	toksiK
+trader	trédêr
+trading	tréding
+trafik	trafiK
+tragedi	tragédi
+trailer	trélêr
+trainer	trénêr
+training	tréning
+transfer	transfêr
+transjakarta	transjakarta
+trauma	trauma
+travel	trévêl
+traveler	trévêlêr
+traveling	trévêling
+trayek	trayék
+treadmill	trédmil
+trek	trék
+tremor	trémor
+tren	trén
+trend	trén
+trendi	tréndi
+trending	trénding
+trenggalek	trênggalék
+trenggiling	trênggiling
+trick	triK
+trip	trip
+trompet	trompét
+truk	truK
+tumpeng	tumpêng
+tunai	tunai
+tunanetra	tunanétra
+tupai	tupai
+turki	turki
+turkmenistan	turkménistan
+tv	tivi
+twitter	twitêr
+two	tu
+ukulele	ukulélé
+ulama	ulama
+ultraviolet	ultraviolét
+umpet	umpêt
+unesco	unésko
+unicef	unisêf
+unik	uniK
+uninstall	aninstal
+universal	univêrsal
+universitas	univêrsitas
+universiter	univêrsitér
+unmute	anmyut
+up	ap
+update	apdét
+upgrade	apgréd
+upload	aplod
+urai	urai
+urdu	urdu
+uretra	urétra
+usai	usai
+user	yusêr
+username	yusêrném
+uterus	utérus
+variabel	variabêl
+varietas	variétas
+vegetarian	végétarian
+vegetasi	végétasi
+vektor	véktor
+velg	vélg
+vena	véna
+vendor	véndor
+venezuela	vénézuéla
+ventilasi	véntilasi
+ventilator	véntilator
+venus	vénus
+vera	véra
+verifikasi	vérifikasi
+veronika	véronika
+versi	vérsi
+vertebrata	vértébrata
+vertikal	vértikal
+vespa	véspa
+veteran	vétêran
+veto	véto
+vibe	faib
+vibes	faibs
+video	vidéo
+vietnam	viétnam
+vlog	vlog
+vlogger	vlogêr
+volume	volumê
+volunteer	volêntir
+voucher	vocêr
+vulkanisme	vulkanismê
+wahai	wahai
+walau	walau
+wales	wéls
+wamena	wamêna
+warganegara	warganêgara
+washington	wosyington
+wates	watês
+wayan	wayan
+web	wéb
+webinar	wébinar
+website	wébsait
+wedang	wédang
+weekend	wikén
+weker	wékêr
+wenda	wénda
+wendy	wéndi
+wenny	wénny
+wereng	wêrêng
+wesel	wésêl
+weteng	wéténg
+wewenang	wêwênang
+what	wot
+whatsapp	wotsap
+where	wér
+white	wait
+who	hu
+why	wai
+wi-fi	waifai
+wifi	waifai
+wikipedia	wikipédia
+win	win
+windows	windows
+winner	winêr
+wonder	wondêr
+wonogiri	wonogiri
+wonosobo	wonosobo
+word	wod
+work	woK
+work-life	woK laif
+worklife	woK laif
+workshop	woksyop
+wortel	wortêl
+writing	raiting
+xavier	saviêr
+xenofobia	sénofobia
+yahukimo	yahukimo
+yakni	ya'ni
+yaman	yaman
+yapen	yapén
+yen	yén
+yeni	yéni
+yeremia	yérémia
+yerusalem	yêrusalém
+yes	yés
+yesaya	yésaya
+yesus	yésus
+yoga	yoga
+yogya	jogja
+yogyakarta	jogjakarta
+yohanes	yohanés
+you	yu
+your	yor
+youtube	yutub
+zaitun	za.itun
+zebra	zébra
+zefanya	zéfanya
+zelda	zélda
+zeni	zéni
+zenit	zénit
+zhang	cang
+zidane	zidan
+zimbabwe	simbabwé
+zoom	zum
+@akronim
+ABK	eja
+AC	eja
+ACEH	acéh
+ADD	eja
+ADHD	eja
+AI	eja
+AIDS	éds
+AM	eja
+AMDAL	amdal
+ANC	eja
+ANTV	eja
+APAR	apar
+APBD	eja
+APBN	eja
+APD	eja
+API	eja
+ARV	eja
+AS	eja
+ASEAN	aséan
+ASI	asi
+ASN	eja
+ATM	eja
+BAB	eja
+BAK	eja
+BATAN	batan
+BB	eja
+BBM	eja
+BCA	eja
+BCG	eja
+BEM	bém
+BHP	eja
+BI	eja
+BIN	bin
+BK	eja
+BKKBN	eja
+BLK	eja
+BLT	eja
+BMI	eja
+BMKG	eja
+BNI	eja
+BNN	eja
+BNPB	eja
+BPBD	eja
+BPIP	eja
+BPJS	eja
+BPK	eja
+BPKB	eja
+BPN	eja
+BPOM	eja
+BPPT	bépépété
+BPR	eja
+BPS	eja
+BRI	eja
+BRIN	brin
+BRT	eja
+BSD	eja
+BTS	eja
+BULOG	bulog
+BUMD	eja
+BUMDES	bumdés
+BUMN	eja
+CCTV	eja
+CD	eja
+CEO	eja
+CFO	eja
+CIA	eja
+COD	eja
+COVID	kovid
+CPAP	sipap
+CPNS	eja
+CPR	eja
+CSS	eja
+CT	eja
+CTO	eja
+CV	eja
+DBD	eja
+DCT	eja
+DIY	eja
+DKI	eja
+DM	eja
+DNA	eja
+DP	eja
+DPD	eja
+DPR	eja
+DPRD	eja
+DPT	eja
+DVD	eja
+EKG	eja
+ETLE	eja
+EYD	eja
+FBI	eja
+FIFA	fifa
+FKTP	eja
+FM	eja
+FPI	eja
+FYP	eja
+GBK	eja
+GERD	gêrd
+GERINDRA	gêrindra
+GMT	eja
+GOLKAR	golkar
+GOR	gor
+GP	eja
+GPS	eja
+GPT	eja
+HAM	ham
+HANURA	hanura
+HB	eja
+HDL	eja
+HIMA	hima
+HIV	eja
+HP	eja
+HPV	eja
+HR	eja
+HRD	eja
+HTI	eja
+HTML	eja
+HUT	hut
+IAIN	eja
+IBI	ibi
+ICU	eja
+IDI	eja
+IELTS	ails
+IGD	eja
+IHSG	eja
+IKN	eja
+ILI	eja
+IM	eja
+IMB	eja
+IMF	eja
+IMT	eja
+IP	eja
+IPB	eja
+IPK	eja
+ISO	iso
+ISPA	ispa
+IT	eja
+ITB	eja
+ITS	eja
+IUD	eja
+IVA	iva
+JKN	eja
+JKT	eja
+JNE	eja
+JNT	eja
+JPG	eja
+K3	eja
+KA	eja
+KB	eja
+KBBI	eja
+KBRI	eja
+KDRT	eja
+KFC	eja
+KHS	eja
+KIA	kia
+KIP	kip
+KIS	kis
+KJRI	eja
+KK	eja
+KKN	eja
+KONI	koni
+KPI	eja
+KPK	eja
+KPPS	eja
+KPR	eja
+KPU	eja
+KRI	eja
+KRIS	kris
+KRL	eja
+KRS	eja
+KTP	eja
+KTT	eja
+KUA	eja
+KUR	kur
+LAPAN	lapan
+LCD	eja
+LDL	eja
+LED	eja
+LIPI	lipi
+LKMM	eja
+LKS	eja
+LPDP	eja
+LPG	élpiji
+LPJ	eja
+LRT	eja
+LSM	eja
+MA	eja
+MBG	eja
+MI	eja
+MK	eja
+MKD	eja
+MNC	eja
+MOS	mos
+MOU	eja
+MPASI	êmpasi
+MPR	eja
+MR	eja
+MRI	eja
+MRT	eja
+MTS	eja
+MUI	eja
+NAPZA	napza
+NASA	nasa
+NASDEM	nasdém
+NATO	nato
+NET	nét
+NGT	eja
+NIB	nib
+NICU	eja
+NIK	kata
+NJOP	énjop
+NKRI	eja
+NPWP	eja
+NTB	eja
+NTT	eja
+NU	eja
+OCD	eja
+ODGJ	eja
+OJK	eja
+OK	oké
+OKE	oké
+OPEC	opék
+ORMAS	ormas
+OSIS	osis
+OSS	eja
+OTP	eja
+P3K	pétigaka
+PAD	eja
+PAN	kata
+PAUD	kata
+PBB	eja
+PBG	eja
+PBSI	eja
+PC	eja
+PCOS	eja
+PCR	eja
+PDAM	pédéam
+PDB	eja
+PDF	eja
+PDI	eja
+PDIP	eja
+PERINDO	pêrindo
+PERTAMINA	pêrtamina
+PERUM	pérum
+PHK	eja
+PICU	eja
+PIK	pik
+PIN	kata
+PKB	eja
+PKH	eja
+PKK	eja
+PKL	eja
+PKS	eja
+PLN	eja
+PMI	eja
+PMR	eja
+PMS	eja
+PNG	eja
+PNS	eja
+PO	eja
+POLDA	polda
+POLRI	kata
+PON	pon
+POSYANDU	posyandu
+PP	eja
+PPH	eja
+PPN	eja
+PPNI	eja
+PPP	eja
+PPPK	eja
+PR	eja
+PSHT	eja
+PSI	eja
+PSSI	eja
+PT	eja
+PUSKESMAS	puskésmas
+QRIS	kris
+RA	eja
+RAPBN	ér.apêbéén
+RCTI	eja
+RI	eja
+RJP	eja
+RNA	eja
+RPP	eja
+RRI	eja
+RS	eja
+RSU	eja
+RSUD	eja
+RSUP	eja
+RT	eja
+RW	eja
+SAMSAT	samsat
+SAR	sar
+SARI	sari
+SARS	sars
+SAW	salallahu alaihi wasalam
+SBY	eja
+SC	eja
+SCTV	eja
+SD	eja
+SHM	eja
+SIM	kata
+SIP	sip
+SIPA	sipa
+SK	eja
+SKS	eja
+SLB	eja
+SMA	eja
+SMK	eja
+SMP	eja
+SMS	eja
+SNBP	eja
+SNBT	eja
+SNI	eja
+SOP	eja
+SPBU	eja
+SPKLU	eja
+SPP	eja
+SPT	eja
+SQL	eja
+STAN	kata
+STNK	eja
+STR	eja
+SWDKLLJ	eja
+SWT	subhanahu wa ta.ala
+TB	eja
+TBC	eja
+TFU	eja
+THR	eja
+TK	eja
+TKDN	eja
+TKI	eja
+TMII	eja
+TNI	eja
+TNKB	eja
+TOEFL	toufêl
+TPA	eja
+TPQ	eja
+TPS	eja
+TPU	eja
+TV	eja
+TVRI	eja
+UAS	eja
+UE	eja
+UGD	eja
+UGM	eja
+UI	eja
+UIN	kata
+UK	eja
+UKM	eja
+UKS	eja
+UKT	eja
+UMK	eja
+UMKM	eja
+UMP	eja
+UMR	eja
+UNAIR	kata
+UNDIP	kata
+UNESCO	unésko
+UNHAS	kata
+UNICEF	unisêf
+UNPAD	kata
+URL	eja
+USA	eja
+USB	eja
+USG	eja
+UTBK	eja
+UTS	eja
+UU	eja
+UUD	eja
+VC	eja
+VCT	eja
+VIP	eja
+VN	eja
+VVIP	eja
+WA	eja
+WFH	eja
+WFO	eja
+WHO	eja
+WIB	eja
+WIT	eja
+WITA	kata
+WNA	eja
+WNI	eja
+@huruf_baca
+a	a
+be	bé
+ce	cé
+de	dé
+e	é
+ef	éf
+eks	éks
+el	él
+em	ém
+en	én
+er	ér
+es	és
+ge	gé
+ha	ha
+i	i
+je	jé
+ka	ka
+ki	ki
+o	o
+pe	pé
+te	té
+u	u
+ve	vé
+we	wé
+ye	yé
+zet	zét
+@satuan
+A	ampere
+C	derajat celsius
+GB	gigabita
+GHz	gigahertz
+Gbps	gigabit per detik
+Ha	hektare
+Hz	hertz
+IU	i u
+KB	kilobita
+KG	kilogram
+KM	kilometer
+Kg	kilogram
+Km	kilometer
+L	liter
+MB	megabita
+MHz	megahertz
+MP	megapiksel
+MW	megawatt
+Mbps	megabit per detik
+Pa	pascal
+TB	terabita
+UI	u i
+V	volt
+W	watt
+Wh	watt jam
+amp	ampul
+atm	atmosfer
+bh	buah
+bln	bulan
+bulan	bulan
+cal	kalori
+cc	cece
+cm	sentimeter
+cm2	sentimeter persegi
+cm3	sentimeter kubik
+dB	desibel
+dL	desiliter
+det	detik
+detik	detik
+dl	desiliter
+dtk	detik
+ft	kaki
+g	gram
+gr	gram
+hPa	hektopascal
+ha	hektare
+hari	hari
+hm	hektometer
+hr	hari
+inch	inci
+j	jam
+jam	jam
+kB	kilobita
+kHz	kilohertz
+kJ	kilojoule
+kPa	kilopascal
+kV	kilovolt
+kW	kilowatt
+kWh	kilowatt jam
+kal	kalori
+kaps	kapsul
+kbps	kilobit per detik
+kcal	kilokalori
+kg	kilogram
+kgBB	kilogram berat badan
+kkal	kilokalori
+km	kilometer
+km2	kilometer persegi
+kw	kuintal
+l	liter
+lbr	lembar
+ltr	liter
+m	meter
+m2	meter persegi
+m3	meter kubik
+mA	miliampere
+mAh	miliampere jam
+mEq	miliekuivalen
+mL	mililiter
+mcg	mikrogram
+menit	menit
+mg	miligram
+min	menit
+ml	mililiter
+mm	milimeter
+mmHg	milimeter air raksa
+mmol	milimol
+mnt	menit
+mph	mil per jam
+ms	milidetik
+nm	nanometer
+org	orang
+pcs	buah
+psi	pe es i
+rpm	putaran per menit
+s	detik
+tab	tablet
+tahun	tahun
+th	tahun
+thn	tahun
+tts	tetes
+°	derajat
+°C	derajat celsius
+°F	derajat fahrenheit
+µg	mikrogram
+µm	mikrometer
+@gaul
+aq	aku
+bbrp	beberapa
+bgmn	bagaimana
+bgt	banget
+bkn	bukan
+blm	belum
+bln	bulan
+blom	belom
+bner	bener
+bnyk	banyak
+bpk	bapak
+brp	berapa
+bru	baru
+bs	bisa
+bsa	bisa
+bsk	besok
+btw	be te we
+byr	bayar
+dg	dengan
+dgn	dengan
+dkk	dan kawan-kawan
+dll	dan lain-lain
+dlm	dalam
+dpt	dapat
+dr	dari
+dri	dari
+dsb	dan sebagainya
+dst	dan seterusnya
+dtg	datang
+gg	gang
+gk	gak
+gmana	gimana
+gmn	gimana
+hny	hanya
+hnya	hanya
+hr	hari
+hrg	harga
+hrs	harus
+jd	jadi
+jdi	jadi
+jgn	jangan
+jl	jalan
+jln	jalan
+jml	jumlah
+karna	karena
+kek	kayak
+ket	keterangan
+kl	kalau
+klo	kalau
+klw	kalau
+km	kamu
+kmr	kamar
+kmrn	kemarin
+knp	kenapa
+knpa	kenapa
+kpd	kepada
+krn	karena
+kyk	kayak
+lbh	lebih
+lg	lagi
+lgi	lagi
+mgg	minggu
+mkasih	makasih
+mksd	maksud
+mksh	makasih
+mlm	malam
+mnt	menit
+msh	masih
+mslh	masalah
+ngga	nggak
+ntar	entar
+org	orang
+otw	o te we
+pake	pakai
+pd	pada
+pgi	pagi
+pkl	pukul
+plg	paling
+prnh	pernah
+rmh	rumah
+sampe	sampai
+sbb	sebagai berikut
+sbg	sebagai
+sblm	sebelum
+sdg	sedang
+sdgkan	sedangkan
+sdh	sudah
+sdr	saudara
+skrg	sekarang
+skrng	sekarang
+sll	selalu
+sm	sama
+sma	sama
+smp	sampai
+smpe	sampai
+smua	semua
+sprti	seperti
+spt	seperti
+stlh	setelah
+sy	saya
+sya	saya
+tdk	tidak
+telp	telepon
+tgl	tanggal
+th	tahun
+thn	tahun
+tks	terima kasih
+tlg	tolong
+tlp	telepon
+tmn	teman
+tmpt	tempat
+tp	tapi
+tpi	tapi
+trims	terima kasih
+trs	terus
+trus	terus
+tsb	tersebut
+ttg	tentang
+udh	udah
+utk	untuk
+wkt	waktu
+yg	yang
+@akar
+abadi
+abang
+acara
+ada
+adik
+aduk
+ajak
+ajar
+akar
+akhir
+aku
+al
+alam
+alami
+alkohol
+aman
+amat
+ambil
+anak
+andal
+angin
+angkat
+angkut
+antar
+anut
+apa
+arah
+asal
+asin
+asuh
+asyik
+atur
+awan
+ayah
+baca
+bacot
+badan
+bagi
+bahagia
+bahasa
+bahaya
+bahu
+baju
+bakar
+bakat
+bakso
+balik
+ban
+bandara
+banding
+bangku
+bangun
+bantu
+banyak
+bapa
+bapak
+baris
+batang
+batas
+batu
+batuk
+bawa
+bayang
+bayar
+biasa
+biaya
+bidang
+bintang
+bisa
+bising
+bodoh
+bohong
+bom
+buah
+buang
+buat
+budak
+budaya
+bujuk
+buka
+buku
+bulan
+bunga
+bunuh
+cakap
+cantik
+cari
+cas
+cat
+cinta
+coba
+cuci
+cukur
+dada
+daftar
+daki
+dalam
+dandan
+dapat
+darah
+dasar
+datang
+daya
+diam
+dingin
+diri
+dorong
+dua
+duduk
+duka
+dukung
+fungsi
+gaduh
+gali
+gambar
+ganti
+gantung
+garis
+gigi
+gigit
+ginjal
+gosok
+gudang
+guna
+gunung
+habis
+hadap
+hadiah
+hadir
+hafal
+hak
+hancur
+handuk
+hangat
+hangus
+hapus
+harap
+harga
+harus
+hasil
+hati
+hibur
+hidung
+hidup
+hikmat
+hilang
+hina
+hindar
+hitung
+hormat
+hubung
+hujan
+hukum
+hutan
+ibu
+ijin
+ikut
+iman
+imbang
+imbas
+indah
+ingin
+istirahat
+izin
+jaga
+jalan
+jam
+jamur
+janji
+jantung
+jarak
+jari
+jaring
+jasa
+jatuh
+jawab
+juara
+jujur
+jumlah
+jumpa
+kabar
+kabul
+kagum
+kaji
+kakak
+kaki
+kalah
+kampung
+kancing
+kandung
+kantong
+kantor
+kantuk
+karang
+kata
+katak
+kaya
+kayu
+kibas
+kikis
+kira
+kirim
+kontribusi
+koran
+kota
+kotak
+kualitas
+kuasa
+kuda
+kuku
+kulit
+kumpul
+kunci
+kunjung
+kupas
+kurang
+kuras
+kurung
+kutip
+lafal
+laku
+lalu
+lama
+lambat
+langgar
+langka
+lantun
+lap
+lapar
+larang
+lari
+latih
+lihat
+lomba
+lompat
+lonjak
+luka
+lumpur
+lumut
+lupa
+lutut
+maaf
+maju
+makan
+maksud
+malas
+mama
+mana
+mandi
+manfaat
+manis
+masa
+masak
+masuk
+mata
+mati
+minggu
+minta
+minum
+mobil
+mohon
+motor
+mual
+muda
+mula
+mulut
+mungkin
+muntah
+mutu
+nama
+niat
+nikah
+nyanyi
+nyata
+obat
+obrol
+olahraga
+orang
+otak
+otot
+padam
+paham
+pahit
+paksa
+panas
+pancar
+pandang
+panggil
+panjang
+panjat
+pantas
+papa
+paru
+pasang
+pasar
+pasir
+patuh
+pikir
+pilih
+pimpin
+pindah
+pinggang
+pinjam
+pintar
+pisah
+potong
+pribadi
+prihatin
+prioritas
+produksi
+puas
+puji
+pukul
+pulang
+pulih
+punah
+puncak
+punggung
+punya
+pura
+pusing
+putar
+putus
+raba
+rabot
+raja
+rajin
+rambut
+ranting
+rasa
+ribut
+rilis
+rindu
+roda
+rok
+rokok
+ruang
+rumah
+rusak
+sabar
+sabun
+sadar
+saji
+sakit
+sakti
+salah
+salam
+salin
+salur
+sama
+sambut
+sampah
+samping
+sana
+sandar
+sandi
+sangka
+sangkut
+santun
+sapa
+sapu
+saran
+saring
+sarung
+satu
+siap
+siapa
+siar
+sikap
+sikat
+sila
+silah
+simpan
+simpati
+sinar
+singgung
+singkat
+singkir
+sini
+siomay
+siram
+sirkulasi
+sisir
+situ
+sosialisasi
+stasiun
+suap
+suara
+suka
+sukacita
+sulit
+sumbang
+sumbat
+sumpah
+suntik
+suntikan
+sunyi
+surat
+suruh
+susul
+susun
+susut
+syarat
+tahan
+tahun
+takut
+tambah
+tampil
+tampung
+tanah
+tanam
+tanda
+tanding
+tangan
+tangguh
+tangis
+tangkap
+tanya
+tarif
+tarik
+tawan
+tawar
+tidak
+tidur
+timbang
+timbul
+tindak
+tindas
+tinggal
+tinggi
+tipu
+tiru
+titip
+tiup
+toko
+tolak
+tolong
+tonton
+topi
+tsunami
+tua
+tuduh
+tuju
+tukar
+tulang
+tulis
+tumbuh
+tumbuk
+tumpah
+tumpuk
+tunda
+tunggang
+tunggu
+tunjuk
+tuntut
+turun
+turut
+tusuk
+tutup
+ubah
+ucap
+ulang
+umum
+undang
+untung
+urus
+usaha
+wakil
+waras
+warna
+yakin
+@tebakan
+cnsié
+i#|ké
+fks|2é
+gs|1ê2ê
+fns|1é
+gr|1i2é
+bm|n##é
+fks|1é
+fkt|1é
+gk|1u2ê
+gr|1é2é
+cmbuê
+cngaê
+ir|aé
+gk|1o2ê
+in|té
+is|bê
+iv|né
+ek|raê
+fns|2é
+g#|1i2é
+gk|1é2ê
+ek|laê
+fmê|2ê
+i#|sé
+asm|###ê
+g#|1o2é
+h0o1é
+bk|t##é
+bl|t##é
+cmpuê
+d#s|mbê
+gt|1é2é
+ct##é
+cmarê
+cramê
+crinê
+gg|1ê2ê
+gr|1o2é
+gt|2#0é
+i#|dé
+ih|ré
+ij|mê
+ir|pé
+gk|1a2ê
+ep|laê
+g#|1é2é
+gj|1a1ê
+fng|2ê
+ast|r##ê
+br|###é
+ek|luê
+ftu|2ê
+fwa|1é
+gr|2o2é
+h0a1é
+in|ké
+is|gê
+cn##é
+cktié
+clamê
+d#k|ndê
+eb|liê
+el|ksé
+ftê|1é
+gk|2a2ê
+ii|né
+gk|1i2ê
+a#p|ranê
+bb|ranê
+bl|r##ê
+br|s##é
+cdité
+cgarê
+cktoé
+cmasê
+cntré
+crkaê
+d#p|rmê
+el|kté
+ep|rtê
+er|laé
+es|nsé
+es|rvé
+fcé|1é
+fkt|2é
+fmu|1ê
+fni|2é
+gk|1ê2ê
+gl|2u1ê
+gr|1u1ê
+gy|1#0é
+h0i1é
+h3#0é
+ik|bê
+flu|2ê
+ckalê
+clapê
+cncaê
+craiê
+d#d|ngê
+d#g|mêê
+d#s|liê
+d#s|mpê
+ek|tiê
+er|spé
+et|léé
+fja|2ê
+fmo|1é
+frê|2ê
+fso|1é
+g#|1i1é
+g#|2é1é
+g#|2é2é
+gc|1a2ê
+gc|1é1é
+gn|1a1é
+gn|1i1é
+gs|1o2ê
+gt|1u2ê
+gv|2i1é
+if|ké
+ir|fé
+ir|vé
+is|jê
+ck##é
+gg|1a1ê
+gb|1a2ê
+ch##é
+gt|1u1ê
+gt|2i1é
+a#c|ngkê
+aab|l##ê
+bd|r##ê
+calié
+cks#é
+cpsié
+crisê
+crutê
+csiaé
+d#d|raê
+d#g|raê
+d#k|naê
+d#k|ruê
+d#k|taê
+d#k|tuê
+d#m|dié
+d#p|luê
+d#p|rkê
+dpr|sié
+et|réé
+fbê|2ê
+frd|2ê
+frl|1ê
+frl|2ê
+g#|1o1é
+gc|2a1ê
+gg|1o2ê
+gg|1u1ê
+gl|1i2é
+gp|2u2ê
+gr|2é2é
+gt|2o1é
+i#|vé
+il|hé
+il|vé
+fru|2ê
+h0a2é
+gr|1#0é
+ig|lê
+d#s|laê
+es|raê
+gk|1u1ê
+a#b|lanê
+ael|###é
+cbanê
+cgisé
+ckulé
+climê
+clé#é
+cma#é
+cmakê
+cmbiê
+cmurê
+cmêsê
+cninê
+cnéré
+coloé
+crabê
+crawê
+crunê
+crêmê
+csanê
+cstêé
+cta#é
+ctapê
+ctraé
+ctroé
+d#b|kaê
+d#b|naê
+d#d|moé
+d#k|ncê
+d#k|ntê
+d#m|taé
+d#p|kaê
+d#p|liê
+d#t|kné
+d#t|rbê
+eg|néé
+ek|rtê
+em|tré
+er|mbê
+er|mié
+es|pté
+et|rkê
+fbr|2é
+fki|2ê
+fpé|1é
+fvi|2é
+g#|1u2é
+g#|2a2é
+g#|2u1ê
+gb|1u2ê
+gc|1u1ê
+gd|2i2é
+gf|2i2é
+gh|1a1é
+gt|2u1ê
+gu|1#0é
+i#|fé
+i#|té
+id|wé
+if|sé
+ii|té
+it|oé
+iy|ké
+eb|raê
+fbu|1ê
+fny|1ê
+fsé|1é
+im|té
+ik|rê
+d#s|maê
+es|mbê
+flu|1ê
+gj|1a2ê
+ik|cê
+it|sé
+aat|###é
+bb|###é
+bb|ntaê
+bf|réné
+bk|s##é
+bl|méné
+bl|ponê
+bl|rané
+bm|s##ê
+bp|rioé
+br|nggê
+cbalê
+cbrié
+cdisé
+cja#é
+ckasê
+clomê
+clênê
+cmilê
+cmoré
+cmpiê
+cmudê
+cnapê
+cnciê
+crdiê
+crjaê
+csatê
+cstoé
+ctirê
+cvéné
+d#c|kaê
+d#k|kaê
+d#k|mbê
+d#k|miê
+d#k|saê
+d#l|maê
+d#m|riê
+d#p|saê
+d#r|koé
+d#r|maê
+d#s|tiê
+d#t|baê
+d#t|rjê
+dad|mié
+dem|riê
+den|raé
+did|nté
+dol|raé
+dsp|sié
+dst|rié
+dum|nté
+eg|naê
+es|méê
+et|lêé
+fcu|1ê
+fdê|2ê
+fgé|2é
+fkr|2é
+frc|1ê
+frv|1é
+gb|1ê2ê
+gb|2u1ê
+gc|1o2ê
+gc|2o1é
+gg|2u1ê
+gh|1o2é
+gj|1u1ê
+gm|1o1é
+gm|2ê1é
+gn|2o1é
+gp|1ê2ê
+gs|2#0é
+gs|2o1é
+h4é1é
+id|hé
+il|oé
+il|ué
+ir|oé
+iv|sé
+ik|lê
+ig|rê
+h1ê2ê
+cnanê
+d#p|raê
+ftr|1é
+gj|1#0é
+eb|laê
+d#l|mbê
+ed|raê
+gb|1i2ê
+gc|1a1ê
+bt|r##ê
+h2#0é
+fmb|2ê
+fba|2ê
+fku|2é
+fmu|2ê
+frt|1ê
+gr|2i1é
+ic|lê
+ic|mê
+im|dé
+in|né
+h0i2é
+ir|ké
+ir|sé
+gk|1a1ê
+gs|1#0é
+ib|lê
+ig|mê
+bp|ranê
+d#t|laê
+ep|rmê
+frk|2ê
+ftu|1ê
+gb|2a1ê
+gd|1é2é
+ij|ké
+ik|dê
+gp|1u2ê
+h0o2é
+is|mê
+gp|2a2ê
+il|ké
+gm|1#0é
+gs|1a2ê
+fdi|2é
+fra|2ê
+flo|2ê
+fré|1é
+h1u1ê
+fma|2ê
+clanê
+cnduê
+csi#é
+es|kaê
+gb|1é1é
+cmpaê
+el|mbê
+gk|1i1ê
+gl|1é1é
+gp|1a2ê
+h2u1ê
+id|rê
+fsi|2é
+bt|###é
+i#|lé
+bb|r##ê
+clakê
+cni#é
+cnjaê
+d#c|ngê
+d#t|gaê
+es|liê
+h3u2ê
+h3ê1ê
+h3ê2ê
+h4o2é
+h4u2é
+h4é2é
+bm|###ê
+fst|2é
+bd|###é
+cratê
+gt|2ê2ê
+fli|2ê
+cmbaê
+gt|2a2ê
+fla|1ê
+a#l|ngkê
+a#t|nggê
+bl|###é
+cdi#é
+ckoné
+clarê
+cp##é
+d#c|ndê
+el|raé
+fko|1é
+gj|1i1ê
+gk|1o1é
+gk|2i1ê
+gp|1o2ê
+ih|lé
+gb|1a1ê
+it|ké
+frb|1ê
+gr|1i1é
+ib|rê
+gk|2a1ê
+ik|pê
+fla|2ê
+fsa|1ê
+d#t|ngê
+fst|1é
+ik|nê
+d#s|ngê
+fnc|1ê
+ir|dé
+is|dê
+fmp|2ê
+bk|###é
+bp|r##ê
+br|ntaê
+bt|ri#é
+cda#é
+clétê
+cmi#é
+cmisé
+cnarê
+cponê
+crobê
+ctrié
+d#m|ndê
+d#m|raê
+d#p|ngê
+d#s|ndê
+d#t|rmé
+ep|dié
+er|maê
+fgo|2é
+fki|1ê
+fnj|1ê
+fno|1é
+fpi|1ê
+frd|1ê
+frj|1ê
+fro|1é
+g#|1a2é
+g#|1é1é
+gd|1o2é
+gg|1é1é
+gm|1o2é
+gr|2o1é
+gt|2é1é
+ib|gê
+im|ké
+in|pé
+in|sé
+ip|cê
+ip|rê
+gl|2i1é
+h3o1é
+cngkê
+cranê
+fré|2é
+gr|1a2é
+clitê
+cnyaê
+el|baê
+em|riê
+gb|1i1ê
+gg|1i1ê
+gg|2a1ê
+ir|bê
+it|bê
+cnggê
+fba|1ê
+fnd|2ê
+ir|té
+gp|1i1ê
+cr##ê
+es|nté
+ip|lê
+cs##é
+ic|rê
+h1u2ê
+gs|1a1ê
+ik|mê
+h2o1é
+fmi|2é
+gr|2a1ê
+gs|2a1ê
+ij|rê
+crbaê
+gg|1a2ê
+if|ré
+ckatê
+d#t|raê
+et|gaê
+ij|lê
+im|mé
+in|gê
+cga#é
+cka#é
+clénê
+cnakê
+cpatê
+cpréé
+crsaê
+cséré
+ctéké
+ctéré
+d#l|gié
+d#l|mpê
+d#p|ndê
+d#p|tiê
+d#s|rbê
+d#t|maê
+ed|nté
+frg|1ê
+fwa|2é
+fwé|1é
+ig|dê
+iv|lé
+h4a1é
+h4a2ê
+h4i1é
+gt|1a1ê
+cndaê
+h2ê2ê
+gn|1#0é
+il|té
+h1a2ê
+h1é1é
+id|mé
+gi|1#0é
+j0é
+h2i2é
+crahê
+d#l|ngê
+et|mbê
+i#|ré
+fmb|1ê
+h2ê1é
+ic|nê
+h1o1é
+ctakê
+eb|ntê
+et|rnê
+fné|2é
+gm|1ê1é
+h0u2é
+id|pé
+id|té
+h2é1é
+fsé|2é
+g#|2a1ê
+fga|1ê
+h1#0é
+it|rê
+il|gé
+cléké
+d#m|ntê
+fté|2é
+h3u1ê
+ip|mê
+fng|1ê
+h3a1ê
+im|sê
+h0#0é
+cmiké
+cnaté
+cnisé
+crigê
+d#b|ndê
+eg|ntê
+fbi|1ê
+fpé|2ê
+fsm|1é
+gl|1ê1é
+gt|1ê1é
+gw|1ê1é
+ir|jê
+fna|1ê
+gs|2i1é
+im|rê
+fka|1ê
+csisé
+ctisé
+ep|taê
+fca|1ê
+gt|2o2é
+ih|nê
+il|dé
+gs|1i2ê
+gp|1a1ê
+fgi|2é
+bm|ntaé
+gd|1i2é
+it|té
+gt|1i1é
+im|né
+gp|1i2é
+is|lê
+h1a1ê
+h1é2é
+h2i1é
+h2a1ê
+id|sé
+ib|nê
+frt|2ê
+h2o2é
+h2a2ê
+fnt|2é
+fri|2ê
+cri#é
+h2é2é
+h0u1é
+h2u2ê
+il|sé
+h3a2ê
+h1ê1é
+fro|2ê
+j2ê
+h3i2ê
+h3é2é
+h1i2é
+h3é1é
+h3i1é
+h1o2é
+j1ê
+h1i1é
+h3o2ê
+@homograf
+apel	apél	ikut mengikuti peserta pasukan memimpin pemimpin prajurit komandan melaksanakan	pagi siaga bendera besar gabungan kesiapsiagaan akbar malam siang pasukan bersama kehormatan
+apel	apêl		
+bela	bêla	mati	
+bela	béla		
+memerah	mêmêrah		susu sapi kambing asi santan keringat
+memerah	mêmérah		
+mental	mêntal	bola peluru batu	
+mental	méntal		
+per	pér	kasur sofa	
+per	pêr		
+sedan	sêdan	tersedu tangis	
+sedan	sédan		
+semi	sêmi	musim bunga	
+semi	sémi		
+serang	sérang	kota kabupaten ^	banten
+serang	sêrang		
+seret	sêrêt	tenggorokan kerongkongan rezeki	
+seret	sérét		
+seri	sêri	wajah	
+seri	séri		
+tahu	ta.u	tidak tak belum nggak gak enggak ingin mau	
+tahu	tahu	tempe makan pabrik sepotong	goreng isi tempe bulat gejrot sumedang bacem putih kuning
+tahu	ta.u		
+teras	têras	pejabat eselon tokoh kayu	
+teras	téras		
+@singkatan
+Jl.	jalan	selalu
+Jln.	jalan	selalu
+Gg.	gang	selalu
+No.	nomor	angka
+No	nomor	angka
+Nmr.	nomor	angka
+Tgl.	tanggal	selalu
+Pkl.	pukul	angka
+Telp.	telepon	selalu
+Tlp.	telepon	selalu
+=Dr.	doktor	nama
+=dr.	dokter	selalu
+drg.	dokter gigi	selalu
+drh.	dokter hewan	selalu
+Drs.	doktorandus	nama
+Dra.	doktoranda	nama
+Prof.	profesor	selalu
+=Ir.	insinyur	nama
+=H.	haji	nama
+Hj.	hajah	nama
+Tn.	tuan	nama
+Ny.	nyonya	nama
+Nn.	nona	nama
+Sdr.	saudara	selalu
+Sdri.	saudari	selalu
+Bpk.	bapak	selalu
+Yth.	yang terhormat	selalu
+Kab.	kabupaten	nama
+Kec.	kecamatan	nama
+Kel.	kelurahan	nama
+Prov.	provinsi	nama
+Ds.	desa	nama
+St.	santo	nama
+dll.	dan lain-lain	selalu
+dsb.	dan sebagainya	selalu
+dst.	dan seterusnya	selalu
+dkk.	dan kawan-kawan	selalu
+tsb.	tersebut	selalu
+hlm.	halaman	selalu
+hal.	halaman	angka
+vol.	volume	angka
+ed.	edisi	angka
+s.d.	sampai dengan	selalu
+a.n.	atas nama	selalu
+a.l.	antara lain	selalu
+d.a.	dengan alamat	selalu
+u.p.	untuk perhatian	selalu
+u.b.	untuk beliau	selalu
+n.b.	catatan	selalu
+Jend.	jenderal	nama
+Letjen.	letnan jenderal	nama
+Kol.	kolonel	nama
+Kapt.	kapten	nama
+Lt.	lantai	angka
+Kav.	kaveling	angka
+Tbk.	terbuka	selalu
+Jan.	Januari	angka
+Feb.	Februari	angka
+Agt.	Agustus	angka
+Sept.	September	angka
+Okt.	Oktober	angka
+Nov.	November	angka
+Des.	Desember	angka
+S.Pd.	sarjana pendidikan	selalu
+S.Kom.	sarjana komputer	selalu
+S.Kep.	sarjana keperawatan	selalu
+S.Ked.	sarjana kedokteran	selalu
+S.Sos.	sarjana sosial	selalu
+S.Si.	sarjana sains	selalu
+M.Si.	magister sains	selalu
+M.Kes.	magister kesehatan	selalu
+M.Pd.	magister pendidikan	selalu
+Sp.PD	spesialis penyakit dalam	selalu
+Sp.A	spesialis anak	selalu
+Sp.OG	spesialis kebidanan dan kandungan	selalu
+@bulan
+Januari
+Februari
+Maret
+April
+Mei
+Juni
+Juli
+Agustus
+September
+Oktober
+November
+Desember
+@bulan_singkat
+Ags	Agustus
+Agt	Agustus
+Agu	Agustus
+Apr	April
+Des	Desember
+Feb	Februari
+Jan	Januari
+Jul	Juli
+Jun	Juni
+Mar	Maret
+Nov	November
+Okt	Oktober
+Sep	September
+Sept	September
+@digit
+nol
+satu
+dua
+tiga
+empat
+lima
+enam
+tujuh
+delapan
+sembilan
+@domain
+ac	a ce
+ai	e ai
+co	ko
+com	kom
+edu	edu
+go	go
+gov	gov
+id	i de
+io	i o
+my	my
+net	net
+or	or
+org	org
+sch	es ce ha
+web	web
+www	we we we
+@fungsi
+yang
+di
+ke
+dan
+nya
+pun
+lah
+kah
+si
+sang
+per
+dong
+sih
+kok
+deh
+nih
+tuh
+ya
+@huruf
+a	a
+b	be
+c	ce
+d	de
+e	e
+f	ef
+g	ge
+h	ha
+i	i
+j	je
+k	ka
+l	el
+m	em
+n	en
+o	o
+p	pe
+q	ki
+r	er
+s	es
+t	te
+u	u
+v	ve
+w	we
+x	eks
+y	ye
+z	zet
+@konteks_digit
+pos
+nik
+pin
+otp
+kode
+rekening
+resi
+telepon
+hotline
+hubungi
+whatsapp
+wa
+sms
+center
+ekstensi
+nip
+nisn
+npwp
+nopol
+darurat
+telp
+@konteks_kode
+kelas
+golongan
+gol
+blok
+nomor
+gang
+rt
+rw
+jalan
+kavling
+kaveling
+unit
+gate
+tipe
+seri
+gedung
+ruang
+kamar
+pintu
+bus
+peron
+stadium
+@konteks_rasio
+skala
+rasio
+perbandingan
+banding
+pengenceran
+@konteks_skor
+skor
+menang
+kalah
+imbang
+unggul
+tertinggal
+seri
+kedudukan
+agregat
+@konteks_tanggal
+tanggal
+tgl
+senin
+selasa
+rabu
+kamis
+jumat
+sabtu
+minggu
+ahad
+@konteks_tensi
+tensi
+darah
+sistolik
+@makro
+B	(?<![0-9A-Za-z])
+BLN	(?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember|Jan|Feb|Mar|Apr|Jun|Jul|Agu|Agt|Ags|Sep|Sept|Okt|Nov|Des)
+D	(?:3[01]|[12][0-9]|0?[1-9])
+E	(?![0-9A-Za-z])
+J	(?:2[0-4]|[01]?[0-9])
+N	(?:[0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?|[0-9]+(?:,[0-9]+)?)
+O	(?:1[0-2]|0?[1-9])
+S	(?:ribu|juta|miliar|milyar|triliun|rb|jt|k|K|M|T)
+@mata_uang
+$	dolar
+EUR	euro
+IDR	rupiah
+MYR	ringgit
+RM	ringgit
+Rp	rupiah
+S$	dolar Singapura
+SAR	riyal
+SGD	dolar Singapura
+US$	dolar Amerika
+USD	dolar Amerika
+£	pound
+¥	yen
+€	euro
+@ribuan
+
+ribu
+juta
+miliar
+triliun
+kuadriliun
+@romawi_satu
+bab
+kelas
+jilid
+bagian
+tahap
+babak
+semester
+pasal
+tingkat
+golongan
+stadium
+seri
+blok
+tipe
+gelombang
+termin
+triwulan
+komisi
+eselon
+grade
+level
+zona
+wilayah
+ronde
+lampiran
+abad
+dunia
+buwono
+hamengkubuwono
+pakubuwono
+elizabeth
+@romawi_urut
+abad
+dunia
+buwono
+hamengkubuwono
+hamengku
+pakubuwono
+paus
+paulus
+yohanes
+benediktus
+ratu
+raja
+sultan
+kaisar
+louis
+henry
+elizabeth
+charles
+mangkunegara
+@skala
+K	ribu
+M	miliar
+T	triliun
+jt	juta
+k	ribu
+milyar	miliar
+rb	ribu
