@@ -92,7 +92,7 @@ class PiperEngine(
     private fun free(v: LoadedVoice) = when {
         v.info.glas != null -> GlasNative.nFree(v.handle)
         v.info.tiny != null -> { TinyNative.nFree(v.handle); tinyText?.drop(v.info) }
-        else -> PiperNative.nFree(v.handle)
+        else -> { PiperNative.nFree(v.handle); if (v.info.sounds.isNotEmpty()) tinyText?.drop(v.info) else Unit }
     }
 
     /**
@@ -149,7 +149,10 @@ class PiperEngine(
         running = v
         try {
             val s0 = System.nanoTime()
-            val r = PiperNative.nStart(v.handle, text, options.speaker, length, -1f, -1f, options.streaming)
+            // A kind of voice libpiper does not know takes its input letter by letter: give it the sounds
+            val said = if (v.info.sounds.isEmpty()) text else checkNotNull(tinyText) { "no text rules for $voiceKey" }.piper(v.info, espeakData).ipa(text)
+            if (said.isBlank() && v.info.sounds.isNotEmpty()) return@flow
+            val r = PiperNative.nStart(v.handle, said, options.speaker, length, -1f, -1f, options.streaming)
             if (r < 0) throw IllegalStateException("synthesis failed for voice $voiceKey")
             val startCost = System.nanoTime() - s0
             var startNs = System.nanoTime() - startCost

@@ -5,6 +5,7 @@ package com.nikakvo.calliope.engine
 
 import android.content.Context
 import com.nikakvo.calliope.text.Espeak
+import com.nikakvo.calliope.text.PiperSounds
 import com.nikakvo.calliope.text.TinyData
 import com.nikakvo.calliope.text.TinyFrontend
 import org.json.JSONArray
@@ -58,10 +59,9 @@ class TinyText(private val asset: (String) -> ByteArray, espeakData: () -> File)
         PiperNative.nIpa(data.path, voice, text, '_') ?: throw IllegalStateException("espeak-ng has no voice $voice")
     }
 
-    /** Text rules of one voice, with the small models they ask for: from its folder, else from the app. */
-    private inner class Front(val dir: File, private val front: String) : TinyData {
+    /** The small models the text rules of one voice ask for: from its folder, else from the app. */
+    private inner class Files(val dir: File, private val front: String) : TinyData {
         private val models = HashMap<String, Long>()
-        val rules = requireNotNull(TinyFrontend.of(front, espeak, this)) { "no text rules for $front" }
 
         override fun asset(name: String) = this@TinyText.asset(name)
 
@@ -79,12 +79,27 @@ class TinyText(private val asset: (String) -> ByteArray, espeakData: () -> File)
         }
     }
 
-    private val fronts = HashMap<File, Front>()
+    private inner class Rules<T>(val rules: T, val files: Files)
 
-    fun of(info: VoiceInfo): TinyFrontend = fronts.getOrPut(info.dir) { Front(info.dir, info.tiny!!.front) }.rules
+    private val fronts = HashMap<File, Rules<TinyFrontend>>()
+    private val piper = HashMap<File, Rules<PiperSounds>>()
+
+    fun of(info: VoiceInfo): TinyFrontend = fronts.getOrPut(info.dir) {
+        val front = info.tiny!!.front
+        Files(info.dir, front).let { Rules(requireNotNull(TinyFrontend.of(front, espeak, it)) { "no text rules for $front" }, it) }
+    }.rules
+
+    /** The rules of a Piper voice that libpiper cannot read for; [own]: the espeak-ng data of libpiper. */
+    fun piper(info: VoiceInfo, own: File): PiperSounds = piper.getOrPut(info.dir) {
+        val e = Espeak { voice, text -> PiperNative.nIpa(own.path, voice, text, '\u0000') ?: throw IllegalStateException("espeak-ng has no voice $voice") }
+        Files(info.dir, "piper").let { Rules(requireNotNull(PiperSounds.of(info.sounds, e, it)) { "no text rules for ${info.sounds}" }, it) }
+    }.rules
 
     /** Frees the word lists and models of a voice. */
-    fun drop(info: VoiceInfo) { fronts.remove(info.dir)?.close() }
+    fun drop(info: VoiceInfo) {
+        fronts.remove(info.dir)?.files?.close()
+        piper.remove(info.dir)?.files?.close()
+    }
 
     companion object {
         /** With the word lists shipped in the app. */

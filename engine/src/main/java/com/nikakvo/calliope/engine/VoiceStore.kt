@@ -145,7 +145,7 @@ class VoiceStore(filesDir: File) {
         val tmp = File(root, ".import-$key").apply { deleteRecursively(); mkdirs() }
         try {
             // Validate the config before copying 60+ MB
-            VoiceInfo.parseConfig(key, tmp, configText, 0, "")
+            readable(VoiceInfo.parseConfig(key, tmp, configText, 0, ""))
             val modelFile = File(tmp, "$key.onnx")
             model.use { input -> modelFile.outputStream().use { out -> input.copyTo(out, 1 shl 16); out.fd.sync() } }
             File(tmp, "$key.onnx.json").writeText(configText)
@@ -168,7 +168,7 @@ class VoiceStore(filesDir: File) {
         val tmp = File(root, ".import-$key").apply { deleteRecursively(); mkdirs() }
         try {
             val configText = config.readText()
-            VoiceInfo.parseConfig(key, tmp, configText, 0, "")
+            readable(VoiceInfo.parseConfig(key, tmp, configText, 0, ""))
             moveFile(config, File(tmp, "$key.onnx.json"))
             card?.let { moveFile(it, File(tmp, CARD)) }
             if (model != null) {
@@ -247,6 +247,9 @@ class VoiceStore(filesDir: File) {
             tmp.deleteRecursively()
         }
     }
+
+    /** libpiper loads a voice with text rules it does not know and then reads nonsense. */
+    private fun readable(v: VoiceInfo) = require(com.nikakvo.calliope.text.PiperSounds.known(v.sounds)) { "this version of Calliope cannot read text for this voice yet (${v.sounds})" }
 
     /** A file with this checksum in an installed voice or a waiting update (the Glas BG voices share the word stress model). */
     fun findFile(oid: String): File? = (root.listFiles() ?: emptyArray()).filter { it.isDirectory && (!it.name.startsWith(".") || it.name.startsWith(".pending-")) }

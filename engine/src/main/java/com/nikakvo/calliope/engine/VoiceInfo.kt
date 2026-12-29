@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.nikakvo.calliope.engine
 
+import com.nikakvo.calliope.text.PiperSounds
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale
@@ -30,6 +31,8 @@ data class VoiceInfo(
     val glas: GlasModel? = null,
     /** Set for TinyVoca voices (own engine, no Piper config). */
     val tiny: TinyModel? = null,
+    /** Text rules of a Piper voice that libpiper does not have, see [PiperSounds.kind]; empty for most. */
+    val sounds: String = "",
 ) {
     val locale: Locale
         get() {
@@ -94,6 +97,7 @@ data class VoiceInfo(
                 modelBytes = modelBytes,
                 md5 = md5,
                 speakerNames = speakers,
+                sounds = PiperSounds.kind(o.optString("phoneme_type"), espeak?.optString("voice").orEmpty()),
             )
         }
     }
