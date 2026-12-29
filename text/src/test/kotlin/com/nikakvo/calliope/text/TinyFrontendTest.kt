@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "da", "el", "en", "es", "fa", "fr", "hi", "id", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("ar", "be", "da", "el", "en", "es", "fa", "fr", "hi", "id", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -43,7 +43,7 @@ class TinyFrontendTest {
     }
 
     @Test fun longTextComesInParts() {
-        for (id in ids - "ar" - "fa" - "da") { // their sounds come from a model, see persian() and danish()
+        for (id in ids - "ar" - "be" - "fa" - "da") { // their sounds come from a model, see persian() and danish()
             val f = TinyFrontend.of(id, anySound, assets)!!
             val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en", "te" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
@@ -182,6 +182,7 @@ class TinyFrontendTest {
                 // Dates, times, money, units, letters of other scripts, vowel marks of the writer; "aː aː" and "a n aː" in words like "هدًى"
                 "ar" -> ArabicNormalizer.normalize(text) != ArabicNormalizer.original(text) || Regex("[\u064B-\u0652\u0670]").containsMatchIn(text) ||
                     Regex(" 44 44 | 41 23 44 ").containsMatchIn(" $answer ")
+                "be" -> answer == "-" || BelarusianNormalizer.normalize(text) != BelarusianNormalizer.original(text)
                 "kk" -> KazakhNormalizer.normalize(text) != KazakhNormalizer.original(text)
                 "id" -> indonesian.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "da" -> Regex("[^\\s/]/").containsMatchIn(text) || DanishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
@@ -219,6 +220,21 @@ class TinyFrontendTest {
         assertTrue(yes("Viste a chuva?"))
         assertTrue(!yes("Onde está a chuva?") && !yes("Queres chá ou café?") && !yes("Está a chover."))
         assertEquals(listOf("No séc. XX, a Sra. Maria veio.", "Depois saiu."), SentenceSplitter().split("No séc. XX, a Sra. Maria veio. Depois saiu."))
+    }
+
+    @Test fun belarusian() {
+        fun n(s: String) = BelarusianNormalizer.normalize(s)
+        assertEquals("Шчыльнасць складае сто адзінаццаць чалавек на квадратны кіламетр, плошча дзевяць квадратных кіламетраў.", n("Шчыльнасць складае 111 чал./км², плошча 9 км²."))
+        assertEquals("Кошт два мільёны долараў і тры цэлыя пяць дзясятых мільёна еўра", n("Кошт \$2 млн і 3,5 млн €"))
+        assertEquals("дваццаць пятага ліпеня дзве тысячы дваццаць шостага года чатырнаццаць гадзін трыццаць хвілін", n("25.07.2026 14:30"))
+        assertEquals("у дваццатым стагоддзі бэ эс эс эр, ЗША", n("у XX ст. БССР, ЗША"))
+        val f = TinyFrontend.of("be", anySound, assets)!!
+        fun sounds(s: String) = f.tokens(s).let { t -> (0 until t.size).joinToString(" ") { t.name(it) + if (t.stress(it) == 1) "1" else "" } }
+        // The writer's own stress decides between two words
+        assertTrue(sounds("за́мак").endsWith("a1 m a k") && "ɔ1" in sounds("замо́к"))
+        assertEquals("", sounds("´"))
+        val parts = f.encode(List(200) { "добры дзень" }.joinToString(" "), '.')
+        assertTrue(parts.size >= 4 && parts.all { it.ids.size <= f.maxTokens + 2 })
     }
 
     @Test fun danish() {

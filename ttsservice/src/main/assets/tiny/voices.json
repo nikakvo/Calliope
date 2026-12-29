@@ -978,5 +978,60 @@
     "sample": "samples/standard-iseke-hello.mp3"
    }
   ]
+ },
+ {
+  "key": "be_BY-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "be",
+  "language": "be_BY",
+  "native": "беларуская",
+  "english": "Belarusian",
+  "country": "Belarus",
+  "repo": "archivartaunik/SmallBE_TTS",
+  "sha": "79ef96a5919f73a6c1d09a74e556c3291735167c",
+  "path": "tiny-voca-be-multi7.onnx",
+  "size": 21391415,
+  "sha256": "a52911170788ad49673d62b736a75aba361c791da2ba2b7ac0792e87fc1adf29",
+  "date": "2026-12-03T20:59:11.000Z",
+  "license": "MIT",
+  "credit": "archivartaunik (SmallBE TTS, MIT)",
+  "note": "The maker gives the model under the MIT license. The recordings of the voice \"Man\" are for non-commercial use only (CC BY-NC 4.0), and for most of the others no license is stated.",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": 7.9,
+    "sample": "samples/sample_zyhamont.wav"
+   },
+   {
+    "name": "Man 2",
+    "gain": 2.0,
+    "sample": "samples/sample_melez.wav"
+   },
+   {
+    "name": "Woman",
+    "gain": 0.1,
+    "sample": "samples/sample_belkorpus.wav"
+   },
+   {
+    "name": "Man 3",
+    "gain": 3.3,
+    "sample": "samples/sample_voice4.wav"
+   },
+   {
+    "name": "Man 4",
+    "gain": 1.5,
+    "sample": "samples/sample_voice3.wav"
+   },
+   {
+    "name": "Man 5",
+    "gain": 3.1,
+    "sample": "samples/sample_voice5.wav"
+   },
+   {
+    "name": "Man 6",
+    "gain": -0.4,
+    "sample": "samples/sample_knihi.wav"
+   }
+  ]
  }
 ]
