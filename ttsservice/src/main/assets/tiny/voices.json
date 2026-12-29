@@ -1996,5 +1996,38 @@
     "sample": "fi/samples/man.wav"
    }
   ]
+ },
+ {
+  "key": "he_IL-tinyvoca_noa-medium",
+  "name": "Noa (Piper)",
+  "front": "he",
+  "language": "he_IL",
+  "native": "עִבְרִית‎",
+  "english": "Hebrew",
+  "country": "Israel",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "200783843324e30f54cc869f5cc23e27130821d9",
+  "path": "he/model.onnx",
+  "size": 39128274,
+  "sha256": "81668ecddc3189272059ec1a488e90e8dac4d68af02adc59c32d0a1b0f576937",
+  "date": "2026-12-29T14:11:18.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "thewh1teagle (Piper voice noa), changed: inputs, weights in 16 bits; trained on synthetic speech; reading model by renikud (CC BY 4.0), changed: the choice is part of the graph",
+  "note": "Tell your listeners that the voice is synthetic.",
+  "speakers": [
+   {
+    "name": "Noa",
+    "gain": 1.3,
+    "sample": "he/samples/noa.wav"
+   }
+  ],
+  "rate": 22050,
+  "extra": [
+   {
+    "path": "he/g2p.onnx",
+    "size": 20631181,
+    "sha256": "11623d2dfa752dbe8a6b1859d8e22a453d2511f85c19cf0ee56c1533d7bab02a"
+   }
+  ]
  }
 ]

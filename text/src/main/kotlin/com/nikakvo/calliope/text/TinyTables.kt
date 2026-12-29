@@ -246,4 +246,11 @@ val it = TinySymbols(
         "ʋ=v ɣ=ɡ ɻ=r ʁ=r ɬ=l ɫ=l ɲ=n,j ʎ=l,j ts=t,s dz=d,z tʃː=tː,ʃ əʊ=o,u eə=e,a ɪə=i,a ʊə=u,a l̩=l m̩=m n̩=n",
         "dr esim jne k klo ks mm mr mrs ms n ns prof r s t v vrt ym yms",
     )
+    /** The Piper voice noa: the stress mark is a sound of its own. */
+    val he = TinySymbols(
+        "<pad> <bos> <eos> <sp> , . ? ! ; : \" ' ( ) - b v d h z χ t j k l m n s f p w ʔ ɡ ʁ ʃ ʒ a e i o u ˈ",
+        "a e i o u",
+        "",
+        "",
+    )
 }

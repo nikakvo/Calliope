@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fi", "fr", "hi", "id", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
+    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fi", "fr", "he", "hi", "id", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -43,7 +43,7 @@ class TinyFrontendTest {
     }
 
     @Test fun longTextComesInParts() {
-        for (id in ids - "ar" - "be" - "fa" - "da" - "ko" - "ja" - "vi") { // their sounds come from a model, see persian() and danish(); Korean spells Latin letters, see korean()
+        for (id in ids - "ar" - "be" - "fa" - "he" - "da" - "ko" - "ja" - "vi") { // their sounds come from a model, see persian() and danish(); Korean spells Latin letters, see korean()
             val f = TinyFrontend.of(id, anySound, assets)!!
             val parts = f.encode(List(200) { when (id) { "ru" -> "бавод"; "en", "te" -> "stamp"; "zh" -> "大一大"; else -> "abcde" } }.joinToString(" "), '.')
             assertTrue(parts.size >= 4)
@@ -149,7 +149,7 @@ class TinyFrontendTest {
         for (id in ids - "sw") { // its maker does not publish his rules, see swahili()
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id in setOf("de", "ru", "en", "id", "te", "pt", "zh", "mg", "ko", "ja", "vi")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id in setOf("de", "he", "ru", "en", "id", "te", "pt", "zh", "mg", "ko", "ja", "vi")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->
@@ -183,6 +183,7 @@ class TinyFrontendTest {
                 "ar" -> ArabicNormalizer.normalize(text) != ArabicNormalizer.original(text) || Regex("[\u064B-\u0652\u0670]").containsMatchIn(text) ||
                     Regex(" 44 44 | 41 23 44 ").containsMatchIn(" $answer ")
                 "mg" -> MalagasyNormalizer.improved(text) != text
+                "he" -> HebrewNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 // A final letter behind a foreign one ("Plataniás.") is no short form
                 "fi" -> Regex("[\u00E0-\u00FF&&[^\u00E4\u00F6\u00E5]][nvstkr]\\.").containsMatchIn(text) || FinnishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "be" -> answer == "-" || BelarusianNormalizer.normalize(text) != BelarusianNormalizer.original(text)
@@ -247,6 +248,20 @@ class TinyFrontendTest {
         assertEquals("kahdeksi tuhanneksi kahdeksikymmeneksikuudeksi", FinnishNumbers.cardinal(2026, FinnishNumbers.Case.TRA))
         assertEquals(1, SentenceSplitter().split("Hän syntyi 6. joulukuuta 1917 klo 8.30 Turussa, vrt. Åbo.").size)
         assertEquals(2, SentenceSplitter().split("Hän tuli kotiin. Sitten satoi.").size)
+    }
+
+    @Test fun hebrew() {
+        System.getenv("FI_DUMP")?.let { d -> File(d, "he.after").writeText(File(d, "he.before").readLines().joinToString("\n") { HebrewNumbers.normalize(HebrewNormalizer.improved(it)) }) }
+        fun n(s: String) = HebrewNumbers.normalize(HebrewNormalizer.improved(s))
+        assertEquals("שני ילדים, שתי בנות, שלוש שעות", n("2 ילדים, 2 בנות, 3 שעות"))
+        assertEquals("בשעה שמונה וחצי", n("בשעה 8:30"))
+        assertEquals("שנים עשר אלף ושלוש מאות ארבעים וחמש".replace("ושלוש מאות ארבעים וחמש", "שלוש מאות ארבעים וחמישה"), n("12345"))
+        assertEquals("חמישים שקלים, מינוס חמש מעלות", n("50 ₪, -5 מעלות"))
+        assertEquals("שלוש נקודה אחת ארבע", n("3.14"))
+        // One stress in a word, a geresh makes a foreign sound, the furtive vowel stands before its consonant
+        val answers = floatArrayOf(0f, 0f, 0f, 14f, 1f, -5f, 6f, 1f, 3f, 0f, 0f, 0f)
+        val f = TinyFrontend.of("he", anySound, Files { _, _ -> answers })!!
+        assertEquals(listOf("<bos> f a ˈ a χ . <eos>"), names(f, "פח"))
     }
 
     @Test fun malagasy() {

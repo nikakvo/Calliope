@@ -68,6 +68,6 @@ object TinyCatalog {
     /** Card of a voice in the style of Piper's MODEL_CARD. */
     fun card(e: TinyEntry, repo: String): String =
         "# TinyVoca ${e.model.languageName}\n\n* Language: ${e.model.languageCode}\n* Speakers: ${e.model.speakers.size}\n* License: ${e.license}\n" +
-            "* Credits: ${e.credit}; based on tiny-voca by Muhammed Nazeem\n" + (if (e.note.isEmpty()) "" else "* Note: ${e.note}\n") +
+            "* Credits: ${e.credit}" + (if (e.model.front == "he") "" else "; based on tiny-voca by Muhammed Nazeem") + "\n" + (if (e.note.isEmpty()) "" else "* Note: ${e.note}\n") +
             "* Source: ${HfClient.repoUrl(repo)}\n"
 }
