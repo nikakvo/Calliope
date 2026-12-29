@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // Text rules of piper1-gpl 1.9 (GPL-3.0-or-later) that libpiper does not have: phonemize_rules.py,
-// phonemize_lithuanian.py, phonemize_hebrew.py. Numbers and the Hebrew short forms are not part of the originals.
+// phonemize_lithuanian.py, phonemize_hebrew.py (Thai: PiperThai.kt). Numbers and the Hebrew short forms are not part of the originals.
 package com.nikakvo.calliope.text
 
 import java.text.Normalizer.Form
@@ -25,13 +25,14 @@ abstract class PiperSounds internal constructor() {
             else -> type
         }
 
-        fun known(kind: String) = kind.isEmpty() || kind == "hebrew" || kind == "lithuanian" || kind.startsWith("rules:") && kind.substring(6) in RULES
+        fun known(kind: String) = kind.isEmpty() || kind == "hebrew" || kind == "lithuanian" || kind == "thai" || kind.startsWith("rules:") && kind.substring(6) in RULES
 
         /** [espeak]: answers of the espeak-ng of libpiper, sounds not parted. Null for a kind this version does not know. */
         fun of(kind: String, espeak: Espeak, data: TinyData): PiperSounds? = when {
             kind.isEmpty() || !known(kind) -> null
             kind == "hebrew" -> PiperHebrew(data)
             kind == "lithuanian" -> PiperLithuanian(espeak, data)
+            kind == "thai" -> PiperThai(data)
             else -> PiperRules(kind.substring(6), data)
         }
 
@@ -183,8 +184,8 @@ internal object BantuNumbers {
 
 /** espeak-ng says the sounds, a word list where the accent is and which of the three it is. */
 internal class PiperLithuanian(private val espeak: Espeak, data: TinyData) : PiperSounds() {
-    /** Sorted "word TAB vowel group TAB accent" lines, as one text: a map of 189 000 words takes 30 MB. */
-    private val accents = data.asset("piper/lt_accents.tsv")
+    /** Vowel group and accent of 189 000 words. */
+    private val accents = SortedLines(data.asset("piper/lt_accents.tsv"))
     private val letters = lines(data, "lt_letters.tsv").map { it.split('\t') }.associate { it[0] to (it[1] to it.getOrElse(2) { "" }.split(',').filter { p -> p.isNotEmpty() }) }
     private val called = lines(data, "lt_called.tsv").map { bare(it.substringBefore('\t').trim().lowercase()) }.toSet()
 
@@ -210,27 +211,7 @@ internal class PiperLithuanian(private val espeak: Espeak, data: TinyData) : Pip
         return placed(ipa, group, mark)
     }
 
-    /** Binary search in the sorted list. */
-    private fun accent(word: String): Pair<Int, Char>? {
-        val key = word.toByteArray()
-        var low = 0
-        var high = accents.size
-        while (low < high) {
-            var start = (low + high) ushr 1
-            while (start > low && accents[start - 1] != LF) start--
-            var end = start
-            while (accents[end] != LF) end++
-            var i = 0
-            while (i < key.size && accents[start + i] == key[i]) i++
-            val order = if (i == key.size) (if (accents[start + i] == TAB) 0 else -1) else (key[i].toInt() and 255) - (if (accents[start + i] == TAB) 0 else accents[start + i].toInt() and 255)
-            if (order == 0) {
-                val f = String(accents, start + i + 1, end - start - i - 1, Charsets.UTF_8).split('\t')
-                return f[0].toInt() to f[1][0]
-            }
-            if (order < 0) high = start else low = end + 1
-        }
-        return null
-    }
+    private fun accent(word: String): Pair<Int, Char>? = accents[word]?.split('\t')?.let { it[0].toInt() to it[1][0] }
 
     /** A person spoken to: a noun of the list between commas or the ends of the sentence. */
     private fun isCalled(words: List<String>, tokens: List<String>, i: Int): Boolean =
@@ -266,8 +247,6 @@ internal class PiperLithuanian(private val espeak: Espeak, data: TinyData) : Pip
     }
 
     private companion object {
-        const val LF = '\n'.code.toByte()
-        const val TAB = '\t'.code.toByte()
         const val LETTERS = "ąčęėįšųūžĄČĘĖĮŠŲŪŽ"
         const val VOWELS = "aeiouɑɐɔɛɪʊæøɘəɜ"
         const val LONG = 'ː'

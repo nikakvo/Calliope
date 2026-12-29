@@ -37,7 +37,7 @@ class PiperSoundsTest {
     }
 
     @Test fun oddInput() {
-        for (k in listOf("rules:xh", "rules:st", "rules:tn", "lithuanian", "hebrew")) for (s in listOf("", " ", ".", "'", "-", "\u0301", "\uD83D", "\uD83D\uDE00", "9".repeat(50), "14:30", "50%", "1 250,5", "COVID19", "ג'", "\u05B0", "ąž", "a  .  b"))
+        for (k in listOf("rules:xh", "rules:st", "rules:tn", "lithuanian", "hebrew", "thai")) for (s in listOf("", " ", ".", "'", "-", "\u0301", "\uD83D", "\uD83D\uDE00", "9".repeat(50), "14:30", "50%", "1 250,5", "COVID19", "ג'", "\u05B0", "ąž", "a  .  b"))
             PiperSounds.of(k, noEspeak, Files())!!.ipa(s)
     }
 
@@ -50,11 +50,12 @@ class PiperSoundsTest {
         val answers = pairs("piper-he.logits.tsv").toMap()
         val he = PiperHebrew(Files { ids -> answers.getValue(ids.joinToString(" ")).split(' ').map { it.toFloat() }.toFloatArray() })
         val lt = PiperSounds.of("lithuanian", { _, w -> words[w] ?: error("espeak was not asked for $w") }, Files())!!
+        for ((n, w) in pairs("piper-th.num.tsv")) assertEquals(w.replace('\u200B', ' '), ThaiNumbers.words(n))
         val diff = StringBuilder()
         var bad = 0
-        for ((l, read) in listOf<Pair<String, (String) -> String>>("xh" to rules("xh")::ipa, "st" to rules("st")::ipa, "tn" to rules("tn")::ipa, "lt" to lt::ipa, "he" to he::sounds)) {
+        for ((l, read) in listOf<Pair<String, (String) -> String>>("xh" to rules("xh")::ipa, "st" to rules("st")::ipa, "tn" to rules("tn")::ipa, "lt" to lt::ipa, "he" to he::sounds, "th" to PiperThai(Files())::ipa)) {
             // The original drops digits (not in Lithuanian) and the Hebrew letters with a geresh
-            val lines = pairs("piper-$l.tsv").filter { (t, _) -> l == "lt" || t.none { it.isDigit() } && (l != "he" || !Regex("[גזצ]['\u05F3]").containsMatchIn(t)) }
+            val lines = pairs("piper-$l.tsv").filter { (t, _) -> l == "lt" || l == "th" && !Regex("\\p{L}\\d").containsMatchIn(t) || l != "th" && t.none { it.isDigit() } && (l != "he" || !Regex("[גזצ]['\u05F3]").containsMatchIn(t)) }
             val wrong = lines.filter { (t, ipa) -> read(t).replace(Regex("\\s+"), " ").trim() != PiperSounds.nfd(ipa).replace(Regex("\\s+"), " ").trim() }
             println("piper-$l: ${lines.size - wrong.size} of ${lines.size} the same")
             wrong.take(4).forEach { (t, ipa) -> diff.append("$l\t$t\n  want $ipa\n  have ${read(t)}\n") }
