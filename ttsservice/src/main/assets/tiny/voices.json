@@ -948,5 +948,35 @@
     "sha256": "15a7d4bd8b2fc21d2d1f288b79c88e80cba17ca681c6f322d461f203ddd2d4d2"
    }
   ]
+ },
+ {
+  "key": "kk_KZ-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "kk",
+  "language": "kk_KZ",
+  "native": "қазақша",
+  "english": "Kazakh",
+  "country": "Kazakhstan",
+  "repo": "Smit-TV/tiny-voca-kazakh",
+  "sha": "2b196c8a1ec81c716fe612666145e374795bdb28",
+  "path": "models/standard/model.onnx",
+  "size": 21398935,
+  "sha256": "70c22dc4b11ba60460f82226b53a41ecf4089bbbb8a3f334ae91b0a027761193",
+  "date": "2026-12-27T13:49:59.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "Tiny Voca Kazakh by Smit-TV, trained on KazakhTTS2 by ISSAI, Nazarbayev University (CC BY 4.0), from tiny-voca-ru by yilbegan (Apache-2.0)",
+  "note": "No speech that is obscene or offensive, or that discriminates by religion, sex, race, language or place of origin. Do not use the voices to make people believe that the speakers said something they did not say.",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": 12.4,
+    "sample": "samples/standard-raya-hello.mp3"
+   },
+   {
+    "name": "Man",
+    "gain": 10.2,
+    "sample": "samples/standard-iseke-hello.mp3"
+   }
+  ]
  }
 ]

@@ -18,11 +18,12 @@ interface TinyData {
     fun logits(model: String, ids: LongArray): FloatArray
 }
 
-internal class TinyRussian(data: TinyData) : TinyFrontend(TinyTables.ru) {
-    private val stress = RussianStress(data)
+/** Marks and pauses as the Russian voice and the Kazakh one, made from it, know them. */
+internal abstract class TinyMarks(table: TinySymbols) : TinyFrontend(table) {
+    /** A mark, or the sounds of the words between two marks. */
+    protected class Piece(val mark: String?, val words: List<List<Pair<String, Int>>> = emptyList())
 
-    override fun tokens(text: String): Tokens {
-        val pieces = pieces(stress.accentuate(RussianNormalizer.normalize(text)))
+    protected fun layout(pieces: List<Piece>): Tokens {
         val lastSpeech = pieces.indexOfLast { it.mark == null }
         val names = ArrayList<String>().apply { add(BOS) }
         val levels = ArrayList<Int>().apply { add(0) }
@@ -69,7 +70,19 @@ internal class TinyRussian(data: TinyData) : TinyFrontend(TinyTables.ru) {
         return Tokens(table).apply { for (i in 1 until names.size) add(names[i], levels[i]) }
     }
 
-    private class Piece(val mark: String?, val words: List<List<Pair<String, Int>>> = emptyList())
+    private companion object {
+        val END = setOf(".", "!", "?")
+        val PAUSE = setOf(",", ";", ":", "—")
+        val PAUSE_OR_END = END + PAUSE
+    }
+}
+
+internal class TinyRussian(data: TinyData) : TinyMarks(TinyTables.ru) {
+    private val stress = RussianStress(data)
+
+    override fun tokens(text: String): Tokens {
+        return layout(pieces(stress.accentuate(RussianNormalizer.normalize(text))))
+    }
 
     private fun pieces(text: String): List<Piece> {
         val out = ArrayList<Piece>()
@@ -90,9 +103,6 @@ internal class TinyRussian(data: TinyData) : TinyFrontend(TinyTables.ru) {
     }
 
     private companion object {
-        val END = setOf(".", "!", "?")
-        val PAUSE = setOf(",", ";", ":", "—")
-        val PAUSE_OR_END = END + PAUSE
         val token = Regex("[${RussianText.MARKS_RE}]|[^\\s${RussianText.MARKS_RE}]+")
     }
 }

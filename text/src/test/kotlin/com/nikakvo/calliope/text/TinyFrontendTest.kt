@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "da", "el", "en", "es", "fa", "fr", "hi", "id", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("ar", "da", "el", "en", "es", "fa", "fr", "hi", "id", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -182,6 +182,7 @@ class TinyFrontendTest {
                 // Dates, times, money, units, letters of other scripts, vowel marks of the writer; "aː aː" and "a n aː" in words like "هدًى"
                 "ar" -> ArabicNormalizer.normalize(text) != ArabicNormalizer.original(text) || Regex("[\u064B-\u0652\u0670]").containsMatchIn(text) ||
                     Regex(" 44 44 | 41 23 44 ").containsMatchIn(" $answer ")
+                "kk" -> KazakhNormalizer.normalize(text) != KazakhNormalizer.original(text)
                 "id" -> indonesian.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "da" -> Regex("[^\\s/]/").containsMatchIn(text) || DanishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "te" -> Regex("(?<!\\d)1[1-9]\\d\\d(?!\\d)|\\d[.,]\\d|\\d:\\d\\d:|\\d ?వ(?!\\p{M})|\\d ?[-–]\\d| [-–—]+ |—|రూ\\.|[&/+…]|[A-Za-z]|°").containsMatchIn(text) ||
@@ -235,6 +236,17 @@ class TinyFrontendTest {
         assertEquals("nst:h nst:u nst:n", TinyDanish.sampa("\"hun")[0].joinToString(" ") { it.first })
         assertEquals("nst:h nst:u nst:n\u02C0", TinyDanish.sampa("\"hun?")[0].joinToString(" ") { it.first })
         assertEquals(listOf("Toget kører kl. 14.30 fra spor 3.", "Husk f.eks. Jensen og ca. 5 æbler."), SentenceSplitter().split("Toget kører kl. 14.30 fra spor 3. Husk f.eks. Jensen og ca. 5 æbler."))
+    }
+
+    @Test fun kazakh() {
+        val n = KazakhNormalizer::normalize
+        assertEquals("екі мың жиырма екінші жылы, жиырма бірінші ғасыр, он тоғызыншы ғасырда", n("2022 жылы, 21-ғасыр, XIX ғасырда"))
+        assertEquals("жиырма бесінші шілде екі мың жиырма алтыншы жыл.", n("25.07.2026 ж."))
+        assertEquals("үш бүтін оннан бес километр, бестен онға дейін, бес жыл, бесінші сынып", n("3,5 км, 5-тен 10-ға дейін, 5 жыл, 5-сынып"))
+        assertEquals("екі миллион теңге, бір жүз доллар, қы эр, тағы басқа.", n("2 млн тг, $100, ҚР, т.б."))
+        // The words of the maker's own test
+        val f = TinyFrontend.of("kk", anySound, assets)!!
+        assertEquals(listOf("<bos> kʲ u nʲ , b u l , ɐ kʲ e , k a z a k . <eos>"), names(f, "күн, бұл, әке, қазақ"))
     }
 
     @Test fun arabic() {
@@ -295,6 +307,11 @@ class TinyFrontendTest {
         val file = System.getenv("TINY_READ")?.let(::File)
         assumeTrue(file != null && file.isFile)
         val lines = file!!.readLines().filter { it.isNotBlank() }
+        if (file.name.startsWith("kk")) {
+            File(file.path + ".original").writeText(lines.joinToString("\n") { KazakhNormalizer.original(it) })
+            File(file.path + ".out").writeText(lines.joinToString("\n") { KazakhNormalizer.normalize(it) })
+            return
+        }
         if (file.name.startsWith("ar")) {
             File(file.path + ".original").writeText(lines.joinToString("\n") { ArabicNormalizer.original(it) })
             File(file.path + ".out").writeText(lines.joinToString("\n") { ArabicNormalizer.normalize(it) })
