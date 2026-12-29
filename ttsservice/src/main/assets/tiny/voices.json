@@ -1203,5 +1203,685 @@
     "sample": "de/samples/m22-angry.wav"
    }
   ]
+ },
+ {
+  "key": "bn_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-bn",
+  "language": "bn_IN",
+  "native": "বাংলা",
+  "english": "Bengali",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 14.4,
+    "sample": "indic/samples/bn-neutral.mp3",
+    "id": 8
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 15.0,
+    "sample": "indic/samples/bn-conversation.mp3",
+    "id": 9
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 11.4,
+    "sample": "indic/samples/bn-happy.mp3",
+    "id": 10
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 15.3,
+    "sample": "indic/samples/bn-sad.mp3",
+    "id": 11
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 13.9,
+    "sample": "indic/samples/bn-angry.mp3",
+    "id": 12
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 15.6,
+    "sample": "indic/samples/bn-afraid.mp3",
+    "id": 13
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 14.6,
+    "sample": "indic/samples/bn-surprised.mp3",
+    "id": 14
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 13.5,
+    "sample": "indic/samples/bn-disgusted.mp3",
+    "id": 15
+   }
+  ]
+ },
+ {
+  "key": "gu_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-gu",
+  "language": "gu_IN",
+  "native": "ગુજરાતી",
+  "english": "Gujarati",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 10.6,
+    "sample": "indic/samples/gu-neutral.mp3",
+    "id": 104
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 6.2,
+    "sample": "indic/samples/gu-conversation.mp3",
+    "id": 105
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 9.3,
+    "sample": "indic/samples/gu-happy.mp3",
+    "id": 106
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 11.7,
+    "sample": "indic/samples/gu-sad.mp3",
+    "id": 107
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 4.6,
+    "sample": "indic/samples/gu-angry.mp3",
+    "id": 108
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 11.6,
+    "sample": "indic/samples/gu-afraid.mp3",
+    "id": 109
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 9.6,
+    "sample": "indic/samples/gu-surprised.mp3",
+    "id": 110
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 12.0,
+    "sample": "indic/samples/gu-disgusted.mp3",
+    "id": 111
+   }
+  ]
+ },
+ {
+  "key": "kn_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-kn",
+  "language": "kn_IN",
+  "native": "ಕನ್ನಡ",
+  "english": "Kannada",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 9.3,
+    "sample": "indic/samples/kn-neutral.mp3",
+    "id": 40
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 11.4,
+    "sample": "indic/samples/kn-conversation.mp3",
+    "id": 41
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 9.8,
+    "sample": "indic/samples/kn-happy.mp3",
+    "id": 42
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 9.8,
+    "sample": "indic/samples/kn-sad.mp3",
+    "id": 43
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 11.6,
+    "sample": "indic/samples/kn-angry.mp3",
+    "id": 44
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 11.9,
+    "sample": "indic/samples/kn-afraid.mp3",
+    "id": 45
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 10.7,
+    "sample": "indic/samples/kn-surprised.mp3",
+    "id": 46
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 10.5,
+    "sample": "indic/samples/kn-disgusted.mp3",
+    "id": 47
+   }
+  ]
+ },
+ {
+  "key": "mni_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-mni",
+  "language": "mni_IN",
+  "native": "ꯃꯤꯇꯩꯂꯣꯟ",
+  "english": "Manipuri",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "Reads Manipuri in Meitei letters. In Bengali letters it is read like Bengali.",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 3.7,
+    "sample": "indic/samples/mni-neutral.mp3",
+    "id": 80
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 7.6,
+    "sample": "indic/samples/mni-conversation.mp3",
+    "id": 81
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 2.9,
+    "sample": "indic/samples/mni-happy.mp3",
+    "id": 82
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 6.4,
+    "sample": "indic/samples/mni-sad.mp3",
+    "id": 83
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 3.5,
+    "sample": "indic/samples/mni-angry.mp3",
+    "id": 84
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 5.3,
+    "sample": "indic/samples/mni-afraid.mp3",
+    "id": 85
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 3.3,
+    "sample": "indic/samples/mni-surprised.mp3",
+    "id": 86
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 3.6,
+    "sample": "indic/samples/mni-disgusted.mp3",
+    "id": 87
+   }
+  ]
+ },
+ {
+  "key": "mr_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-mr",
+  "language": "mr_IN",
+  "native": "मराठी",
+  "english": "Marathi",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 9.9,
+    "sample": "indic/samples/mr-neutral.mp3",
+    "id": 96
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 8.7,
+    "sample": "indic/samples/mr-conversation.mp3",
+    "id": 97
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 10.6,
+    "sample": "indic/samples/mr-happy.mp3",
+    "id": 98
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 13.3,
+    "sample": "indic/samples/mr-sad.mp3",
+    "id": 99
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 7.8,
+    "sample": "indic/samples/mr-angry.mp3",
+    "id": 100
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 9.6,
+    "sample": "indic/samples/mr-afraid.mp3",
+    "id": 101
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 6.6,
+    "sample": "indic/samples/mr-surprised.mp3",
+    "id": 102
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 9.4,
+    "sample": "indic/samples/mr-disgusted.mp3",
+    "id": 103
+   }
+  ]
+ },
+ {
+  "key": "or_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-or",
+  "language": "or_IN",
+  "native": "ଓଡ଼ିଆ",
+  "english": "Odia",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 10.4,
+    "sample": "indic/samples/or-neutral.mp3",
+    "id": 24
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 11.5,
+    "sample": "indic/samples/or-conversation.mp3",
+    "id": 25
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 14.7,
+    "sample": "indic/samples/or-happy.mp3",
+    "id": 26
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 15.8,
+    "sample": "indic/samples/or-sad.mp3",
+    "id": 27
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 2.6,
+    "sample": "indic/samples/or-angry.mp3",
+    "id": 28
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 6.2,
+    "sample": "indic/samples/or-afraid.mp3",
+    "id": 29
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 14.6,
+    "sample": "indic/samples/or-surprised.mp3",
+    "id": 30
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 9.4,
+    "sample": "indic/samples/or-disgusted.mp3",
+    "id": 31
+   }
+  ]
+ },
+ {
+  "key": "pa_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-pa",
+  "language": "pa_IN",
+  "native": "ਪੰਜਾਬੀ",
+  "english": "Punjabi",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 14.3,
+    "sample": "indic/samples/pa-neutral.mp3",
+    "id": 88
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 12.1,
+    "sample": "indic/samples/pa-conversation.mp3",
+    "id": 89
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 12.5,
+    "sample": "indic/samples/pa-happy.mp3",
+    "id": 90
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 16.8,
+    "sample": "indic/samples/pa-sad.mp3",
+    "id": 91
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 10.2,
+    "sample": "indic/samples/pa-angry.mp3",
+    "id": 92
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 12.0,
+    "sample": "indic/samples/pa-afraid.mp3",
+    "id": 93
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 11.4,
+    "sample": "indic/samples/pa-surprised.mp3",
+    "id": 94
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 8.2,
+    "sample": "indic/samples/pa-disgusted.mp3",
+    "id": 95
+   }
+  ]
+ },
+ {
+  "key": "sa_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-sa",
+  "language": "sa_IN",
+  "native": "संस्कृतम्",
+  "english": "Sanskrit",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 4.2,
+    "sample": "indic/samples/sa-neutral.mp3",
+    "id": 64
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 6.1,
+    "sample": "indic/samples/sa-conversation.mp3",
+    "id": 65
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 2.2,
+    "sample": "indic/samples/sa-happy.mp3",
+    "id": 66
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 6.8,
+    "sample": "indic/samples/sa-sad.mp3",
+    "id": 67
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 2.3,
+    "sample": "indic/samples/sa-angry.mp3",
+    "id": 68
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 6.6,
+    "sample": "indic/samples/sa-afraid.mp3",
+    "id": 69
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 2.7,
+    "sample": "indic/samples/sa-surprised.mp3",
+    "id": 70
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 4.2,
+    "sample": "indic/samples/sa-disgusted.mp3",
+    "id": 71
+   }
+  ]
+ },
+ {
+  "key": "sd_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-sd",
+  "language": "sd_IN",
+  "native": "सिन्धी",
+  "english": "Sindhi",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "Reads Sindhi in Devanagari letters. In Arabic letters it is read like Urdu.",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 1.4,
+    "sample": "indic/samples/sd-neutral.mp3",
+    "id": 72
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 5.7,
+    "sample": "indic/samples/sd-conversation.mp3",
+    "id": 73
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 1.0,
+    "sample": "indic/samples/sd-happy.mp3",
+    "id": 74
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 1.7,
+    "sample": "indic/samples/sd-sad.mp3",
+    "id": 75
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 0.9,
+    "sample": "indic/samples/sd-angry.mp3",
+    "id": 76
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 1.5,
+    "sample": "indic/samples/sd-afraid.mp3",
+    "id": 77
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 1.7,
+    "sample": "indic/samples/sd-surprised.mp3",
+    "id": 78
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 1.7,
+    "sample": "indic/samples/sd-disgusted.mp3",
+    "id": 79
+   }
+  ]
+ },
+ {
+  "key": "ta_IN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "in-ta",
+  "language": "ta_IN",
+  "native": "தமிழ்",
+  "english": "Tamil",
+  "country": "India",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "6e16d7e96a34e9f432b1da3a10439eced509705e",
+  "path": "indic/model.onnx",
+  "size": 34659585,
+  "sha256": "5407f139e5bbe9a94b016354e484d955b628a2eae6b2ae944655bc6149f46852",
+  "date": "2026-12-29T10:56:07.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "RL10x (tiny-voca-indic-30m), changed: exported to ONNX, weights in 8 bits; trained on Rasa by AI4Bharat (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman, neutral",
+    "gain": 8.6,
+    "sample": "indic/samples/ta-neutral.mp3",
+    "id": 32
+   },
+   {
+    "name": "Woman, conversation",
+    "gain": 14.4,
+    "sample": "indic/samples/ta-conversation.mp3",
+    "id": 33
+   },
+   {
+    "name": "Woman, happy",
+    "gain": 7.3,
+    "sample": "indic/samples/ta-happy.mp3",
+    "id": 34
+   },
+   {
+    "name": "Woman, sad",
+    "gain": 7.8,
+    "sample": "indic/samples/ta-sad.mp3",
+    "id": 35
+   },
+   {
+    "name": "Woman, angry",
+    "gain": 5.6,
+    "sample": "indic/samples/ta-angry.mp3",
+    "id": 36
+   },
+   {
+    "name": "Woman, afraid",
+    "gain": 7.9,
+    "sample": "indic/samples/ta-afraid.mp3",
+    "id": 37
+   },
+   {
+    "name": "Woman, surprised",
+    "gain": 7.8,
+    "sample": "indic/samples/ta-surprised.mp3",
+    "id": 38
+   },
+   {
+    "name": "Woman, disgusted",
+    "gain": 8.6,
+    "sample": "indic/samples/ta-disgusted.mp3",
+    "id": 39
+   }
+  ]
  }
 ]

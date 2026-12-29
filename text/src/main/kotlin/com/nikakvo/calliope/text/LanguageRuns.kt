@@ -4,7 +4,10 @@
 package com.nikakvo.calliope.text
 
 /** Writing system of a run of text (language detection level 1). */
-enum class Script { LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, OTHER, NEUTRAL;
+enum class Script {
+    LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK,
+    DEVANAGARI, BENGALI, GURMUKHI, GUJARATI, ODIA, TAMIL, TELUGU, KANNADA, MALAYALAM, SINHALA, MEITEI,
+    OTHER, NEUTRAL;
 
     companion object {
         fun of(codePoint: Int): Script {
@@ -17,6 +20,17 @@ enum class Script { LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, OTHER, NEUTRAL;
                 Character.UnicodeScript.HEBREW -> HEBREW
                 Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA,
                 Character.UnicodeScript.KATAKANA, Character.UnicodeScript.HANGUL -> CJK
+                Character.UnicodeScript.DEVANAGARI -> DEVANAGARI
+                Character.UnicodeScript.BENGALI -> BENGALI
+                Character.UnicodeScript.GURMUKHI -> GURMUKHI
+                Character.UnicodeScript.GUJARATI -> GUJARATI
+                Character.UnicodeScript.ORIYA -> ODIA
+                Character.UnicodeScript.TAMIL -> TAMIL
+                Character.UnicodeScript.TELUGU -> TELUGU
+                Character.UnicodeScript.KANNADA -> KANNADA
+                Character.UnicodeScript.MALAYALAM -> MALAYALAM
+                Character.UnicodeScript.SINHALA -> SINHALA
+                Character.UnicodeScript.MEETEI_MAYEK -> MEITEI
                 else -> OTHER
             }
         }

@@ -39,6 +39,15 @@ class LanguageSegmenterTest {
             fams(seg.runs("Отвори Google Maps и натисни.", ctx("bg"))))
     }
 
+    @Test fun everyIndianScriptIsItsOwn() {
+        val s = mapOf("hi" to Script.DEVANAGARI, "mr" to Script.DEVANAGARI, "ta" to Script.TAMIL, "mni" to Script.MEITEI, "en" to Script.LATIN)
+        val c = LanguageContext("hi", s.keys, s::getValue, { x -> s.entries.firstOrNull { it.value == x }?.key })
+        assertEquals(listOf("hi" to "यह तमिल है:", "ta" to "வணக்கம் நண்பரே", "en" to "good morning", "mni" to "ꯑꯩꯒꯤ ꯐꯣꯟ"),
+            fams(seg.runs("यह तमिल है: வணக்கம் நண்பரே good morning ꯑꯩꯒꯤ ꯐꯣꯟ", c)))
+        // No voice for the script: the main voice
+        assertEquals(listOf("hi" to "यह बांग्ला है", "hi" to "আমার নাম"), fams(seg.runs("यह बांग्ला है আমার নাম", c)))
+    }
+
     @Test fun singleLettersRomanNumeralsAndNumbersFollowTheRun() {
         assertEquals(listOf("bg" to "Глава IV започва в XIV век, буквата A е първа."),
             fams(seg.runs("Глава IV започва в XIV век, буквата A е първа.", ctx("bg"))))

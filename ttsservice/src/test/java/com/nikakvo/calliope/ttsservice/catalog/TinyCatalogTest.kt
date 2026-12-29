@@ -17,7 +17,7 @@ class TinyCatalogTest {
     @Test fun shippedListIsComplete() {
         assertEquals(voices.size, voices.map { it.key }.toSet().size)
         for (v in voices) {
-            assertTrue(v.key, Regex("[a-z]{2}_[A-Z]{2}-tinyvoca(_[a-z0-9]+)?-(medium|high)").matches(v.key))
+            assertTrue(v.key, Regex("[a-z]{2,3}_[A-Z]{2}-tinyvoca(_[a-z0-9]+)?-(medium|high)").matches(v.key))
             assertTrue(v.tiny!!.model.front in TinyFrontend.IDS)
             assertTrue(Regex("[0-9a-f]{40}").matches(v.sha) && v.files.all { Regex("[0-9a-f]{64}").matches(it.oid) })
             assertTrue(v.totalBytes > 12_000_000 && v.tiny!!.date > 0)
@@ -50,6 +50,18 @@ class TinyCatalogTest {
         assertEquals(listOf(0, 1), TinyModel.fromJson(old).speakers.map { it.id })
     }
 
+    @Test fun oneModelForManyLanguages() {
+        val indic = voices.filter { it.tiny!!.model.front.startsWith("in-") }
+        assertEquals(10, indic.size)
+        assertEquals(1, indic.map { it.files.single().oid }.toSet().size)
+        // Eight styles in a row for each language, none twice
+        val ids = indic.map { v -> v.tiny!!.model.speakers.map { it.id } }
+        for (i in ids) assertEquals(List(8) { i[0] + it }, i)
+        assertEquals(80, ids.flatten().toSet().size)
+        assertTrue(ids.all { it[0] % 8 == 0 })
+        assertEquals("mni", indic.single { it.key == "mni_IN-tinyvoca-medium" }.family)
+    }
+
     @Test fun updateAndCollection() {
         val v = voices[0]
         val c = Catalog("abc", voices)
@@ -58,6 +70,6 @@ class TinyCatalogTest {
         val u = c.diff(have.copy(modelMd5 = "old", modelDate = 1))
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(v.files, u.files)
-        assertEquals(26, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals(36, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
     }
 }
