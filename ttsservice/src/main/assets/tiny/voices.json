@@ -1936,5 +1936,35 @@
     "id": 1
    }
   ]
+ },
+ {
+  "key": "vi_VN-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "vi",
+  "language": "vi_VN",
+  "native": "Tiếng Việt",
+  "english": "Vietnamese",
+  "country": "Vietnam",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "282f0f528af1a6ea4f9a069327b918811419a3f2",
+  "path": "vi/model.onnx",
+  "size": 14327065,
+  "sha256": "122362a908d0e4b92cf54c06ebb2db192eaa731fc62d989ecec7e3392ed50d2a",
+  "date": "2026-12-29T13:15:34.000Z",
+  "license": "Apache-2.0",
+  "credit": "datmt (Pocket Voices), changed: tone, place in the syllable and stress in one input; trained on synthetic speech of VoxCPM2 by OpenBMB",
+  "note": "Tell your listeners that the voice is synthetic. Do not use it to impersonate a person, for fraud or for disinformation.",
+  "speakers": [
+   {
+    "name": "Man",
+    "gain": 7.5,
+    "sample": "vi/samples/man.wav"
+   },
+   {
+    "name": "Woman",
+    "gain": 4.0,
+    "sample": "vi/samples/woman.wav"
+   }
+  ]
  }
 ]

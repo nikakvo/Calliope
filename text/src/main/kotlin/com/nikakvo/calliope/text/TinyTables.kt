@@ -223,6 +223,14 @@ val it = TinySymbols(
         "",
         edge = 3,
     )
+    /** The stress has the level inside a foreign word on top: + 32 * level. */
+    val vi = TinySymbols(
+        "<pad> <bos> <eos> <sp> , . ? ! ; : — b m f v t tʰ d n l s z tɕ ɲ k x ɣ ŋ h p i e ɛ ɯ ɤ ə aː a u o ɔ iə ɯə uə w j c",
+        "i e ɛ ɯ ɤ ə aː a u o ɔ iə ɯə uə",
+        "",
+        "",
+        edge = 3,
+    )
     val mg = TinySymbols(
         "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … b d f g h j k l m n ñ p r s t v z c q w x a e i y o ô u",
         "a e i y o ô u",
