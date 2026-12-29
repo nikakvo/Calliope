@@ -995,42 +995,13 @@
   "date": "2026-12-03T20:59:11.000Z",
   "license": "MIT",
   "credit": "archivartaunik (SmallBE TTS, MIT)",
-  "note": "The maker gives the model under the MIT license. The recordings of the voice \"Man\" are for non-commercial use only (CC BY-NC 4.0), and for most of the others no license is stated.",
+  "note": "The maker gives the model under the MIT license. It was trained on several speakers: for the recordings of this voice no license is stated, those of one other speaker are for non-commercial use only (CC BY-NC 4.0).",
   "speakers": [
-   {
-    "name": "Man",
-    "gain": 7.9,
-    "sample": "samples/sample_zyhamont.wav"
-   },
-   {
-    "name": "Man 2",
-    "gain": 2.0,
-    "sample": "samples/sample_melez.wav"
-   },
    {
     "name": "Woman",
     "gain": 0.1,
-    "sample": "samples/sample_belkorpus.wav"
-   },
-   {
-    "name": "Man 3",
-    "gain": 3.3,
-    "sample": "samples/sample_voice4.wav"
-   },
-   {
-    "name": "Man 4",
-    "gain": 1.5,
-    "sample": "samples/sample_voice3.wav"
-   },
-   {
-    "name": "Man 5",
-    "gain": 3.1,
-    "sample": "samples/sample_voice5.wav"
-   },
-   {
-    "name": "Man 6",
-    "gain": -0.4,
-    "sample": "samples/sample_knihi.wav"
+    "sample": "samples/sample_belkorpus.wav",
+    "id": 2
    }
   ]
  },
