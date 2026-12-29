@@ -140,4 +140,16 @@ internal object TinyTables {
         "",
         "dr etc jr mr mrs ms prof sr st vs",
     )
+    val da = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ f v ʋ ð s z ʃ ʒ h m n ŋ l ʁ ɐ̯ ɾ ɹ j w tʃ dʒ ʔ s- t- p- x θ j- d- ɟ ɲ β a aː ?a ɑ ɑː " +
+        "?ɑ ɒ ɒː ə ɐ e eː ʔe ɛ ɛː ε i iː ʔi ɪ o oː ʔo ɔ ɔː u uː ʔu ʊ y yː ʔy ø øː œ œː ʔœ ʔœː ʌ ʌː ʔʌ ɜ ɜː aɪ eɪ ɔɪ aʊ əʊ eə aɪə əl ɑ̃ ɔ̃ n̩ ʔeː aɪː ɛ̃ nst:p " +
+        "nst:b nst:t nst:d nst:k nst:g nst:f nst:v nst:s nst:h nst:s' nst:m nst:n nst:N nst:R nst:l nst:j nst:D nst:w nst:mˀ nst:nˀ nst:Nˀ nst:lˀ nst:jˀ nst:Dˀ " +
+        "nst:wˀ nst:i nst:iː nst:y nst:yː nst:e nst:eː nst:2 nst:2ː nst:9 nst:9ː nst:E nst:Eː nst:u nst:uː nst:o nst:oː nst:O nst:Oː nst:Q nst:Qː nst:6 nst:A " +
+        "nst:Aː nst:a nst:aː nst:@ nst:iːˀ nst:yːˀ nst:eːˀ nst:2ːˀ nst:9ːˀ nst:Eːˀ nst:uːˀ nst:oːˀ nst:Oːˀ nst:Qːˀ nst:Aːˀ nst:aːˀ nst:6ˀ",
+        "a aː ?a ɑ ɑː ?ɑ ɒ ɒː ə ɐ e eː ʔe ɛ ɛː ε i iː ʔi ɪ o oː ʔo ɔ ɔː u uː ʔu ʊ y yː ʔy ø øː œ œː ʔœ ʔœː ʌ ʌː ʔʌ ɜ ɜː aɪ eɪ ɔɪ aʊ əʊ eə aɪə əl ɑ̃ ɔ̃ n̩ ʔeː " +
+        "aɪː ɛ̃ nst:i nst:iː nst:y nst:yː nst:e nst:eː nst:2 nst:2ː nst:9 nst:9ː nst:E nst:Eː nst:u nst:uː nst:o nst:oː nst:O nst:Oː nst:Q nst:Qː nst:6 nst:A " +
+        "nst:Aː nst:a nst:aː nst:@ nst:iːˀ nst:yːˀ nst:eːˀ nst:2ːˀ nst:9ːˀ nst:Eːˀ nst:uːˀ nst:oːˀ nst:Oːˀ nst:Qːˀ nst:Aːˀ nst:aːˀ nst:6ˀ",
+        "aa=aː ɑɑ=ɑː ɒɒ=ɒː ɔɔ=ɔː",
+        "ca dr kl min nr prof sek",
+    )
 }

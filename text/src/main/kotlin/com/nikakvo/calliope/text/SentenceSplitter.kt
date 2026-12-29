@@ -137,6 +137,8 @@ class SentenceSplitter(private val maxChars: Int = 300) {
             "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
             // Polish, only those that no other language ends a sentence with
             "godz", "inż", "hab", "św", "ks", "ds", "ws", "zob", "wyd", "woj", "gm", "kpt", "tzw", "tzn", "tj", "nr", "gen", "im",
+            // Danish
+            "kl", "ca", "bl", "f.eks", "eks", "bl.a", "mht", "pga", "jf", "evt", "inkl", "ekskl", "dvs", "hhv", "vedr", "tlf", "skt", "ifm", "iflg",
             // Portuguese, those that no other language ends a sentence with
             "sra", "srs", "dra", "séc", "sécs", "pág", "págs", "arq", "exmo", "exma", "av",
         )

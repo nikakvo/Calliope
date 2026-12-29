@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("da", "el", "en", "es", "fa", "fr", "hi", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -176,6 +176,8 @@ class TinyFrontendTest {
                 // More than whole numbers written in words, on purpose
                 "pt" -> PortugueseNormalizer.normalize(text) != plainPortuguese(text)
                 // Years, other kinds of numbers and money, short forms, letters of other alphabets, a dash as a pause, signs between words
+                // Money, old years, ranges, ordinals, Roman numbers, units, signs, foreign letters
+                "da" -> Regex("[^\\s/]/").containsMatchIn(text) || DanishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "te" -> Regex("(?<!\\d)1[1-9]\\d\\d(?!\\d)|\\d[.,]\\d|\\d:\\d\\d:|\\d ?వ(?!\\p{M})|\\d ?[-–]\\d| [-–—]+ |—|రూ\\.|[&/+…]|[A-Za-z]|°").containsMatchIn(text) ||
                     text.split(' ', '.').any { TeluguNormalizer.isShort(it) && "$it." in text }
                 else -> false
@@ -210,6 +212,19 @@ class TinyFrontendTest {
         assertTrue(yes("Viste a chuva?"))
         assertTrue(!yes("Onde está a chuva?") && !yes("Queres chá ou café?") && !yes("Está a chover."))
         assertEquals(listOf("No séc. XX, a Sra. Maria veio.", "Depois saiu."), SentenceSplitter().split("No séc. XX, a Sra. Maria veio. Depois saiu."))
+    }
+
+    @Test fun danish() {
+        fun n(s: String) = DanishNormalizer.normalize(s)
+        assertEquals("Det koster et hundrede og niogtyve kroner og halvtreds øre, to komma fem millioner kroner.", n("Det koster 129,50 kr., 2,5 mio. kr."))
+        assertEquals("klokken fjorten tredive og seksten, klokken ti til sytten tredive", n("kl. 14.30 og 16.00, kl. 10.00-17.30"))
+        assertEquals("Den anden verdenskrig, nitten hundrede niogtredive til femogfyrre, i firserne", n("Den 2. verdenskrig, 1939-45, i 80'erne"))
+        assertEquals("Christian den tiende, en milliard kroner, halvanden liter, tre kvart", n("Christian X, 1 mia. kr., 1½ liter, 3/4"))
+        assertEquals("tre gange fire, for eksempel fem kvadratmeter, fjorten komma nul fem.", n("3 x 4, f.eks. 5 m², 14.05."))
+        // "hun" and "hund" differ by the stød only
+        assertEquals("nst:h nst:u nst:n", TinyDanish.sampa("\"hun")[0].joinToString(" ") { it.first })
+        assertEquals("nst:h nst:u nst:n\u02C0", TinyDanish.sampa("\"hun?")[0].joinToString(" ") { it.first })
+        assertEquals(listOf("Toget kører kl. 14.30 fra spor 3.", "Husk f.eks. Jensen og ca. 5 æbler."), SentenceSplitter().split("Toget kører kl. 14.30 fra spor 3. Husk f.eks. Jensen og ca. 5 æbler."))
     }
 
     /** The marks of the original and whole numbers in words, nothing else. */
