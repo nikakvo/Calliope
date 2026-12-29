@@ -178,7 +178,7 @@ class UtteranceRenderer(private val core: CalliopeCore, private val recordSpeed:
                 if (source != null && chunk.phonemes != null && chunk.alignments != null) {
                     val timing = timer ?: PieceWordTimer(pp.piece.text, chunk.soundsOf).also { timer = it }
                     val speedNow = if (stretcher != null) stretchSpeed else 1f
-                    for (m in timing.nextSentence(chunk.phonemes!!, chunk.alignments!!).toSource(source)) {
+                    for (m in timing.nextSentence(chunk.phonemes!!, chunk.alignments!!, chunk.ahead).toSource(source)) {
                         val f = MarkClock.frame(pieceSamples + m.sample, trimmer.trimmedLeading, voice.sampleRate, plan.outRate, speedNow, pieceStart)
                         words.add(WordRange(f, m.start, m.end))
                     }

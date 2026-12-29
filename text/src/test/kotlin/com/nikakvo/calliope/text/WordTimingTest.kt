@@ -131,6 +131,36 @@ class WordTimingTest {
         assertEquals(listOf(PhonemeWord(10, 22, 2), PhonemeWord(25, 34, 1)), w)
     }
 
+    @Test fun wholeTextPastAPointAndALongNumber() {
+        fun marks(text: String, said: String): List<String> {
+            val sounds = said.map { it.code }.toIntArray()
+            return PieceWordTimer(text).nextSentence(sounds, IntArray(sounds.size) { 100 }, ahead = IntArray(0)).map { text.substring(it.start, it.end) }
+        }
+        assertEquals(listOf("am", "8", "März", "in", "Berlin"), marks("am 8. März in Berlin.", "am axtn mɛrts in bɛrlin."))
+        assertEquals(
+            listOf("Gontar", "1746-1785", "died"),
+            marks("Gontar (1746-1785), died.", "gontar sevntin handrid ænd forti siks tu sevntin handrid ænd eiti faiv daid."),
+        )
+    }
+
+    @Test fun aTextSaidInParts() {
+        val text = "Am 8. März war Olga in Berlin, sagt man."
+        val parts = listOf("am axtn mɛrts", "var olga", "in bɛrlin, zakt man.").map { p -> p.map { it.code }.toIntArray() }
+        val timer = PieceWordTimer(text)
+        val got = parts.mapIndexed { i, p ->
+            val ahead = parts.drop(i + 1).fold(IntArray(0)) { all, x -> all + ' '.code + x }
+            timer.nextSentence(p, IntArray(p.size) { 100 }, ahead).map { text.substring(it.start, it.end) }
+        }
+        assertEquals(listOf(listOf("Am", "8", "März"), listOf("war", "Olga"), listOf("in", "Berlin", "sagt", "man")), got)
+    }
+
+    @Test fun vowelSignsBelongToTheWord() {
+        val text = "\u0915\u0947 \u092C\u0948\u0920\u0947\u0964"
+        val sounds = "ke bethe.".map { it.code }.toIntArray()
+        val marks = PieceWordTimer(text).nextSentence(sounds, IntArray(sounds.size) { 100 })
+        assertEquals(listOf("\u0915\u0947", "\u092C\u0948\u0920\u0947"), marks.map { text.substring(it.start, it.end) })
+    }
+
     @Test fun alignerMergesClitics() {
         // "В началото беше" -> spoken "vnɐtʃaɫoto" "beʃe"
         val s = WordAligner.align(intArrayOf(1, 8, 4), intArrayOf(10, 4))

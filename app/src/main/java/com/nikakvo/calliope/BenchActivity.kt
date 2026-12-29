@@ -116,11 +116,23 @@ class BenchActivity : Activity() {
         res.put("rate", plan.outRate).put("pieces", JSONArray(plan.pieces.map { "${it.voice.key}: ${it.piece.text}" }))
         val buf = java.io.ByteArrayOutputStream()
         val words = JSONArray() // what the reader app highlights, and when
+        core.acquire(plan.voiceKeys)
+        // Ahead of the player: audio made so far minus the time since the first sound. Below 0 = a gap
+        val t0 = SystemClock.elapsedRealtime()
+        var first = -1L
+        var ahead = Long.MAX_VALUE
+        var pss = 0L
+        var chunks = 0
         renderer.render(plan, 1f, 1f).collect { a ->
+            val now = SystemClock.elapsedRealtime()
+            if (first < 0) first = now else ahead = minOf(ahead, buf.size() * 500L / plan.outRate - (now - first))
+            if (chunks++ % 20 == 0) pss = maxOf(pss, Memory.pssKb().toLong())
             for (w in a.words) words.put("${w.frame * 1000 / plan.outRate} ${text.substring(w.start, w.end)}")
             buf.write(a.pcm)
         }
-        res.put("words", words)
+        core.release(plan.voiceKeys)
+        res.put("words", words).put("firstMs", first - t0).put("totalMs", SystemClock.elapsedRealtime() - t0)
+            .put("audioMs", buf.size() * 500L / plan.outRate).put("leastAheadMs", ahead).put("pssMaxKb", pss)
         File(outDir, "$name.pcm").writeBytes(buf.toByteArray())
     }
 

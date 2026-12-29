@@ -50,7 +50,7 @@ object PhonemeWords {
  * Maps the written tokens of a piece to espeak's spoken words. espeak merges clitics
  * ("В начало" is one spoken word) and splits numbers, so counts often differ; a dynamic
  * program matches token lengths (letters, digits count [DIGIT_WEIGHT]) to phoneme counts,
- * allowing up to 4 tokens per spoken word or one token over up to 6 spoken words.
+ * allowing up to 4 tokens per spoken word or one token over up to 12 spoken words.
  * Host check: 98.6 to 99.5% of tokens on the same word as an oracle (bg, en, de, es).
  */
 object WordAligner {
@@ -61,7 +61,7 @@ object WordAligner {
     private const val SILENT_FIRST = 11 // the consonant that is only written
     private const val MERGE_PENALTY = 1.0
     private const val MAX_TOKENS = 4
-    private const val MAX_WORDS = 6
+    private const val MAX_WORDS = 12 // "1746-1785"
 
     /** Sounds of a [token] of Korean or Japanese text: a syllable of Hangul has two or three, a kana two, a kanji about three. */
     fun easternWeight(token: CharSequence): Int {
@@ -189,14 +189,17 @@ class PieceWordTimer(private val text: String, /** Sounds of a word when the voi
         var b = s.length
         while (a < b && !s[a].isLetterOrDigit()) a++
         while (b > a && !s[b - 1].isLetterOrDigit()) b--
+        // Vowel signs and accents after the last letter belong to the word
+        while (b < s.length && Character.getType(s[b]).toByte() in SIGNS) b++
         val tail = s.substring(b).trimEnd { it in CLOSERS }
         Token(m.range.first + a, m.range.first + b, if (eastern) sounds?.invoke(s)?.takeIf { it > 0 } ?: WordAligner.easternWeight(s) else WordAligner.weight(s), tail.isNotEmpty() && tail.last() in ENDS)
     }.toList()
     private var cursor = 0
     private val counted = eastern && sounds != null
 
-    /** The sounds of every token are known: each one starts at the spoken word nearest to the sounds before it. Such a voice says the text in one go. */
-    private fun bySounds(words: List<PhonemeWord>): List<WordMark> {
+    /** The sounds of every token are known: each one starts at the spoken word nearest to the sounds before it. The first [own] words belong to this part. */
+    private fun bySounds(words: List<PhonemeWord>, own: Int): List<WordMark> {
+        val tokens = tokens.subList(cursor, tokens.size)
         val before = IntArray(words.size)
         for (i in 1 until words.size) before[i] = before[i - 1] + words[i - 1].weight
         val scale = (before.last() + words.last().weight).toDouble() / tokens.sumOf { it.weight }
@@ -209,8 +212,9 @@ class PieceWordTimer(private val text: String, /** Sounds of a word when the voi
             starts[k] = w
             at += t.weight
         }
-        cursor = tokens.size
-        return tokens.indices.filter { it == 0 || starts[it] != starts[it - 1] }.map { k ->
+        val mine = starts.count { it < own }
+        cursor += mine
+        return (0 until mine).filter { it == 0 || starts[it] != starts[it - 1] }.map { k ->
             val last = (k until tokens.size).last { starts[it] == starts[k] }
             WordMark(words[starts[k]].start, tokens[k].start, tokens[last].end)
         }
@@ -220,20 +224,23 @@ class PieceWordTimer(private val text: String, /** Sounds of a word when the voi
      * Marks of the next sentence from its phonemes and alignments (empty when it cannot be
      * matched). The sentence ends at the token after which the match is best, among the
      * next few tokens that end with . ? ! and the last token (abbreviations like "т.е."
-     * end with a dot but espeak may read on).
+     * end with a dot but espeak may read on). [ahead]: the
+     * sounds of all parts still to come, from a voice that knows them (empty at the last part). Then the
+     * whole rest of the text is matched, and only the marks of this part are given.
      */
-    fun nextSentence(phonemes: IntArray, alignments: IntArray): List<WordMark> {
+    fun nextSentence(phonemes: IntArray, alignments: IntArray, ahead: IntArray? = null): List<WordMark> {
         if (cursor >= tokens.size) return emptyList()
-        val words = PhonemeWords.parse(phonemes, alignments)
-        if (words.isEmpty()) return emptyList()
-        if (counted) return bySounds(words)
+        val own = PhonemeWords.parse(phonemes, alignments)
+        if (own.isEmpty()) return emptyList()
+        val words = if (ahead == null) own else own + PhonemeWords.parse(ahead, IntArray(ahead.size))
+        if (counted) return bySounds(words, own.size)
         val ww = IntArray(words.size) { words[it].weight }
         var best: Pair<IntArray, Double>? = null
         var bestEnd = -1
         var candidates = 0
         var end = cursor
         while (end < tokens.size && candidates < MAX_CANDIDATES) {
-            if (tokens[end].endsSentence || end == tokens.size - 1) {
+            if (tokens[end].endsSentence && ahead == null || end == tokens.size - 1) {
                 candidates++
                 val group = tokens.subList(cursor, end + 1)
                 val r = WordAligner.alignWithCost(IntArray(group.size) { group[it].weight }, ww)
@@ -247,9 +254,9 @@ class PieceWordTimer(private val text: String, /** Sounds of a word when the voi
             cursor++
             return emptyList()
         }
-        val group = tokens.subList(cursor, bestEnd + 1)
-        cursor = bestEnd + 1
         val starts = best.first
+        val group = tokens.subList(cursor, cursor + starts.count { it < own.size })
+        cursor = if (ahead == null) bestEnd + 1 else cursor + group.size
         val out = ArrayList<WordMark>()
         var k = 0
         while (k < group.size) {
@@ -264,6 +271,7 @@ class PieceWordTimer(private val text: String, /** Sounds of a word when the voi
 
     companion object {
         private const val MAX_CANDIDATES = 4
+        private val SIGNS = setOf(Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK, Character.ENCLOSING_MARK)
         private const val ENDS = Marks.SENTENCE
         private const val HAN = "\\u4E00-\\u9FFF\\u3400-\\u4DBF"
 

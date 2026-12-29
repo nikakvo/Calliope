@@ -20,6 +20,7 @@ constexpr size_t kMaxNoise = 3000 * 256; // the longest sentence the models can 
 // Kitten: a style row for every number of tokens
 constexpr size_t kStyleRows = 510;
 constexpr size_t kStyle = 256;
+constexpr int32_t kKittenLead = 5; // frames of 25 ms
 constexpr int64_t kKittenEnd = 10; // "…", which these models want before the last token
 
 /** All speakers of a voices_<language>.npz: a zip of uncompressed numpy arrays, in the order of the file. */
@@ -156,6 +157,10 @@ std::vector<int32_t> TinyVoice::speak_kitten(std::vector<int64_t> ids, int speak
   const int32_t cut = std::max(0, samples.back() - hop);
   audio_.resize(audio_.size() - static_cast<size_t>(cut));
   samples.back() -= cut;
+  // The pause before the first sound is up to 0.9 s of noise in French; the sound itself begins in its last 0.1 s
+  const int32_t lead = std::max(0, samples.front() - kKittenLead * hop);
+  audio_.erase(audio_.begin(), audio_.begin() + lead);
+  samples.front() -= lead;
   const size_t fade = std::min<size_t>(120, audio_.size() / 8);
   for (size_t i = 0; i < fade; i++) {
     const float g = static_cast<float>(i) / static_cast<float>(fade - 1 + (fade == 1));
