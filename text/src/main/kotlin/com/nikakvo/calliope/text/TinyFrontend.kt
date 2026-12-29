@@ -122,7 +122,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         internal fun finished(text: String, closing: Char): String {
             val body = text.trimEnd()
             val last = body.trimEnd { it in CLOSING }.lastOrNull() ?: return body
-            return if (last in ".!?\u2026,;:\u3002\uFF01\uFF1F\uFF0C\uFF1B\uFF1A\u3001\u037E\u0964\u0965\u06D4\u061F\u060C\u061B") body else body + closing
+            return if (last in ".!?\u2026,;:\u3002\uFF01\uFF1F\uFF0C\uFF1B\uFF1A\u3001\u037E\u0964\u0965\uABEB\u1C7E\u1C7F\u06D4\u061F\u060C\u061B") body else body + closing
         }
 
         /** Front ends of this version. */

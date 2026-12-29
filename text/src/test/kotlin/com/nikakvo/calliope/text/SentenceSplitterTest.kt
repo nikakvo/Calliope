@@ -33,6 +33,7 @@ class SentenceSplitterTest {
     @Test fun marksOfOtherScripts() {
         assertEquals(listOf("यह पहला वाक्य है।", "यह दूसरा वाक्य है।"), s.split("यह पहला वाक्य है।यह दूसरा वाक्य है।"))
         assertEquals(listOf("یہ پہلا جملہ ہے۔", "کیا یہ تیسرا ہے؟"), s.split("یہ پہلا جملہ ہے۔ کیا یہ تیسرا ہے؟"))
+        assertEquals(listOf("ꯑꯩ ꯆꯠꯂꯤ꯫", "ꯅꯪ ꯂꯥꯛꯎ ꯫"), s.split("ꯑꯩ ꯆꯠꯂꯤ꯫ ꯅꯪ ꯂꯥꯛꯎ ꯫"))
     }
 
     @Test fun initialsAndNumbersDoNotSplit() {

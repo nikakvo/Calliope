@@ -19,7 +19,7 @@ object TextCleaner {
     private val spaces = Regex("[\\t\\x0B\\f\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000 ]+")
     private val lineBreaks = Regex("\\s*(\\r\\n|\\r|\\n|\\u2028|\\u2029)\\s*")
     private val repeatedPunct = Regex("([.!?\u2026,;:])(?:\\s+[.!?\u2026,;:])+")
-    private val spaceBeforePunct = Regex(" +([.!?\u2026,;:\u0964\u0965\u06D4\u061F\u060C\u061B])")
+    private val spaceBeforePunct = Regex(" +([.!?\u2026,;:\u0964\u0965\uABEB\u1C7E\u1C7F\u06D4\u061F\u060C\u061B])")
 
     fun clean(raw: CharSequence): String = cleanMapped(raw).text
 
