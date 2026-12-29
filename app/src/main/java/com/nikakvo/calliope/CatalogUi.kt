@@ -230,7 +230,6 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
             }, color = c.tabCatalog)
         }
         message?.let { Secondary(it, color = c.primary) }
-        sample.error?.let { Secondary("Sample: $it", color = c.delete) }
 
         if (!everywhere && nav.catalogSection != null) {
             Row(
@@ -286,7 +285,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                             download = downloads[installedKey ?: v.key],
                             expanded = expandedVoice == v.key,
                             onToggle = { expandedVoice = if (expandedVoice == v.key) null else v.key },
-                            samples = samples, sampleId = sample.id, sampleLoading = sample.loading,
+                            samples = samples, sample = sample,
                             onDownload = {
                                 beforeDownload()
                                 message = try {
@@ -363,7 +362,7 @@ private fun LanguageCard(lang: CatalogLanguage, open: Boolean, onToggle: () -> U
 private fun CatalogVoiceRow(
     core: CalliopeCore, v: CatalogVoice, sha: String, installedKey: String?, modelDate: Long?, showCollection: Boolean, update: UpdateKind?,
     skipped: Boolean, waitsForChoice: Boolean, download: DownloadState?,
-    expanded: Boolean, onToggle: () -> Unit, samples: SamplePlayer, sampleId: String?, sampleLoading: Boolean,
+    expanded: Boolean, onToggle: () -> Unit, samples: SamplePlayer, sample: SampleState,
     onDownload: () -> Unit, onUpdate: () -> Unit,
 ) {
     val c = C.colors
@@ -408,7 +407,7 @@ private fun CatalogVoiceRow(
             }
             // Glas BG: one sample with all speakers, from the voice's own repo
             val id = "${v.key}#$speaker"
-            val playing = sampleId == id
+            val playing = sample.id == id && sample.error == null
             CircleIconButton(
                 if (playing) CIcons.Stop else CIcons.Play,
                 if (playing) "Stop sample of ${v.name}" else "Play sample of ${v.name}",
@@ -422,7 +421,10 @@ private fun CatalogVoiceRow(
                 installedKey == null -> Pill("Download", style = PillStyle.TONAL, onClick = onDownload)
             }
         }
-        if (playing(sampleId, v.key) && sampleLoading) Secondary("Loading the sample...")
+        if (belongsTo(sample.id, v.key)) {
+            if (sample.loading) Secondary("Loading the sample...")
+            sample.error?.let { Secondary(it, color = c.delete) }
+        }
         download?.takeUnless { waitsForChoice && it.phase == DlPhase.DONE }?.let { d ->
             DownloadProgress(d, onCancel = if (d.active) ({ core.downloads.cancel(d.key) }) else null)
             if (d.phase == DlPhase.FAILED) LinkText("Discard", { core.downloads.cancel(d.key) }, color = c.delete)
@@ -454,7 +456,7 @@ private fun CatalogVoiceRow(
     }
 }
 
-private fun playing(sampleId: String?, key: String) = sampleId?.startsWith("$key#") == true
+private fun belongsTo(sampleId: String?, key: String) = sampleId?.startsWith("$key#") == true
 
 @Composable
 fun SpeakerDialog(count: Int, names: Map<Int, String>, selected: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {

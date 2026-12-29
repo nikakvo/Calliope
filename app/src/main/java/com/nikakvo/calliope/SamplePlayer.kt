@@ -31,7 +31,7 @@ class SamplePlayer {
             p.setOnErrorListener { mp2, what, extra ->
                 if (mp === mp2) {
                     release()
-                    _state.value = SampleState(id, error = "sample not available (error $what/$extra)")
+                    _state.value = SampleState(id, error = "Cannot load the sample: no connection, or the file is not online (error $what/$extra)")
                 }
                 true
             }
