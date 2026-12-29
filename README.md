@@ -5,8 +5,8 @@
 # Calliope
 
 Calliope is an offline text-to-speech engine for Android built on [Piper](https://github.com/OHF-Voice/piper1-gpl)
-voices, TinyVoca voices for 40 languages and the Glas BG voices for Bulgarian. It works as the system text-to-speech
-engine, so book readers (Librera, Moon+ Reader and others), TalkBack, navigation apps and every other app that
+voices, TinyVoca voices for 40 languages, Kitten TTS 2 voices for 8 languages and the Glas BG voices for
+Bulgarian. It works as the system text-to-speech engine, so book readers (Librera, Moon+ Reader and others), TalkBack, navigation apps and every other app that
 uses Android text-to-speech can speak with it. It is an engine, not a reader app: you keep reading in the app
 you like, and Calliope does the speaking.
 
@@ -26,6 +26,8 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
 - **TinyVoca voices for 40 languages**: small models (14 to 42 MB) by many authors, trained for the languages they
   speak, with text rules for each language in the app: numbers, dates, short forms, word stress. Many have several
   speakers or styles.
+- **Kitten TTS 2 voices for 8 languages**: 37 natural speakers by [KittenML](https://huggingface.co/KittenML), 19 to
+  30 MB per language.
 - **Glas BG voices for Bulgarian**: three generations by [Mony Dochev](https://huggingface.co/monydochev) with
   five or six speakers each (women and men), word stress by context
   ([bgmstress2](https://huggingface.co/monydochev/bgmstress2)) and intonation over the whole sentence.
@@ -64,7 +66,7 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
 - The APK contains no voices. The Catalog tab lists every voice of
   [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) with search, language filter and
   samples. Downloads resume after a network loss and every file is checked against the catalog checksum.
-- The catalog has a section for each family: Mony Dochev (Glas BG), TinyVoca and Piper. Search and the language filter
+- The catalog has a section for each family: Mony Dochev (Glas BG), Kitten TTS 2, TinyVoca and Piper. Search and the language filter
   work across all of them.
 - TinyVoca: Arabic, Belarusian, Bengali, Chinese, Danish, Dutch, English, French, German, Greek, Gujarati, Hindi,
   Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Luganda, Malagasy, Malayalam, Manipuri, Marathi, Odia, Persian,
@@ -72,6 +74,8 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
   Turkish, Urdu, Uzbek and Vietnamese. Author, license and changes are on each voice card. Models that had to be converted
   or changed for Calliope are kept in [nikakvo/calliope-voices](https://github.com/nikakvo/calliope-voices). A new version
   of a TinyVoca voice comes with a new version of Calliope.
+- Kitten TTS 2 ([kitten-tts-2-nano](https://huggingface.co/KittenML/kitten-tts-2-nano)): English (10 speakers), German,
+  Hindi, Italian, Portuguese (Brazil), Russian and Spanish (4 each) and French (3).
 - Piper voices with text rules of their own (Hebrew, Lithuanian, Sesotho, Setswana, Thai, Xhosa) get them from Calliope.
 - Glas BG (Bulgarian, in the same catalog): **Glas BG 2** ([bgmtts2](https://huggingface.co/monydochev/bgmtts2),
   32 MB, 5 speakers) starts speaking first, **Glas BG 3** ([bgmtts3](https://huggingface.co/monydochev/bgmtts3),
@@ -152,10 +156,10 @@ matching `piper-tts` wheel. The fastText 0.9.2 sources used for language detecti
 
 Project layout:
 
-- `engine` - libpiper and the Glas BG and TinyVoca synthesis through JNI, voice store and import (each model is split into encoder and decoder for
+- `engine` - libpiper and the Glas BG, TinyVoca and Kitten synthesis through JNI, voice store and import (each model is split into encoder and decoder for
   streaming), audio processing (silence trim, resampling, speed and pitch).
 - `text` - text cleanup, sentence splitting, language runs and detection, normalization, user dictionary, text
-  rules of Glas BG (their word lists are made by `tools/glas-assets.py`), TinyVoca and some Piper voices.
+  rules of Glas BG (their word lists are made by `tools/glas-assets.py`), TinyVoca, Kitten and some Piper voices.
   Plain Kotlin, unit tested.
 - `ttsservice` - the Android `TextToSpeechService`, voice selection, warm voices, catalog, downloads,
   updates, settings.
@@ -173,6 +177,8 @@ Calliope is licensed under **GPL-3.0-or-later** (see [LICENSE](LICENSE)).
 - fastText language model lid.176 ([fasttext.cc](https://fasttext.cc/docs/en/language-identification.html)):
   CC BY-SA 3.0, shipped unchanged as a separate asset
 - Sonic (speed and pitch) and AndroidX: Apache-2.0
+- Kitten TTS 2 text rules (ported from kittenml) and the English word lists of misaki: Apache-2.0; words of the CMU
+  Pronouncing Dictionary: BSD-2-Clause
 - Test sentences (from rhasspy/piper-samples, mostly Wikipedia text): CC BY-SA 4.0
 - Voices: each voice has its own license, shown on its card and in its MODEL_CARD on Hugging Face. Glas BG 2 and 3: MIT.
   Glas BG 3 Fast: CC BY 4.0, by Mony Dochev, adapted from Kartoffel-TinyVoca-v0.4 by Sebastian Bodza
