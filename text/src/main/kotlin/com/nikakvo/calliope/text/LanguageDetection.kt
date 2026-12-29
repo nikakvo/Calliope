@@ -72,8 +72,9 @@ class LanguageSegmenter {
     fun runs(sentence: String, ctx: LanguageContext, stats: DetectionStats? = null): List<Run> {
         val words = sentence.split(' ').filter { it.isNotEmpty() }
         if (words.isEmpty()) return emptyList()
-        val own = words.map { Script.ofWord(it) }
+        val own = words.map { Script.ofWord(it) }.toMutableList().also { Script.settleHan(it, ctx.mainScript) }
         val scripts = words.map { scriptForSegmenting(it) }.toMutableList()
+        Script.settleHan(scripts, ctx.mainScript)
         // A single letter or Roman numeral keeps its own script when a neighbour has it ("и" in "Maps и натисни")
         for (i in scripts.indices) {
             if (scripts[i] == Script.NEUTRAL && own[i] != Script.NEUTRAL) {

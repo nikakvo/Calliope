@@ -5,7 +5,7 @@ package com.nikakvo.calliope.text
 
 /** Writing system of a run of text (language detection level 1). */
 enum class Script {
-    LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, HANGUL,
+    LATIN, CYRILLIC, GREEK, ARABIC, HEBREW, CJK, HANGUL, KANA,
     DEVANAGARI, BENGALI, GURMUKHI, GUJARATI, ODIA, TAMIL, TELUGU, KANNADA, MALAYALAM, SINHALA, MEITEI,
     OTHER, NEUTRAL;
 
@@ -18,8 +18,8 @@ enum class Script {
                 Character.UnicodeScript.GREEK -> GREEK
                 Character.UnicodeScript.ARABIC -> ARABIC
                 Character.UnicodeScript.HEBREW -> HEBREW
-                Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA,
-                Character.UnicodeScript.KATAKANA -> CJK
+                Character.UnicodeScript.HAN -> CJK
+                Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA -> KANA
                 Character.UnicodeScript.HANGUL -> HANGUL
                 Character.UnicodeScript.DEVANAGARI -> DEVANAGARI
                 Character.UnicodeScript.BENGALI -> BENGALI
@@ -48,10 +48,21 @@ enum class Script {
             counts[NEUTRAL.ordinal] = 0
             // "大韓民國의": Korean words can carry Hanja, which the Korean voice reads itself
             if (counts[HANGUL.ordinal] > 0) return HANGUL
+            // Japanese mixes both scripts; a single の in a Chinese name does not make a sentence Japanese
+            if (counts[KANA.ordinal] * 5 >= counts[CJK.ordinal] && counts[KANA.ordinal] > 0) return KANA
             // "用Python写": Chinese is written without spaces, and no other voice reads its characters
             if (counts[CJK.ordinal] > 0) return CJK
             val best = counts.indices.maxBy { counts[it] }
             return if (counts[best] == 0) NEUTRAL else entries[best]
+        }
+
+        /**
+         * Words of Chinese characters alone in Korean or Japanese text: the voice of that language reads them,
+         * the Chinese one would read them in Chinese.
+         */
+        fun settleHan(scripts: MutableList<Script>, main: Script) {
+            val to = if (main == HANGUL || main == KANA) main else if (main != CJK && KANA in scripts) KANA else return
+            for (i in scripts.indices) if (scripts[i] == CJK) scripts[i] = to
         }
     }
 }
@@ -71,8 +82,7 @@ class LanguageRuns(var minForeignWords: Int = 3) {
         val words = sentence.split(' ').filter { it.isNotEmpty() }
         if (words.isEmpty()) return emptyList()
         val scripts = words.map { Script.ofWord(it) }.toMutableList()
-        // Hanja in Korean text: the Korean voice reads them, the Chinese one would read them in Chinese
-        if (mainScript == Script.HANGUL) for (i in scripts.indices) if (scripts[i] == Script.CJK) scripts[i] = Script.HANGUL
+        Script.settleHan(scripts, mainScript)
         // Neutral words follow the previous word, at the start the next one
         for (i in scripts.indices) if (scripts[i] == Script.NEUTRAL && i > 0) scripts[i] = scripts[i - 1]
         for (i in scripts.indices.reversed()) if (scripts[i] == Script.NEUTRAL && i + 1 < scripts.size) scripts[i] = scripts[i + 1]

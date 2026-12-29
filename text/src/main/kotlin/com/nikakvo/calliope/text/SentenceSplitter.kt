@@ -98,7 +98,7 @@ class SentenceSplitter(private val maxChars: Int = 300) {
     }
 
     private fun splitLong(s: String): List<String> {
-        if (s.length > MAX_HAN && s.count(Han::isHan) > MAX_HAN) return splitWide(s)
+        if (s.length > MAX_HAN && Han.length(s) > MAX_HAN) return splitWide(s)
         if (s.length <= maxChars) return listOf(s)
         val mid = s.length / 2
         var best = -1
@@ -127,7 +127,9 @@ class SentenceSplitter(private val maxChars: Int = 300) {
     private fun splitWide(s: String): List<String> {
         val mid = s.length / 2
         val mark = (1 until s.length).filter { s[it - 1] in WIDE_MARKS }.minByOrNull { kotlin.math.abs(it - mid) }
-        val cut = mark ?: if (s[mid].isLowSurrogate()) mid + 1 else mid
+        // Japanese: a word begins where hiragana (the endings) stop
+        val word = (1 until s.length).filter { s[it - 1] in '\u3041'..'\u3096' && s[it] !in '\u3041'..'\u3096' && s[it] != '\u30FC' }.minByOrNull { kotlin.math.abs(it - mid) }
+        val cut = mark ?: word ?: if (s[mid].isLowSurrogate()) mid + 1 else mid
         return splitLong(s.substring(0, cut).trim()) + splitLong(s.substring(cut).trim())
     }
 

@@ -30,6 +30,16 @@ class KoreanSoundsTest {
         assertEquals(emptyList<String>(), bad.take(5).map { it[0] })
     }
 
+    @Test fun japaneseNormalizerSameAsTheOriginal() {
+        val ref = System.getenv("TINY_REF")?.let(::File)
+        assumeTrue(ref != null && File(ref, "ja.norm.tsv").isFile)
+        val rows = File(ref, "ja.norm.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
+        val bad = rows.filter { JapaneseNormalizer.normalize(it[0]) != it[1] }
+        File(ref, "ja-norm-diff.txt").writeText(bad.joinToString("") { "${it[0]}\n  want ${it[1]}\n  got  ${JapaneseNormalizer.normalize(it[0])}\n" })
+        println("ja normalizer: ${rows.size - bad.size} of ${rows.size} the same")
+        assertEquals(emptyList<String>(), bad.take(5).map { it[0] })
+    }
+
     /** Against the maker's JavaScript on the same normalized text: TINY_REF as in TinyFrontendTest. */
     @Test fun sameAsTheOriginal() {
         val ref = System.getenv("TINY_REF")?.let(::File)

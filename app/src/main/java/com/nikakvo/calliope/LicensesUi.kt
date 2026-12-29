@@ -55,6 +55,23 @@ private const val CMUDICT_TEXT = "Copyright (C) 1993-2015 Carnegie Mellon Univer
     "(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF " +
     "SUCH DAMAGE."
 
+private const val UNIDIC_TEXT = "Copyright (c) 2011-2021, The UniDic Consortium. All rights reserved.\n\n" +
+    "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following " +
+    "conditions are met:\n\n" +
+    "* Redistributions of source code must retain the above copyright notice, this list of conditions and the following " +
+    "disclaimer.\n\n" +
+    "* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following " +
+    "disclaimer in the documentation and/or other materials provided with the distribution.\n\n" +
+    "* Neither the name of the UniDic Consortium nor the names of its contributors may be used to endorse or promote products " +
+    "derived from this software without specific prior written permission.\n\n" +
+    "THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, " +
+    "INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. " +
+    "IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR " +
+    "CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR " +
+    "PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR " +
+    "TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE " +
+    "POSSIBILITY OF SUCH DAMAGE."
+
 private val components = listOf(
     Component("Calliope", "This app", "GPL-3.0-or-later", "https://www.gnu.org/licenses/gpl-3.0.html"),
     Component("Piper (libpiper) 1.9.3", "Speech synthesis, OHF-Voice/piper1-gpl, with Calliope's patches", "GPL-3.0",
@@ -81,7 +98,8 @@ private val components = listOf(
     Component("German Wiktionary and WikiPron", "Pronunciation of 700 000 German words, made into a compact list", "CC-BY-SA-4.0", "https://de.wiktionary.org"),
     Component("GrammarDB 1.0.1", "Belarusian word forms with stress, made into a compact list; by Aleś Bułojčyk and contributors", "CC-BY-SA-4.0", "https://github.com/Belarus/GrammarDB"),
     Component("SmallBE TTS", "Belarusian TinyVoca voice, downloaded by you from its maker archivartaunik", "MIT", "https://huggingface.co/archivartaunik/SmallBE_TTS"),
-    Component("Pocket Voices (Korean)", "Korean text rules, ported to Kotlin, and the TinyVoca voice by datmt, changed (tone and place in the syllable in one input) and hosted in nikakvo/calliope-voices; trained on synthetic speech of VoxCPM2 by OpenBMB (Apache-2.0)", "Apache-2.0", "https://huggingface.co/datmt24/pocket-voices"),
+    Component("Pocket Voices (Korean, Japanese)", "Korean and Japanese text rules, ported to Kotlin, and the TinyVoca voices by datmt, changed (tone and place in the syllable in one input) and hosted in nikakvo/calliope-voices; trained on synthetic speech of VoxCPM2 by OpenBMB (Apache-2.0)", "Apache-2.0", "https://huggingface.co/datmt24/pocket-voices"),
+    Component("UniDic 2.1.2", "Japanese words with their readings and accents, by the UniDic Consortium, as prepared by Pocket Voices", "BSD-3-Clause", "https://clrd.ninjal.ac.jp/unidic/", UNIDIC_TEXT),
     Component("hanja_hangul", "Readings of Hanja in the Korean text rules, by Masoris Karam Kim", "CC0-1.0", "https://github.com/masoris/hanja_hangul"),
     Component("mg-voca", "Malagasy text rules, ported to Kotlin with changes, and the TinyVoca voices, downloaded by you from their maker darioooooo0o; trained on the Afrivoice Malagasy dataset by Digital Umuganda (CC BY 4.0)", "Apache-2.0", "https://huggingface.co/darioooooo0o/malagasy-tts-mgvoca"),
     Component("CATT", "Vowel marks of the Arabic TinyVoca voice, downloaded with it; by Abjad AI, exported to ONNX", "Apache-2.0", "https://github.com/abjadai/catt"),

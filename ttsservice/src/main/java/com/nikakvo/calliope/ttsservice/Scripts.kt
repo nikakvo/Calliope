@@ -10,7 +10,7 @@ import java.util.Locale
 /** Writing system of a language (from ICU locale data). */
 object Scripts {
     /** Languages with more than one script: the one our voices read. */
-    private val voiceReads = mapOf("mni" to Script.MEITEI, "sd" to Script.DEVANAGARI)
+    private val voiceReads = mapOf("mni" to Script.MEITEI, "sd" to Script.DEVANAGARI, "ja" to Script.KANA)
 
     fun of(locale: Locale): Script {
         voiceReads[locale.language]?.let { return it }
@@ -21,8 +21,8 @@ object Scripts {
             UScript.GREEK -> Script.GREEK
             UScript.ARABIC -> Script.ARABIC
             UScript.HEBREW -> Script.HEBREW
-            UScript.HAN, UScript.HIRAGANA, UScript.KATAKANA,
-            UScript.SIMPLIFIED_HAN, UScript.TRADITIONAL_HAN, UScript.JAPANESE -> Script.CJK
+            UScript.HAN, UScript.SIMPLIFIED_HAN, UScript.TRADITIONAL_HAN -> Script.CJK
+            UScript.HIRAGANA, UScript.KATAKANA, UScript.JAPANESE -> Script.KANA
             UScript.HANGUL, UScript.KOREAN -> Script.HANGUL
             UScript.DEVANAGARI -> Script.DEVANAGARI
             UScript.BENGALI -> Script.BENGALI
@@ -49,6 +49,7 @@ object Scripts {
         Script.HEBREW to "he",
         Script.CJK to "zh",
         Script.HANGUL to "ko",
+        Script.KANA to "ja",
         Script.DEVANAGARI to "hi",
         Script.BENGALI to "bn",
     )

@@ -70,6 +70,6 @@ class TinyCatalogTest {
         val u = c.diff(have.copy(modelMd5 = "old", modelDate = 1))
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(v.files, u.files)
-        assertEquals(38, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals(39, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
     }
 }

@@ -1910,5 +1910,31 @@
     "id": 1
    }
   ]
+ },
+ {
+  "key": "ja_JP-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "ja",
+  "language": "ja_JP",
+  "native": "日本語",
+  "english": "Japanese",
+  "country": "Japan",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "0e41b1953bcb883bc912a8717d59a8cfe3686629",
+  "path": "ja/model.onnx",
+  "size": 14338305,
+  "sha256": "7a9e4b09c30790bfa4d6b2f9b40e4659ab278f580cda0070243dc4a8e24ba672",
+  "date": "2026-12-29T12:57:42.000Z",
+  "license": "Apache-2.0",
+  "credit": "datmt (Pocket Voices), changed: tone and place in the syllable in one input; trained on synthetic speech of VoxCPM2 by OpenBMB",
+  "note": "Tell your listeners that the voice is synthetic. Do not use it to impersonate a person, for fraud or for disinformation.",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": 3.7,
+    "sample": "ja/samples/woman.wav",
+    "id": 1
+   }
+  ]
  }
 ]

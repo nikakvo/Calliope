@@ -96,6 +96,35 @@ class LanguageRunsTest {
             r.runs("Той каза 안녕하세요 만나서 반갑습니다 и си тръгна.", Script.CYRILLIC),
         )
         assertEquals(Script.CJK, Script.ofWord("北京"))
+        assertEquals(Script.CJK, Script.ofWord("优の良品是一家零食商店"))
+    }
+
+    private val eastern = mapOf("zh" to Script.CJK, "ja" to Script.KANA, "ko" to Script.HANGUL, "bg" to Script.CYRILLIC, "en" to Script.LATIN)
+    private fun eastern(main: String, text: String) = UtterancePlanner().planMapped(
+        text, LanguageContext(main, eastern.keys, { eastern.getValue(it) }, { s -> eastern.entries.first { it.value == s }.key }),
+        null, { t, f -> Normalizer.normalize(t, f) },
+    ).map { it.family to it.text }
+
+    @Test fun chineseCharactersInJapaneseAndKorean() {
+        assertEquals(listOf("ko" to "大韓民國 首都 서울"), eastern("ko", "大韓民國 首都 서울"))
+        assertEquals(listOf("ja" to "東京 大阪 京都"), eastern("ja", "東京 大阪 京都"))
+        assertEquals(listOf("zh" to "北京 上海"), eastern("zh", "北京 上海"))
+        assertEquals(listOf("ja" to "私は学生です。"), eastern("zh", "私は学生です。"))
+        assertEquals(listOf("bg" to "Той каза", "ja" to "東京 に行きます", "bg" to "и тръгна."), eastern("bg", "Той каза 東京 に行きます и тръгна."))
+        assertEquals(listOf("bg" to "Това е", "zh" to "北京市", "bg" to "на карта."), eastern("bg", "Това е 北京市 на карта."))
+    }
+
+    @Test fun latinWordsInJapanese() {
+        assertEquals(listOf("ja" to "私は", "en" to "Thunderbird", "ja" to "でメールを書く。"), eastern("ja", "私はThunderbirdでメールを書く。"))
+        for (t in listOf("NASAで働く。", "距離は12 kmです。", "Wi-Fiが好きだ。", "Pythonで書く。", "メールはtest.user@example.comです。", "https://www.example.co.jp/newsを見る。"))
+            assertEquals(listOf("ja" to t), eastern("ja", t))
+    }
+
+    @Test fun longJapaneseIsCutBetweenWords() {
+        val t = "私は学校へ行きながら本を読むのが好きで".repeat(8) + "す。"
+        val parts = SentenceSplitter().split(t)
+        assertEquals(t, parts.joinToString(""))
+        assertEquals(true, parts.size > 1 && parts.drop(1).all { it[0] !in 'ぁ'..'ゖ' })
     }
 
     @Test fun planMixedUtterance() {

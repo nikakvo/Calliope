@@ -216,6 +216,13 @@ val it = TinySymbols(
         "",
         edge = 3,
     )
+    val ja = TinySymbols(
+        "<pad> <bos> <eos> <sp> , . ? ! ; : — p b t d k ɡ ts tɕ dʑ s z ɕ ʑ h ç ɸ v m n ɾ j w N Q a i ɯ e o aː iː ɯː eː oː i̥ ɯ̥",
+        "a i ɯ e o aː iː ɯː eː oː i̥ ɯ̥",
+        "",
+        "",
+        edge = 3,
+    )
     val mg = TinySymbols(
         "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … b d f g h j k l m n ñ p r s t v z c q w x a e i y o ô u",
         "a e i y o ô u",

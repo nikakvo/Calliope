@@ -162,7 +162,7 @@ object MarkClock {
 class PieceWordTimer(private val text: String) {
     private class Token(val start: Int, val end: Int, val weight: Int, val endsSentence: Boolean)
 
-    private val tokens: List<Token> = tokenRe.findAll(text).mapNotNull { m ->
+    private val tokens: List<Token> = (if (text.any(Han::isKana)) japaneseRe else tokenRe).findAll(text).mapNotNull { m ->
         val s = m.value
         if (s.none { it.isLetterOrDigit() }) return@mapNotNull null
         // Highlight the word without surrounding punctuation
@@ -227,6 +227,10 @@ class PieceWordTimer(private val text: String) {
 
         /** Between spaces; every Chinese character with the marks after it. */
         private val tokenRe = Regex("[$HAN][^ $HAN\\p{L}\\p{N}]*|[^ $HAN]+")
+        /** Japanese: a word in kanji or katakana with its endings in hiragana and the marks after it. */
+        private const val KATA = "\\u30A1-\\u30FA\\u30FC\\u3005"
+        private const val HIRA = "\\u3041-\\u3096"
+        private val japaneseRe = Regex("(?:[$HAN$KATA]+[$HIRA]*|[$HIRA]+)[^ $HAN$KATA$HIRA\\p{L}\\p{N}]*|[^ $HAN$KATA$HIRA]+")
         private const val CLOSERS = "\"'\u201D\u2019\u201C\u00BB\u203A)]}"
     }
 }
