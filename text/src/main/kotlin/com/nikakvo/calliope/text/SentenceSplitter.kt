@@ -78,9 +78,23 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         if (word.length == 1 && word[0].isLetter() && word[0].isUpperCase()) return false
         if (word.lowercase() in ABBREVIATIONS || TeluguNormalizer.isShort(word)) return false
         if (next.isDigit() && word.lowercase() in NUMBER_ABBREVIATIONS) return false
+        if (goesOnInGerman(line, start, w, word, k)) return false
         // "т.е." / "e.g." style: letters separated by periods
         if (word.contains('.') && word.split('.').all { it.length <= 2 }) return false
         return true
+    }
+
+    /** "am 3. Mai", "der 2. Weltkrieg", "5 Mio. Euro", "z. B. Hunde": nouns have a capital, so it proves nothing. */
+    private fun goesOnInGerman(line: String, start: Int, from: Int, word: String, next: Int): Boolean {
+        val before = line.substring(start, from).trimEnd().substringAfterLast(' ').trimStart(*OPENERS.toCharArray())
+        if (word.length == 1 && word[0].isLowerCase()) return word[0] in "adeinouvz" && GERMAN_LETTERS.matchesAt(line, next)
+        if (word.lowercase() in GERMAN_AMOUNTS) return before.lastOrNull()?.isDigit() == true
+        val number = word.length <= 3 && word.all { it in '0'..'9' }
+        if (!number && Normalizer.roman(word) == null) return false
+        var end = next
+        while (end < line.length && line[end].isLetter()) end++
+        val noun = line.substring(next, end)
+        return noun in GERMAN_MONTHS || GERMAN_COUNTED.any { noun.endsWith(it, ignoreCase = true) } || number && before.lowercase() in GERMAN_ARTICLES
     }
 
     private fun splitLong(s: String): List<String> {
@@ -145,8 +159,17 @@ class SentenceSplitter(private val maxChars: Int = 300) {
             "sig", "sigg", "dott", "ing", "avv", "geom", "mons", "cfr", "sig.ra", "dott.ssa", "prof.ssa", "pagg", "p.es",
             // Indonesian, those that no other language ends a sentence with
             "jl", "jln", "gg", "tgl", "pkl", "telp", "tlp", "drg", "drs", "hj", "tn", "ny", "sdr", "sdri", "bpk", "yth", "kab", "kec", "prov", "hlm", "s.d", "jend", "letjen", "kapt", "kav", "hub",
+            // German, those that no other language ends a sentence with
+            "bzw", "evtl", "ggf", "exkl", "vgl", "sog", "frl", "hrsg", "bspw", "geb", "ehem", "insb", "bzgl", "zzgl", "frz", "dipl", "hr", "fr", "str",
         )
+        private val GERMAN_LETTERS = Regex("\\p{Lu}\\p{L}{0,2}\\.")
+        private val GERMAN_AMOUNTS = setOf("mio", "mrd", "tsd", "std", "sek", "min")
+        private val GERMAN_MONTHS = ("Januar Februar März April Mai Juni Juli August September Oktober November Dezember " +
+            "Jan Feb Mär Apr Jun Jul Aug Sep Sept Okt Nov Dez").split(' ').toSet()
+        private val GERMAN_ARTICLES = "der die das den dem des am zum zur vom im ins beim ein eine einen einem einer".split(' ').toSet()
+        private val GERMAN_COUNTED = ("jahrhundert jahrhunderts jahrtausend jahrtausends weltkrieg weltkriegs weltkrieges klasse platz auflage liga stock etage tag kapitel semester spieltag runde etappe mal " +
+            "lebensjahr bezirk obergeschoss minute halbzeit satz akt staffel folge generation armee division konzil sinfonie dynastie republik jh").split(' ')
         /** Polish ones that are words elsewhere ("art"): only before a number. */
-        private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par", "pag", "cap", "p", "pp", "n", "no", "hal", "rp", "ed", "nmr", "okt", "agt", "des", "agu")
+        private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par", "pag", "cap", "p", "pp", "n", "no", "hal", "rp", "ed", "nmr", "okt", "agt", "des", "agu", "abs", "bd", "kap", "abb", "ziff", "rn")
     }
 }

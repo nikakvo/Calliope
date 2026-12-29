@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "be", "da", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -49,7 +49,7 @@ class TinyFrontendTest {
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
-            if (id != "en" && id !in setOf("zh", "ar", "id", "lg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
+            if (id != "en" && id !in setOf("de", "zh", "ar", "id", "lg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -149,13 +149,13 @@ class TinyFrontendTest {
         for (id in ids - "sw") { // its maker does not publish his rules, see swahili()
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id in setOf("ru", "en", "id", "te", "pt", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id in setOf("de", "ru", "en", "id", "te", "pt", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->
                 models[m to ids.joinToString(" ")]?.split(' ')?.let { a -> FloatArray(a.size) { a[it].toFloat() } } ?: FloatArray(ids.size * 3).also { asked += "[$m]" }
             }
-            val f = TinyFrontend.of(id, { v, t -> answers[v to t] ?: "".also { asked += "[$t]" } }, data)!!
+            val f = TinyFrontend.of(id, { v, t -> answers[v to t] ?: "".also { asked += "[$t]" } }, data)!!.let { if (id == "de") TinyGerman(data, plain = true) else it }
             val end = f.symbols.indexOf("<eos>").coerceAtLeast(1)
             var same = 0
             var better = 0
@@ -237,6 +237,27 @@ class TinyFrontendTest {
         assertEquals("", sounds("´"))
         val parts = f.encode(List(200) { "добры дзень" }.joinToString(" "), '.')
         assertTrue(parts.size >= 4 && parts.all { it.ids.size <= f.maxTokens + 2 })
+    }
+
+    @Test fun german() {
+        val f = TinyFrontend.of("de", anySound, assets)!! as TinyGerman
+        fun n(s: String) = f.normalizer.normalize(s)
+        assertEquals("Am dritten Mai achtzehnhundertsechsundsechzig um vierzehn Uhr dreißig, vom ersten bis dritten Mai", n("Am 3. Mai 1866 um 14.30 Uhr, vom 1. bis 3. Mai"))
+        assertEquals("in der ersten Klasse, der zweite Weltkrieg, das neunzehnte Jahrhundert, zweite Auflage, drittes Kapitel", n("in der 1. Klasse, der 2. Weltkrieg, das 19. Jh., 2. Aufl., 3. Kapitel").replace("Jh.", "Jahrhundert"))
+        assertEquals("Ludwig der vierzehnte kam, von Kaiser Wilhelm dem zweiten, der erste Weltkrieg, Teil vier.", n("Ludwig XIV. kam, von Kaiser Wilhelm II., der I. Weltkrieg, Teil IV."))
+        assertEquals("neunzehn Euro neunzig, fünfzig Cent, zwei Komma fünf Millionen Euro, eine Million Menschen, zehn bis zwanzig Prozent", n("19,90 €, 0,50 €, 2,5 Mio. €, 1 Mio. Menschen, 10-20 %"))
+        assertEquals("drei Komma eins vier, MP drei, neunzehnhundertachtziger Jahre, dreimal täglich, zweieinhalb Tage, eine Frau, ein Kind", n("3,14, MP3, 1980er Jahre, 3x täglich, 2 ½ Tage, 1 Frau, 1 Kind"))
+        assertEquals("Das ist Max.", n("Das ist Max."))
+        assertEquals("zum Beispiel Hunde, Katzen und so weiter.", n("z. B. Hunde, Katzen usw."))
+        fun say(s: String) = f.encode(s, '.').joinToString(" | ") { t -> t.ids.drop(1).dropLast(1).mapIndexed { i, x -> f.symbols[x.toInt()] + if (t.stress[i + 1] == 0L) "" else t.stress[i + 1] }.joinToString(" ") }
+        assertEquals("t aʊ1 z ə n t .", say("tausend"))
+        assertEquals("d eː ɐ <sp> v eː1 k <sp> ɪ s t <sp> v ɛ1 k .", say("Der Weg ist weg"))
+        assertEquals("k ʁ a1 ŋ k ə n h aʊ2 s f ɛ ɐ v a2 l t ʊ ŋ .", say("Krankenhausverwaltung"))
+        for (s in listOf("Zxqwrtk", "ab".repeat(500), "x-y-z-x-y", "k", "'", "''", "a'b'c", "((((", "1".repeat(400), "1/".repeat(100), "€" + "9".repeat(30), "www.", "a@b.c", "1:2:3", "00:00", "31.31.31", "½½", "0.", "0. Mai", "99. Mai", "XIV", "Karl V.", "tausendtausend", "hundert".repeat(60))) f.encode(s, '.')
+        val split = SentenceSplitter()::split
+        assertEquals(listOf("Am 3. Mai kam Dr. Meier in den 2. Stock.", "Der 2. Weltkrieg begann im 20. Jahrhundert."), split("Am 3. Mai kam Dr. Meier in den 2. Stock. Der 2. Weltkrieg begann im 20. Jahrhundert."))
+        assertEquals(listOf("Es gibt z. B. Hunde und 5 Mio. Katzen bzw. Kater.", "Er wurde 19.", "Das war gut."), split("Es gibt z. B. Hunde und 5 Mio. Katzen bzw. Kater. Er wurde 19. Das war gut."))
+        assertEquals(listOf("Im II. Weltkrieg, 300 v. Chr., Kap. 5.", "Ende."), split("Im II. Weltkrieg, 300 v. Chr., Kap. 5. Ende."))
     }
 
     @Test fun danish() {
@@ -340,6 +361,12 @@ class TinyFrontendTest {
         if (file.name.startsWith("it")) {
             File(file.path + ".original").writeText(lines.joinToString("\n") { ItalianNormalizer.original(it) })
             File(file.path + ".out").writeText(lines.joinToString("\n") { ItalianNormalizer.normalize(it) })
+            return
+        }
+        if (file.name.startsWith("de")) {
+            fun say(plain: Boolean) = TinyGerman(assets, plain).normalizer.let { n -> lines.flatMap { SentenceSplitter().split(it) }.joinToString("\n") { n.normalize(it) } }
+            File(file.path + ".original").writeText(say(true))
+            File(file.path + ".out").writeText(say(false))
             return
         }
         if (file.name.startsWith("kk")) {

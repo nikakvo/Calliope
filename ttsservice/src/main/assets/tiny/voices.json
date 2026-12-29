@@ -1123,5 +1123,85 @@
     "sample": "it/samples/lorenzo-disgust.wav"
    }
   ]
+ },
+ {
+  "key": "de_DE-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "de",
+  "language": "de_DE",
+  "native": "Deutsch",
+  "english": "German",
+  "country": "Germany",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "8218ba8657c1f60b1c10f07efe0fa92bf6c36869",
+  "path": "de/model.onnx",
+  "size": 27733030,
+  "sha256": "a1ebd95dd4faf20df5fd96510162b5f38f3e768cea20e315ae66b8485f641fbd",
+  "date": "2026-12-29T09:58:39.000Z",
+  "license": "CC-BY-4.0",
+  "credit": "Sebastian Bodza (Kartoffel-TinyVoca-Nano 0.3.3), changed: one graph, every feeling is a voice of its own, noise before the first sound cut off; trained on synthetic speech",
+  "note": "Tell your listeners that the voices are synthetic.",
+  "speakers": [
+   {
+    "name": "Woman, clear",
+    "gain": -0.7,
+    "sample": "de/samples/f01.wav"
+   },
+   {
+    "name": "Woman, storyteller",
+    "gain": -1.3,
+    "sample": "de/samples/f29.wav"
+   },
+   {
+    "name": "Man, deep",
+    "gain": 0.9,
+    "sample": "de/samples/m10.wav"
+   },
+   {
+    "name": "Man, casual",
+    "gain": -0.5,
+    "sample": "de/samples/m22.wav"
+   },
+   {
+    "name": "Man, narrator",
+    "gain": -0.3,
+    "sample": "de/samples/m07.wav"
+   },
+   {
+    "name": "News anchor",
+    "gain": 0.9,
+    "sample": "de/samples/s01.wav"
+   },
+   {
+    "name": "Man, deep, happy",
+    "gain": 3.1,
+    "sample": "de/samples/m10-happy.wav"
+   },
+   {
+    "name": "Man, deep, sad",
+    "gain": 8.4,
+    "sample": "de/samples/m10-sad.wav"
+   },
+   {
+    "name": "Man, deep, angry",
+    "gain": 1.1,
+    "sample": "de/samples/m10-angry.wav"
+   },
+   {
+    "name": "Man, casual, happy",
+    "gain": 2.0,
+    "sample": "de/samples/m22-happy.wav"
+   },
+   {
+    "name": "Man, casual, sad",
+    "gain": 1.6,
+    "sample": "de/samples/m22-sad.wav"
+   },
+   {
+    "name": "Man, casual, angry",
+    "gain": 0.5,
+    "sample": "de/samples/m22-angry.wav"
+   }
+  ]
  }
 ]

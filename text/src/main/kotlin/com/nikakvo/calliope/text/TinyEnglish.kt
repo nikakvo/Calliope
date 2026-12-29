@@ -11,6 +11,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.text.Normalizer.Form
 import kotlin.math.exp
+import kotlin.math.sqrt
 import kotlin.math.tanh
 import java.text.Normalizer as Unicode
 
@@ -33,7 +34,7 @@ internal class TinyEnglish(data: TinyData) : TinyFrontend(SYMBOLS) {
     }
     private val lexicon = EnglishLexicon(data.asset("en/lexicon.bin"))
     private val aligner = EnglishAligner(tables.getValue("align"))
-    private val model = EnglishGuesser(data.asset("en/g2p.bin"), tables.getValue("g2p"))
+    private val model = TinyGuesser(data.asset("en/g2p.bin"), tables.getValue("g2p"), 127)
     private val homographs = EnglishHomographs(tables)
     private val letters = tables.getValue("letters").associate { it[0][0] to Phone.parse(it[1]) }
     private val functions = tables.getValue("function_words").associate { it[0] to form(it) }
@@ -321,46 +322,79 @@ internal class EnglishAligner(rows: List<List<String>>) {
     }
 }
 
-/** Letters -> symbols of CMUdict for unknown words: two layers of a small network that reads in both directions. */
-internal class EnglishGuesser(weights: ByteArray, table: List<List<String>>) {
+/**
+ * Letters -> sounds for unknown words: [convs] layers that look at the neighbours (German only), then two
+ * layers of a small network that reads in both directions.
+ */
+internal class TinyGuesser(weights: ByteArray, table: List<List<String>>, private val size: Int, convs: Int = 0) {
     private val letters = table[0][0]
     private val symbols = table[1][0].split(' ')
     private val buffer = ByteBuffer.wrap(weights).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
     private fun take(n: Int) = FloatArray(n).also { buffer.get(it) }
 
     private inner class Layer(val inputs: Int) {
-        val wi = take(3 * SIZE * inputs)
-        val wh = take(3 * SIZE * SIZE)
-        val bi = take(3 * SIZE)
-        val bh = take(3 * SIZE)
+        val wi = take(3 * size * inputs)
+        val wh = take(3 * size * size)
+        val bi = take(3 * size)
+        val bh = take(3 * size)
 
         fun run(x: Array<FloatArray>, out: Array<FloatArray>, at: Int, reverse: Boolean) {
-            val state = FloatArray(SIZE)
-            val a = FloatArray(3 * SIZE)
-            val b = FloatArray(3 * SIZE)
+            val state = FloatArray(size)
+            val a = FloatArray(3 * size)
+            val b = FloatArray(3 * size)
             for (t in if (reverse) x.indices.reversed() else x.indices) {
                 multiply(wi, x[t], bi, a)
                 multiply(wh, state, bh, b)
-                for (i in 0 until SIZE) {
+                for (i in 0 until size) {
                     val reset = sigmoid(a[i] + b[i])
-                    val update = sigmoid(a[SIZE + i] + b[SIZE + i])
-                    state[i] = (1f - update) * tanh(a[2 * SIZE + i] + reset * b[2 * SIZE + i]) + update * state[i]
+                    val update = sigmoid(a[size + i] + b[size + i])
+                    state[i] = (1f - update) * tanh(a[2 * size + i] + reset * b[2 * size + i]) + update * state[i]
                 }
                 state.copyInto(out[t], at)
             }
         }
     }
 
+    /** x + relu(conv(norm(x))), three frames wide. */
+    private inner class Conv {
+        val scale = take(WIDTH)
+        val shift = take(WIDTH)
+        val w = take(WIDTH * WIDTH * 3)
+        val bias = take(WIDTH)
+
+        fun run(x: Array<FloatArray>): Array<FloatArray> {
+            val normed = Array(x.size) { t ->
+                val mean = x[t].average().toFloat()
+                var v = 0f
+                for (e in x[t]) v += (e - mean) * (e - mean)
+                val d = sqrt(v / WIDTH + 1e-5f)
+                FloatArray(WIDTH) { (x[t][it] - mean) / d * scale[it] + shift[it] }
+            }
+            return Array(x.size) { t ->
+                FloatArray(WIDTH) { o ->
+                    var s = bias[o]
+                    for (k in 0..2) {
+                        val frame = normed.getOrNull(t + k - 1) ?: continue
+                        for (i in 0 until WIDTH) s += w[(o * WIDTH + i) * 3 + k] * frame[i]
+                    }
+                    x[t][o] + maxOf(s, 0f)
+                }
+            }
+        }
+    }
+
     private val embed = take((letters.length + 1) * WIDTH)
     private val slot = take(2 * WIDTH)
-    private val layers = listOf(WIDTH, WIDTH, 2 * SIZE, 2 * SIZE).map { Layer(it) }
-    private val out = take((symbols.size + 1) * 2 * SIZE)
+    private val conv = List(convs) { Conv() }
+    private val layers = listOf(WIDTH, WIDTH, 2 * size, 2 * size).map { Layer(it) }
+    private val out = take((symbols.size + 1) * 2 * size)
     private val outBias = take(symbols.size + 1)
 
     init { require(!buffer.hasRemaining()) { "g2p.bin" } }
 
-    /** The word in the letters the model knows, without accents. */
-    fun spellable(word: String) = Unicode.normalize(word.lowercase(), Form.NFKD).filter { it in letters }.trim('\'')
+    /** The word in the letters the model knows, without accents it does not know. */
+    fun spellable(word: String) = Unicode.normalize(word.lowercase(), Form.NFC)
+        .flatMap { c -> if (c in letters) listOf(c) else Unicode.normalize(c.toString(), Form.NFKD).filter { it in letters }.toList() }.joinToString("").trim('\'')
 
     fun predict(word: String): MutableList<String> {
         val result = ArrayList<String>()
@@ -370,10 +404,11 @@ internal class EnglishGuesser(weights: ByteArray, table: List<List<String>>) {
             val e = (letters.indexOf(word[t / 2]) + 1) * WIDTH
             FloatArray(WIDTH) { embed[e + it] + slot[t % 2 * WIDTH + it] }
         }
+        for (c in conv) x = c.run(x)
         for (l in 0..1) {
-            val y = Array(x.size) { FloatArray(2 * SIZE) }
+            val y = Array(x.size) { FloatArray(2 * size) }
             layers[2 * l].run(x, y, 0, false)
-            layers[2 * l + 1].run(x, y, SIZE, true)
+            layers[2 * l + 1].run(x, y, size, true)
             x = y
         }
         val scores = FloatArray(symbols.size + 1)
@@ -390,7 +425,6 @@ internal class EnglishGuesser(weights: ByteArray, table: List<List<String>>) {
 
     private companion object {
         const val WIDTH = 64
-        const val SIZE = 127
         fun sigmoid(x: Float) = 1f / (1f + exp(-x))
 
         fun multiply(w: FloatArray, x: FloatArray, bias: FloatArray, y: FloatArray) {
