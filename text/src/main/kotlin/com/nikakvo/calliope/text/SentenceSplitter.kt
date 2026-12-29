@@ -161,6 +161,8 @@ class SentenceSplitter(private val maxChars: Int = 300) {
             "sig", "sigg", "dott", "ing", "avv", "geom", "mons", "cfr", "sig.ra", "dott.ssa", "prof.ssa", "pagg", "p.es",
             // Indonesian, those that no other language ends a sentence with
             "jl", "jln", "gg", "tgl", "pkl", "telp", "tlp", "drg", "drs", "hj", "tn", "ny", "sdr", "sdri", "bpk", "yth", "kab", "kec", "prov", "hlm", "s.d", "jend", "letjen", "kapt", "kav", "hub",
+            // Finnish, those that no other language ends a sentence with
+            "esim", "vrt", "toht", "engl", "ruots", "nro",
             // German, those that no other language ends a sentence with
             "bzw", "evtl", "ggf", "exkl", "vgl", "sog", "frl", "hrsg", "bspw", "geb", "ehem", "insb", "bzgl", "zzgl", "frz", "dipl", "hr", "fr", "str",
         )
@@ -172,6 +174,6 @@ class SentenceSplitter(private val maxChars: Int = 300) {
         private val GERMAN_COUNTED = ("jahrhundert jahrhunderts jahrtausend jahrtausends weltkrieg weltkriegs weltkrieges klasse platz auflage liga stock etage tag kapitel semester spieltag runde etappe mal " +
             "lebensjahr bezirk obergeschoss minute halbzeit satz akt staffel folge generation armee division konzil sinfonie dynastie republik jh").split(' ')
         /** Polish ones that are words elsewhere ("art"): only before a number. */
-        private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par", "pag", "cap", "p", "pp", "n", "no", "hal", "rp", "ed", "nmr", "okt", "agt", "des", "agu", "abs", "bd", "kap", "abb", "ziff", "rn")
+        private val NUMBER_ABBREVIATIONS = setOf("art", "ust", "poz", "tel", "ok", "pow", "par", "pag", "cap", "p", "pp", "n", "no", "hal", "rp", "ed", "nmr", "okt", "agt", "des", "agu", "abs", "bd", "kap", "abb", "ziff", "rn", "v", "s", "klo", "puh")
     }
 }

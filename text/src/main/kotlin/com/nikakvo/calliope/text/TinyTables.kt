@@ -237,4 +237,13 @@ val it = TinySymbols(
         "",
         "",
     )
+    val fi = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ f v θ ð s z ʃ ʒ h m n ŋ l ɹ j w tʃ dʒ ɾ ʔ ə ɐ ɚ ᵻ ɪ i iː ɛ æ ʌ ɑː ɔ ɔː ʊ uː ɜː eɪ aɪ " +
+        "ɔɪ oʊ aʊ iə oː ɑːɹ ɔːɹ oːɹ ɪɹ ɛɹ ʊɹ aɪɚ aɪə əl n̩ r pː tː kː a aː e eː o u y yː æː ø øː ɪː",
+        "ə ɐ ɚ ᵻ ɪ i iː ɛ æ ʌ ɑː ɔ ɔː ʊ uː ɜː eɪ aɪ ɔɪ oʊ aʊ iə oː ɑːɹ ɔːɹ oːɹ ɪɹ ɛɹ ʊɹ aɪɚ aɪə əl n̩ a aː e eː o u y yː æː ø øː ɪː",
+        "ai=a,i ei=e,i oi=o,i ui=u,i yi=y,i æi=æ,i øi=ø,i au=a,u eu=e,u iu=i,u ou=o,u ey=e,y iy=i,y æy=æ,y øy=ø,y ie=i,e uo=u,o yø=y,ø ɑ=a ɒ=o ɑ̃=aː ɔ̃=oː " +
+        "ɛ̃=eː œ=ø œː=øː ɜ=ø ɛː=eː ʉ=y ʉː=yː ʏ=y bː=b dː=d ɡː=ɡ g=ɡ gː=ɡ sː=s,s lː=l,l mː=m,m nː=n,n rː=r,r ŋː=ŋ,ŋ fː=f,f vː=v,v hː=h,h jː=j,j q=k x=k ç=h β=v " +
+        "ʋ=v ɣ=ɡ ɻ=r ʁ=r ɬ=l ɫ=l ɲ=n,j ʎ=l,j ts=t,s dz=d,z tʃː=tː,ʃ əʊ=o,u eə=e,a ɪə=i,a ʊə=u,a l̩=l m̩=m n̩=n",
+        "dr esim jne k klo ks mm mr mrs ms n ns prof r s t v vrt ym yms",
+    )
 }
