@@ -1999,5 +1999,458 @@
     "sha256": "11623d2dfa752dbe8a6b1859d8e22a453d2511f85c19cf0ee56c1533d7bab02a"
    }
   ]
+ },
+ {
+  "key": "en_US-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-en",
+  "language": "en_US",
+  "native": "English",
+  "english": "English",
+  "country": "United States",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_en.onnx",
+  "size": 17364795,
+  "sha256": "3a63a18b3f5cb1dbd99d7f53cb60fdb995e23a21e98d21f9f32d378668dab98e",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Eleanor, woman",
+    "gain": -4.7,
+    "sample": "asset:tiny/kitten/samples/en-eleanor.mp3",
+    "id": 0
+   },
+   {
+    "name": "Martha, woman",
+    "gain": -2.0,
+    "sample": "asset:tiny/kitten/samples/en-martha.mp3",
+    "id": 1
+   },
+   {
+    "name": "Serena, woman",
+    "gain": -6.0,
+    "sample": "asset:tiny/kitten/samples/en-serena.mp3",
+    "id": 2
+   },
+   {
+    "name": "Iris, woman",
+    "gain": 3.9,
+    "sample": "asset:tiny/kitten/samples/en-iris.mp3",
+    "id": 3
+   },
+   {
+    "name": "Grace, woman",
+    "gain": -2.8,
+    "sample": "asset:tiny/kitten/samples/en-grace.mp3",
+    "id": 4
+   },
+   {
+    "name": "Edith, woman",
+    "gain": -1.9,
+    "sample": "asset:tiny/kitten/samples/en-edith.mp3",
+    "id": 5
+   },
+   {
+    "name": "Otis, man",
+    "gain": 0.3,
+    "sample": "asset:tiny/kitten/samples/en-otis.mp3",
+    "id": 6
+   },
+   {
+    "name": "Vincent, man",
+    "gain": -2.6,
+    "sample": "asset:tiny/kitten/samples/en-vincent.mp3",
+    "id": 7
+   },
+   {
+    "name": "Max, man",
+    "gain": 4.6,
+    "sample": "asset:tiny/kitten/samples/en-max.mp3",
+    "id": 8
+   },
+   {
+    "name": "Danny, man",
+    "gain": 0.8,
+    "sample": "asset:tiny/kitten/samples/en-danny.mp3",
+    "id": 9
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_en.npz",
+    "size": 5224846,
+    "sha256": "8dd673489b0130f23dd32d8c8b7cd49cf454cad029eaa6f0cd8c0f386c374e3e",
+    "as": "voices.npz"
+   }
+  ]
+ },
+ {
+  "key": "de_DE-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-de",
+  "language": "de_DE",
+  "native": "Deutsch",
+  "english": "German",
+  "country": "Germany",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_de.onnx",
+  "size": 17364795,
+  "sha256": "ca09996f77955c3c50ac7713f4660fb1c4aa7c691a2db97ad4161942fd1127f6",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Anna, woman",
+    "gain": -5.4,
+    "sample": "asset:tiny/kitten/samples/de-anna.mp3",
+    "id": 0
+   },
+   {
+    "name": "Mia, woman",
+    "gain": 1.7,
+    "sample": "asset:tiny/kitten/samples/de-mia.mp3",
+    "id": 1
+   },
+   {
+    "name": "Lukas, man",
+    "gain": 3.8,
+    "sample": "asset:tiny/kitten/samples/de-lukas.mp3",
+    "id": 2
+   },
+   {
+    "name": "Paul, man",
+    "gain": -3.5,
+    "sample": "asset:tiny/kitten/samples/de-paul.mp3",
+    "id": 3
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_de.npz",
+    "size": 2089942,
+    "sha256": "6e2d792497a0097ce8deec3ec1ead649653dcaf7c1819faadc2789e89ac31827",
+    "as": "voices.npz"
+   }
+  ]
+ },
+ {
+  "key": "es_ES-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-es",
+  "language": "es_ES",
+  "native": "Español",
+  "english": "Spanish",
+  "country": "Spain",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_es.onnx",
+  "size": 17364795,
+  "sha256": "7efddfea453df71990aa8f89ba2cebb9d2e5cdba87175055cbb6af5e1079e9fa",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Sofia, woman",
+    "gain": -1.6,
+    "sample": "asset:tiny/kitten/samples/es-sofia.mp3",
+    "id": 0
+   },
+   {
+    "name": "Elena, woman",
+    "gain": 3.1,
+    "sample": "asset:tiny/kitten/samples/es-elena.mp3",
+    "id": 1
+   },
+   {
+    "name": "Pablo, man",
+    "gain": -5.5,
+    "sample": "asset:tiny/kitten/samples/es-pablo.mp3",
+    "id": 2
+   },
+   {
+    "name": "Mateo, man",
+    "gain": -4.1,
+    "sample": "asset:tiny/kitten/samples/es-mateo.mp3",
+    "id": 3
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_es.npz",
+    "size": 2089950,
+    "sha256": "e88542f65387a9b00700ba0b65361ac6329cfc35a97386a6cd232267f8e50052",
+    "as": "voices.npz"
+   }
+  ]
+ },
+ {
+  "key": "it_IT-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-it",
+  "language": "it_IT",
+  "native": "Italiano",
+  "english": "Italian",
+  "country": "Italy",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_it.onnx",
+  "size": 17364795,
+  "sha256": "eb62fe46239893884f0125eb5be738f11727136f861df5881013dbd2a3ff883b",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Francesca, woman",
+    "gain": 3.4,
+    "sample": "asset:tiny/kitten/samples/it-francesca.mp3",
+    "id": 0
+   },
+   {
+    "name": "Alessandro, man",
+    "gain": -6.4,
+    "sample": "asset:tiny/kitten/samples/it-alessandro.mp3",
+    "id": 1
+   },
+   {
+    "name": "Giorgio, man",
+    "gain": -2.3,
+    "sample": "asset:tiny/kitten/samples/it-giorgio.mp3",
+    "id": 2
+   },
+   {
+    "name": "Davide, man",
+    "gain": 0.8,
+    "sample": "asset:tiny/kitten/samples/it-davide.mp3",
+    "id": 3
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_it.npz",
+    "size": 2089974,
+    "sha256": "314a0321a0764c0af60b59b71db4b2df276eb0013a797e51a03fabec6fcb9355",
+    "as": "voices.npz"
+   }
+  ]
+ },
+ {
+  "key": "pt_BR-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-pt",
+  "language": "pt_BR",
+  "native": "Português",
+  "english": "Portuguese",
+  "country": "Brazil",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_pt.onnx",
+  "size": 17364795,
+  "sha256": "e7797db01877d02941b755801161b209884f76648386fffdefb4fd889b550152",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Juliana, woman",
+    "gain": 2.0,
+    "sample": "asset:tiny/kitten/samples/pt-juliana.mp3",
+    "id": 0
+   },
+   {
+    "name": "Larissa, woman",
+    "gain": 6.1,
+    "sample": "asset:tiny/kitten/samples/pt-larissa.mp3",
+    "id": 1
+   },
+   {
+    "name": "Gustavo, man",
+    "gain": 6.4,
+    "sample": "asset:tiny/kitten/samples/pt-gustavo.mp3",
+    "id": 2
+   },
+   {
+    "name": "Caio, man",
+    "gain": -6.1,
+    "sample": "asset:tiny/kitten/samples/pt-caio.mp3",
+    "id": 3
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_pt.npz",
+    "size": 2089960,
+    "sha256": "080d85a7f4d3b3ab5deb83bd7f4ba3278ef040a0be86b743ca80ad4a9e277807",
+    "as": "voices.npz"
+   }
+  ]
+ },
+ {
+  "key": "ru_RU-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-ru",
+  "language": "ru_RU",
+  "native": "Русский",
+  "english": "Russian",
+  "country": "Russia",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_ru.onnx",
+  "size": 17364795,
+  "sha256": "b65aebabab795be6b1ee59ac351136ae880075807760b3eebc15ce6ce99c48cf",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML; word stress model by egnch",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Olga, woman",
+    "gain": -0.5,
+    "sample": "asset:tiny/kitten/samples/ru-olga.mp3",
+    "id": 0
+   },
+   {
+    "name": "Tatiana, woman",
+    "gain": 5.7,
+    "sample": "asset:tiny/kitten/samples/ru-tatiana.mp3",
+    "id": 1
+   },
+   {
+    "name": "Sergei, man",
+    "gain": -6.1,
+    "sample": "asset:tiny/kitten/samples/ru-sergei.mp3",
+    "id": 2
+   },
+   {
+    "name": "Alexei, man",
+    "gain": 4.8,
+    "sample": "asset:tiny/kitten/samples/ru-alexei.mp3",
+    "id": 3
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_ru.npz",
+    "size": 2089956,
+    "sha256": "833bb1d28a719c0ce4fd969bf1377ea03099fa1e6714949e0df5b0fd5c1bebe7",
+    "as": "voices.npz"
+   },
+   {
+    "path": "onnx/omograph.onnx",
+    "size": 10517401,
+    "sha256": "420bb1c83a5c3b5de01692fc7f73be333c6ffb181c30fe32b42294ebaa205b7d",
+    "repo": "egnch/tiny-voca-ru",
+    "sha": "406538817cc365e55b6571c12b81ca74e4cb878c"
+   }
+  ]
+ },
+ {
+  "key": "hi_IN-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-hi",
+  "language": "hi_IN",
+  "native": "हिन्दी",
+  "english": "Hindi",
+  "country": "India",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_hi.onnx",
+  "size": 17364795,
+  "sha256": "6345d5d67974741e7e6c60f3e90bb0df0785ee759c439150755f32b5c7e138b3",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Priya, woman",
+    "gain": -3.0,
+    "sample": "asset:tiny/kitten/samples/hi-priya.mp3",
+    "id": 0
+   },
+   {
+    "name": "Ananya, woman",
+    "gain": -4.6,
+    "sample": "asset:tiny/kitten/samples/hi-ananya.mp3",
+    "id": 1
+   },
+   {
+    "name": "Arjun, man",
+    "gain": -6.0,
+    "sample": "asset:tiny/kitten/samples/hi-arjun.mp3",
+    "id": 2
+   },
+   {
+    "name": "Vikram, man",
+    "gain": -6.2,
+    "sample": "asset:tiny/kitten/samples/hi-vikram.mp3",
+    "id": 3
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_hi.npz",
+    "size": 2089954,
+    "sha256": "10a0e6474419bfda843adede81ca3cb22cfd428319a40979ecb26761fb2cce3d",
+    "as": "voices.npz"
+   }
+  ]
+ },
+ {
+  "key": "fr_FR-kitten-high",
+  "name": "Kitten",
+  "front": "kitten-fr",
+  "language": "fr_FR",
+  "native": "Français",
+  "english": "French",
+  "country": "France",
+  "repo": "KittenML/kitten-tts-2-nano",
+  "sha": "0843ae614780b04e4260c91b601e374c4b81250d",
+  "path": "kitten_tts_2_nano_fr.onnx",
+  "size": 17364795,
+  "sha256": "8fa2289b36fc15108801997a76df3c36c57cfc922c6b0276aa97e75299f904c6",
+  "date": "2026-11-18T20:11:56.000Z",
+  "license": "Apache-2.0",
+  "credit": "KittenML",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Juliette, woman",
+    "gain": 4.3,
+    "sample": "asset:tiny/kitten/samples/fr-juliette.mp3",
+    "id": 0
+   },
+   {
+    "name": "Gabriel, man",
+    "gain": -1.9,
+    "sample": "asset:tiny/kitten/samples/fr-gabriel.mp3",
+    "id": 1
+   },
+   {
+    "name": "Nicolas, man",
+    "gain": 3.9,
+    "sample": "asset:tiny/kitten/samples/fr-nicolas.mp3",
+    "id": 2
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices_fr.npz",
+    "size": 1567482,
+    "sha256": "0ea74dde2948acc3a5e7ebb664a2cbc0e7c6d021ffdaf3edbbb1707a35355c22",
+    "as": "voices.npz"
+   }
+  ]
  }
 ]

@@ -24,6 +24,7 @@ extern "C" {
 int espeak_Initialize(int output, int buflength, const char *path, int options);
 int espeak_SetVoiceByName(const char *name);
 const char *espeak_TextToPhonemes(const void **textptr, int textmode, int phonememode);
+extern int espeak_ipa_in_context; // our patch 0006: 1 = the sounds as espeak-ng 1.52.0 writes them
 }
 
 #define LOG_TAG "CalliopeJni"
@@ -327,6 +328,8 @@ JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nIpa(
     if (!use_espeak_data(d) || espeak_SetVoiceByName(v.c_str()) != 0) {
       return nullptr;
     }
+    // "_" is asked for by the text rules of the TinyVoca and Kitten voices only
+    espeak_ipa_in_context = separator == '_';
     const void *p = t.c_str();
     while (p != nullptr) {
       const char *ph = espeak_TextToPhonemes(&p, kUtf8, kIpa | separator << 8);
@@ -334,6 +337,7 @@ JNIEXPORT jstring JNICALL Java_com_nikakvo_calliope_engine_PiperNative_nIpa(
         out += (out.empty() ? "" : " ") + std::string(ph);
       }
     }
+    espeak_ipa_in_context = 0;
   }
   return env->NewStringUTF(out.c_str());
 }

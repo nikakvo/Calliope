@@ -220,7 +220,7 @@ class CatalogRepository(private val app: Context, private val core: CalliopeCore
         if (cv.own != null) return@withContext null
         for (sha in listOf(meta.repoSha, c.sha).filter { it.isNotEmpty() }.distinct()) {
             try {
-                val data = HfClient.bytes(sha, cv.samplePath(0))
+                val data = cv.sampleAsset(0)?.let { a -> core.openAsset(a).use { it.readBytes() } } ?: HfClient.bytes(sha, cv.samplePath(0))
                 f.parentFile?.mkdirs()
                 val tmp = File(f.path + ".tmp")
                 tmp.writeBytes(data)

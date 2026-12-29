@@ -117,7 +117,7 @@ class Nav(tab: Int, screen: Screen) {
 }
 
 class MainActivity : ComponentActivity() {
-    private val samples = SamplePlayer()
+    private val samples by lazy { SamplePlayer(assets) }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

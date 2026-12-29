@@ -25,7 +25,7 @@ WHEEL_SHA256=f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002
 ESPEAK152_NAME=espeakng_loader-0.2.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 ESPEAK152_URL=https://files.pythonhosted.org/packages/de/1e/25ec5ab07528c0fbb215a61800a38eca05c8a99445515a02d7fa5debcb32/$ESPEAK152_NAME
 ESPEAK152_SHA256=08721baf27d13d461f6be6eed9a65277e70d68234ff484fd8b9897b222cdcb6d
-ESPEAK152_DICTS="bn el en es fr hi it kn ml nl or pa pt si ta te tr ur"
+ESPEAK152_DICTS="bn de el en es fr hi it kn ml nl or pa pt ru si ta te tr ur"
 # Release ABI; ANDROID_ABI=x86_64 builds the emulator test libraries
 ANDROID_ABI=${ANDROID_ABI:-arm64-v8a}
 ANDROID_PLATFORM=android-29
@@ -101,7 +101,7 @@ rm -f "$ASSETS/espeak-ng-data.zip"
 (cd "$WORK/wheel/piper_tts" && zip -q -r -X "$ASSETS/espeak-ng-data.zip" espeak-ng-data)
 echo "$PIPER_TAG" > "$ASSETS/espeak-ng-data.version"
 
-echo "== espeak-ng-data 1.52.0 for the TinyVoca voices"
+echo "== espeak-ng-data 1.52.0 for the TinyVoca and Kitten voices"
 fetch "$ESPEAK152_URL" "$DL/$ESPEAK152_NAME" "$ESPEAK152_SHA256"
 rm -rf "$WORK/espeak152" && mkdir -p "$WORK/espeak152"
 unzip -q "$DL/$ESPEAK152_NAME" 'espeakng_loader/espeak-ng-data/*' -d "$WORK/espeak152"

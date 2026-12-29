@@ -11,7 +11,8 @@ object TinyNative {
         System.loadLibrary("calliope_glas")
     }
 
-    @JvmStatic external fun nCreate(model: String, threads: Int, configKeys: Array<String>, configValues: Array<String>): Long
+    /** [styles]: the file with the speakers of a Kitten voice; empty for the others. */
+    @JvmStatic external fun nCreate(model: String, styles: String, threads: Int, configKeys: Array<String>, configValues: Array<String>): Long
 
     /** Speaks one sentence; returns the samples of every token, or null when cancelled. */
     @JvmStatic external fun nSpeak(handle: Long, ids: LongArray, stress: LongArray, speaker: Int, speed: Float, gainDb: Float): IntArray?

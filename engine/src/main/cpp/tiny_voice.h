@@ -4,6 +4,7 @@
 //
 // TinyVoca voices on ONNX Runtime: one model from sounds to audio, the same
 // inputs and outputs for every language, some with the noise as one more input (https://github.com/n4ze3m/tiny-voca).
+// Kitten voices (https://huggingface.co/KittenML) have a model of their own and one file with the styles of all speakers.
 // The European Portuguese one also takes and gives what a question needs, see tiny_question.h.
 #pragma once
 
@@ -18,7 +19,8 @@ namespace calliope {
 
 class TinyVoice {
 public:
-  TinyVoice(const std::string &model, const Ort::SessionOptions &options);
+  /** [styles]: the file with the speakers of a Kitten voice; empty for the others. */
+  TinyVoice(const std::string &model, const std::string &styles, const Ort::SessionOptions &options);
 
   /**
    * Speaks a sentence; returns the samples of every token, take() gives the audio. A stress on the question
@@ -34,12 +36,15 @@ public:
   bool cancelled() const { return cancelled_; }
 
 private:
+  std::vector<int32_t> speak_kitten(std::vector<int64_t> ids, int speaker, float speed);
+
   Ort::Session session_;
   Ort::RunOptions run_;
   std::atomic<bool> cancelled_{false};
   std::vector<float> audio_;
   std::vector<float> noise_; // for the models that ask for it, the others make their own
   bool rises_ = false;       // has the inputs for a question
+  std::vector<std::vector<float>> styles_; // Kitten: per speaker a row of 256 for every sentence length
 };
 
 /** A small text model (word stress of Russian): one sequence of numbers in, "logits" out. */

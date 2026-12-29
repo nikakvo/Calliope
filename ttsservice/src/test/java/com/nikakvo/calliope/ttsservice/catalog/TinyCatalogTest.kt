@@ -20,7 +20,17 @@ class TinyCatalogTest {
             // The TinyVoca section holds only TinyVoca voices
             val piper = v.collection == VoiceCollection.PIPER
             assertEquals(piper, v.key == "he_IL-noa-medium")
-            assertTrue(v.key, piper || v.collection == VoiceCollection.TINYVOCA && Regex("[a-z]{2,3}_[A-Z]{2}-tinyvoca(_[a-z0-9]+)?-(medium|high)").matches(v.key))
+            val kitten = v.collection == VoiceCollection.KITTEN
+            assertEquals(v.key, kitten, Regex("[a-z]{2}_[A-Z]{2}-kitten-high").matches(v.key))
+            // The speakers under the name the engine looks for, and samples that are part of the app
+            if (kitten) {
+                assertEquals(listOfNotNull(TinyModel.STYLES, "omograph.onnx".takeIf { v.family == "ru" }), v.files.drop(1).map { it.name })
+                assertEquals(v.numSpeakers, v.tiny!!.model.speakers.map { it.id }.toSet().size)
+                // Without its dictionary in our espeak-ng data a voice is silent
+                assertTrue(v.key, v.family in File("../native/build-libpiper.sh").readText().substringAfter("ESPEAK152_DICTS=\"").substringBefore('"').split(' '))
+                for (i in 0 until v.numSpeakers) assertTrue(File("src/main/assets/" + v.sampleAsset(i)).isFile)
+            }
+            assertTrue(v.key, piper || kitten || v.collection == VoiceCollection.TINYVOCA && Regex("[a-z]{2,3}_[A-Z]{2}-tinyvoca(_[a-z0-9]+)?-(medium|high)").matches(v.key))
             assertTrue(v.tiny!!.model.front in TinyFrontend.IDS)
             assertTrue(Regex("[0-9a-f]{40}").matches(v.sha) && v.files.all { Regex("[0-9a-f]{64}").matches(it.oid) })
             assertTrue(v.totalBytes > 12_000_000 && v.tiny!!.date > 0)
@@ -74,6 +84,7 @@ class TinyCatalogTest {
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(v.files, u.files)
         assertEquals(40, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals(8, c.languages(emptySet(), "", VoiceCollection.KITTEN).size)
         assertEquals("he_IL-noa-medium", c.languages(emptySet(), "", VoiceCollection.PIPER).single().voices.single().key)
     }
 }

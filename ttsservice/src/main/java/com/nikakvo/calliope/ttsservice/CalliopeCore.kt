@@ -40,6 +40,8 @@ class CalliopeCore private constructor(private val app: Context) {
     val store = VoiceStore(app.filesDir)
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val metrics = MetricsLog(File(app.filesDir, "metrics"))
+    internal fun openAsset(name: String) = app.assets.open(name)
+
     /** The user's pronunciation dictionary. */
     val dictionary = DictionaryStore(File(app.filesDir, "dictionary.json"))
 

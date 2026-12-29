@@ -35,7 +35,7 @@ internal class TinyEnglish(data: TinyData) : TinyFrontend(SYMBOLS) {
     private val lexicon = EnglishLexicon(data.asset("en/lexicon.bin"))
     private val aligner = EnglishAligner(tables.getValue("align"))
     private val model = TinyGuesser(data.asset("en/g2p.bin"), tables.getValue("g2p"), 127)
-    private val homographs = EnglishHomographs(tables)
+    internal val homographs = EnglishHomographs(tables)
     private val letters = tables.getValue("letters").associate { it[0][0] to Phone.parse(it[1]) }
     private val functions = tables.getValue("function_words").associate { it[0] to form(it) }
     private val phrases = tables.getValue("phrases").associate { it[0].split(' ') to form(it) }
@@ -45,7 +45,7 @@ internal class TinyEnglish(data: TinyData) : TinyFrontend(SYMBOLS) {
 
     /** Names of several words with their own rhythm. */
     private val names = tables.getValue("exceptions").filter { ' ' in it[0] }.associate { it[0].lowercase().split(' ') to it[1].split('|').map(::entry) }
-    private val normalizer = EnglishNormalizer(tables, ::isWord)
+    internal val normalizer = EnglishNormalizer(tables, ::isWord)
     private val cache = object : LinkedHashMap<String, List<Phone>>(256, 0.75f, true) {
         override fun removeEldestEntry(e: MutableMap.MutableEntry<String, List<Phone>>) = size > 2000
     }
@@ -97,7 +97,7 @@ internal class TinyEnglish(data: TinyData) : TinyFrontend(SYMBOLS) {
         return null
     }
 
-    private fun word(w: String): List<Phone> = cache[w] ?: run {
+    internal fun word(w: String): List<Phone> = cache[w] ?: run {
         known(w) ?: EnglishWords.derive(w, ::known, ::ordinary)?.let { EnglishSounds.settle(it) } ?: fromParts(w)
             ?: if (w.endsWith("'s") && w.length > 3) guess(w.dropLast(2)).let { if (it.isEmpty()) it else EnglishWords.plural(it) } else guess(w)
     }.also { cache[w] = it }
@@ -248,11 +248,14 @@ internal class TinyEnglish(data: TinyData) : TinyFrontend(SYMBOLS) {
 internal class EnglishLexicon(private val data: ByteArray) {
     fun has(word: String) = at(word) >= 0
 
-    fun find(word: String): List<Phone>? {
+    fun find(word: String): List<Phone>? = codes(word)?.map { SOUNDS[it] }
+
+    /** The numbers of the sounds. */
+    fun codes(word: String): List<Int>? {
         var i = at(word)
         if (i < 0) return null
-        val out = ArrayList<Phone>()
-        while (data[i] < 0) out += SOUNDS[data[i++] + 128]
+        val out = ArrayList<Int>()
+        while (data[i] < 0) out += data[i++] + 128
         return out
     }
 

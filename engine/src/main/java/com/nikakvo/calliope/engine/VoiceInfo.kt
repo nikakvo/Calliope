@@ -29,7 +29,7 @@ data class VoiceInfo(
     val speakerNames: Map<Int, String> = emptyMap(),
     /** Set for Glas BG voices (own engine, no Piper config). */
     val glas: GlasModel? = null,
-    /** Set for TinyVoca voices (own engine, no Piper config). */
+    /** Set for TinyVoca and Kitten voices (own engine, no Piper config). */
     val tiny: TinyModel? = null,
     /** Text rules of a Piper voice that libpiper does not have, see [PiperSounds.kind]; empty for most. */
     val sounds: String = "",
@@ -40,7 +40,7 @@ data class VoiceInfo(
             return if (parts.size >= 2) Locale(parts[0], parts[1]) else Locale(parts[0])
         }
     /** The first audio waits for the whole text: a long first sentence is cut (costs some intonation). */
-    val cutLongStart get() = if (glas != null) glas.kind == GlasKind.FAST else tiny == null
+    val cutLongStart get() = if (glas != null) glas.kind == GlasKind.FAST else tiny == null || tiny.kitten
     /** The voice speaks exactly as fast as asked; Piper's length_scale does not. */
     val exactTempo get() = glas != null || tiny != null
     /** Languages besides its own that the voice has the sounds for. */

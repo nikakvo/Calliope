@@ -129,9 +129,10 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "he", "hi", "id", "in-bn", "in-gu", "in-kn", "in-mni", "in-mr", "in-or", "in-pa", "in-sa", "in-sd", "in-ta", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
+        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "he", "hi", "id", "in-bn", "in-gu", "in-kn", "in-mni", "in-mr", "in-or", "in-pa", "in-sa", "in-sd", "in-ta", "it", "ja", "kitten-de", "kitten-en", "kitten-es", "kitten-fr", "kitten-hi", "kitten-it", "kitten-pt", "kitten-ru", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
 
         private val INDIAN = IDS.filter { it.startsWith("in-") }
+        private val KITTEN = IDS.filter { it.startsWith("kitten-") }
 
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
         fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
@@ -151,6 +152,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             "it" -> TinyItalian(espeak)
             "kk" -> TinyKazakh()
             "ja" -> TinyJapanese(data)
+            in KITTEN -> KittenFrontend.of(id.substring(7), espeak, data)
             "ko" -> TinyKorean()
             "lg" -> TinyLuganda()
             "mg" -> TinyMalagasy()
@@ -311,18 +313,16 @@ internal class TinyGreek(espeak: Espeak) : TinyEspeakFrontend(TinyTables.el, "el
 }
 
 internal class TinyFrench(espeak: Espeak) : TinyEspeakFrontend(TinyTables.fr2, "fr", espeak) {
-    override fun prepare(text: String): String {
-        var s = super.prepare(text)
-        for ((re, title) in titles) s = re.replace(s, title)
-        return s
-    }
+    override fun prepare(text: String): String = titles(super.prepare(text))
 
     /** "-" is espeak's mark of a liaison, not a sound. */
     override fun sound(unit: String) = unit.replace("-", "")
 
-    private companion object {
+    companion object {
+        internal fun titles(text: String) = titles.fold(text) { s, (re, title) -> re.replace(s, title) }
+
         /** espeak spells "M." and "Mme". */
-        val titles = listOf(
+        private val titles = listOf(
             py("""\bMM\.(?=\s)""") to "Messieurs", py("""\bM\.(?=\s)""") to "Monsieur",
             py("""\bMmes\b\.?""") to "Mesdames", py("""\bMme\b\.?""") to "Madame",
             py("""\bMlles\b\.?""") to "Mesdemoiselles", py("""\bMlle\b\.?""") to "Mademoiselle",

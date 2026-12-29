@@ -183,7 +183,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                         CircularProgressIndicator(Modifier.size(22.dp), color = c.tabCatalog, strokeWidth = 2.5.dp)
                         Text("Loading the voice catalog...", color = c.text, fontSize = 15.sp)
                     }
-                    Secondary("The voices come from Hugging Face and GitHub: Piper (mostly rhasspy/piper-voices), Glas BG (monydochev) and TinyVoca (several authors).")
+                    Secondary("The voices come from Hugging Face and GitHub: Piper (mostly rhasspy/piper-voices), Glas BG (monydochev), TinyVoca (several authors) and Kitten TTS 2 (KittenML).")
                 }
             } else {
                 CCard(outline = c.orange.copy(alpha = 0.5f)) {
@@ -411,7 +411,7 @@ private fun CatalogVoiceRow(
             CircleIconButton(
                 if (playing) CIcons.Stop else CIcons.Play,
                 if (playing) "Stop sample of ${v.name}" else "Play sample of ${v.name}",
-                onClick = { if (playing) samples.stop() else samples.play(id, HfClient.fileUrl(v.sha.ifEmpty { sha }, v.samplePath(speaker), v.repo)) },
+                onClick = { if (playing) samples.stop() else samples.play(id, HfClient.fileUrl(v.sha.ifEmpty { sha }, v.samplePath(speaker), v.repo), v.sampleAsset(speaker)) },
                 tint = c.primary,
             )
             when {

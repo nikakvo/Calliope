@@ -151,6 +151,9 @@ class BenchActivity : Activity() {
             ),
         )
         intent.getStringExtra("say")?.let { text ->
+            // The numbers of the sounds, to compare with the original
+            val rules = com.nikakvo.calliope.engine.TinyText.from(this)
+            for (v in voices) if (v.tiny != null) res.put("ids_${v.key}", JSONArray(rules.of(v).encode(text, '.').map { it.ids.joinToString(" ") }))
             for (v in voices) for (s in 0 until v.numSpeakers) {
                 val buf = java.io.ByteArrayOutputStream()
                 engine.synthesize(text, v.key, SynthOptions(speaker = s)).collect { c ->
