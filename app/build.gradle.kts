@@ -33,8 +33,8 @@ android {
         applicationId = "com.nikakvo.calliope"
         minSdk = 29
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.1.0"
+        versionCode = 8
+        versionName = "1.2.0"
         // Release: arm64-v8a only; -Pcalliope.abis=x86_64 for emulator test builds
         ndk { abiFilters += (providers.gradleProperty("calliope.abis").orNull ?: "arm64-v8a").split(",") }
     }

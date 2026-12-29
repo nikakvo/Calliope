@@ -5,9 +5,10 @@
 # Calliope
 
 Calliope is an offline text-to-speech engine for Android built on [Piper](https://github.com/OHF-Voice/piper1-gpl)
-voices, with the Glas BG voices for Bulgarian. It works as the system text-to-speech engine, so book readers (Librera, Moon+ Reader and others),
-TalkBack, navigation apps and every other app that uses Android text-to-speech can speak with it. It is an
-engine, not a reader app: you keep reading in the app you like, and Calliope does the speaking.
+voices, TinyVoca voices for 40 languages and the Glas BG voices for Bulgarian. It works as the system text-to-speech
+engine, so book readers (Librera, Moon+ Reader and others), TalkBack, navigation apps and every other app that
+uses Android text-to-speech can speak with it. It is an engine, not a reader app: you keep reading in the app
+you like, and Calliope does the speaking.
 
 Calliope is named after the Greek muse whose name means "beautiful voice".
 
@@ -22,6 +23,9 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
   text-to-speech.
 - **Piper voices catalog**: every voice of [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices),
   with samples. Nothing is downloaded until you pick a voice.
+- **TinyVoca voices for 40 languages**: small models (14 to 42 MB) by many authors, trained for the languages they
+  speak, with text rules for each language in the app: numbers, dates, short forms, word stress. Many have several
+  speakers or styles.
 - **Glas BG voices for Bulgarian**: three generations by [Mony Dochev](https://huggingface.co/monydochev) with
   five or six speakers each (women and men), word stress by context
   ([bgmstress2](https://huggingface.co/monydochev/bgmstress2)) and intonation over the whole sentence.
@@ -33,7 +37,7 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
   while audio plays, and only the voices you use stay loaded. On a recent phone the first words start in
   about a tenth of a second, and reading keeps going with the screen off.
 - **Text normalization**: dates, numbers, money, units, Roman numerals and common abbreviations are written
-  out before speaking (Bulgarian and English).
+  out before speaking (Bulgarian, English and the languages of the TinyVoca voices).
 - **Pronunciation dictionary**: per language, "word -> how to say it", with JSON import and export.
 - **Voice updates**: only changed files are downloaded, and a retrained voice can be compared with the old
   one before you keep it.
@@ -60,6 +64,15 @@ Calliope is named after the Greek muse whose name means "beautiful voice".
 - The APK contains no voices. The Catalog tab lists every voice of
   [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) with search, language filter and
   samples. Downloads resume after a network loss and every file is checked against the catalog checksum.
+- The catalog has a section for each family: Mony Dochev (Glas BG), TinyVoca and Piper. Search and the language filter
+  work across all of them.
+- TinyVoca: Arabic, Belarusian, Bengali, Chinese, Danish, Dutch, English, French, German, Greek, Gujarati, Hindi,
+  Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Luganda, Malagasy, Malayalam, Manipuri, Marathi, Odia, Persian,
+  Polish, Portuguese (Brazil and Portugal), Punjabi, Russian, Sanskrit, Sindhi, Sinhala, Spanish, Swahili, Tamil, Telugu,
+  Turkish, Urdu, Uzbek and Vietnamese. Author, license and changes are on each voice card. Models that had to be converted
+  or changed for Calliope are kept in [nikakvo/calliope-voices](https://github.com/nikakvo/calliope-voices). A new version
+  of a TinyVoca voice comes with a new version of Calliope.
+- Piper voices with text rules of their own (Hebrew, Lithuanian, Sesotho, Setswana, Thai, Xhosa) get them from Calliope.
 - Glas BG (Bulgarian, in the same catalog): **Glas BG 2** ([bgmtts2](https://huggingface.co/monydochev/bgmtts2),
   32 MB, 5 speakers) starts speaking first, **Glas BG 3** ([bgmtts3](https://huggingface.co/monydochev/bgmtts3),
   35 MB, 6 speakers) also has English sounds, **Glas BG 3 Fast**
@@ -79,8 +92,9 @@ Calliope connects to two services only:
 
 - **Hugging Face** (huggingface.co): the voice catalog, voice samples, voice downloads and the voice update
   check. Downloads and update checks can be limited to Wi-Fi.
-- **GitHub API** (api.github.com): once a day it asks for the latest release of nikakvo/Calliope (a few KB,
-  also on mobile data; can be turned off in Settings). A newer version is shown as a notification and a card
+- **GitHub**: some TinyVoca voices, the Hebrew Piper voice noa and their samples are downloaded from
+  raw.githubusercontent.com when you ask for them. Once a day the GitHub API (api.github.com) is asked for the
+  latest release of nikakvo/Calliope (a few KB, also on mobile data; can be turned off in Settings). A newer version is shown as a notification and a card
   with the release notes and a link to the release page. Calliope never downloads or installs an APK itself.
 
 Nothing else. Speech never leaves your phone.
@@ -138,10 +152,10 @@ matching `piper-tts` wheel. The fastText 0.9.2 sources used for language detecti
 
 Project layout:
 
-- `engine` - libpiper and the Glas BG synthesis through JNI, voice store and import (each model is split into encoder and decoder for
+- `engine` - libpiper and the Glas BG and TinyVoca synthesis through JNI, voice store and import (each model is split into encoder and decoder for
   streaming), audio processing (silence trim, resampling, speed and pitch).
-- `text` - text cleanup, sentence splitting, language runs and detection, normalization, user dictionary, Glas BG
-  text rules (their word lists are made by `tools/glas-assets.py`).
+- `text` - text cleanup, sentence splitting, language runs and detection, normalization, user dictionary, text
+  rules of Glas BG (their word lists are made by `tools/glas-assets.py`), TinyVoca and some Piper voices.
   Plain Kotlin, unit tested.
 - `ttsservice` - the Android `TextToSpeechService`, voice selection, warm voices, catalog, downloads,
   updates, settings.
@@ -155,6 +169,7 @@ Calliope is licensed under **GPL-3.0-or-later** (see [LICENSE](LICENSE)).
 - libpiper ([OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)) and espeak-ng: GPL-3.0
 - ONNX Runtime and the fastText code: MIT
 - Glas BG text rules, word lists and synthesis code (ported), Copyright (c) 2026 Mony Dochev: MIT
+- TinyVoca text rules (ported from their authors) and their word lists: several open licenses, each listed in the app
 - fastText language model lid.176 ([fasttext.cc](https://fasttext.cc/docs/en/language-identification.html)):
   CC BY-SA 3.0, shipped unchanged as a separate asset
 - Sonic (speed and pitch) and AndroidX: Apache-2.0

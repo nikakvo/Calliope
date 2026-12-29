@@ -79,7 +79,7 @@ data class CatalogVoice(
  */
 enum class VoiceCollection(val title: String, val short: String, val about: String) {
     MONY_DOCHEV("Mony Dochev", "Glas BG", "Glas BG: voices trained specially for Bulgarian, with word stress chosen from the whole sentence."),
-    TINYVOCA("TinyVoca", "TinyVoca", "Small and fast voices, each trained for one language by its own author."),
+    TINYVOCA("TinyVoca", "TinyVoca", "Small and fast voices by many authors, trained for the languages they speak."),
     PIPER("Piper", "Piper", "The largest choice of languages. Voices of many authors, nearly all from rhasspy/piper-voices."),
 }
 

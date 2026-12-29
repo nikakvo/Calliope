@@ -322,13 +322,13 @@ fun AboutScreen(core: CalliopeCore, nav: Nav) {
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Calliope $version", color = c.name, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-                    Secondary("Offline text-to-speech engine for Piper voices.")
+                    Secondary("Offline text-to-speech engine for Piper, TinyVoca and Glas BG voices.")
                 }
             }
             Secondary(
                 "GPL-3.0-or-later. Built on Piper (libpiper), espeak-ng, ONNX Runtime and fastText. " +
                     "Each voice has its own license (see the voice's model card). Calliope connects only to Hugging Face " +
-                    "(voice catalog and downloads) and the GitHub API (new app releases).",
+                    "(voice catalog and downloads) and GitHub (some of the voices, new app releases).",
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Developed by Tears Burn - ", color = c.text, fontSize = 14.sp)

@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- Network: only the voice catalog, samples and voice downloads from Hugging Face. No analytics. -->
+    <!-- Network: only the voice catalog, samples and voice downloads from Hugging Face and GitHub, and the check for new app releases. No analytics. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Downloads continue when the app is closed: user-initiated data transfer jobs (Android 14+) -->
