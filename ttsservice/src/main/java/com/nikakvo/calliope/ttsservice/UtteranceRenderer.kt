@@ -73,7 +73,7 @@ class RenderStats {
  * utterance) and stops at once when it is cancelled.
  */
 @androidx.media3.common.util.UnstableApi
-class UtteranceRenderer(private val core: CalliopeCore) {
+class UtteranceRenderer(private val core: CalliopeCore, private val recordSpeed: Boolean = true) {
 
     fun plan(text: CharSequence, main: VoiceInfo): UtterancePlan {
         val t0 = System.nanoTime()
@@ -194,7 +194,7 @@ class UtteranceRenderer(private val core: CalliopeCore) {
             }
             // Speed of this voice on this phone (pieces of at least 0.3 s of audio)
             val pieceAudioMs = pieceSamples * 1000.0 / voice.sampleRate
-            core.speeds.record(voice.key, if (pieceAudioMs >= 300) pieceEngineMs / pieceAudioMs else null, firstChunk)
+            if (recordSpeed) core.speeds.record(voice.key, if (pieceAudioMs >= 300) pieceEngineMs / pieceAudioMs else null, firstChunk)
             // Return this piece's synthesis buffers before the next piece (lower peak memory)
             if (core.engineConfigPurge()) {
                 val t = System.nanoTime(); engine.purge(); stats?.let { it.purgeMs += (System.nanoTime() - t) / 1e6 }

@@ -110,7 +110,8 @@ class BenchActivity : Activity() {
         core.engine()
         val main = intent.getStringExtra("voices")?.let { k -> core.installed().first { it.key == k } } ?: core.voiceForLanguage("bg")!!
         core.languageId.ensureLoaded()
-        val renderer = com.nikakvo.calliope.ttsservice.UtteranceRenderer(core)
+        // Behind the lock screen only the little cores work: not the speed of the voice in real use
+        val renderer = com.nikakvo.calliope.ttsservice.UtteranceRenderer(core, recordSpeed = false)
         val plan = renderer.plan(text, main)
         res.put("rate", plan.outRate).put("pieces", JSONArray(plan.pieces.map { "${it.voice.key}: ${it.piece.text}" }))
         val buf = java.io.ByteArrayOutputStream()
