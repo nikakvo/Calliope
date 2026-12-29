@@ -21,6 +21,9 @@ data class TinyEntry(
     /** Path of a sample in the repo for every speaker. */
     val samples: List<String> = emptyList(),
 ) : OwnVersion {
+    /** A Piper voice that runs on the TinyVoca engine, because it needs our text rules (Hebrew). Listed with the Piper voices. */
+    val piper: Boolean get() = model.front == "he"
+
     fun toJson(): JSONObject = JSONObject().put("model", model.toJson()).put("license", license).put("credit", credit)
         .put("note", note).put("sig", sig).put("date", date).put("samples", JSONArray(samples))
 
@@ -36,6 +39,7 @@ data class TinyEntry(
  * The TinyVoca voices: one small model per language, each from its own maker. A
  * model only works with the text rules and the sound list it was trained with, and those are part
  * of the app. So the list (tiny/voices.json) and its commits are fixed; new ones come with a new Calliope.
+ * One entry is a Piper voice ([TinyEntry.piper]) and is shown in the Piper section.
  */
 object TinyCatalog {
     fun parse(json: String): List<CatalogVoice> {
@@ -67,7 +71,7 @@ object TinyCatalog {
 
     /** Card of a voice in the style of Piper's MODEL_CARD. */
     fun card(e: TinyEntry, repo: String): String =
-        "# TinyVoca ${e.model.languageName}\n\n* Language: ${e.model.languageCode}\n* Speakers: ${e.model.speakers.size}\n* License: ${e.license}\n" +
-            "* Credits: ${e.credit}" + (if (e.model.front == "he") "" else "; based on tiny-voca by Muhammed Nazeem") + "\n" + (if (e.note.isEmpty()) "" else "* Note: ${e.note}\n") +
+        "# ${if (e.piper) "Piper" else "TinyVoca"} ${e.model.languageName}\n\n* Language: ${e.model.languageCode}\n* Speakers: ${e.model.speakers.size}\n* License: ${e.license}\n" +
+            "* Credits: ${e.credit}" + (if (e.piper) "" else "; based on tiny-voca by Muhammed Nazeem") + "\n" + (if (e.note.isEmpty()) "" else "* Note: ${e.note}\n") +
             "* Source: ${HfClient.repoUrl(repo)}\n"
 }

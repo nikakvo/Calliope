@@ -17,7 +17,10 @@ class TinyCatalogTest {
     @Test fun shippedListIsComplete() {
         assertEquals(voices.size, voices.map { it.key }.toSet().size)
         for (v in voices) {
-            assertTrue(v.key, Regex("[a-z]{2,3}_[A-Z]{2}-tinyvoca(_[a-z0-9]+)?-(medium|high)").matches(v.key))
+            // The TinyVoca section holds only TinyVoca voices
+            val piper = v.collection == VoiceCollection.PIPER
+            assertEquals(piper, v.key == "he_IL-noa-medium")
+            assertTrue(v.key, piper || v.collection == VoiceCollection.TINYVOCA && Regex("[a-z]{2,3}_[A-Z]{2}-tinyvoca(_[a-z0-9]+)?-(medium|high)").matches(v.key))
             assertTrue(v.tiny!!.model.front in TinyFrontend.IDS)
             assertTrue(Regex("[0-9a-f]{40}").matches(v.sha) && v.files.all { Regex("[0-9a-f]{64}").matches(it.oid) })
             assertTrue(v.totalBytes > 12_000_000 && v.tiny!!.date > 0)
@@ -70,6 +73,7 @@ class TinyCatalogTest {
         val u = c.diff(have.copy(modelMd5 = "old", modelDate = 1))
         assertEquals(UpdateKind.MODEL, u.kind)
         assertEquals(v.files, u.files)
-        assertEquals(42, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals(41, c.languages(emptySet(), "", VoiceCollection.TINYVOCA).size)
+        assertEquals("he_IL-noa-medium", c.languages(emptySet(), "", VoiceCollection.PIPER).single().voices.single().key)
     }
 }

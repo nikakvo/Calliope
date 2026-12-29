@@ -65,7 +65,7 @@ data class CatalogVoice(
     /** Download size of the voice (model + config + card). */
     val totalBytes: Long get() = files.sumOf { it.size }
 
-    val collection: VoiceCollection get() = if (glas != null) VoiceCollection.MONY_DOCHEV else if (tiny != null) VoiceCollection.TINYVOCA else VoiceCollection.PIPER
+    val collection: VoiceCollection get() = if (glas != null) VoiceCollection.MONY_DOCHEV else if (tiny?.piper == false) VoiceCollection.TINYVOCA else VoiceCollection.PIPER
 
     fun samplePath(speaker: Int): String = if (glas != null) sample else if (tiny != null) tiny.samples[speaker] else "$dir/samples/speaker_$speaker.mp3"
 
@@ -80,7 +80,7 @@ data class CatalogVoice(
 enum class VoiceCollection(val title: String, val short: String, val about: String) {
     MONY_DOCHEV("Mony Dochev", "Glas BG", "Glas BG: voices trained specially for Bulgarian, with word stress chosen from the whole sentence."),
     TINYVOCA("TinyVoca", "TinyVoca", "Small and fast voices, each trained for one language by its own author."),
-    PIPER("Piper", "Piper", "The largest choice of languages. Voices of many authors, from rhasspy/piper-voices."),
+    PIPER("Piper", "Piper", "The largest choice of languages. Voices of many authors, nearly all from rhasspy/piper-voices."),
 }
 
 /** All voices of one language family, as shown in the catalog. */
