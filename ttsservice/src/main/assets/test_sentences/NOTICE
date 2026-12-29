@@ -4,6 +4,7 @@ Most are the first sentences of the Wikipedia article about the rainbow in each 
 text under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), authors: Wikipedia contributors.
 uz.txt is not from there: it is taken from https://uz.wikipedia.org/wiki/Kamalak (same license, first sentence shortened).
 Neither is lg.txt: it is taken from https://lg.wikipedia.org/wiki/Kampala (same license, one spelling corrected).
+mg.txt is taken from https://mg.wikipedia.org/wiki/Avana (same license, shortened, spelling corrected).
 or.txt, pa.txt, sa.txt, sd.txt and mni.txt are sentences of the speech corpus Rasa by AI4Bharat, https://huggingface.co/datasets/ai4bharat/Rasa,
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as shown on the page of tiny-voca-indic-30m.
 The repository states no license of its own; an older subset of the same files ships in

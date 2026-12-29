@@ -81,6 +81,7 @@ private val components = listOf(
     Component("German Wiktionary and WikiPron", "Pronunciation of 700 000 German words, made into a compact list", "CC-BY-SA-4.0", "https://de.wiktionary.org"),
     Component("GrammarDB 1.0.1", "Belarusian word forms with stress, made into a compact list; by Aleś Bułojčyk and contributors", "CC-BY-SA-4.0", "https://github.com/Belarus/GrammarDB"),
     Component("SmallBE TTS", "Belarusian TinyVoca voice, downloaded by you from its maker archivartaunik", "MIT", "https://huggingface.co/archivartaunik/SmallBE_TTS"),
+    Component("mg-voca", "Malagasy text rules, ported to Kotlin with changes, and the TinyVoca voices, downloaded by you from their maker darioooooo0o; trained on the Afrivoice Malagasy dataset by Digital Umuganda (CC BY 4.0)", "Apache-2.0", "https://huggingface.co/darioooooo0o/malagasy-tts-mgvoca"),
     Component("CATT", "Vowel marks of the Arabic TinyVoca voice, downloaded with it; by Abjad AI, exported to ONNX", "Apache-2.0", "https://github.com/abjadai/catt"),
     Component("persian-g2p-tiny", "Readings of the Persian TinyVoca voice, downloaded with it; by mehdi-hf, exported to ONNX", "MIT", "https://huggingface.co/mehdi-hf/persian-g2p-tiny"),
     Component("wymowa", "Polish text rules and word lists of the TinyVoca voice, ported to Kotlin with changes: slyszeglosy by Damian Trojnar, " +

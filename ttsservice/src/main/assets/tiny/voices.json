@@ -1854,5 +1854,35 @@
     "id": 39
    }
   ]
+ },
+ {
+  "key": "mg_MG-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "mg",
+  "language": "mg_MG",
+  "native": "Malagasy",
+  "english": "Malagasy",
+  "country": "Madagascar",
+  "repo": "darioooooo0o/malagasy-tts-mgvoca",
+  "sha": "9474e447c0a9b63b44fea19e833f2999038738bf",
+  "path": "onnx/mgvoca.onnx",
+  "size": 21356577,
+  "sha256": "9afe452f6f558a6defd92f405054436f698d99ef7a759853f56e9985004a5af0",
+  "date": "2026-11-21T18:20:11.000Z",
+  "license": "Apache-2.0",
+  "credit": "mg-voca by darioooooo0o, from tiny-voca by Muhammed Nazeem (Apache-2.0), trained on the Afrivoice Malagasy dataset by Digital Umuganda (CC BY 4.0)",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gain": 1.1,
+    "sample": "audio/01_F.wav"
+   },
+   {
+    "name": "Man",
+    "gain": 1.4,
+    "sample": "audio/01_M.wav"
+   }
+  ]
  }
 ]

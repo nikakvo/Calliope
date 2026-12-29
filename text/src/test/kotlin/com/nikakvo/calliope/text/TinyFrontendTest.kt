@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -49,7 +49,7 @@ class TinyFrontendTest {
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
-            if (id != "en" && id !in setOf("de", "zh", "ar", "id", "lg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
+            if (id != "en" && id !in setOf("de", "zh", "ar", "id", "lg", "mg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -149,7 +149,7 @@ class TinyFrontendTest {
         for (id in ids - "sw") { // its maker does not publish his rules, see swahili()
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
-            val answers = if (id in setOf("de", "ru", "en", "id", "te", "pt", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
+            val answers = if (id in setOf("de", "ru", "en", "id", "te", "pt", "zh", "mg")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
             var asked = ""
             val models = if (File(ref, "$file.logits.tsv").isFile) rows("logits").associate { (it[0] to it[1]) to it[2] } else emptyMap()
             val data = Files { m, ids ->
@@ -182,6 +182,7 @@ class TinyFrontendTest {
                 // Dates, times, money, units, letters of other scripts, vowel marks of the writer; "aː aː" and "a n aː" in words like "هدًى"
                 "ar" -> ArabicNormalizer.normalize(text) != ArabicNormalizer.original(text) || Regex("[\u064B-\u0652\u0670]").containsMatchIn(text) ||
                     Regex(" 44 44 | 41 23 44 ").containsMatchIn(" $answer ")
+                "mg" -> MalagasyNormalizer.improved(text) != text
                 "be" -> answer == "-" || BelarusianNormalizer.normalize(text) != BelarusianNormalizer.original(text)
                 // Units, short forms, feminine ordinals and more; sounds without a symbol, a geminate made of a sound and its mark
                 "it" -> " 4 " in " $answer " || ItalianNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
@@ -208,6 +209,16 @@ class TinyFrontendTest {
         }
         File(ref, "diff.txt").writeText(report.toString())
         assertEquals("see diff.txt", 0, bad)
+    }
+
+    @Test fun malagasy() {
+        fun n(s: String) = MalagasyNormalizer.normalize(s)
+        assertEquals("roapolo sy arivo ariary, telo no", n("Ar 1,020, 3 no"))
+        assertEquals("sivy amby sivifolo amby sivinjato", n("999"))
+        assertEquals("valo ora, roa faingo dimy isan-jato, telo kilometatra toradroa", n("8h00, 2,5 %, 3 km²"))
+        assertEquals("sivy ambin'ny folo faingo sivy aotra eoro, dimy dolara, dimy amby roapolo degre", n("19,90 €, $5, 25 °C"))
+        val t = TinyFrontend.of("mg", anySound, assets)!!.encode("Misaotra tànana", '.').single()
+        assertEquals("0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0", t.stress.joinToString(" "))
     }
 
     @Test fun portuguese() {

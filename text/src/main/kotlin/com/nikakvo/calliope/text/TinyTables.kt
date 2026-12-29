@@ -208,4 +208,10 @@ val it = TinySymbols(
         "ɪ=i ʊ=u ss=sː ɾ=r g=ɡ ɑ=a eɪ=e,i ɛɪ=ɛ,i aɪ=a,i oɪ=o,i ɔɪ=ɔ,i uɪ=u,i aʊ=a,u eʊ=e,u ɛʊ=ɛ,u",
         "arch art avv cap dott dr ecc geom ing nr pag prof sig sigg tel vol",
     )
+    val mg = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … b d f g h j k l m n ñ p r s t v z c q w x a e i y o ô u",
+        "a e i y o ô u",
+        "",
+        "",
+    )
 }
