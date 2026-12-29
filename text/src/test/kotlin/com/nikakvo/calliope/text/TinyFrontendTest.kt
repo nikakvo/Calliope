@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "be", "da", "el", "en", "es", "fa", "fr", "hi", "id", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("ar", "be", "da", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -183,6 +183,8 @@ class TinyFrontendTest {
                 "ar" -> ArabicNormalizer.normalize(text) != ArabicNormalizer.original(text) || Regex("[\u064B-\u0652\u0670]").containsMatchIn(text) ||
                     Regex(" 44 44 | 41 23 44 ").containsMatchIn(" $answer ")
                 "be" -> answer == "-" || BelarusianNormalizer.normalize(text) != BelarusianNormalizer.original(text)
+                // Units, short forms, feminine ordinals and more; sounds without a symbol, a geminate made of a sound and its mark
+                "it" -> " 4 " in " $answer " || ItalianNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "kk" -> KazakhNormalizer.normalize(text) != KazakhNormalizer.original(text)
                 "id" -> indonesian.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
                 "da" -> Regex("[^\\s/]/").containsMatchIn(text) || DanishNormalizer.improved(text) != java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC)
@@ -254,6 +256,18 @@ class TinyFrontendTest {
         assertEquals(listOf("Toget kører kl. 14.30 fra spor 3.", "Husk f.eks. Jensen og ca. 5 æbler."), SentenceSplitter().split("Toget kører kl. 14.30 fra spor 3. Husk f.eks. Jensen og ca. 5 æbler."))
     }
 
+    @Test fun italian() {
+        val n = ItalianNormalizer::normalize
+        assertEquals("Il primo gennaio duemilaventisei alle quattordici e trenta costa diciannove euro e novanta", n("Il 1 gennaio 2026 alle 14:30 costa 19,90 €"))
+        assertEquals("un chilometro, una mela, uno zaino, un libro, tre metri quadrati, un milione", n("1 km, 1 mela, 1 zaino, 1 libro, 3 m², 1 milione"))
+        assertEquals("la seconda guerra mondiale, Elisabetta seconda, Luigi XIV, il XX secolo", n("la II guerra mondiale, Elisabetta II, Luigi XIV, il XX secolo"))
+        assertEquals("tre virgola cinque milioni di euro, duemila euro, U.S.A., Sciumen, nel duemilanove ha vinto, trentaduemila abitanti", n("3,5 mln €, EUR 2000, U.S.A., Šumen, nel 2009 ha vinto, 32 000 abitanti"))
+        assertEquals("nel trecentoventinove avanti Cristo la signora Rossi, San Pietro e Santa Maria", n("nel 329 a.C. la Sig.ra Rossi, S. Pietro e S. Maria"))
+        val f = TinyFrontend.of("it", { _, _ -> "p_ˈa_l_l_a k_ˈaː_ss_a h_ˈæ_ɹ_i" }, assets)!!
+        assertEquals("<bos> p a lː a <sp> k a sː a <sp> ɛ r i . <eos>", names(f, "x").single())
+        assertEquals(listOf("Il sig. Rossi, pag. 23, è qui.", "Poi esce."), SentenceSplitter().split("Il sig. Rossi, pag. 23, è qui. Poi esce."))
+    }
+
     @Test fun kazakh() {
         val n = KazakhNormalizer::normalize
         assertEquals("екі мың жиырма екінші жылы, жиырма бірінші ғасыр, он тоғызыншы ғасырда", n("2022 жылы, 21-ғасыр, XIX ғасырда"))
@@ -323,6 +337,11 @@ class TinyFrontendTest {
         val file = System.getenv("TINY_READ")?.let(::File)
         assumeTrue(file != null && file.isFile)
         val lines = file!!.readLines().filter { it.isNotBlank() }
+        if (file.name.startsWith("it")) {
+            File(file.path + ".original").writeText(lines.joinToString("\n") { ItalianNormalizer.original(it) })
+            File(file.path + ".out").writeText(lines.joinToString("\n") { ItalianNormalizer.normalize(it) })
+            return
+        }
         if (file.name.startsWith("kk")) {
             File(file.path + ".original").writeText(lines.joinToString("\n") { KazakhNormalizer.original(it) })
             File(file.path + ".out").writeText(lines.joinToString("\n") { KazakhNormalizer.normalize(it) })

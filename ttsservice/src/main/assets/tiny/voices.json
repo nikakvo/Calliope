@@ -1033,5 +1033,95 @@
     "sample": "samples/sample_knihi.wav"
    }
   ]
+ },
+ {
+  "key": "it_IT-tinyvoca-medium",
+  "name": "TinyVoca",
+  "front": "it",
+  "language": "it_IT",
+  "native": "Italiano",
+  "english": "Italian",
+  "country": "Italy",
+  "repo": "github:nikakvo/calliope-voices",
+  "sha": "4f34ef92971979885a41449ee3e189a7944af574",
+  "path": "it/model.onnx",
+  "size": 27982966,
+  "sha256": "d82902725238285f07f80621b0904c6df4e904a1a6f0375c919275ee985356b7",
+  "date": "2026-12-29T09:28:08.000Z",
+  "license": "Apache-2.0",
+  "credit": "carbogninalberto (tiny-voca-it 0.3.0), changed: every feeling is a voice of its own; trained on CML-TTS (CC BY 4.0) and synthetic speech",
+  "note": "Tell your listeners that the voices are synthetic.",
+  "speakers": [
+   {
+    "name": "Chiara",
+    "gain": 1.4,
+    "sample": "it/samples/chiara.wav"
+   },
+   {
+    "name": "Chiara, happy",
+    "gain": 2.5,
+    "sample": "it/samples/chiara-joy.wav"
+   },
+   {
+    "name": "Chiara, sad",
+    "gain": 1.6,
+    "sample": "it/samples/chiara-sadness.wav"
+   },
+   {
+    "name": "Chiara, angry",
+    "gain": 2.9,
+    "sample": "it/samples/chiara-anger.wav"
+   },
+   {
+    "name": "Chiara, afraid",
+    "gain": 1.9,
+    "sample": "it/samples/chiara-fear.wav"
+   },
+   {
+    "name": "Chiara, surprised",
+    "gain": 1.8,
+    "sample": "it/samples/chiara-surprise.wav"
+   },
+   {
+    "name": "Chiara, disgusted",
+    "gain": 1.8,
+    "sample": "it/samples/chiara-disgust.wav"
+   },
+   {
+    "name": "Lorenzo",
+    "gain": 1.6,
+    "sample": "it/samples/lorenzo.wav"
+   },
+   {
+    "name": "Lorenzo, happy",
+    "gain": 1.8,
+    "sample": "it/samples/lorenzo-joy.wav"
+   },
+   {
+    "name": "Lorenzo, sad",
+    "gain": 1.6,
+    "sample": "it/samples/lorenzo-sadness.wav"
+   },
+   {
+    "name": "Lorenzo, angry",
+    "gain": 2.3,
+    "sample": "it/samples/lorenzo-anger.wav"
+   },
+   {
+    "name": "Lorenzo, afraid",
+    "gain": 1.6,
+    "sample": "it/samples/lorenzo-fear.wav"
+   },
+   {
+    "name": "Lorenzo, surprised",
+    "gain": 1.5,
+    "sample": "it/samples/lorenzo-surprise.wav"
+   },
+   {
+    "name": "Lorenzo, disgusted",
+    "gain": 1.7,
+    "sample": "it/samples/lorenzo-disgust.wav"
+   }
+  ]
  }
 ]

@@ -194,4 +194,11 @@ internal object TinyTables {
         "",
         "",
     )
+val it = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ f v s z ʃ ts dz tʃ dʒ m n ɲ ŋ l ʎ r j w pː bː tː dː kː ɡː fː vː sː tsː dzː tʃː dʒː mː " +
+        "nː ɲː lː rː a e ɛ i o ɔ u",
+        "a e ɛ i o ɔ u",
+        "ɪ=i ʊ=u ss=sː ɾ=r g=ɡ ɑ=a eɪ=e,i ɛɪ=ɛ,i aɪ=a,i oɪ=o,i ɔɪ=ɔ,i uɪ=u,i aʊ=a,u eʊ=e,u ɛʊ=ɛ,u",
+        "arch art avv cap dott dr ecc geom ing nr pag prof sig sigg tel vol",
+    )
 }
