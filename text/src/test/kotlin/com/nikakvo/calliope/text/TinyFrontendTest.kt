@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("da", "el", "en", "es", "fa", "fr", "hi", "id", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "te", "tr", "ur", "uz", "zh")
+    private val ids = listOf("da", "el", "en", "es", "fa", "fr", "hi", "id", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -49,7 +49,7 @@ class TinyFrontendTest {
             assertTrue(parts.size >= 4)
             assertEquals(1000, parts.sumOf { p -> p.chars.count { it == 'a'.code } })
             for (p in parts) assertTrue(p.ids.size <= f.maxTokens + 2)
-            if (id != "en" && id != "zh" && id != "id") assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
+            if (id != "en" && id !in setOf("zh", "id", "lg", "sw")) assertEquals(if (id == "te") 5 else 4, f.encode("a".repeat(1000), '.').size)
         }
     }
 
@@ -146,7 +146,7 @@ class TinyFrontendTest {
         assumeTrue(ref != null && ref.isDirectory)
         val report = StringBuilder()
         var bad = 0
-        for (id in ids) {
+        for (id in ids - "sw") { // its maker does not publish his rules, see swahili()
             val file = when (id) { "fr" -> "fr2"; "pt-br" -> "ptbr2"; else -> id }
             fun rows(kind: String) = File(ref, "$file.$kind.tsv").readLines().filter { it.isNotEmpty() }.map { it.split('\t') }
             val answers = if (id in setOf("ru", "en", "id", "te", "pt", "zh")) emptyMap() else rows("espeak").associate { (it[0] to it[1]) to it[2] }
@@ -232,6 +232,48 @@ class TinyFrontendTest {
         assertEquals("nst:h nst:u nst:n", TinyDanish.sampa("\"hun")[0].joinToString(" ") { it.first })
         assertEquals("nst:h nst:u nst:n\u02C0", TinyDanish.sampa("\"hun?")[0].joinToString(" ") { it.first })
         assertEquals(listOf("Toget kører kl. 14.30 fra spor 3.", "Husk f.eks. Jensen og ca. 5 æbler."), SentenceSplitter().split("Toget kører kl. 14.30 fra spor 3. Husk f.eks. Jensen og ca. 5 æbler."))
+    }
+
+    @Test fun swahili() {
+        val n = SwahiliNormalizer::normalize
+        assertEquals("elfu moja na mia tano, elfu mbili na ishirini na mbili", n("1500, 2022"))
+        assertEquals("elfu ishirini na nne na nane, laki tatu na elfu hamsini na tano", n("24,008, 355,000"))
+        assertEquals("elfu moja mia tisa sitini na tatu, milioni moja", n("1963, 1,000,000"))
+        assertEquals("kumi na tisa Novemba elfu mbili na ishirini na sita saa nne na nusu", n("19/11/2026 10:30"))
+        assertEquals("saa mbili asubuhi, saa saba na robo", n("saa 2:00 asubuhi, 13:15"))
+        assertEquals("shilingi milioni tano, dola bilioni mbili nukta tano, shilingi mia tano", n("Sh5 milioni, $2.5 bilioni, 500/="))
+        assertEquals("asilimia hamsini, kilomita tano, kilomita kumi, moja hadi tatu", n("50%, 5 km, km 10, 1-3"))
+        assertEquals("Karne ya kwanza, Daktari Juma wa si si emu na UKIMWI, na kadhalika.", n("Karne ya 1, Dkt. Juma wa CCM na UKIMWI, n.k."))
+        assertEquals("Yohane Paulo wa pili, Gregori wa kumi na nne, kilomita za mraba tano, efu si.", n("Yohane Paulo II, Gregori XIV, km² 5, F.C."))
+        // The examples of the maker (cases.json)
+        val f = TinyFrontend.of("sw", anySound, assets)!!
+        for ((text, ids, stress) in listOf(
+            Triple("Habari za asubuhi!", "1 31 44 18 44 41 48 3 28 44 3 44 27 57 18 57 31 48 8 2", "0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0"),
+            Triple("Karibu Kenya.", "1 21 44 41 48 18 57 3 21 50 33 37 44 6 2", "0 0 0 0 1 0 0 0 0 1 0 0 0 0 0"),
+            Triple("Leo ni Jumatatu, tarehe kumi na tisa Novemba.",
+                "1 35 50 54 3 33 48 3 40 57 32 44 19 44 19 57 5 19 44 41 50 31 50 3 21 57 32 48 3 33 44 3 19 48 27 44 3 33 54 24 50 32 18 44 6 2",
+                "0 0 1 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0"),
+            Triple("Bei ya unga ni shilingi 1,500.",
+                "1 18 50 48 3 37 44 3 57 34 22 44 3 33 48 3 29 48 35 48 34 22 48 3 50 35 23 57 3 32 54 40 44 3 33 44 3 32 48 44 3 19 44 33 54 6 2",
+                "0 0 1 0 0 0 1 0 1 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 1 0 0 1 0 0 0 1 0 0 0 0"),
+        )) {
+            val t = f.encode(text, '.').single()
+            assertEquals(ids, t.ids.joinToString(" "))
+            assertEquals(stress, t.stress.joinToString(" "))
+        }
+        assertEquals(listOf("<bos> ŋ ɔ m b ɛ <sp> θ ɛ l ɛ θ i n i . <eos>"), names(f, "Ng'ombe thelethini"))
+    }
+
+    /** What the rules without an original to compare with make of real text, to read by eye: TINY_READ=file. */
+    @Test fun readByEye() {
+        val file = System.getenv("TINY_READ")?.let(::File)
+        assumeTrue(file != null && file.isFile)
+        val lines = file!!.readLines().filter { it.isNotBlank() }
+        File(file.path + ".out").writeText(lines.joinToString("\n") { SwahiliNormalizer.normalize(it) })
+        val f = TinyFrontend.of("sw", anySound, assets)!!
+        File(file.path + ".tokens").writeText(lines.joinToString("\n") { x ->
+            f.encode(x, '.').firstOrNull()?.let { t -> "$x\t${t.ids.joinToString(" ")}\t${t.stress.joinToString(" ")}" } ?: "$x\t-"
+        })
     }
 
     @Test fun indonesian() {

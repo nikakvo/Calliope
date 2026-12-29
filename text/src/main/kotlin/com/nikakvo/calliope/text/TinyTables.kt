@@ -158,4 +158,19 @@ internal object TinyTables {
         "",
         "",
     )
+    val lg = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ f v θ ð s z ʃ ʒ h m n ŋ l ɹ j w tʃ dʒ ɾ ʔ ə ɐ ɚ ᵻ ɪ i iː ɛ æ ʌ ɑː ɔ ɔː ʊ uː ɜː eɪ aɪ " +
+        "ɔɪ oʊ aʊ iə oː ɑːɹ ɔːɹ oːɹ ɪɹ ɛɹ ʊɹ aɪɚ aɪə əl n̩",
+        "ə ɐ ɚ ᵻ ɪ i iː ɛ æ ʌ ɑː ɔ ɔː ʊ uː ɜː eɪ aɪ ɔɪ oʊ aʊ iə oː ɑːɹ ɔːɹ oːɹ ɪɹ ɛɹ ʊɹ aɪɚ aɪə əl n̩",
+        "r=ɹ ɻ=ɹ ʁ=ɹ x=k ç=h ɬ=l ɫ=l ɲ=n,j ts=t,s dz=d,z β=v ɣ=ɡ ʎ=l,j a=æ aː=ɑː ɑ=ɑː ɒ=ɑː ɑ̃=ɑː ɔ̃=ɔː ɛ̃=æ e=eɪ eː=eɪ o=oʊ u=uː y=uː yː=uː ø=ɜː øː=ɜː œ=ɜː " +
+        "ɜ=ɜː ɛː=ɛ ɪː=ɪ əʊ=oʊ eə=ɛɹ ɪə=iə ʊə=ʊɹ aʊɚ=aʊ,ɚ l̩=əl m̩=ə,m",
+        "dr etc jr mr mrs ms prof sr st vs",
+    )
+    val sw = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … p b t d k ɡ f v θ ð s z ʃ ʒ h m n ŋ l ɹ j w tʃ dʒ ɾ ʔ ə ɐ ɚ ᵻ ɪ i iː ɛ æ ʌ ɑː ɔ ɔː ʊ uː ɜː eɪ aɪ " +
+        "ɔɪ oʊ aʊ iə oː ɑːɹ ɔːɹ oːɹ ɪɹ ɛɹ ʊɹ aɪɚ aɪə əl n̩",
+        "ɐ ɛ i ɔ uː",
+        "",
+        "",
+    )
 }
