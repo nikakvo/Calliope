@@ -1999,5 +1999,49 @@
     "sha256": "11623d2dfa752dbe8a6b1859d8e22a453d2511f85c19cf0ee56c1533d7bab02a"
    }
   ]
+ },
+ {
+  "key": "no_NO-canora-high",
+  "name": "Canora",
+  "front": "canora-no",
+  "language": "no_NO",
+  "native": "Norsk",
+  "english": "Norwegian",
+  "country": "Norway",
+  "repo": "empiriolabsai/canora-norwegian",
+  "sha": "1beb26bfd5ed3669614e02c874ac1d5209225490",
+  "path": "onnx/model_quantized.onnx",
+  "size": 114660750,
+  "sha256": "2e3b14ecd6e6919ef95f6b20324cdf0610ebaadad5838a01f108f47e5e8f731d",
+  "date": "2026-11-25T04:53:21.000Z",
+  "license": "Apache-2.0",
+  "credit": "EmpirioLabs.ai",
+  "note": "",
+  "speakers": [
+   {
+    "name": "Ingrid",
+    "gain": -1.2,
+    "sample": "samples/ingrid_01.wav"
+   },
+   {
+    "name": "Lars",
+    "gain": -1.7,
+    "sample": "samples/lars_01.wav"
+   }
+  ],
+  "extra": [
+   {
+    "path": "voices/ingrid.bin",
+    "size": 522240,
+    "sha256": "958604037ab55a023be954f40d11a214cad227fa52342309da9632f61eb554c5",
+    "as": "style-0.bin"
+   },
+   {
+    "path": "voices/lars.bin",
+    "size": 522240,
+    "sha256": "0c178596a1412713f012d663a11ac8359d8c80975268682dc4b0b1210a5362b6",
+    "as": "style-1.bin"
+   }
+  ]
  }
 ]

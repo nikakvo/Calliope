@@ -161,6 +161,8 @@ class SentenceSplitter(private val maxChars: Int = 300) {
             "sig", "sigg", "dott", "ing", "avv", "geom", "mons", "cfr", "sig.ra", "dott.ssa", "prof.ssa", "pagg", "p.es",
             // Indonesian, those that no other language ends a sentence with
             "jl", "jln", "gg", "tgl", "pkl", "telp", "tlp", "drg", "drs", "hj", "tn", "ny", "sdr", "sdri", "bpk", "yth", "kab", "kec", "prov", "hlm", "s.d", "jend", "letjen", "kapt", "kav", "hub",
+            // Norwegian, those that no other language ends a sentence with
+            "jfr", "avd", "adr", "stk",
             // Finnish, those that no other language ends a sentence with
             "esim", "vrt", "toht", "engl", "ruots", "nro",
             // German, those that no other language ends a sentence with

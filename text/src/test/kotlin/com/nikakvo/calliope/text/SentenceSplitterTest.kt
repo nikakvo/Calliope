@@ -35,6 +35,12 @@ class SentenceSplitterTest {
         assertEquals(2, s.split("Hän tuli kotiin. Sitten satoi.").size)
     }
 
+    @Test fun norwegianShortFormsDoNotSplit() {
+        for (one in listOf("Den 12. mars 2025 kl. 14.30 kom 5 stk. til avd. Bergen, jfr. Oslo.", "Han kom på 3. plass, dvs. nr. 3, bl.a. i Oslo.", "Det koster ca. 250 kr. og er f.eks. rødt."))
+            assertEquals(listOf(one), s.split(one))
+        assertEquals(2, s.split("Han kom hjem. Så regnet det.").size)
+    }
+
     @Test fun marksOfOtherScripts() {
         assertEquals(listOf("यह पहला वाक्य है।", "यह दूसरा वाक्य है।"), s.split("यह पहला वाक्य है।यह दूसरा वाक्य है।"))
         assertEquals(listOf("یہ پہلا جملہ ہے۔", "کیا یہ تیسرا ہے؟"), s.split("یہ پہلا جملہ ہے۔ کیا یہ تیسرا ہے؟"))

@@ -9,7 +9,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
 
-/** What a catalog entry or a download of a TinyVoca voice adds to a Piper one. */
+/** What a catalog entry or a download of a TinyVoca or Canora voice adds to a Piper one. */
 data class TinyEntry(
     val model: TinyModel,
     val license: String,
@@ -23,6 +23,9 @@ data class TinyEntry(
 ) : OwnVersion {
     /** A Piper voice that runs on the TinyVoca engine, because it needs our text rules (Hebrew). Listed with the Piper voices. */
     val piper: Boolean get() = model.front == "he"
+
+    /** Family of the voice as shown to the user. */
+    val family: String get() = if (piper) "Piper" else if (model.canora) "Canora" else "TinyVoca"
 
     fun toJson(): JSONObject = JSONObject().put("model", model.toJson()).put("license", license).put("credit", credit)
         .put("note", note).put("sig", sig).put("date", date).put("samples", JSONArray(samples))
@@ -39,6 +42,7 @@ data class TinyEntry(
  * The TinyVoca voices: one small model per language, each from its own maker. A
  * model only works with the text rules and the sound list it was trained with, and those are part
  * of the app. So the list (tiny/voices.json) and its commits are fixed; new ones come with a new Calliope.
+ * The Canora voices are listed here too: same rules, another model and a style file for each speaker.
  * One entry is a Piper voice ([TinyEntry.piper]) and is shown in the Piper section.
  */
 object TinyCatalog {
@@ -54,7 +58,7 @@ object TinyCatalog {
         val license = o.getString("license")
         val model = TinyModel(o.getString("front"), code, o.getString("english"), s.mapIndexed { i, x -> TinySpeaker(x.getString("name"), x.getDouble("gain").toFloat(), x.optInt("id", i)) }, o.optInt("rate", 24000))
         val extra = o.optJSONArray("extra")?.let { a -> List(a.length()) { a.getJSONObject(it) } }.orEmpty()
-            .map { CatalogFile(it.getString("path"), it.getLong("size"), "", it.getString("sha256"), it.getString("path").substringAfterLast('/')) }
+            .map { CatalogFile(it.getString("path"), it.getLong("size"), "", it.getString("sha256"), it.optString("as").ifEmpty { it.getString("path").substringAfterLast('/') }) }
         val sig = MessageDigest.getInstance("SHA-256").digest((listOf(license, oid) + extra.map { it.oid }).joinToString("\n").toByteArray()).take(16).joinToString("") { "%02x".format(it) }
         return CatalogVoice(
             key = o.getString("key"), name = o.getString("name"), languageCode = code, family = code.substringBefore('_'), region = code.substringAfter('_'),
@@ -71,7 +75,7 @@ object TinyCatalog {
 
     /** Card of a voice in the style of Piper's MODEL_CARD. */
     fun card(e: TinyEntry, repo: String): String =
-        "# ${if (e.piper) "Piper" else "TinyVoca"} ${e.model.languageName}\n\n* Language: ${e.model.languageCode}\n* Speakers: ${e.model.speakers.size}\n* License: ${e.license}\n" +
-            "* Credits: ${e.credit}" + (if (e.piper) "" else "; based on tiny-voca by Muhammed Nazeem") + "\n" + (if (e.note.isEmpty()) "" else "* Note: ${e.note}\n") +
+        "# ${e.family} ${e.model.languageName}\n\n* Language: ${e.model.languageCode}\n* Speakers: ${e.model.speakers.size}\n* License: ${e.license}\n" +
+            "* Credits: ${e.credit}" + when (e.family) { "Piper" -> ""; "Canora" -> "; based on Kokoro-82M by hexgrad"; else -> "; based on tiny-voca by Muhammed Nazeem" } + "\n" + (if (e.note.isEmpty()) "" else "* Note: ${e.note}\n") +
             "* Source: ${HfClient.repoUrl(repo)}\n"
 }
