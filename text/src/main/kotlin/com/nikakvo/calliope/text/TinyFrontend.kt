@@ -73,8 +73,10 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         return out.mapIndexed { i, (name, level) -> name to if (i == last) level else 0 }
     }
 
-    internal class Tokens(private val table: TinySymbols) {
+    /** [offset]: added to the number of every symbol, for a model of many languages. */
+    internal class Tokens(private val table: TinySymbols, private val offset: Int = 0) {
         private val names = ArrayList<String>()
+        private val offsets = ArrayList<Int>()
         private val stress = ArrayList<Int>()
         val size get() = names.size
 
@@ -82,8 +84,9 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         fun lastIsSound() = names.isNotEmpty() && isSound(names.lastIndex)
         fun isSound(i: Int) = names[i] == UNK || table.ids.getValue(names[i]) >= table.firstSound
 
-        fun add(symbol: String, level: Int = 0) {
+        fun add(symbol: String, level: Int = 0, own: Int = offset) {
             names += symbol
+            offsets += own
             stress += level
         }
 
@@ -96,7 +99,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             val n = at.size
             val end = table.ids[EOS] ?: table.ids.getValue(BOS) // Telugu has one silence for both
             return TinyTokens(
-                LongArray(n + 2) { (if (it > n) end else table.ids.getValue(if (it == 0) BOS else names[at[it - 1]])).toLong() },
+                LongArray(n + 2) { (if (it > n) end + offset else if (it == 0) table.ids.getValue(BOS) + offset else table.ids.getValue(names[at[it - 1]]) + offsets[at[it - 1]]).toLong() },
                 LongArray(n + 2) { if (it in 1..n) stress[at[it - 1]].toLong() else 0L },
                 IntArray(n + 2) { if (it in 1..n && isSound(at[it - 1])) 'a'.code else ' '.code },
             )
@@ -123,7 +126,9 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
         }
 
         /** Front ends of this version. */
-        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "it", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+        val IDS = setOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "hi", "id", "in-bn", "in-gu", "in-kn", "in-mni", "in-mr", "in-or", "in-pa", "in-sa", "in-sd", "in-ta", "it", "kk", "lg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "zh")
+
+        private val INDIAN = IDS.filter { it.startsWith("in-") }
 
         /** The front end of [id] (as in the catalog), null for one this version does not know. */
         fun of(id: String, espeak: Espeak, data: TinyData): TinyFrontend? = when (id) {
@@ -138,6 +143,7 @@ abstract class TinyFrontend internal constructor(internal val table: TinySymbols
             "fr" -> TinyFrench(espeak)
             "hi" -> TinyHindi(espeak, data)
             "id" -> TinyIndonesian(data)
+            in INDIAN -> TinyIndic(id.substring(3), espeak, data)
             "it" -> TinyItalian(espeak)
             "kk" -> TinyKazakh()
             "lg" -> TinyLuganda()

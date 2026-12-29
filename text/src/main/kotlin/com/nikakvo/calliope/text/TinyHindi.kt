@@ -51,12 +51,12 @@ internal class TinyHindi(private val espeak: Espeak, data: TinyData) : TinyFront
     /** A consonant with its vowel ([vowel] null = the "a" nobody writes, unless [virama]), or a vowel alone. */
     private class Akshara(val consonant: String?, val vowel: List<String>?, var nasal: Int, val virama: Boolean = false)
 
-    private fun aksharas(word: String): List<Akshara> {
+    private fun aksharas(word: String, more: Map<Char, String>): List<Akshara> {
         val out = ArrayList<Akshara>()
         var i = 0
         while (i < word.length) {
             val c = word[i++]
-            val letter = CONSONANTS[c]
+            val letter = CONSONANTS[c] ?: more[c]
             val alone = VOWELS[c]
             if (letter != null) {
                 var consonant: String = letter
@@ -92,8 +92,9 @@ internal class TinyHindi(private val espeak: Espeak, data: TinyData) : TinyFront
         return out.filter { it.consonant != null || !it.vowel.isNullOrEmpty() }
     }
 
-    private fun word(word: String): List<Pair<String, Int>> {
-        val u = aksharas(word)
+    /** [more]: letters Hindi does not have. */
+    internal fun word(word: String, more: Map<Char, String> = emptyMap()): List<Pair<String, Int>> {
+        val u = aksharas(word, more)
         if (u.isEmpty()) return emptyList()
         // The unwritten "a": silent at the end of a word, and inside it between two syllables with a vowel
         val keep = BooleanArray(u.size) { u[it].consonant != null && u[it].vowel == null && !u[it].virama }

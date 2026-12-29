@@ -24,6 +24,13 @@ internal class TinySymbols(symbols: String, vowels: String, fallback: String, ab
 }
 
 internal object TinyTables {
+    /** One table for all languages of the Indic model. */
+    val indic = TinySymbols(
+        "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … k kʰ ɡ ɡʱ ŋ tʃ tʃʰ dʒ dʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t̪ t̪ʰ d̪ d̪ʱ n p pʰ b bʱ m j ɾ l ʋ ʃ ʂ s ɦ ɽ ɽʱ q x ɣ z f ʒ ə aː ɪ iː ʊ uː eː ɛː oː ɔː æ ɔ r ɭ ɻ ɠ ʄ ɗ ɓ a e o ʌ ʉ ɨ ɛ",
+        "ə aː ɪ iː ʊ uː eː ɛː oː ɔː æ ɔ a e o ʌ ʉ ɨ ɛ",
+        "i=ɪ u=ʊ ɐ=ʌ ɹ=ɾ χ=x ɕ=ʃ w=ʋ l̩=l r̩=r ɪː=iː ʐ=ʒ ð=z əː=aː ʔ= ɑ=aː ɒ=ɔ iʱ=ɪ ɜ=ə y=ɪ ɯ=ʉ ɘ=ə ɵ=o ø=e œ=ɛ ɑː=aː ʊː=uː ɛ̃=ɛ c=tʃ ɟ=dʒ θ=t̪ʰ ॹ=z",
+        "",
+    )
     val es = TinySymbols(
         "<pad> <bos> <eos> <sp> <unk> , . ? ! ; : \" ' ( ) — … ¿ ¡ p b t d k ɡ f θ s x h tʃ dʒ ts m n ɲ ŋ l ʎ ɾ r j w ð β ɣ ʝ ʃ ʒ pː a e i o u ɛ aɪ aʊ eɪ eʊ oɪ",
         "a e i o u ɛ aɪ aʊ eɪ eʊ oɪ",
