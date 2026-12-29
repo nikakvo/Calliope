@@ -27,7 +27,7 @@ data class CatalogFile(
     val name: String get() = saveAs.ifEmpty { path.substringAfterLast('/') }
 }
 
-/** A voice as listed in the repo's voices.json (nothing hard-coded), a Glas BG ([glas]) or a TinyVoca or Canora voice ([tiny]). */
+/** A voice as listed in the repo's voices.json (nothing hard-coded), a Glas BG ([glas]) or a TinyVoca voice ([tiny]). */
 data class CatalogVoice(
     val key: String,
     val name: String,
@@ -65,11 +65,7 @@ data class CatalogVoice(
     /** Download size of the voice (model + config + card). */
     val totalBytes: Long get() = files.sumOf { it.size }
 
-    val collection: VoiceCollection get() = if (glas != null) VoiceCollection.MONY_DOCHEV else when (tiny?.family) {
-        "Canora" -> VoiceCollection.CANORA
-        "TinyVoca" -> VoiceCollection.TINYVOCA
-        else -> VoiceCollection.PIPER
-    }
+    val collection: VoiceCollection get() = if (glas != null) VoiceCollection.MONY_DOCHEV else if (tiny?.piper == false) VoiceCollection.TINYVOCA else VoiceCollection.PIPER
 
     fun samplePath(speaker: Int): String = if (glas != null) sample else if (tiny != null) tiny.samples[speaker] else "$dir/samples/speaker_$speaker.mp3"
 
@@ -84,7 +80,6 @@ data class CatalogVoice(
 enum class VoiceCollection(val title: String, val short: String, val about: String) {
     MONY_DOCHEV("Mony Dochev", "Glas BG", "Glas BG: voices trained specially for Bulgarian, with word stress chosen from the whole sentence."),
     TINYVOCA("TinyVoca", "TinyVoca", "Small and fast voices by many authors, trained for the languages they speak."),
-    CANORA("Canora", "Canora", "Large voices by EmpirioLabs.ai, each trained for one language. They sound rich, but take more space and start a little later."),
     PIPER("Piper", "Piper", "The largest choice of languages. Voices of many authors, nearly all from rhasspy/piper-voices."),
 }
 

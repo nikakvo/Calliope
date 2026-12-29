@@ -183,7 +183,7 @@ fun CatalogTab(core: CalliopeCore, samples: SamplePlayer, beforeDownload: () -> 
                         CircularProgressIndicator(Modifier.size(22.dp), color = c.tabCatalog, strokeWidth = 2.5.dp)
                         Text("Loading the voice catalog...", color = c.text, fontSize = 15.sp)
                     }
-                    Secondary("The voices come from Hugging Face and GitHub: Piper (mostly rhasspy/piper-voices), Glas BG (monydochev), TinyVoca (several authors) and Canora (EmpirioLabs.ai).")
+                    Secondary("The voices come from Hugging Face and GitHub: Piper (mostly rhasspy/piper-voices), Glas BG (monydochev) and TinyVoca (several authors).")
                 }
             } else {
                 CCard(outline = c.orange.copy(alpha = 0.5f)) {

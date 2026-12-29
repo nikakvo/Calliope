@@ -11,8 +11,7 @@ object TinyNative {
         System.loadLibrary("calliope_glas")
     }
 
-    /** [styles]: the style files of a Canora voice, by speaker number; empty for the others. */
-    @JvmStatic external fun nCreate(model: String, styles: Array<String>, threads: Int, configKeys: Array<String>, configValues: Array<String>): Long
+    @JvmStatic external fun nCreate(model: String, threads: Int, configKeys: Array<String>, configValues: Array<String>): Long
 
     /** Speaks one sentence; returns the samples of every token, or null when cancelled. */
     @JvmStatic external fun nSpeak(handle: Long, ids: LongArray, stress: LongArray, speaker: Int, speed: Float, gainDb: Float): IntArray?

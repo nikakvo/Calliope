@@ -322,7 +322,7 @@ fun AboutScreen(core: CalliopeCore, nav: Nav) {
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Calliope $version", color = c.name, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-                    Secondary("Offline text-to-speech engine for Piper, TinyVoca, Canora and Glas BG voices.")
+                    Secondary("Offline text-to-speech engine for Piper, TinyVoca and Glas BG voices.")
                 }
             }
             Secondary(

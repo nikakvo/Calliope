@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TinyFrontendTest {
-    private val ids = listOf("ar", "be", "canora-no", "da", "de", "el", "en", "es", "fa", "fr", "he", "hi", "id", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
+    private val ids = listOf("ar", "be", "da", "de", "el", "en", "es", "fa", "fr", "he", "hi", "id", "it", "ja", "kk", "ko", "lg", "mg", "ml", "nl", "pl", "pt", "pt-br", "ru", "si", "sw", "te", "tr", "ur", "uz", "vi", "zh")
 
     /** Says every letter as the sound "a": enough where the sounds do not matter. */
     private val anySound = Espeak { _, t -> t.split(' ').filter { it.isNotEmpty() }.joinToString(" ") { w -> w.map { "a" }.joinToString("_") } }
@@ -85,16 +85,6 @@ class TinyFrontendTest {
         // Unknown words, very long and strange ones
         for (s in listOf("Zxqwrtk", "ab".repeat(500), "xyz".repeat(300), "x-y-z-x-y", "k", "'", "''", "a'b'c", "{", "{HH AH0 L OW1}", "{x}", "\uE000abc\uE001", "\uE003\uE100\uE003",
             "<<<>>>", "((((", "1".repeat(400), "1/".repeat(100), "€" + "9".repeat(30), "#", "@@", "www.", "a@b.c", "Ss", "k!", "1:2:3", "00:00", "31/31/31", "²", "½½")) f.encode(s, '.')
-    }
-
-    @Test fun norwegian() {
-        val n = NorwegianNormalizer::normalize
-        assertEquals("Den tolvte mars to tusen og tjuefem klokka fjorten tretti koster billetten tolv kroner og femti øre.", n("Den 12. mars 2025 kl. 14.30 koster billetten 12,50 kr."))
-        assertEquals("ett år, én dag, nitten åttisju, tre og en halv liter", n("1 år, 1 dag, 1987, 3 ½ liter"))
-        val f = TinyFrontend.of("canora-no", { _, _ -> "h_ˈʉ_s ʂ_x_(en)_b" }, assets)!!
-        assertEquals(listOf("<bos> h ˈ ɨ s <sp> ç ç b . <bos>"), names(f, "hus"))
-        // A stress mark belongs to its word: the highlight must not see a gap there
-        assertEquals(" aaaa aaa  ", f.encode("hus", '.').single().chars.joinToString("") { it.toChar().toString() })
     }
 
     @Test fun greekHundreds() {

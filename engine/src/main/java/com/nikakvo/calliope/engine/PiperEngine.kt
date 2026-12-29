@@ -70,7 +70,7 @@ class PiperEngine(
         val t0 = SystemClock.elapsedRealtime()
         val h = when {
             info.glas != null -> createGlas(info, info.glas, keys, values)
-            info.tiny != null -> TinyModel.create(info.dir, info.tiny, config.threads, keys, values)
+            info.tiny != null -> TinyModel.create(info.dir, config.threads, keys, values)
             else -> PiperNative.nCreate(
                 info.modelPath.path, info.configFile.path, espeakData.path, config.threads,
                 keys.toTypedArray(), values.toTypedArray(),

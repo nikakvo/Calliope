@@ -89,8 +89,6 @@ private val components = listOf(
         "https://www.apache.org/licenses/LICENSE-2.0"),
     Component("Glas BG (bgmtts2 0.4.9, bgmtts3 0.1.1, bgmstress2 2.1.0)", "Bulgarian text rules, word lists and synthesis code for the Glas BG voices, " +
         "ported to Kotlin and C++", "MIT", "https://huggingface.co/monydochev/bgmtts3", "Copyright (c) 2026 Mony Dochev"),
-    Component("Canora", "Norwegian text rules, ported to Kotlin, and the Canora voices, downloaded by you from their maker EmpirioLabs.ai LLC; modified versions of Kokoro-82M by hexgrad",
-        "Apache-2.0", "https://huggingface.co/empiriolabsai"),
     Component("TinyVoca", "Text rules of the TinyVoca voices, ported to Kotlin with changes: tiny-voca by Muhammed Nazeem and its versions for " +
         "English (dizione), Spanish (marcosmaceo), French (DanielSuncost), Dutch (tetsuo), Brazilian Portuguese (tiny-voca-ptbr-kokoro, Copyright 2026 Aleph Santos), " +
         "Russian (egnch), Sinhala (Emindu), Turkish (oddadmix), Chinese (qora-voca-zh, Copyright 2026 ValueMoonLab) Greek (tiny-voca-gr by Konstantinos Perifanos), Hindi and ten other Indian languages (tiny-voca-hindi and tiny-voca-indic-30m by RL10x), Malayalam (malayalam-tiny-voca by AslamSDM), Arabic (tiny-voca-arabic by oddadmix), Danish (tiny-voca-da by gowombat, with the NST lexicon of Språkbanken, CC0-1.0), Indonesian (tiny-voca-id, Copyright 2026 the tiny-voca-id contributors), Italian (tiny-voca-it by carbogninalberto), Kazakh (Tiny Voca Kazakh by Smit-TV), Luganda (tiny-voca-lg by Henry Hale), Persian and Urdu (oddadmix), Portuguese (tiny-voca-pt-pt with pronuncia-pt 0.4.6, Copyright 2026 José Rui), Telugu (telugu-tiny-voca by JaiJaya) and Uzbek (Inomjonov)", "Apache-2.0", "https://github.com/n4ze3m/tiny-voca"),
@@ -167,7 +165,7 @@ fun LicensesScreen(core: CalliopeCore) {
             CardTitle("Full license texts")
             listOf(
                 "GPL-3.0" to "GPL-3.0 (Calliope, Piper, espeak-ng)",
-                "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX, TinyVoca, Canora)",
+                "Apache-2.0" to "Apache-2.0 (Sonic, AndroidX, TinyVoca)",
                 "MIT" to "MIT (ONNX Runtime, fastText, Glas BG)",
             ).forEach { (id, label) ->
                 Pill(if (open == id) "Hide $label" else "Show $label", onClick = { open = if (open == id) null else id })

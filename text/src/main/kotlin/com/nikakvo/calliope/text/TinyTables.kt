@@ -7,7 +7,7 @@
 package com.nikakvo.calliope.text
 
 /** What the sounds of a voice are called. The position of a symbol is its number in the model. */
-internal class TinySymbols(symbols: String, vowels: String, fallback: String, abbreviations: String, /** Stress of the begin and end tokens. */ val edge: Int = 0, firstSound: Int? = null) {
+internal class TinySymbols(symbols: String, vowels: String, fallback: String, abbreviations: String, /** Stress of the begin and end tokens. */ val edge: Int = 0) {
     val names: List<String> = symbols.split(' ')
     val ids: Map<String, Int> = names.withIndex().associate { (i, s) -> s to i }
     val vowels: Set<String> = vowels.split(' ').toSet()
@@ -18,7 +18,7 @@ internal class TinySymbols(symbols: String, vowels: String, fallback: String, ab
     val abbreviations: Set<String> = abbreviations.split(' ').toSet()
 
     /** The symbols start with the special ones and the punctuation; the sounds follow. */
-    val firstSound = firstSound ?: names.indices.first { it >= 5 && names[it][0].isLetter() }
+    val firstSound = names.indices.first { it >= 5 && names[it][0].isLetter() }
 
     fun isSound(symbol: String) = (ids[symbol] ?: 0) >= firstSound
 }

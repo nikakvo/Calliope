@@ -4,7 +4,6 @@
 #include "tiny_voice.h"
 
 #include <algorithm>
-#include <fstream>
 #include <numeric>
 #include <random>
 
@@ -16,20 +15,6 @@ namespace {
 
 constexpr size_t kMaxTokens = 512;
 constexpr size_t kMaxNoise = 3000 * 256; // the longest sentence the models can speak
-
-// Canora: a style row for 1 to 510 tokens
-constexpr size_t kStyleRows = 510;
-constexpr size_t kStyle = 256;
-
-std::vector<float> read_style(const std::string &path) {
-  std::vector<float> v(kStyleRows * kStyle);
-  const auto bytes = static_cast<std::streamsize>(v.size() * sizeof(float));
-  std::ifstream f(path, std::ios::binary);
-  if (!f.read(reinterpret_cast<char *>(v.data()), bytes) || f.peek() != std::ifstream::traits_type::eof()) {
-    throw std::runtime_error("the style of a speaker does not fit this version of Calliope");
-  }
-  return v;
-}
 
 // Of the model with a question rise
 constexpr int64_t kQuestionMark = 7;
@@ -61,38 +46,10 @@ void strengthen_end(std::vector<float> &audio, const Speak &speak) {
   }
 }
 
-/** The samples of every token, from the "durations" of a model. */
-std::vector<int32_t> token_samples(const Ort::Value &durations, size_t tokens, size_t audio) {
-  expect(count(durations) == tokens, "durations");
-  std::vector<int32_t> samples(tokens);
-  // The durations are whole numbers, but not of the same type in every model
-  if (durations.GetTensorTypeAndShapeInfo().GetElementType() == ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64) {
-    const auto *d = durations.GetTensorData<int64_t>();
-    std::transform(d, d + tokens, samples.begin(), [](int64_t v) { return static_cast<int32_t>(v); });
-  } else {
-    expect(durations.GetTensorTypeAndShapeInfo().GetElementType() == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, "durations");
-    const auto *d = durations.GetTensorData<float>();
-    std::transform(d, d + tokens, samples.begin(), [](float v) { return static_cast<int32_t>(std::lrint(v)); });
-  }
-  // Frames so far; how many samples one has depends on the sample rate of the model
-  const auto frames = std::accumulate(samples.begin(), samples.end(), int64_t{0});
-  expect(frames > 0 && audio % frames == 0, "audio length");
-  const auto hop = static_cast<int32_t>(audio / frames);
-  for (auto &s : samples) s *= hop;
-  return samples;
-}
-
 } // namespace
 
-TinyVoice::TinyVoice(const std::string &model, const std::vector<std::string> &styles, const Ort::SessionOptions &options)
+TinyVoice::TinyVoice(const std::string &model, const Ort::SessionOptions &options)
     : session_(ort_env(), model.c_str(), options) {
-  if (!styles.empty()) {
-    check_names(session_, "the model", {"input_ids", "style", "speed"}, {"waveform", "durations"});
-    for (const auto &s : styles) {
-      styles_.push_back(read_style(s));
-    }
-    return;
-  }
   std::set<std::string> in{"tokens", "stress", "voice", "speed", "pitch_shift", "pitch_range"};
   rises_ = session_.GetInputCount() == 9;
   if (rises_) {
@@ -122,32 +79,10 @@ void TinyVoice::reset() {
   run_.UnsetTerminate();
 }
 
-std::vector<Ort::Value> TinyVoice::run_canora(std::vector<int64_t> &ids, int speaker, float speed) {
-  expect(speaker >= 0 && static_cast<size_t>(speaker) < styles_.size(), "speaker");
-  // The row for the number of sounds, without the begin and end tokens
-  const size_t row = std::clamp<size_t>(ids.size(), 3, kStyleRows + 2) - 3;
-  const auto from = styles_[static_cast<size_t>(speaker)].begin() + static_cast<ptrdiff_t>(row * kStyle);
-  std::vector<float> style(from, from + kStyle), spd{speed};
-  std::vector<Ort::Value> in;
-  in.push_back(tensor(ids, {1, static_cast<int64_t>(ids.size())}));
-  in.push_back(tensor(style, {1, static_cast<int64_t>(kStyle)}));
-  in.push_back(tensor(spd, {1}));
-  const char *in_names[] = {"input_ids", "style", "speed"};
-  const char *out_names[] = {"waveform", "durations"};
-  return session_.Run(run_, in_names, in.data(), in.size(), out_names, 2);
-}
-
 std::vector<int32_t> TinyVoice::speak(std::vector<int64_t> ids, std::vector<int64_t> stress, int speaker, float speed,
                                       float gain_db) {
   if (ids.empty() || ids.size() > kMaxTokens || stress.size() != ids.size()) {
     throw std::runtime_error("bad sentence length");
-  }
-  if (!styles_.empty()) {
-    const auto out = run_canora(ids, speaker, speed);
-    audio_ = floats(out[0]);
-    auto samples = token_samples(out[1], ids.size(), audio_.size());
-    limit_peak(audio_, from_db(gain_db));
-    return samples;
   }
   const auto n = static_cast<int64_t>(ids.size());
   bool question = false;
@@ -207,7 +142,22 @@ std::vector<int32_t> TinyVoice::speak(std::vector<int64_t> ids, std::vector<int6
     }
   }
 
-  auto samples = token_samples(out[1], ids.size(), audio_.size());
+  expect(count(out[1]) == ids.size(), "durations");
+  std::vector<int32_t> samples(ids.size());
+  // The durations are whole numbers, but not of the same type in every model
+  if (out[1].GetTensorTypeAndShapeInfo().GetElementType() == ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64) {
+    const auto *d = out[1].GetTensorData<int64_t>();
+    std::transform(d, d + ids.size(), samples.begin(), [](int64_t v) { return static_cast<int32_t>(v); });
+  } else {
+    expect(out[1].GetTensorTypeAndShapeInfo().GetElementType() == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, "durations");
+    const auto *d = out[1].GetTensorData<float>();
+    std::transform(d, d + ids.size(), samples.begin(), [](float v) { return static_cast<int32_t>(std::lrint(v)); });
+  }
+  // Frames so far; how many samples one has depends on the sample rate of the model
+  const auto frames = std::accumulate(samples.begin(), samples.end(), int64_t{0});
+  expect(frames > 0 && audio_.size() % frames == 0, "audio length");
+  const auto hop = static_cast<int32_t>(audio_.size() / frames);
+  for (auto &s : samples) s *= hop;
   limit_peak(audio_, from_db(gain_db));
   return samples;
 }

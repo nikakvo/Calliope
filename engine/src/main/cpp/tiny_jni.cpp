@@ -11,17 +11,10 @@ using namespace calliope;
 extern "C" {
 
 JNIEXPORT jlong JNICALL Java_com_nikakvo_calliope_engine_TinyNative_nCreate(JNIEnv *env, jclass, jstring model,
-                                                                            jobjectArray styles,
                                                                             jint threads, jobjectArray keys,
                                                                             jobjectArray values) {
   try {
-    std::vector<std::string> files;
-    for (jsize i = 0; i < env->GetArrayLength(styles); i++) {
-      auto s = static_cast<jstring>(env->GetObjectArrayElement(styles, i));
-      files.push_back(jstr(env, s));
-      env->DeleteLocalRef(s);
-    }
-    return reinterpret_cast<jlong>(new TinyVoice(jstr(env, model), files, session_options(env, threads, keys, values)));
+    return reinterpret_cast<jlong>(new TinyVoice(jstr(env, model), session_options(env, threads, keys, values)));
   } catch (const std::exception &e) {
     throw_java(env, std::string("voice load failed: ") + e.what());
   }
